@@ -8,6 +8,8 @@ os.environ['PRE']=pre
 if os.environ.get('PILOT_STEER')=='1': os.environ['PILOT_WATER']=str(v4env.WATER[pre][0])
 import swim,gait,pal
 from PIL import Image
+if os.environ.get('PILOT_FIT')=='ref':   # reference method (Oct 2026): no water-bracketing gap and no hue steer for ramp colours
+    _f=dict(pal.FIT_V3.get(pre,{})); _f.pop('steer',None); _f['gap']=0.0; pal.FIT_V3[pre]=_f
 swim.use_v3(pre)
 ROT=[float(x) for x in os.environ.get('PILOT_ROT_'+name, os.environ.get('PILOT_ROT','-5,-2.5,0,3,8,10')).split(',')]
 CS=[float(x) for x in os.environ.get('PILOT_CS_'+name, os.environ.get('PILOT_CS','0.6,0.8,1,1,1,1')).split(',')]
@@ -58,6 +60,23 @@ def build(bodyL=None):
     if 'PILOT_FINDL_'+name in os.environ: swim.PILOT['fin_dl']=float(os.environ['PILOT_FINDL_'+name])
     if 'PILOT_TEX_'+name in os.environ: swim.PILOT['tex']=float(os.environ['PILOT_TEX_'+name])
     F.pilot_bodyL=bodyL
+    _rd=os.environ.get('PILOT_REGDL_'+name)
+    if _rd and getattr(F,'bands',None):   # each region keeps its own local value, as in the references: darker back, lighter belly
+        _d=[float(x) for x in _rd.split(',')]; nb=[]
+        for i,(e0,e1,rp) in enumerate(F.bands):
+            dl=_d[i] if i<len(_d) else 0.0; out=[]
+            for h in rp:
+                c=pal.lab(h); c[0]=min(0.95,max(0.08,c[0]+dl)); out.append(pal.hexl(c))
+            nb.append((e0,e1,out))
+        F.bands=nb
+    if os.environ.get('PILOT_DARKMAP')=='1' and getattr(F,'marks',None):   # near-black marks become a dark shade of their own hue (refs: few pixels below L 0.2)
+        _fl=float(os.environ.get('PILOT_DARKL','0.24')); nm=[]
+        for fn,col in F.marks:
+            if isinstance(col,str):
+                c=pal.lab(col)
+                if c[0]<_fl: c[0]=_fl; c[1:]*=1.15; col=pal.hexl(c)
+            nm.append((fn,col))
+        F.marks=nm
     return F.sheet() if hasattr(F,'sheet') else swim.sheet(F)
 sh,W,H,tags=build()
 if swim.PILOT['fin']:
