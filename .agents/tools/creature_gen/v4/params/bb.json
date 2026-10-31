@@ -1,0 +1,522 @@
+{
+  "checkered_rainbowfish": {
+    "env": {
+      "PILOT_DITH_checkered_rainbowfish": "0.000",
+      "PILOT_TMAX_checkered_rainbowfish": "5",
+      "PILOT_TOPSTEP_checkered_rainbowfish": "0.10",
+      "PILOT_FINMOT_checkered_rainbowfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "western_rainbowfish": {
+    "env": {
+      "PILOT_DITH_western_rainbowfish": "0.000",
+      "PILOT_TMAX_western_rainbowfish": "5",
+      "PILOT_TOPSTEP_western_rainbowfish": "0.10",
+      "PILOT_FINMOT_western_rainbowfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "exquisite_rainbowfish": {
+    "env": {
+      "PILOT_DITH_exquisite_rainbowfish": "0.000",
+      "PILOT_TMAX_exquisite_rainbowfish": "5",
+      "PILOT_TOPSTEP_exquisite_rainbowfish": "0.10",
+      "PILOT_FINMOT_exquisite_rainbowfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "black_banded_rainbowfish": {
+    "env": {
+      "PILOT_DITH_black_banded_rainbowfish": "0.000",
+      "PILOT_TMAX_black_banded_rainbowfish": "5",
+      "PILOT_TOPSTEP_black_banded_rainbowfish": "0.10",
+      "PILOT_FINMOT_black_banded_rainbowfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "delicate_blue_eye": {
+    "env": {
+      "PILOT_DITH_delicate_blue_eye": "0.000",
+      "PILOT_TMAX_delicate_blue_eye": "5",
+      "PILOT_TOPSTEP_delicate_blue_eye": "0.10",
+      "PILOT_FINMOT_delicate_blue_eye": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "pacific_blue_eye": {
+    "env": {
+      "PILOT_DITH_pacific_blue_eye": "0.000",
+      "PILOT_TMAX_pacific_blue_eye": "5",
+      "PILOT_TOPSTEP_pacific_blue_eye": "0.10",
+      "PILOT_FINMOT_pacific_blue_eye": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "spotted_blue_eye": {
+    "env": {
+      "PILOT_DITH_spotted_blue_eye": "0.000",
+      "PILOT_TMAX_spotted_blue_eye": "5",
+      "PILOT_TOPSTEP_spotted_blue_eye": "0.10",
+      "PILOT_FINMOT_spotted_blue_eye": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "sailfin_glassfish": {
+    "env": {
+      "PILOT_DITH_sailfin_glassfish": "0.000",
+      "PILOT_TMAX_sailfin_glassfish": "5",
+      "PILOT_TOPSTEP_sailfin_glassfish": "0.10",
+      "PILOT_FINMOT_sailfin_glassfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "empire_gudgeon": {
+    "env": {
+      "PILOT_DITH_empire_gudgeon": "0.000",
+      "PILOT_TMAX_empire_gudgeon": "5",
+      "PILOT_TOPSTEP_empire_gudgeon": "0.10",
+      "PILOT_FINMOT_empire_gudgeon": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "purple_spotted_gudgeon": {
+    "env": {
+      "PILOT_DITH_purple_spotted_gudgeon": "0.000",
+      "PILOT_TMAX_purple_spotted_gudgeon": "5",
+      "PILOT_TOPSTEP_purple_spotted_gudgeon": "0.10",
+      "PILOT_FINMOT_purple_spotted_gudgeon": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "midgleys_carp_gudgeon": {
+    "env": {
+      "PILOT_DITH_midgleys_carp_gudgeon": "0.000",
+      "PILOT_TMAX_midgleys_carp_gudgeon": "5",
+      "PILOT_TOPSTEP_midgleys_carp_gudgeon": "0.10",
+      "PILOT_FINMOT_midgleys_carp_gudgeon": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "fly_specked_hardyhead": {
+    "env": {
+      "PILOT_DITH_fly_specked_hardyhead": "0.000",
+      "PILOT_TMAX_fly_specked_hardyhead": "5",
+      "PILOT_TOPSTEP_fly_specked_hardyhead": "0.10",
+      "PILOT_FINMOT_fly_specked_hardyhead": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "spangled_perch": {
+    "env": {
+      "PILOT_DITH_spangled_perch": "0.000",
+      "PILOT_TMAX_spangled_perch": "5",
+      "PILOT_TOPSTEP_spangled_perch": "0.10",
+      "PILOT_FINMOT_spangled_perch": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "banded_grunter": {
+    "env": {
+      "PILOT_DITH_banded_grunter": "0.000",
+      "PILOT_TMAX_banded_grunter": "5",
+      "PILOT_TOPSTEP_banded_grunter": "0.10",
+      "PILOT_FINMOT_banded_grunter": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "sooty_grunter": {
+    "env": {
+      "PILOT_DITH_sooty_grunter": "0.000",
+      "PILOT_TMAX_sooty_grunter": "5",
+      "PILOT_TOPSTEP_sooty_grunter": "0.10",
+      "PILOT_FINMOT_sooty_grunter": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "seven_spot_archerfish": {
+    "env": {
+      "PILOT_DITH_seven_spot_archerfish": "0.000",
+      "PILOT_TMAX_seven_spot_archerfish": "5",
+      "PILOT_TOPSTEP_seven_spot_archerfish": "0.10",
+      "PILOT_FINMOT_seven_spot_archerfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "primitive_archerfish": {
+    "env": {
+      "PILOT_DITH_primitive_archerfish": "0.000",
+      "PILOT_TMAX_primitive_archerfish": "5",
+      "PILOT_TOPSTEP_primitive_archerfish": "0.10",
+      "PILOT_FINMOT_primitive_archerfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "mouth_almighty": {
+    "env": {
+      "PILOT_DITH_mouth_almighty": "0.000",
+      "PILOT_TMAX_mouth_almighty": "5",
+      "PILOT_TOPSTEP_mouth_almighty": "0.10",
+      "PILOT_FINMOT_mouth_almighty": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "bony_bream": {
+    "env": {
+      "PILOT_DITH_bony_bream": "0.000",
+      "PILOT_TMAX_bony_bream": "5",
+      "PILOT_TOPSTEP_bony_bream": "0.10",
+      "PILOT_FINMOT_bony_bream": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "hyrtls_tandan": {
+    "env": {
+      "PILOT_DITH_hyrtls_tandan": "0.000",
+      "PILOT_TMAX_hyrtls_tandan": "5",
+      "PILOT_TOPSTEP_hyrtls_tandan": "0.10",
+      "PILOT_FINMOT_hyrtls_tandan": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "rendahls_catfish": {
+    "env": {
+      "PILOT_DITH_rendahls_catfish": "0.000",
+      "PILOT_TMAX_rendahls_catfish": "5",
+      "PILOT_TOPSTEP_rendahls_catfish": "0.10",
+      "PILOT_FINMOT_rendahls_catfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "salmon_tailed_catfish": {
+    "env": {
+      "PILOT_DITH_salmon_tailed_catfish": "0.000",
+      "PILOT_TMAX_salmon_tailed_catfish": "5",
+      "PILOT_TOPSTEP_salmon_tailed_catfish": "0.10",
+      "PILOT_FINMOT_salmon_tailed_catfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "freshwater_longtom": {
+    "env": {
+      "PILOT_DITH_freshwater_longtom": "0.000",
+      "PILOT_TMAX_freshwater_longtom": "5",
+      "PILOT_TOPSTEP_freshwater_longtom": "0.10",
+      "PILOT_FINMOT_freshwater_longtom": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "snub_nosed_garfish": {
+    "env": {
+      "PILOT_DITH_snub_nosed_garfish": "0.000",
+      "PILOT_TMAX_snub_nosed_garfish": "5",
+      "PILOT_TOPSTEP_snub_nosed_garfish": "0.10",
+      "PILOT_FINMOT_snub_nosed_garfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "barramundi": {
+    "env": {
+      "PILOT_DITH_barramundi": "0.000",
+      "PILOT_TMAX_barramundi": "5",
+      "PILOT_TOPSTEP_barramundi": "0.10",
+      "PILOT_FINMOT_barramundi": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "northern_saratoga": {
+    "env": {
+      "PILOT_DITH_northern_saratoga": "0.000",
+      "PILOT_TMAX_northern_saratoga": "5",
+      "PILOT_TOPSTEP_northern_saratoga": "0.10",
+      "PILOT_FINMOT_northern_saratoga": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "oxeye_tarpon": {
+    "env": {
+      "PILOT_DITH_oxeye_tarpon": "0.000",
+      "PILOT_TMAX_oxeye_tarpon": "5",
+      "PILOT_TOPSTEP_oxeye_tarpon": "0.10",
+      "PILOT_FINMOT_oxeye_tarpon": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "australian_lungfish": {
+    "env": {
+      "PILOT_DITH_australian_lungfish": "0.000",
+      "PILOT_TMAX_australian_lungfish": "5",
+      "PILOT_TOPSTEP_australian_lungfish": "0.10",
+      "PILOT_FINMOT_australian_lungfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "freshwater_sawfish": {
+    "env": {
+      "PILOT_DITH_freshwater_sawfish": "0.000",
+      "PILOT_TMAX_freshwater_sawfish": "5",
+      "PILOT_TOPSTEP_freshwater_sawfish": "0.10",
+      "PILOT_FINMOT_freshwater_sawfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "freshwater_whipray": {
+    "env": {
+      "PILOT_DITH_freshwater_whipray": "0.000",
+      "PILOT_TMAX_freshwater_whipray": "5",
+      "PILOT_TOPSTEP_freshwater_whipray": "0.10",
+      "PILOT_FINMOT_freshwater_whipray": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "arafura_file_snake": {
+    "env": {
+      "PILOT_DITH_arafura_file_snake": "0.000",
+      "PILOT_TMAX_arafura_file_snake": "5",
+      "PILOT_TOPSTEP_arafura_file_snake": "0.10",
+      "PILOT_FINMOT_arafura_file_snake": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "cherabin": {
+    "env": {
+      "PILOT_DITH_cherabin": "0.000",
+      "PILOT_TMAX_cherabin": "5",
+      "PILOT_TOPSTEP_cherabin": "0.10",
+      "PILOT_FINMOT_cherabin": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "glass_shrimp": {
+    "env": {
+      "PILOT_DITH_glass_shrimp": "0.000",
+      "PILOT_TMAX_glass_shrimp": "5",
+      "PILOT_TOPSTEP_glass_shrimp": "0.10",
+      "PILOT_FINMOT_glass_shrimp": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "redclaw_crayfish": {
+    "env": {
+      "PILOT_DITH_redclaw_crayfish": "0.000",
+      "PILOT_TMAX_redclaw_crayfish": "5",
+      "PILOT_TOPSTEP_redclaw_crayfish": "0.10",
+      "PILOT_FINMOT_redclaw_crayfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "tadpole_shrimp": {
+    "env": {
+      "PILOT_DITH_tadpole_shrimp": "0.000",
+      "PILOT_TMAX_tadpole_shrimp": "5",
+      "PILOT_TOPSTEP_tadpole_shrimp": "0.10",
+      "PILOT_FINMOT_tadpole_shrimp": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "notopala_river_snail": {
+    "env": {
+      "PILOT_DITH_notopala_river_snail": "0.000",
+      "PILOT_TMAX_notopala_river_snail": "5",
+      "PILOT_TOPSTEP_notopala_river_snail": "0.10",
+      "PILOT_FINMOT_notopala_river_snail": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "northern_snake_necked_turtle": {
+    "env": {
+      "PILOT_DITH_northern_snake_necked_turtle": "0.000",
+      "PILOT_TMAX_northern_snake_necked_turtle": "5",
+      "PILOT_TOPSTEP_northern_snake_necked_turtle": "0.10",
+      "PILOT_FINMOT_northern_snake_necked_turtle": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "northern_snapping_turtle": {
+    "env": {
+      "PILOT_DITH_northern_snapping_turtle": "0.000",
+      "PILOT_TMAX_northern_snapping_turtle": "5",
+      "PILOT_TOPSTEP_northern_snapping_turtle": "0.10",
+      "PILOT_FINMOT_northern_snapping_turtle": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "pig_nosed_turtle": {
+    "env": {
+      "PILOT_DITH_pig_nosed_turtle": "0.000",
+      "PILOT_TMAX_pig_nosed_turtle": "5",
+      "PILOT_TOPSTEP_pig_nosed_turtle": "0.10",
+      "PILOT_FINMOT_pig_nosed_turtle": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "mary_river_turtle": {
+    "env": {
+      "PILOT_DITH_mary_river_turtle": "0.000",
+      "PILOT_TMAX_mary_river_turtle": "5",
+      "PILOT_TOPSTEP_mary_river_turtle": "0.10",
+      "PILOT_FINMOT_mary_river_turtle": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  }
+}
