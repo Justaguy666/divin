@@ -23,11 +23,23 @@ redesigns every species as one memorable set (body shape + fin set + barbels / f
 swimming gaits) is unchanged. The hellbender and mudpuppy still keep their earlier drawings, now re-mapped onto a colour family;
 the crayfish, turtle and snail keep their part-built drawings and take family colours.
 
+Reference method (31 October 2026, all 40 species; the same pass as clear spring, see `.agents/rules/creature_workflow.md`,
+"Colour and value"): the v3 rule "every creature brackets the water" below was never measured on ac / bw / pf and is no longer
+used for the look. Measured on the installed fs fish it gave near-black outlines (2-38% of each fish's outline, refs ~0), backs
+lit brighter than the body (up to +0.38), bellies darker than the body in 24 of 40 species and dark bodies (L down to 0.28). Each
+swimmer and bottom fish was fitted to its 3 nearest-shape reference fish (`v4/fit_light.py`, straight from stage 1 with the tune
+defaults; settings in `v4/params/fs.json`, fit record `fs_ref.json`): profile at the refs' own contrast, darker back, belly not
+darker than the body, darker head and tail ends, fins as light as the refs' fins with clean edges, large marks slightly irregular,
+near-black marks as dark shades, no water-band gap or hue steer. After: no near-black outline in any species, bellies below the body
+in 6 (worst warpaint shiner -0.07, stonecat -0.06), body L 0.44-0.67 (blacknose dace and northern madtom stay darkest: their black
+band / bars are the species). The hellbender, mudpuppy, crayfish, turtle and snail keep their drawings; their outlines and
+near-black marks became dark shades (`PILOT_PARTFLOOR`). Colours per family, sets, frame sizes and scenes are unchanged.
+
 ## Water and colour families (v3)
 - The background is one leaf-green hue (OKLab hue 150) at chroma about 0.09: L 0.74 at the surface, 0.68 at mid depth, 0.58-0.50
   in the low water and 0.42-0.46 just above the floor (0.68 on average). Roots and the floor are dark moss green and brown; dark
   roots and red-brown twigs are the only warm colours in the scene.
-- Every creature brackets the water. Swimmers: lit parts +0.15 above the average water lightness, body tones -0.20 below it, the
+- (v3, superseded for the look by the reference method above) Every creature brackets the water. Swimmers: lit parts +0.15 above the average water lightness, body tones -0.20 below it, the
   outline -0.40. Crawlers, measured against the floor water (L about 0.43): lit +0.17, body -0.06, outline -0.16. Swimmers of the
   bottom bands sit over darker water and start one third to one tone step lighter on their ramp (longnose dace, mudminnow, the
   darters, hog sucker, white sucker, logperch, sauger, and the madtom and sculpin on the floor).
