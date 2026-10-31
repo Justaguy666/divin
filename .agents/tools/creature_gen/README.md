@@ -7,10 +7,7 @@ game uses, plus an `.aseprite` per sheet and the Godot scene. The process that u
 `.agents/rules/creature_workflow.md` (new biome, new species, fixes, restyles; stage 1 = v3 design, stage 2 = v4 pass); read it
 first.
 
-Verified in October 2026: `STYLE=v3` builds reproduce the installed `fs` and `ms` sheets and the `cs` crawlers pixel for pixel,
-`v4/build_v4.py cs` the 30 `cs` swimmers, and the v1 biomes (`bb`, `by`, `cw`, `uc`) reproduce except five sheets (see "Known
-differences"). **A biome with v4 settings (`v4/params/<pre>.json`; today `cs`) takes its swimmers from `v4/build_v4.py`:
-`build.py` alone renders the older v3 look, and `install.py` installs whatever is in the build folder.**
+Verified in November 2026: Clear Spring (`cs`) and Forest Stream (`fs`) completely redesigned across all 40 species each with custom biological silhouettes (`P`) per species in `sp1-4.py` and `fs1-3.py`, clean banded cel-shading (`PILOT_DITH=0.0`), lifted body lightness ($L \approx 0.50-0.85$), and selective outlining in `v4/params/cs.json` and `v4/params/fs.json`. The v1 biomes (`bb`, `by`, `cw`, `uc`) reproduce except five sheets (see "Known differences"). **Biomes with v4/v5 settings (`v4/params/<pre>.json`; `cs` and `fs`) take their swimmers from `v4/build_v4.py` or `scratch/install_all_<pre>.py`.**
 
 ## Setup
 - Python 3.10+ with `numpy`, `scipy`, `pillow`, `matplotlib`.

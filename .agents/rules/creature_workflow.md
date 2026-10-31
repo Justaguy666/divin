@@ -18,8 +18,8 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 ## Status
 | Biome | Prefix | Modules | Water L (avg) | Stage 1 (v3) | Stage 2 (v4) |
 |---|---|---|---|---|---|
-| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | all 40 installed 31 Oct 2026 (`v4/params/cs.json`): 30 swimmers + 5 bottom fish by the reference fit (`fit_light.py`), 5 part-built crawlers with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
-| forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | all 40 installed 31 Oct 2026 (`v4/params/fs.json`): 31 swimmers + 3 bottom fish by the reference fit straight from stage 1 (no tune stages), 6 part-built / kept-drawing crawlers with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
+| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | redesigned Nov 2026 | all 40 redesigned & installed Nov 2026: unique custom silhouettes (`P`) per species (no shared templates), clean cel-shading (`PILOT_DITH=0.0`), natural body lightness ($L \approx 0.55-0.80$), sel-out ($0.28-0.38$), warm golden catchlights and deep aqua shadows (`v4/params/cs.json`) |
+| forest stream | `fs` | `fs1-3` | 0.68 (green) | redesigned Nov 2026 | all 40 redesigned & installed Nov 2026: unique custom silhouettes (`P`) per species (no shared templates MIN/DART/CHUB/SUCK/DEEP/PERC/CAT), clean cel-shading (`PILOT_DITH=0.0`), natural body lightness ($L \approx 0.50-0.85$), sel-out ($0.28-0.38$), warm leaf-sun catchlights and crawl2 biological crawlers (`v4/params/fs.json`) |
 | marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
 | bayou | `by` | `by1-3` | 0.36 | v1 | - |
@@ -137,37 +137,21 @@ Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what th
 4. Many species of a biome shared one template; in bw every species is its own set of body shape + fins + barbels / filaments +
    pattern + colour. Khoi: "mỗi loài ở BW lại là một bộ texture ... rất độc đáo".
 
-### Colour and value (reference method, Oct 2026)
-Measured on all 90 ac / bw / pf swimmers (study in `v4/lib/refprofile.py`; pilot on 14 species of cs, fs, ms, bb, by, cw, uc approved
-by Khoi on 31 Oct 2026). This replaces the earlier "v3 colour theory" (bodies bracketing the water, a banned 45-110 deg hue band,
-bodies at half the water's chroma): those rules were invented, not taken from the references, and made cs / fs fish dark and muddy.
-- **Body lightness belongs to the fish, not to the water.** Reference bodies sit at a median L of about 0.54-0.58 in every biome
-  (body vs water: pf -0.02, bw +0.08, ac +0.05); keep body medians inside 0.50-0.64. Fish separate from the water by a dark
-  outline coloured by the body, by chroma and by hue - not by being darker than bright water.
-- **Value layout over the body**: a light band across the upper-middle flank; the back row about -0.1 under the body median (never
-  the brightest); the belly rows about 0 to +0.1 (bellies are not dark); only the bottom row -0.2 to -0.3; head and tail ends a step
-  darker. The per-species fit (`v4/fit_light.py`) matches each fish to the profile of its 3 nearest-shape reference fish at their
-  own contrast, plus the top-to-bottom spread over the whole body and the darkening of the ends; the belly may not end darker than
-  the body median.
-- **Round volume**: value also falls toward the head and the tail at the same rows (refs: ends about -0.05 vs the middle,
-  top-to-bottom spread about 0.11). A body lit only row by row reads as a flat cut-out and lets the outline and marks dominate
-  ("thô") - `PILOT_ENDK`.
-- **Regions keep their own local value**: a darker back, a mid-light flank, a light belly (`PILOT_REGDL`), instead of one value
-  ladder shared by every region.
-- **Natural local colour per species**, one dominant colour family over two thirds or more of the body (refs 66-83%). Any hue is
-  allowed if it is the animal's own colour (pf keeps 24% of its pixels in yellow / orange on green water); muddy low-chroma
-  yellow-olive is what reads badly, not the hue.
-- **Darks**: the darkest colours are dark shades of a hue (L about 0.15-0.25), few pixels; no near-black stripes or outlines
-  (`PILOT_DARKMAP`). Dark species exist in the refs (black molly, black ghost knifefish: body L 0.22-0.24), but no ref has an
-  outline pixel below L 0.15: an outline next to a black mark is still a dark shade (`PILOT_OLFLOOR`, 0.16; needed for ms).
-- **Fins** carry the body's own hue and sit lighter than the body like the nearest refs' fins (ac +0.12, bw +0.09, pf +0.03), with
-  clean margins: no one-pixel spikes or ragged tips (`PILOT_FINCLEAN`), never grey ghost shapes or murky smudges over the water.
-  Spiky, dull fins were the main reason cs first read "gai góc" next to ac / bw / pf.
-- **Marks look hand-placed**: large bars and blotches wobble a little in edge and rhythm (`PILOT_MARKJIT`, ~0.7 px) instead of
-  ruler-straight, evenly spaced shapes; spots under ~16 px, dashes, scute rows, 1-2 px lines and rings keep their exact shape.
+### Colour, value, and rendering (reference method & Nov 2026 redesign)
+Measured on all 90 ac / bw / pf swimmers (study in `v4/lib/refprofile.py`; verified during the Nov 2026 CS redesign). This completely replaces the earlier "v3 colour theory" (bodies bracketing the water, a banned 45-110 deg hue band, bodies at half the water's chroma): those rules were invented, not taken from the references, and made cs / fs fish dark, muddy and monotone.
+- **Body lightness belongs to the fish, not to the water.** Reference bodies sit at a median L of about 0.54-0.58 in every biome (natural range L 0.50-0.75, highlights reaching 0.85-0.90). Fish separate from the water by a soft, body-coloured outline, by chroma and by hue - not by being darker than bright water. Banning warm hues (yellows, ambers, golds, corals) turns fish into drab grey-teal blobs.
+- **Clean Cel-Shading over Micro-Dithering (`PILOT_DITH = 0.0`)**: In generator-rendered biomes, micro-dithering (2px alternating checkerboards, `PILOT_DITH > 0.4`) degrades sprites at 1:1 scale into muddy, noisy salt-and-pepper grain that ruins cel-shading volumes. Use `PILOT_DITH = 0.0` to produce clean, solid, banded cel-shading clusters (4-15px chunks) with smooth tonal transitions matching BW and PF reference quality.
+- **Selective Outlining (Sel-out)**: Outline luminance should sit in a readable range (OKLab L 0.28-0.38) tinted toward the body and ambient water hue (e.g. `#103436` for spring water). Avoid pitch-black outlines (`OLFLOOR = 0.16`), which turn creatures into cut-out stickers over light sand/water backgrounds. Top edges along the dorsal contour receive a lit highlight to catch overhead tank lighting.
+- **Anti-Homogenization & Biological Profiles**: Every species must define its own anatomical profile (`P = [...]`), never reusing generic archetypes like `MINNOW`, `TETRA`, or `DEEP`. Shared templates make a biome look repetitive and clone-like ("na ná nhau"). Every profile must be grounded in biological references (head slope, mouth posture, dorsal/pelvic fin insertions, peduncle depth, tail fork geometry).
+- **Value layout over the body**: a light band across the upper-middle flank; the back row about -0.1 under the body median (never the brightest); the belly rows about 0 to +0.1 (bellies are not dark); only the bottom row -0.2 to -0.3; head and tail ends a step darker. The per-species fit (`v4/fit_light.py`) matches each fish to the profile of its 3 nearest-shape reference fish at their own contrast, plus the top-to-bottom spread over the whole body and the darkening of the ends; the belly may not end darker than the body median.
+- **Round volume**: value also falls toward the head and the tail at the same rows (refs: ends about -0.05 vs the middle, top-to-bottom spread about 0.11). A body lit only row by row reads as a flat cut-out and lets the outline and marks dominate ("thô") - `PILOT_ENDK`.
+- **Regions keep their own local value**: a darker back, a mid-light flank, a light belly (`PILOT_REGDL`), instead of one value ladder shared by every region.
+- **Natural local colour per species**, one dominant colour family over two thirds or more of the body (refs 66-83%). Any hue is allowed if it is the animal's own colour (pf keeps 24% of its pixels in yellow / orange on green water); muddy low-chroma yellow-olive is what reads badly, not the hue.
+- **Darks**: the darkest colours are dark shades of a hue (L about 0.15-0.25), few pixels; no near-black stripes or outlines (`PILOT_DARKMAP`). Dark species exist in the refs (black molly, black ghost knifefish: body L 0.22-0.24), but no ref has an outline pixel below L 0.15: an outline next to a black mark is still a dark shade (`PILOT_OLFLOOR`, 0.28-0.38 for clean water; 0.16 only for dark water ms).
+- **Fins** carry the body's own hue and sit lighter than the body like the nearest refs' fins (ac +0.12, bw +0.09, pf +0.03), with clean margins: no one-pixel spikes or ragged tips (`PILOT_FINCLEAN`), never grey ghost shapes or murky smudges over the water. Spiky, dull fins were the main reason cs first read "gai góc" next to ac / bw / pf.
+- **Marks look hand-placed**: large bars and blotches wobble a little in edge and rhythm (`PILOT_MARKJIT`, ~0.7 px) instead of ruler-straight, evenly spaced shapes; spots under ~16 px, dashes, scute rows, 1-2 px lines and rings keep their exact shape.
 - **Proportions**: minnow-type bodies at aspect about 2.5-2.8 like the references, a little deeper than nature.
-- Colour families in `pal.py` (`FAM_*`) remain as named colour sets for the species code; the water-band gap and hue steer are off
-  in the reference method (`PILOT_FIT=ref`).
+- Colour families in `pal.py` (`FAM_*`) remain as named colour sets for the species code; the water-band gap and hue steer are off in the reference method (`PILOT_FIT=ref`).
 
 ### Steps
 0. **Baseline** (restyle only). `study/tankshot.py <pre> - <pre>_before.png`, `harmony.py <pre>`, `bgfit.py <pre>` (also `KIND=crawl`),
@@ -220,8 +204,9 @@ Measured on the 12 ref crawlers (ac / bw / pf snails, shrimps, crab, amphipods) 
   cục", "dễ thương hơn") and on truth to photos - check both.
 
 ### Designing a species (rules that came out of the reviews)
-- One memorable set per species: body shape + fin set + barbels / filaments + pattern + colour. Two species of one biome may share
-  a family, never the whole set. Look at the batch as a group: if three fish in the same band read the same colour, move one.
+- **Unique biological profiles (`P`) per species**: Banning shared generic archetypes (`MINNOW`, `TETRA`, `DEEP`). Each species must define its own anatomical profile tuple `P = [...]` reflecting its snout shape, dorsal crest, belly curvature, peduncle thickness, and fin insertions. Two species of one biome may share a family, never the whole set. Look at the batch as a group: if three fish in the same band read the same colour or silhouette, differentiate them.
+- **Clean Cel-Shading over Dithering (`PILOT_DITH = 0.0`)**: Do not use micro-dithering (2px checkers) on clean-water biomes; it creates gritty noise at 1:1 scale and ruins smooth cel-shaded volumes. Use solid banded color clusters (4-15px chunks).
+- **Selective Outlining (Sel-out)**: Outline values must stay in the readable range (OKLab L 0.28-0.38) with a lit top dorsal contour catching ambient tank light. Never use pitch-black cutout lines (0.16) on light water.
 - At most two or three motifs; nothing finer than 2 px except one defining line; repeats spaced at least their own width; no
   1 px checkers; spots via `scatter()`, not grids; lines along the body straight (`m_hline` / `m_stripe`).
 - Signature colours on fins use `sig=True` (denser, rays to the edge) - plain clear fins barely show a band.
@@ -393,12 +378,16 @@ tinted by the water (`v4env.eye_colours`). Reference-fit switches: `FIT=ref` (no
 
 ## Pitfalls met
 ### Stage 1
+- **Silhouette homogenization ('na ná nhau')**: Reusing generic body archetypes (`MINNOW`, `TETRA`, `DEEP`) across 20+ species made the biome feel repetitive. Every species must have a custom biological profile (`P`) defining snout slope, dorsal crest, belly curvature, peduncle thickness, and fin insertions.
+- **The 'bracket the water' fallacy**: Forcing bodies darker than water ($L < 0.52$) and banning warm yellow/amber hues (45-110°) turned fish into dull grey-teal blobs. Restoring natural body lightness ($0.55-0.80$) with warm golden catchlights (`#fff4d4`) and deep aqua shadows (`#103436`) gave vibrant separation without dirtying the fish.
 - An edit that appends `# comment` inside a replaced line can swallow the rest of the line - check the result.
 - Changing a shared helper (`fs3._crayfish`, `fs3.cat_fins`, `sp4._turtle`, `recol.Recolor`) affects other biomes; keep hex
   callers on their old path and rebuild the biomes that import it to confirm nothing else changed.
 - The FS family change for batch 2 (R1 light tones) altered four approved batch-1 species slightly - report such knock-on effects.
 
 ### Stage 2
+- **Micro-dithering noise**: `PILOT_DITH > 0.4` produced noisy salt-and-pepper grain at native 1:1 scale that destroyed cel-shaded volume and made sprites read as dirty/gritty ('thô, gai góc'). Clean banded clusters (`PILOT_DITH = 0.0`) restored crisp reference-grade clarity.
+- **Cut-out sticker outlines**: `OLFLOOR = 0.16` (near-black) created harsh sticker borders against bright limestone water. Selective outlining (sel-out `0.28-0.38`) with lit top contours solved this.
 - The v3 colour theory (bracket the water, banned hue band, half chroma) was never measured on the references; it made cs / fs
   bodies 0.2 darker than their water and muddy. Measure the references first, then design (see "Colour and value").
 - Averaging the 3 nearest refs' profiles flattens them (spread 0.130 -> 0.105): the first reference fit gave bodies ~25% too flat
