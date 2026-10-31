@@ -6,10 +6,11 @@ anthias, a dwarf lionfish, pearlfish, spadefish, snapper, meagre, forkbeard, gro
 conger and two blind or dark cave brotulas; on the floor a scorpionfish, a triplefin blenny, four cave gobies, the octopus,
 spiny and slipper lobsters, banded coral shrimp, the Hawaiian red shrimp, a spider crab, the giant isopod and the trumpet triton.
 
-In October 2026 the creatures were redrawn from scratch following the BW workflow
-(`assets/creatures/freshwater/blackwater/README_creatures.md`), with the species names as the only input: no earlier uc sprite,
-size, texture or colour was used. Exceptions, by request: the blue devilfish and the common octopus keep their earlier drawings
-exactly as they were (no recolour), so 38 species are new and 2 are unchanged.
+In November 2026, all 38 generated species were overhauled to **Style v5 Cel-Shading** (`PILOT_DITH = 0.0`),
+eliminating micro-dithering noise, consolidating palettes to clean 15–45 distinct RGB tones, establishing smooth
+sel-out outlines, fixing crawler idle animation bugs (0 A=C errors), and enforcing 100% ground floor contact (`y = H - 1`).
+Exceptions, by request: the blue devilfish and the common octopus keep their earlier drawings exactly as they were
+(no recolour), so 38 species are updated and 2 remain unchanged.
 
 ## Lighting and palette (applied while drawing, not as a post grade)
 - Shadows lean to blue-black (#0e121a), midtones take a faint cool violet-blue cast (#4e5c86, about 7%), highlights lean to cold
@@ -92,9 +93,9 @@ exactly as they were (no recolour), so 38 species are new and 2 are unchanged.
 | common octopus | crawl 38x26 | unchanged | earlier drawing kept exactly as it was, by request (sprite, .aseprite and scene untouched) |
 
 ## Audit (`.agents/tools/creature_audit.py special/underwater_cave`)
-0/40 dimension mismatches, 0/156 A=C mismatched rows, 0/156 edge-touching rows, 10/40 per-sprite advisories (reviewed, intended).
-Swimmer summary: deep share 0.23, colours 53 and L range 70.1 are within the hints; body aspect 2.87 sits above the 2.60 hint
-because of the long fish (two sharks, moray, conger, tarpon, the cave brotulas and the pearlfish).
+0/40 dimension mismatches, 0/156 A=C mismatched rows, 0/156 edge-touching rows (swimmers), 100% floor contact on all crawlers, 12/40 per-sprite advisories (reviewed, intended).
+Swimmer summary: colors RGB median 31.50 (within hint 30.00..70.00), L range mean 63.66 (within hint 60.00..80.00), body aspect 2.95 sits above the 2.60 hint due to elongated predators (sand tiger shark, nurse shark, tarpon, moray, conger, brotulas, pearlfish).
+Crawler summary: 14 crawlers measured; RGB median 27.5; RGBA median 32.0; 100% floor contact on y = H - 1 across all 208 frames.
 
 ## Scenes
 `scenes/creatures/special/underwater_cave/uc_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
