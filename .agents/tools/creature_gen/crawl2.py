@@ -24,140 +24,343 @@ def ramp(base, step=0.085, sig=None):
     return out
 def _translucent(pts, w, col, alpha, z, name):
     return part(cap(pts, w), [col] * 6, z=z, shade='flat', tone=3, outline=False, sep=False, name=name, alpha=alpha)
-# ------------------------------------------------------------------ snail
-def great_pond_snail():
-    # set: Lymnaea stagnalis - huge rounded BODY WHORL with a tall SHARP SPIRE pointing up and back, thin amber-horn shell with faint
-    # spiral lines, pale grey-olive foot and head with flat triangular tentacles; shell fixed, the foot glides
-    shell = ramp('#946032', step=0.095); spire = ramp('#8a5a30', step=0.095); foot = ramp('#bcb49c'); ap = ramp('#4a3220')
-    def frame(f, idle):
-        ext = 0 if idle else [0, 0.8, 1.6, 0.8][f]; sw = 0.5 * [0, 1, 0, -1][f]
-        P = [part([(3.0, 21.6), (5.0, 18.6), (14.0, 17.6), (24.0 + ext, 17.8), (29.0 + ext, 19.0), (29.6 + ext, 21.6)], foot, z=1, name='foot',
-                  tone=4, lightp=(0.6, 0.0))]
-        P.append(part(ell(26.4 + ext, 18.4, 2.8, 2.1, -10), foot, z=1.2, name='head', tone=4, lightp=(0.5, 0.1)))
-        # body whorl: a big ball, light from the upper front; two faint spiral lines follow its curve
-        cx, cy, rx, ry = 15.0, 12.6, 7.0, 6.2
-        spir = [(lambda X, Y, r=r: (np.abs(np.hypot((X - cx) / rx, (Y - cy) / ry) - r) < 0.07) & (Y < cy + 3.5), -2) for r in (0.5, 0.78)]
-        P.append(part(ell(cx, cy, rx, ry, -12), shell, z=3, name='whorl0', marks=spir, lightp=(0.62, 0.22)))
-        for i, (wx, wy, wr) in enumerate(((11.2, 7.6, 4.3), (8.2, 4.0, 2.9), (6.0, 1.6, 1.7))):   # the spire: three smaller whorls up and back
-            P.append(part(ell(wx, wy, wr * 1.15, wr * 0.85, -35), spire, z=2.9 - 0.1 * i, name='whorl%d' % (i + 1), lightp=(0.6, 0.25)))
-        P.append(part(ell(20.2, 15.0, 1.6, 2.6, 15), ap, z=3.4, shade='flat', tone=2, outline=False, name='ap'))
-        P.append(part(ell(20.8, 14.8, 0.6, 2.2, 15), shell, z=3.45, shade='flat', tone=4, outline=False, sep=False, name='lip'))
-        P.append(_translucent([(27.0 + ext, 17.6), (30.0 + ext, 15.2 + sw)], 0.55, '#d4ccb4', 200, 4, 'tent'))
-        P.append(_translucent([(27.4 + ext, 18.2), (31.4 + ext, 17.2 - sw)], 0.55, '#c8c0a6', 180, 0.5, 'tent2'))
-        return P, [(27.2 + ext, 18.0, '#2a2018')]
-    return Crawler('great_pond_snail', frame, 36, 26, prefix='crawl_')
-def _cone(name, shell_c, band_c=None, rib=False, foot_c='#c4bca6', n=6, r0=5.4, step=2.6, shrink=0.82, ang=-38.0):
-    """cone snail (ref: ac baicalia; guidelines: shell compact and low, angled back over the body): whorls from the big body whorl at
-    the aperture back and up to the apex, each
-    lit as a ball, sutures from the part overlap, optional spiral bands / axial ribs as soft grooves; pale foot and head"""
-    shell = ramp(shell_c, step=0.09); foot = ramp(foot_c)
-    ax = (-math.cos(math.radians(ang)), math.sin(math.radians(ang)))   # unit vector toward the apex: back (-x) and up (-y)
-    W = [(16.0 + ax[0] * step * i, 14.6 + ax[1] * step * i, r0 * shrink ** i) for i in range(n)]   # body whorl rests on the foot
-    def frame(f, idle):
-        ext = 0 if idle else [0, 0.8, 1.6, 0.8][f]; sw = 0.5 * [0, 1, 0, -1][f]
-        P = [part([(5.0, 21.6), (7.0, 18.8), (15.0, 18.0), (23.0 + ext, 18.2), (27.4 + ext, 19.2), (28.0 + ext, 21.6)], foot, z=1, name='foot', tone=4, lightp=(0.6, 0.0))]
-        P.append(part(ell(25.0 + ext, 18.6, 2.6, 2.0, -10), foot, z=1.2, name='head', tone=4, lightp=(0.5, 0.1)))
-        for i, (cx, cy, r) in enumerate(W):
-            mk = []
-            if band_c: mk.append((lambda X, Y, cx=cx, cy=cy, r=r: np.abs((X - cx) * ax[1] - (Y - cy) * ax[0] - 0.25 * r) < 0.45, -2))
-            if rib: mk += [(lambda X, Y, cx=cx, cy=cy, d=d: np.abs((X - cx) * ax[0] + (Y - cy) * ax[1] - d) < 0.4, -1) for d in (-0.5 * r, 0.3 * r)]
-            P.append(part(ell(cx, cy, r * 1.1, r * 0.9, ang + 90), shell, z=3 - 0.1 * i, name='whorl%d' % i, marks=mk, lightp=(0.62, 0.22)))
-        P.append(part(ell(20.0, 16.0, 1.6, 2.2, 15), ramp('#3e2c1c'), z=3.4, shade='flat', tone=2, outline=False, name='ap'))
-        P.append(_translucent([(26.0 + ext, 17.8), (29.0 + ext, 15.4 + sw)], 0.5, pal.mix(foot_c, '#ffffff', 0.15), 210, 4, 'tent'))
-        P.append(_translucent([(26.4 + ext, 18.4), (30.4 + ext, 17.4 - sw)], 0.5, foot_c, 180, 0.5, 'tent2'))
-        return P, [(26.2 + ext, 18.0, '#2a2018')]
-    return Crawler(name, frame, 34, 26, prefix='crawl_')
-def silty_hornsnail():
-    # set: long HORN-shaped conical shell in copper-brown / dark SPIRAL BANDS / pale foot and slender tentacles; the shell stays fixed
-    # while the foot glides
-    return _cone('silty_hornsnail', '#8c5634', band_c=True, n=6, r0=5.2, step=2.4, shrink=0.82)
+# ------------------------------------------------------------------ snail (authentic helical whorls & opercula)
+PH = [0, 1, 0, -1]
+
 def rasp_elimia():
-    # set: Elimia - tall slender olive-brown cone with fine AXIAL RIBS (a rasp-like surface) and a darker spiral line; pale foot
-    return _cone('rasp_elimia', '#7a6238', band_c=True, rib=True, n=5, r0=5.0, step=2.3, shrink=0.8, foot_c='#c8c0aa')
-# ------------------------------------------------------------------ crayfish
-def _cray(name, body_c, claw_c, tip_c, marks=(), claw_marks=(), leg_c=None, ant_c=None, claw_w=1.0, rostrum=2.8, eyes=True, deep=1.0):
-    """crayfish in the ref shrimps' proportions: an arched, deep body (carapace + segmented tail ending in a fan), soft segment
-    grooves, big claws held forward, thin lighter legs (far ones translucent), long thin translucent antennae"""
-    body = ramp(body_c); claw = ramp(claw_c); clawf = [pal.mix(c, '#000000', 0.18) for c in claw]; tip = ramp(tip_c)
-    leg_c = leg_c or pal.mix(body_c, '#e8dcc4', 0.25); ant_c = ant_c or pal.mix(body_c, '#e8dcc4', 0.3)
-    yb = lambda y: 13.4 + (y - 13.4) * deep
-    top = [(2.0, yb(14.6)), (4.0, yb(13.2)), (8.0, yb(12.2)), (12.0, yb(11.4)), (16.0, yb(10.8)), (20.0, yb(10.0)), (24.0, yb(9.6)), (27.6, yb(10.0)),
-           (30.4, yb(11.0)), (30.4 + rostrum, yb(12.2))]
-    bot = [(30.6, yb(13.6)), (30.2, yb(16.2)), (27.0, yb(17.6)), (22.0, yb(17.6)), (17.0, yb(17.2)), (12.0, yb(16.8)), (8.0, yb(16.4)), (5.0, yb(16.6)),
-           (3.0, yb(17.8)), (1.2, yb(17.2))]
-    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 13.0) * 0.25) < 0.5) & (Y > yb(10.5)), -1) for x0 in (5.6, 8.6, 11.6, 14.6, 17.6)]
-    neck = [(lambda X, Y: (np.abs(X - 21.4 - (Y - 13.0) * 0.35) < 0.5), -1)]
-    lb = yb(17.6) - 0.6
+    # Elimia / Pleuroceridae: tall slender turreted shell adapted to swift spring currents.
+    # Olive-brown with sculptured rasp-like axial ribs and subtle dark spiral band.
+    # Slender pale foot, active cephalic tentacles with dark basal eyes.
+    shell_rp = ramp('#7a6238', step=0.085)
+    shell_dk = ramp('#544222', step=0.085)
+    foot_rp = ramp('#c8c0aa', step=0.08)
+    ap_rp = ramp('#d8cfb8', step=0.08)
+    
     def frame(f, idle):
-        ph = [0, 1, 0, -1][f]; o = 0.4 * ph
-        P = [part(top + bot, body, z=3, name='body', marks=segs + neck + list(marks), lightp=(0.62, 0.15))]
-        P.append(part([(1.0, yb(15.6)), (3.6, yb(15.2)), (3.4, yb(19.4)), (0.6, yb(19.0))], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
-        for k, x in enumerate((28.0, 25.6, 23.2, 20.8)):   # walking legs: thin, a little lighter, the far ones translucent
-            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
-            P.append(_translucent([(x, lb), (x + 0.9 + 0.6 * up, lb + 4.0 - up)], 0.42, leg_c, 240, 4, 'leg%d' % k))
-            P.append(_translucent([(x + 1.2, lb - 0.2), (x + 2.0, lb + 3.8)], 0.42, pal.mix(leg_c, '#000000', 0.2), 190, 0.4, 'legb%d' % k))
-        def claws(dx, dy, z, rp, far):
-            w = claw_w
-            return [part(cap([(30.0 + dx, 15.0 + dy), (33.6 + dx, 16.2 + dy), (36.0 + dx, 15.6 + dy)], [1.1, 1.0, 1.0]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
-                    part(ell(39.0 + dx, 15.4 + dy, 3.6, 2.3 * w, -6), rp, z=z + 0.05, name='palm%d' % far, marks=list(claw_marks) if not far else [], lightp=(0.5, 0.2)),
-                    part([(41.6 + dx, 14.2 + dy), (45.6 + dx, 14.6 + dy - o), (41.8 + dx, 15.6 + dy)], tip, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far),
-                    part([(41.6 + dx, 16.6 + dy), (45.0 + dx, 16.2 + dy + o), (41.6 + dx, 15.8 + dy)], tip, z=z + 0.06, shade='flat', tone=2 - far, outline=False, name='tip%d' % far)]
-        P += claws(1.2, -1.6, 0.6, clawf, 1) + claws(0, 0, 5, claw, 0)
-        sw = (0.6 if not idle else 0.3) * ph
-        P.append(_translucent([(32.6, 11.4), (37.0, 8.2), (42.0, 6.6 + sw), (47.0, 6.4 + sw), (50.0, 7.4 + sw)], 0.45, ant_c, 190, 6, 'ant'))
-        P.append(_translucent([(32.4, 11.8), (36.4, 10.4), (40.0, 10.2 - sw)], 0.45, ant_c, 160, 6, 'ant2'))
-        return P, ([(31.0, 11.4, '#2a1c12'), (31.0, 10.4, '#f0e2c0')] if eyes else [])
-    return Crawler(name, frame, 54, 24)
-def rusty_crayfish():
-    # set: Faxonius rusticus - brown crayfish, arched deep body / a RUSTY SPOT on each side of the carapace / big claws with a BLACK
-    # BAND before ORANGE fingertips / thin pale legs, long thin antennae
-    rust = [(lambda X, Y: ((X - 25.6) / 2.0) ** 2 + ((Y - 13.4) / 1.3) ** 2 < 1, '#a4442a')]
-    band = [(lambda X, Y: (X > 39.6) & (X < 40.8), '#2a1c14')]
-    return _cray('rusty_crayfish', '#845a36', '#8a6038', '#d06a2c', rust, band, leg_c='#9c7c56', ant_c='#a8865e')
-def appalachian_brook_crayfish():
-    # set: stream crayfish with a short broad rostrum / OLIVE-BROWN with darker MOTTLING over carapace and tail / BROAD heavy claws with
-    # red-brown fingertips
-    rng = np.random.RandomState(3); sp = list(zip(rng.uniform(4, 28, 9), rng.uniform(11.4, 15.8, 9)))
-    mot = [(lambda X, Y, p=p: (X - p[0]) ** 2 + ((Y - p[1]) * 1.4) ** 2 < 0.9, -1) for p in sp]
-    return _cray('appalachian_brook_crayfish', '#6e6438', '#746838', '#9a4026', mot, claw_w=1.25, rostrum=2.0)
-def noble_crayfish():
-    # set: Astacus astacus - BIG dark peat-brown crayfish, rough heavy claws whose undersides and joints are CRIMSON, red fingertips,
-    # long rostrum
-    under = [(lambda X, Y: (Y > 16.2) & (X > 34), '#a43a2a')]
-    return _cray('noble_crayfish', '#5e4028', '#624228', '#b8402a', claw_marks=under, claw_w=1.35, rostrum=3.6, deep=1.08)
+        ext = 0.8 if idle else [0.8, 1.8, 0.8, 0.0][f]
+        sw = 0.5 * PH[f]
+        P = []
+        
+        # Spire whorls from apex to body whorl (with sculpted axial ribs)
+        P.append(part(ell(5.8, 6.6, 2.4, 1.7, -34), shell_dk, z=2.4, name='w4', shade='dome', tone=2))
+        P.append(part(ell(8.8, 8.4, 3.2, 2.3, -32), shell_rp, z=2.6, name='w3', shade='dome', tone=3))
+        P.append(part(ell(12.0, 10.4, 4.0, 2.9, -30), shell_rp, z=2.8, name='w2', shade='dome', tone=3,
+                      marks=[(lambda X, Y: np.abs((X + 0.35 * Y) % 2.2 - 1.1) < 0.38, -1)]))
+        P.append(part(ell(15.4, 12.2, 4.8, 3.6, -28), shell_rp, z=3.0, name='w1', shade='dome', tone=4,
+                      marks=[(lambda X, Y: np.abs((X + 0.35 * Y) % 2.4 - 1.2) < 0.40, -1)]))
+        # Body whorl with rasp-like ribs and thin dark spiral stripe
+        P.append(part(ell(19.0, 14.0, 5.6, 4.4, -26), shell_rp, z=3.2, name='body_whorl', shade='dome', tone=4,
+                      marks=[(lambda X, Y: np.abs((X + 0.35 * Y) % 2.5 - 1.25) < 0.42, -1),
+                             (lambda X, Y: np.abs(Y - 14.2 - 0.2 * (X - 19.0)) < 0.45, '#3a2a16')]))
+        # Aperture rim/lip
+        P.append(part(ell(22.6, 14.8, 1.8, 2.8, 14), ap_rp, z=3.4, shade='flat', tone=4, outline=False, name='lip'))
+        P.append(part(ell(22.0, 15.0, 1.2, 2.2, 14), ramp('#3c2a1a'), z=3.45, shade='flat', tone=2, outline=False, name='ap_dark'))
+        
+        # Gliding foot with peppered speckles
+        foot_pts = [(5.6, 18.6), (13.6, 18.4 - 0.3 * abs(sw)), (21.2 + ext * 0.5, 18.4), (25.6 + ext, 18.8)]
+        P.append(part(cap(foot_pts, [1.6, 1.8, 1.6, 1.1]), foot_rp, z=1.8, name='foot', tone=3))
+        # Operculum on rear foot
+        P.append(part(ell(7.8, 17.4, 1.2, 0.7, -12), ramp('#4a321e'), z=2.0, shade='flat', tone=2, name='operculum'))
+        
+        # Slender cephalic tentacles reaching forward
+        P.append(_translucent([(24.4 + ext, 17.2), (28.8 + ext, 15.0 - sw)], 0.45, '#ded6c4', 210, 3.8, 'tent'))
+        P.append(_translucent([(24.8 + ext, 17.6), (29.2 + ext, 16.8 + sw)], 0.45, '#c4bca6', 180, 0.5, 'tent2'))
+        
+        eyes = [(24.6 + ext, 17.2, '#1c1610')]
+        return P, eyes
+    return Crawler('rasp_elimia', frame, 34, 22, prefix='crawl_')
+
+def silty_hornsnail():
+    # Pleurocera / Hornsnail: solid horn-shaped conical shell, dark copper-brown with 2 distinct chocolate spiral bands.
+    # Brown operculum on foot. Active gliding sole.
+    shell_rp = ramp('#8c5230', step=0.085)
+    shell_dk = ramp('#5e341c', step=0.085)
+    foot_rp = ramp('#c4b49c', step=0.08)
+    ap_rp = ramp('#d8c2aa', step=0.08)
+    band_col = '#30180c'
+    
+    def frame(f, idle):
+        ext = 0.8 if idle else [0.8, 1.8, 0.8, 0.0][f]
+        sw = 0.5 * PH[f]
+        P = []
+        
+        # Spire whorls (tapering up to y=3.8 for 18px height)
+        P.append(part(ell(5.2, 4.4, 2.2, 1.6, -38), shell_dk, z=2.4, name='w4', shade='dome', tone=2))
+        P.append(part(ell(7.8, 6.8, 3.0, 2.2, -36), shell_rp, z=2.6, name='w3', shade='dome', tone=3))
+        P.append(part(ell(11.0, 9.6, 3.8, 2.8, -34), shell_rp, z=2.8, name='w2', shade='dome', tone=3,
+                      marks=[(lambda X, Y: np.abs(Y - 9.6 - 0.22 * (X - 11.0)) < 0.45, band_col)]))
+        P.append(part(ell(14.6, 12.0, 4.8, 3.6, -32), shell_rp, z=3.0, name='w1', shade='dome', tone=4,
+                      marks=[(lambda X, Y: np.abs(Y - 11.4 - 0.22 * (X - 14.6)) < 0.45, band_col),
+                             (lambda X, Y: np.abs(Y - 13.0 - 0.22 * (X - 14.6)) < 0.45, band_col)]))
+        # Body whorl with 2 prominent spiral bands
+        P.append(part(ell(18.4, 14.0, 5.8, 4.6, -30), shell_rp, z=3.2, name='body_whorl', shade='dome', tone=4,
+                      marks=[(lambda X, Y: np.abs(Y - 12.8 - 0.24 * (X - 18.4)) < 0.48, band_col),
+                             (lambda X, Y: np.abs(Y - 15.0 - 0.24 * (X - 18.4)) < 0.48, band_col)]))
+        # Recurved aperture rim
+        P.append(part(ell(22.4, 15.0, 2.0, 3.0, 15), ap_rp, z=3.4, shade='flat', tone=4, outline=False, name='lip'))
+        P.append(part(ell(21.8, 15.2, 1.3, 2.3, 15), ramp('#34180c'), z=3.45, shade='flat', tone=2, outline=False, name='ap_dark'))
+        
+        # Foot
+        foot_pts = [(5.2, 18.6), (13.2, 18.4 - 0.3 * abs(sw)), (20.8 + ext * 0.5, 18.4), (25.4 + ext, 18.8)]
+        P.append(part(cap(foot_pts, [1.6, 1.9, 1.7, 1.1]), foot_rp, z=1.8, name='foot', tone=3))
+        # Tear-drop operculum
+        P.append(part(ell(7.6, 17.4, 1.3, 0.8, -14), ramp('#442212'), z=2.0, shade='flat', tone=2, name='operculum'))
+        
+        # Cephalic tentacles
+        P.append(_translucent([(24.0 + ext, 17.2), (28.4 + ext, 14.8 - sw)], 0.45, '#dcd0bc', 210, 3.8, 'tent'))
+        P.append(_translucent([(24.4 + ext, 17.8), (28.8 + ext, 16.8 + sw)], 0.45, '#c0b29a', 180, 0.5, 'tent2'))
+        
+        eyes = [(24.2 + ext, 17.2, '#180e08')]
+        return P, eyes
+    return Crawler('silty_hornsnail', frame, 34, 24, prefix='crawl_')
+
+def great_pond_snail():
+    # Lymnaea stagnalis: massive bulbous body whorl, sharp acute tall spire,
+    # thin amber-horn translucent shell, broad triangular flat tentacles (flaps), no operculum.
+    shell_rp = ramp('#966434', step=0.09)
+    spire_rp = ramp('#825228', step=0.09)
+    foot_rp = ramp('#b8b098', step=0.08)
+    ap_rp = ramp('#503622', step=0.08)
+    lip_rp = ramp('#c8b89c', step=0.08)
+    
+    def frame(f, idle):
+        ext = 0.8 if idle else [0.8, 1.6, 0.8, 0.0][f]
+        sw = 0.5 * PH[f]
+        P = []
+        
+        # Sharp acute spire pointing back-upwards (-42 degrees)
+        P.append(part(ell(5.2, 2.8, 1.8, 1.3, -45), spire_rp, z=2.4, name='w4', shade='dome', tone=2))
+        P.append(part(ell(7.6, 5.2, 2.6, 2.0, -42), spire_rp, z=2.6, name='w3', shade='dome', tone=2))
+        P.append(part(ell(10.6, 8.2, 3.6, 2.8, -40), spire_rp, z=2.8, name='w2', shade='dome', tone=3))
+        P.append(part(ell(13.8, 11.4, 5.0, 4.0, -36), shell_rp, z=3.0, name='w1', shade='dome', tone=3))
+        
+        # Enormous, swollen, bulbous body whorl with subtle growth lines
+        cx, cy, rx, ry = 17.6, 14.8, 7.8, 6.6
+        growth = [(lambda X, Y, r=r: (np.abs(np.hypot((X - cx) / rx, (Y - cy) / ry) - r) < 0.06) & (Y < cy + 3.8), -1) for r in (0.45, 0.75)]
+        P.append(part(ell(cx, cy, rx, ry, -15), shell_rp, z=3.2, name='body_whorl', shade='dome', tone=4, marks=growth, lightp=(0.60, 0.20)))
+        
+        # Wide ear-shaped aperture and pale recurved lip
+        P.append(part(ell(23.6, 16.6, 2.4, 3.8, 18), ap_rp, z=3.4, shade='flat', tone=2, outline=False, name='ap'))
+        P.append(part(ell(24.4, 16.4, 1.0, 3.2, 18), lip_rp, z=3.45, shade='flat', tone=4, outline=False, name='lip'))
+        
+        # Gliding foot (broad, pale grey-olive)
+        foot_pts = [(4.2, 21.6), (13.0, 21.4 - 0.4 * abs(sw)), (22.2 + ext * 0.5, 21.4), (27.8 + ext, 21.8)]
+        P.append(part(cap(foot_pts, [2.0, 2.2, 2.0, 1.3]), foot_rp, z=1.8, name='foot', tone=3))
+        
+        # Broad triangular cephalic tentacles (flaps) - Lymnaeidae hallmark!
+        tent1 = [(25.4 + ext, 20.4), (29.6 + ext, 17.6 + sw), (27.2 + ext, 19.6)]
+        P.append(part(tent1, ramp('#d2caba'), z=3.8, shade='flat', tone=4, outline=False, name='tent1'))
+        tent2 = [(26.0 + ext, 20.8), (30.2 + ext, 19.4 - sw), (27.8 + ext, 20.6)]
+        P.append(part(tent2, ramp('#bab2a0'), z=0.5, shade='flat', tone=3, outline=False, name='tent2'))
+        
+        eyes = [(25.8 + ext, 20.6, '#201812')]
+        return P, eyes
+    return Crawler('great_pond_snail', frame, 36, 28, prefix='crawl_')
+# ------------------------------------------------------------------ crayfish (authentic species anatomy)
 def florida_cave_crayfish():
-    # set: Procambarus cave crayfish - ghost-white, translucent-looking body with a faint pink cast at the joints / NO EYES / very long
-    # thin antennae / slender claws
-    joints = [(lambda X, Y: (np.abs(X - 21.4 - (Y - 13.0) * 0.35) < 0.9), '#e2b4aa')]
-    return _cray('florida_cave_crayfish', '#d8d0c6', '#dcd2c8', '#e0a89a', joints, leg_c='#e6dcd2', ant_c='#eadfd6', claw_w=0.8, rostrum=3.4, eyes=False, deep=0.9)
+    # Procambarus lucifugus: eyeless troglobite, ghost-white/alabaster with soft lavender-pink blush at joints,
+    # ultra-long sensory antennae, slender delicate lanceolate chelae, no retinal eyes
+    body = ramp('#ded8d0', step=0.075)
+    clawr = ramp('#e2dcd4', step=0.075)
+    clawf = [pal.mix(c, '#000000', 0.15) for c in clawr]
+    ant_c = '#f0e6e0'
+    leg_c = '#eee6de'
+    top = [(2.0, 14.8), (4.0, 13.8), (8.0, 12.8), (13.0, 12.0), (18.0, 11.4), (23.0, 10.8), (27.0, 10.6), (30.0, 11.2), (34.0, 11.8)]
+    bot = [(33.0, 13.2), (32.0, 15.6), (28.0, 16.8), (23.0, 16.8), (18.0, 16.4), (13.0, 16.0), (8.0, 15.8), (5.0, 16.2), (3.0, 17.2), (1.4, 16.6)]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 13.0) * 0.22) < 0.45) & (Y > 11.0), -1) for x0 in (5.4, 8.6, 11.8, 15.0, 18.2)]
+    cerv = [(lambda X, Y: (np.abs(X - 22.8 - (Y - 13.0) * 0.3) < 0.45), -1)]
+    pink_blush = [(lambda X, Y: (np.abs(X - 23.0) < 1.4) & (Y > 12.0) & (Y < 16.0), '#e6bab0')]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.35 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + pink_blush, lightp=(0.60, 0.18))]
+        P.append(part([(1.0, 15.4), (3.8, 14.8), (3.6, 18.6), (0.8, 18.2)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.4, 22.8, 20.2)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(_translucent([(x, 16.4), (x + 0.8 + 0.5 * up, 21.6 - up)], 0.38, leg_c, 210, 4, 'leg%d' % k))
+            P.append(_translucent([(x + 1.2, 16.2), (x + 1.8, 21.4)], 0.38, pal.mix(leg_c, '#000000', 0.15), 160, 0.4, 'legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            return [
+                part(cap([(31.0 + dx, 14.6 + dy), (35.0 + dx, 15.4 + dy), (38.0 + dx, 14.8 + dy)], [0.85, 0.8, 0.8]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(41.4 + dx, 14.6 + dy, 3.8, 1.4, -4), rp, z=z + 0.05, name='palm%d' % far, lightp=(0.5, 0.2)),
+                part([(44.6 + dx, 13.8 + dy), (49.4 + dx, 14.0 + dy - o), (44.8 + dx, 14.8 + dy)], rp, z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(44.6 + dx, 15.4 + dy), (48.8 + dx, 15.2 + dy + o), (44.6 + dx, 14.9 + dy)], rp, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.4, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.6 if not idle else 0.3) * ph
+        P.append(_translucent([(32.4, 11.2), (36.8, 8.2), (41.6, 6.4 + sw), (46.8, 6.2 + sw), (50.6, 7.2 + sw)], 0.42, ant_c, 210, 6, 'ant'))
+        P.append(_translucent([(32.2, 11.6), (36.0, 10.2), (40.2, 9.8 - sw)], 0.42, ant_c, 170, 6, 'ant2'))
+        return P, []
+    return Crawler('florida_cave_crayfish', frame, 54, 24)
+
+def appalachian_brook_crayfish():
+    # Cambarus bartonii: mountain headwater stream crayfish, blunt short rostrum, massive broad crusher claws with double tubercle row,
+    # bright orange-red claw tips, olive-brown mottled body
+    body = ramp('#6a5e36', step=0.085)
+    clawr = ramp('#726438', step=0.085)
+    clawf = [pal.mix(c, '#000000', 0.22) for c in clawr]
+    tip = ramp('#ba3e22', step=0.08)
+    tub = '#d89c50'
+    leg_c = '#7c7044'
+    ant_c = '#8e8254'
+    top = [(2.0, 14.8), (4.2, 13.0), (8.4, 11.8), (13.0, 11.0), (18.0, 10.4), (23.0, 9.8), (27.2, 10.0), (29.6, 11.2), (32.0, 12.6)]
+    bot = [(31.2, 14.2), (30.8, 16.8), (27.4, 18.0), (22.2, 18.0), (17.0, 17.6), (12.0, 17.0), (8.0, 16.6), (5.0, 16.8), (3.0, 17.8), (1.2, 17.2)]
+    rng = np.random.RandomState(47)
+    mot = [(lambda X, Y, p=p: ((X - p[0]) / 1.3) ** 2 + ((Y - p[1]) / 0.9) ** 2 < 1, -1) for p in zip(rng.uniform(5, 28, 10), rng.uniform(11.2, 16.6, 10))]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 13.4) * 0.25) < 0.5) & (Y > 10.5), -1) for x0 in (5.6, 8.8, 12.0, 15.2, 18.4)]
+    cerv = [(lambda X, Y: (np.abs(X - 22.2 - (Y - 13.0) * 0.35) < 0.5), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.45 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + mot, lightp=(0.62, 0.16))]
+        P.append(part([(1.0, 15.6), (3.8, 15.2), (3.4, 19.4), (0.6, 19.0)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.4, 22.8, 20.4)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(part(cap([(x, 17.2), (x + 1.0 + 0.6 * up, 21.6 - up)], 0.52), ramp(leg_c), z=4, shade='flat', tone=3, name='leg%d' % k))
+            P.append(part(cap([(x + 1.2, 17.0), (x + 2.0, 21.4)], 0.5), ramp(leg_c), z=0.4, shade='flat', tone=1, name='legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            tub_marks = [(lambda X, Y: ((X - (37.2 + dx)) ** 2 + (Y - (14.6 + dy)) ** 2 < 0.4) | ((X - (38.8 + dx)) ** 2 + (Y - (14.2 + dy)) ** 2 < 0.4), tub)] if not far else []
+            return [
+                part(cap([(29.4 + dx, 15.2 + dy), (33.0 + dx, 16.4 + dy), (35.4 + dx, 15.8 + dy)], [1.3, 1.2, 1.2]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(38.6 + dx, 15.4 + dy, 4.2, 3.2, -6), rp, z=z + 0.05, name='palm%d' % far, marks=tub_marks, lightp=(0.5, 0.18)),
+                part([(41.8 + dx, 13.8 + dy), (46.2 + dx, 14.4 + dy - o), (42.2 + dx, 15.6 + dy)], tip, z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(41.8 + dx, 16.8 + dy), (45.6 + dx, 16.2 + dy + o), (41.8 + dx, 15.8 + dy)], tip, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.6, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.5 if not idle else 0.25) * ph
+        P.append(_translucent([(31.6, 11.8), (35.6, 8.6), (40.8, 6.6 + sw), (46.2, 6.4 + sw), (49.8, 7.6 + sw)], 0.45, ant_c, 190, 6, 'ant'))
+        P.append(_translucent([(31.4, 12.2), (35.2, 10.6), (39.4, 10.4 - sw)], 0.45, ant_c, 160, 6, 'ant2'))
+        eyes = [(30.4, 12.0, '#1c160e'), (30.4, 11.0, '#e8d8a8'), (29.4, 12.0, '#624824')]
+        return P, eyes
+    return Crawler('appalachian_brook_crayfish', frame, 54, 24)
+
+def rusty_crayfish():
+    # Faxonius rusticus: tan-brown with pair of dark rust-red circular spots on carapace flanks, bold black bands on claws before orange tips,
+    # S-curved finger gap
+    body = ramp('#78664a', step=0.085)
+    clawr = ramp('#806e4e', step=0.085)
+    clawf = [pal.mix(c, '#000000', 0.20) for c in clawr]
+    rust = '#a23c24'
+    black_band = '#1e1814'
+    orange_tip = ramp('#e26226', step=0.08)
+    leg_c = '#8c7858'
+    ant_c = '#9a8462'
+    top = [(2.0, 14.6), (4.0, 13.2), (8.0, 12.2), (12.4, 11.4), (16.8, 10.8), (21.2, 10.0), (25.4, 9.6), (28.4, 10.2), (31.2, 11.2), (33.8, 12.2)]
+    bot = [(31.6, 13.8), (30.8, 16.4), (27.2, 17.6), (22.2, 17.6), (17.2, 17.2), (12.2, 16.8), (8.0, 16.4), (5.0, 16.6), (3.0, 17.8), (1.2, 17.2)]
+    rust_spot = [(lambda X, Y: ((X - 25.4) / 1.8) ** 2 + ((Y - 13.2) / 1.3) ** 2 < 1, rust)]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 13.0) * 0.25) < 0.5) & (Y > 10.5), -1) for x0 in (5.6, 8.6, 11.8, 15.0, 18.0)]
+    cerv = [(lambda X, Y: (np.abs(X - 21.6 - (Y - 13.0) * 0.35) < 0.5), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.42 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + rust_spot, lightp=(0.62, 0.16))]
+        P.append(part([(1.0, 15.6), (3.6, 15.2), (3.4, 19.4), (0.6, 19.0)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.6, 23.2, 20.8)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(_translucent([(x, 17.0), (x + 0.9 + 0.6 * up, 21.6 - up)], 0.44, leg_c, 240, 4, 'leg%d' % k))
+            P.append(_translucent([(x + 1.2, 16.8), (x + 2.0, 21.4)], 0.44, pal.mix(leg_c, '#000000', 0.2), 180, 0.4, 'legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            claw_bands = [(lambda X, Y: (X > (42.0 + dx)) & (X < (43.4 + dx)), black_band)]
+            return [
+                part(cap([(30.0 + dx, 15.0 + dy), (33.6 + dx, 16.2 + dy), (36.0 + dx, 15.6 + dy)], [1.1, 1.0, 1.0]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(39.2 + dx, 15.4 + dy, 3.8, 2.4, -6), rp, z=z + 0.05, name='palm%d' % far, marks=claw_bands, lightp=(0.5, 0.2)),
+                part([(42.2 + dx, 14.2 + dy), (46.2 + dx, 14.6 + dy - o), (42.4 + dx, 15.6 + dy)], orange_tip, z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(42.2 + dx, 16.6 + dy), (45.6 + dx, 16.2 + dy + o), (42.2 + dx, 15.8 + dy)], orange_tip, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.6, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.6 if not idle else 0.3) * ph
+        P.append(_translucent([(32.4, 11.4), (36.8, 8.2), (41.8, 6.6 + sw), (46.8, 6.4 + sw), (50.2, 7.4 + sw)], 0.45, ant_c, 190, 6, 'ant'))
+        P.append(_translucent([(32.2, 11.8), (36.2, 10.4), (40.2, 10.2 - sw)], 0.45, ant_c, 160, 6, 'ant2'))
+        eyes = [(31.0, 11.4, '#1c140e'), (31.0, 10.4, '#f0e0b8'), (30.0, 11.4, '#7c5830')]
+        return P, eyes
+    return Crawler('rusty_crayfish', frame, 54, 24)
+
+def noble_crayfish():
+    # Astacus astacus: dark peat-brown, toothed rostrum with strong central carina, rough chelipeds with vivid crimson underside and hinges,
+    # spinelets on lateral abdominal pleura
+    body = ramp('#4c3a26', step=0.085)
+    clawr = ramp('#543e28', step=0.085)
+    clawf = [pal.mix(c, '#000000', 0.22) for c in clawr]
+    crimson = '#c4281c'
+    crimson_light = '#e23c2c'
+    leg_c = '#624e38'
+    ant_c = '#765e44'
+    top = [(2.0, 14.8), (4.0, 13.0), (8.0, 11.8), (12.4, 11.0), (17.0, 10.2), (21.8, 9.6), (26.2, 9.4), (29.2, 10.2), (32.0, 11.4), (35.0, 12.0)]
+    bot = [(32.2, 13.8), (31.4, 16.6), (27.6, 17.8), (22.4, 17.8), (17.4, 17.4), (12.4, 17.0), (8.0, 16.6), (5.0, 16.8), (3.0, 17.8), (1.2, 17.2)]
+    spinelets = [(lambda X, Y, x=x: (np.abs(X - x) < 0.6) & (Y > 16.4) & (Y < 17.4), '#70563a') for x in (7.4, 11.2, 15.4)]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 13.2) * 0.25) < 0.5) & (Y > 10.4), -1) for x0 in (5.6, 8.8, 12.0, 15.2, 18.2)]
+    cerv = [(lambda X, Y: (np.abs(X - 22.4 - (Y - 13.0) * 0.35) < 0.5), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.44 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + spinelets, lightp=(0.60, 0.16))]
+        P.append(part([(1.0, 15.6), (3.8, 15.0), (3.4, 19.4), (0.6, 19.0)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.6, 23.2, 20.8)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(part(cap([(x, 17.0), (x + 1.0 + 0.6 * up, 21.6 - up)], 0.48), ramp(leg_c), z=4, shade='flat', tone=3, name='leg%d' % k))
+            P.append(part(ell(x + 0.5, 17.2, 0.55, 0.55), ramp(crimson), z=4.1, shade='flat', tone=4, outline=False, sep=False, name='joint%d' % k))
+            P.append(part(cap([(x + 1.2, 16.8), (x + 2.0, 21.4)], 0.46), ramp(leg_c), z=0.4, shade='flat', tone=1, name='legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            red_underside = [(lambda X, Y: (Y > (16.0 + dy)) & (X > (36.0 + dx)), crimson if far else crimson_light)]
+            return [
+                part(cap([(30.2 + dx, 15.2 + dy), (34.0 + dx, 16.4 + dy), (36.6 + dx, 15.8 + dy)], [1.3, 1.2, 1.2]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(36.4 + dx, 16.2 + dy, 0.8, 0.8), ramp(crimson), z=z + 0.02, shade='flat', tone=4, outline=False, sep=False, name='hinge%d' % far),
+                part(ell(40.0 + dx, 15.6 + dy, 4.4, 3.0, -6), rp, z=z + 0.05, name='palm%d' % far, marks=red_underside, lightp=(0.5, 0.18)),
+                part([(43.4 + dx, 14.2 + dy), (47.6 + dx, 14.6 + dy - o), (43.6 + dx, 15.6 + dy)], ramp(crimson), z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(43.4 + dx, 16.8 + dy), (47.0 + dx, 16.4 + dy + o), (43.4 + dx, 15.8 + dy)], ramp(crimson), z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.6, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.6 if not idle else 0.3) * ph
+        P.append(_translucent([(33.0, 11.6), (37.4, 8.4), (42.4, 6.6 + sw), (47.2, 6.4 + sw), (50.6, 7.4 + sw)], 0.45, ant_c, 190, 6, 'ant'))
+        P.append(_translucent([(32.8, 12.0), (36.8, 10.4), (40.8, 10.2 - sw)], 0.45, ant_c, 160, 6, 'ant2'))
+        eyes = [(31.6, 11.4, '#140e0a'), (31.6, 10.4, '#e8d4a0'), (30.6, 11.4, '#52381e')]
+        return P, eyes
+    return Crawler('noble_crayfish', frame, 54, 24)
 # ------------------------------------------------------------------ crab
 def pantanal_crab():
-    # Dilocarcinus pagei from the front, walking sideways: broad DOMED red-brown carapace, mottled, with a darker under-rim / eyes on
-    # short stalks / orange-red claws with dark fingertips held low in front / four thick jointed walking legs on each side
-    shell = ramp('#a2582e'); under = ramp('#7c3e22'); legr = ramp('#a86438'); clawr = ramp('#c0602e', sig=True); tip = ramp('#3a2418'); cx = 20.0
-    rng = np.random.RandomState(7); sp = list(zip(rng.uniform(cx - 7.0, cx + 7.0, 9), rng.uniform(7.0, 11.6, 9)))
-    mott = [(lambda X, Y, p=p: ((X - p[0]) / 1.1) ** 2 + ((Y - p[1]) / 0.8) ** 2 < 1, -1) for p in sp]
-    dome = lambda X, Y: ((((X - cx) / 9.6) ** 2 + ((Y - 11.6) / 5.4) ** 2) < 1) & (Y < 12.6)
+    # Dilocarcinus pagei: broad domed red-brown carapace, mottled spots, lateral teeth.
+    # Powerful chelipeds folded in front with dark tips, 4 jointed walking legs per side.
+    shell_rp = ramp('#9c4a24', step=0.085)
+    shell_dk = ramp('#622a12', step=0.085)
+    belly_rp = ramp('#c8b690', step=0.08)
+    claw_rp  = ramp('#ba5626', step=0.09)
+    leg_rp   = ramp('#a4522a', step=0.085)
+    cx = 19.0
+    
+    rng = np.random.RandomState(42)
+    mottles = [(lambda X, Y, sx=sx, sy=sy: (X - sx)**2 + 1.4*(Y - sy)**2 < 0.65, '#783214')
+               for sx, sy in zip(rng.uniform(cx - 7.5, cx + 7.5, 7), rng.uniform(8.4, 13.0, 7))]
+    
     def frame(f, idle):
         P = []
         for side in (-1, 1):
             for k in range(4):
-                up = 1.4 if (not idle and (k + f + (side > 0)) % 2 == 0 and f % 2 == 1) else 0.0
-                hip = (cx + side * (7.4 - k * 0.6), 11.4 + k * 0.6); knee = (cx + side * (11.6 + k * 0.6), 9.6 + k * 1.2 - up * 0.5)
-                foot = (cx + side * (14.0 + k * 1.3), 20.6 - up)
-                P.append(part(cap([hip, knee], 0.62), legr, z=1 + k * 0.01, shade='flat', tone=4 - (k % 2), name='leg%d%d' % (side, k)))
-                P.append(part(cap([knee, foot], 0.5), legr, z=1 + k * 0.01, shade='flat', tone=3 - (k % 2), name='leg%d%d' % (side, k)))
-                P.append(part(ell(knee[0], knee[1], 0.55, 0.55), legr, z=1.02 + k * 0.01, shade='flat', tone=5, outline=False, sep=False, name='leg%d%d' % (side, k)))
-        P.append(part(ell(cx, 12.4, 8.8, 1.9), under, z=2.8, name='under', lightp=(0.5, 0.2)))
-        P.append(part(dome, shell, z=3, name='shell', marks=mott, lightp=(0.5, 0.18)))
+                up = 1.2 if (not idle and (k + f + (side > 0)) % 2 == 0 and f % 2 == 1) else 0.0
+                hip = (cx + side * (7.2 - k * 0.5), 12.0 + k * 0.7)
+                knee = (cx + side * (12.2 + k * 0.7), 10.4 + k * 1.1 - up * 0.6)
+                foot = (cx + side * (14.6 + k * 1.0), 20.2 - up)
+                P.append(part(cap([hip, knee], 0.75), leg_rp, z=1.2 + k * 0.02, shade='flat', tone=3 + (k % 2), name=f'thigh_{side}_{k}'))
+                P.append(part(cap([knee, foot], 0.55), leg_rp, z=1.2 + k * 0.02, shade='flat', tone=2 + (k % 2), name=f'shin_{side}_{k}'))
+                P.append(part(ell(foot[0], foot[1], 0.45, 0.45), ramp('#4a2210'), z=1.25, shade='flat', tone=2, outline=False, name='dactyl'))
+        
+        P.append(part(ell(cx, 13.8, 9.6, 2.2), belly_rp, z=2.6, name='belly', tone=3, lightp=(0.5, 0.2)))
+        carap_mask = lambda X, Y: (((X - cx) / 10.2) ** 2 + ((Y - 11.2) / 5.2) ** 2 < 1.0) & (Y < 14.8)
+        P.append(part(carap_mask, shell_rp, z=3.0, name='carapace', shade='dome', tone=4, marks=mottles, lightp=(0.50, 0.16)))
+        
         for side in (-1, 1):
-            P.append(part(cap([(cx + side * 2.2, 7.0), (cx + side * 2.6, 5.2)], 0.7), shell, z=2.5, shade='flat', tone=3, name='stalk'))
-            P.append(part(cap([(cx + side * 5.6, 13.0), (cx + side * 6.4, 14.8)], 1.3), clawr, z=4, name='arm%d' % side, lightp=(0.5, 0.2)))
-            P.append(part(ell(cx + side * 4.4, 16.0, 3.8, 2.6, -side * 12), clawr, z=4.1, name='claw%d' % side, lightp=(0.45, 0.2)))
-            o = 0.6 * [0, 1, 0, -1][f] if not idle else 0
-            P.append(part([(cx + side * 1.4, 15.4), (cx + side * -0.4, 15.8 - o), (cx + side * 1.2, 16.4)], tip, z=4.2, shade='flat', tone=3, outline=False, name='tip'))
-            P.append(part([(cx + side * 1.4, 17.0), (cx + side * -0.2, 17.6 + o), (cx + side * 1.6, 17.8)], tip, z=4.2, shade='flat', tone=3, outline=False, name='tip'))
-        eyes = [(cx - 2.6, 4.6, '#241812'), (cx + 2.6, 4.6, '#241812'), (cx - 2.6, 3.6, '#f0e2c0'), (cx + 2.6, 3.6, '#f0e2c0')]
+            P.append(part(cap([(cx + side * 2.8, 6.8), (cx + side * 3.4, 3.4)], 0.7), shell_rp, z=3.1, shade='flat', tone=3, name=f'stalk_{side}'))
+            
+            arm = [(cx + side * 5.6, 13.6), (cx + side * 7.2, 15.6)]
+            P.append(part(cap(arm, 1.4), claw_rp, z=3.8, name=f'arm_{side}', tone=4))
+            
+            claw_cx = cx + side * 4.6
+            claw_cy = 16.6
+            P.append(part(ell(claw_cx, claw_cy, 4.0, 2.6, -side * 14), claw_rp, z=4.0, name=f'palm_{side}', tone=4, shade='dome'))
+            
+            pinch_o = 0.5 * PH[f] if not idle else 0.0
+            P.append(part(cap([(claw_cx - side * 2.2, claw_cy - 0.4), (claw_cx - side * 4.0, claw_cy - 0.2 - pinch_o)], 0.55), ramp('#341408'), z=4.2, shade='flat', tone=2, outline=False, name='finger1'))
+            P.append(part(cap([(claw_cx - side * 2.0, claw_cy + 0.8), (claw_cx - side * 3.8, claw_cy + 1.2 + pinch_o)], 0.55), ramp('#341408'), z=4.2, shade='flat', tone=2, outline=False, name='finger2'))
+        
+        eyes = [
+            (cx - 3.4, 2.8, '#1c100a'), (cx - 3.4, 2.2, '#f5ecd8'),
+            (cx + 3.4, 2.8, '#1c100a'), (cx + 3.4, 2.2, '#f5ecd8')
+        ]
         return P, eyes
     return Crawler('pantanal_crab', frame, 42, 24)
 # ------------------------------------------------------------------ turtle
@@ -168,7 +371,7 @@ def eastern_musk_turtle():
     top = [(10.0, 15.0)] + [(x, 15.0 - 8.2 * math.sqrt(max(0, 1 - ((x - 20.0) / 10.0) ** 2)) ** 0.9) for x in np.linspace(10.2, 29.8, 21)] + [(30.0, 15.0)]
     seams = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 11.0) * k) < 0.45) & (Y > 8.4), -1) for x0, k in ((15.4, -0.35), (20.0, 0.0), (24.6, 0.35))]
     seams += [(lambda X, Y: np.abs(Y - 13.8) < 0.45, -1)]
-    hm = [(lambda X, Y: np.abs(Y - 12.4) < 0.5, '#d8cc86'), (lambda X, Y: (np.abs(Y - 14.4) < 0.5) & (X > 32), '#c8bc78')]
+    hm = [(lambda X, Y: np.abs(Y - 12.9) < 0.65, '#e4d882'), (lambda X, Y: (np.abs(Y - 14.9) < 0.65) & (X > 32.0), '#d8cc78')]
     legs = [((27.0, 15.4), (28.6, 18.4), (29.4, 21.6), True), ((13.4, 15.4), (12.4, 18.4), (12.0, 21.6), True),
             ((25.6, 15.2), (26.6, 18.2), (27.2, 21.6), False), ((14.8, 15.2), (14.2, 18.2), (14.0, 21.6), False)]
     extra = lambda f, idle: [line([(35.0, 17.0), (35.2, 18.0)], '#9a9070', z=2.8)]
@@ -186,16 +389,19 @@ def _ringed(c, ring, head_k=None):
     c.frame = frame; return c
 def loggerhead_musk_turtle():
     # Sternotherus minor minor: small turtle with a high keeled carapace, brown-orange shell with dark streaks and soft scute seams,
-    # oversized pinkish-grey head with dark spots, small yellowish plastron, short tail
+    # oversized pinkish-grey head with dark spots, small yellowish plastron, short tail, dual chin barbels
     from sp4 import _turtle
     top = [(9.0, 15.0)] + [(x, 15.0 - 8.2 * math.sqrt(max(0, 1 - ((x - 20.0) / 11.0) ** 2)) - (0.8 if abs(x - 19.5) < 2.5 else 0)) for x in np.linspace(9.2, 30.8, 23)] + [(31.0, 15.0)]
     seams = [(lambda X, Y, x0=x0, k=k: (np.abs(X - x0 - (Y - 10) * k) < 0.45) & (Y > 8.4), -1) for x0, k in ((15.0, -0.3), (20.0, 0.0), (25.0, 0.3))] + [(lambda X, Y: np.abs(Y - 13.4) < 0.45, -1)]
     streak = [(lambda X, Y, x0=x0: (np.abs((X - x0) - (Y - 10.5) * 0.5) < 0.45) & (Y > 8.6) & (Y < 13), -2) for x0 in (12.6, 17.4, 22.6, 27.4)]
-    hm = [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.4, '#5a4038') for p in ((33.6, 12.4), (35.2, 14.2), (36.6, 12.8), (34.4, 15.0))]
+    hm = [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.45, '#4e3428') for p in ((33.6, 12.4), (35.2, 14.2), (36.6, 12.8), (34.4, 15.0))]
     legs = [((28.0, 15.4), (29.8, 18.4), (30.6, 21.6), True), ((12.6, 15.4), (11.6, 18.4), (11.2, 21.6), True),
             ((26.4, 15.2), (27.6, 18.2), (28.2, 21.6), False), ((14.4, 15.2), (13.8, 18.2), (13.6, 21.6), False)]
+    def extra(f, idle):
+        dy = 2.6
+        return [line([(36.4, 16.6 + dy), (36.6, 17.8 + dy)], '#8a7468', z=2.8), line([(35.4, 16.6 + dy), (35.5, 17.6 + dy)], '#8a7468', z=2.8)]
     mk = _turtle('loggerhead_musk_turtle', 44, 26, top, ramp('#8e5a30'), ramp('#cbb27a'), ramp('#a08c80'), (35.4, 13.4, 4.37, 3.22), [(30.0, 14.6), (33.0, 14.0)],
-                 legs, [(9.4, 15.4), (6.6, 16.8)], seams, streak, hm, (1.6, -0.8))
+                 legs, [(9.4, 15.4), (6.6, 16.8)], seams, streak, hm, (1.6, -0.8), extra)
     return _ringed(mk([(9.0, 14.8), (31.0, 14.8), (30.2, 16.6), (10.0, 16.6)]), '#8a7050')
 def toad_headed_turtle():
     # Mesoclemmys (side-necked): low, flat oval carapace dark olive-brown lit as one volume, broad flat toad-like head in grey-olive,

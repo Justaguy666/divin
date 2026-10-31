@@ -181,12 +181,12 @@ snail walk on the floor.
 | northern madtom | crawl 38x12 | floor, speed 8 | small madtom catfish / sand-copper with THREE bold black SADDLES (under the dorsal, over the adipose, at the tail base) / dark-mottled head / a dark crescent across the rounded tail / pale barbels |
 | stonecat | crawl 46x16 | floor, speed 8 | plain grey catfish with a flat head / a PALE NAPE SADDLE in front of the dorsal and a small pale blotch behind it / long low adipose KEEL running into a square tail with a PALE MARGIN / pale barbels |
 | mottled sculpin | crawl 38x16 | floor, speed 6 | big FLAT head with high eyes, body tapering to the tail / olive with three dark SADDLES and soft mottling / huge FAN pectorals crossed by dark BARS / spiny first dorsal with a black spot and an ORANGE EDGE |
-| hellbender | crawl 48x12 | floor, speed 5 | flat giant salamander / broad flat head with tiny eyes / wrinkled skin folds along the lower flank / olive-brown mottled with dark blotches / tall keeled paddle tail |
-| mudpuppy | crawl 40x16 | floor, speed 6 | slate-grey body with dark spots / broad flat head / bushy maroon feathery external gills / four-toed walking legs |
+| hellbender | crawl 48x12 | floor, speed 5 | Cryptobranchus alleganiensis: flat giant salamander, broad flattened head with tiny eyes, prominent wrinkled skin folds along lower flank, olive-brown mottled slate body, tall keeled paddle tail (Style v5: 19 colors) |
+| mudpuppy | crawl 40x16 | floor, speed 6 | Necturus maculosus: slate-grey river salamander with scattered dark spots, broad flat head, 3 pairs of prominent bushy maroon feathery external gills, four-toed walking legs (Style v5: 21 colors) |
 | appalachian brook crayfish | crawl 52x18 | floor, speed 10 | stream crayfish with arched deep body / olive-brown with dark mottling / broad heavy claws with reddish fingertips / pale walking legs |
 | rusty crayfish | crawl 52x18 | floor, speed 10 | brown crayfish / rusty-red spot on each side of the carapace / big claws with black band before orange fingertips / long translucent antennae |
-| eastern musk turtle | crawl 32x16 | floor, speed 6 | small high-domed smooth olive-brown shell / dark head with two pale yellow stripes / pointed snout with chin barbels / small yellowish plastron |
-| silty hornsnail | crawl 30x18 | floor, speed 2 | long horn-shaped conical shell in copper-brown / dark spiral bands / pale foot and slender translucent tentacles |
+| eastern musk turtle | crawl 32x16 | floor, speed 6 | Sternotherus odoratus (stinkpot): small high-domed smooth olive-brown shell, dark head with two distinct bright yellow stripes (above/below eye), pointed snout with chin barbels, small yellowish plastron (Style v5: 27 colors) |
+| silty hornsnail | crawl 30x18 | floor, speed 2 | Pleurocera: solid horn-shaped conical shell in warm copper-brown with 2 prominent chocolate spiral bands, tear-drop horny operculum on rear foot, slender tentacles |
 
 ## Scenes
 `scenes/creatures/freshwater/forest_stream/fs_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,

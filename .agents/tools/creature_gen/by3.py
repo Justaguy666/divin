@@ -102,7 +102,7 @@ def american_alligator():
             (lambda X, Y: (Y > 18.2) & (X > 32) & (X < 72), '#d0c8a8'),
             (lambda X, Y: (X > 74) & (Y > 16.8), '#c4bc9c'),
             (lambda X, Y: (X > 74) & (np.abs(Y - 16.4) < 0.45), '#10120a'),
-            (lambda X, Y: (X > 76) & (X < 95) & (np.abs(Y - 17.0) < 0.5) & (np.round(X) % 2 == 0), '#ffffff'),
+            (lambda X, Y: (X > 76) & (X < 95) & (np.abs(Y - 16.5) < 0.55) & (np.round(X) % 2 == 0), '#ffffff'),
             (lambda X, Y: (np.round(X) % 3 == 0) & (X > 8) & (X < 70) & (Y < 13.6), -1),
             (lambda X, Y: (np.round(X) % 4 == 0) & (X > 34) & (X < 70) & (np.abs(Y - 15.6) < 0.5), -1),
             (lambda X, Y: (X < 32) & ((np.round(X) // 3) % 2 == 0) & (Y < 17.6), 1)
@@ -156,68 +156,156 @@ def common_musk_turtle():
     return mk([(9.0, 14.8), (28.2, 14.8), (27.4, 16.4), (10.0, 16.4)])
 
 def blue_crab():
-    # 4. Blue Crab (Callinectes sapidus): soft jade-blue walking legs, cream joints, bright blue claws with red-orange tips
-    shell = pal.ramp('#586844')
-    legr = pal.ramp('#4a7498')
-    clawr = pal.ramp('#34629e')
-    tip = pal.ramp('#e64426', sig=True)
-    cx = 24.0
-    carap = [
-        (cx - 16.0, 11.0), (cx - 10.8, 9.4), (cx - 8.0, 8.6), (cx - 5.4, 8.0), (cx - 2.6, 7.8),
-        (cx, 7.6), (cx + 2.6, 7.8), (cx + 5.4, 8.0), (cx + 8.0, 8.6), (cx + 10.8, 9.4),
-        (cx + 16.0, 11.0), (cx + 10.4, 12.0), (cx + 7.0, 14.0), (cx + 3.0, 15.0),
-        (cx - 3.0, 15.0), (cx - 7.0, 14.0), (cx - 10.4, 12.0)
-    ]
-    teeth = [(lambda X, Y: (Y < 9.4) & ((np.round(X) % 2) == 0) & (np.abs(X - cx) > 5), -1)]
+    # 4. Blue Crab (Callinectes sapidus): broad rhomboid carapace with long sharp lateral spines,
+    # brilliant sapphire-blue chelipeds with scarlet finger tips, paddle swimming legs.
+    shell_rp = ramp('#546842', step=0.085)
+    shell_dk = ramp('#344426', step=0.085)
+    blue_rp  = ramp('#2c6cb4', step=0.09, sig=True)
+    scarlet  = ramp('#dc3c24', step=0.085, sig=True)
+    paddle_rp= ramp('#3e78a6', step=0.08)
+    cx = 17.0
+    
     def frame(f, idle):
         P = []
         for side in (-1, 1):
             for k in range(3):
-                up = 1.2 if (not idle and (k + f + (side > 0)) % 2 == 0 and f % 2 == 1) else 0.0
-                hip = (cx + side * (6.6 - k * 0.4), 12.6 + k * 0.7)
-                knee = (cx + side * (11.0 + k * 0.8), 11.6 + k * 1.2 - up * 0.5)
-                foot = (cx + side * (13.0 + k * 1.1), 21.6 - up)
-                P.append(part(cap([hip, knee], 0.6), legr, z=1 + k * 0.01, shade='flat', tone=3 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
-                P.append(part(cap([knee, foot], 0.5), legr, z=1 + k * 0.01, shade='flat', tone=2 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
-                P.append(line([knee, (knee[0] + side * 0.4, knee[1] + 0.4)], '#c8d4dc', z=1.05 + k * 0.01))
-            pa = 0.5 * PH[f] * (0.4 if idle else 1)
-            P.append(part(cap([(cx + side * 5.0, 14.4), (cx + side * 9.4, 13.4 - pa)], 0.6), legr, z=0.9, shade='flat', tone=2, outline=False, name='pad%d' % side))
-            P.append(part(ell(cx + side * 11.0, 12.8 - pa, 1.8, 1.0, side * 20), legr, z=0.95, tone=3, name='pad%d' % side))
-        P.append(part(carap, shell, z=3, name='shell', marks=teeth + [(lambda X, Y: (np.abs(X - cx) < 3.0) & (Y > 12.2), -1)], lightc=(0.3, 0.4, 1.4, 1.2)))
+                up = 1.0 if (not idle and (k + f + (side > 0)) % 2 == 0 and f % 2 == 1) else 0.0
+                hip = (cx + side * (6.6 - k * 0.5), 11.2 + k * 0.6)
+                knee = (cx + side * (10.6 + k * 0.6), 9.2 + k * 1.0 - up * 0.5)
+                foot = (cx + side * (12.8 + k * 0.9), 18.2 - up)
+                P.append(part(cap([hip, knee], 0.6), blue_rp, z=1.2 + k * 0.02, shade='flat', tone=3, name=f'walk_{side}_{k}'))
+                P.append(part(cap([knee, foot], 0.45), blue_rp, z=1.2 + k * 0.02, shade='flat', tone=4, name=f'walk_shin_{side}_{k}'))
+            
+            p_up = 0.8 * PH[f] if not idle else 0.0
+            p_hip = (cx + side * 4.8, 13.0)
+            p_knee = (cx + side * 8.4, 14.6 + p_up)
+            p_pad = (cx + side * 11.6, 16.6 + p_up)
+            P.append(part(cap([p_hip, p_knee], 0.7), blue_rp, z=1.1, shade='flat', tone=3, name='pad_arm'))
+            P.append(part(ell(p_pad[0], p_pad[1], 1.8, 1.1, -side * 25), paddle_rp, z=1.15, shade='flat', tone=4, name='paddle_fin'))
+        
+        carap_pts = [
+            (cx - 18.0, 10.0),
+            (cx - 10.4, 8.4), (cx - 7.0, 7.6), (cx - 3.2, 7.0), (cx, 6.8),
+            (cx + 3.2, 7.0), (cx + 7.0, 7.6), (cx + 10.4, 8.4),
+            (cx + 18.0, 10.0),
+            (cx + 10.0, 11.8), (cx + 6.4, 13.4), (cx, 14.0), (cx - 6.4, 13.4), (cx - 10.0, 11.8)
+        ]
+        P.append(part(carap_pts, shell_rp, z=3.0, name='carapace', shade='dome', tone=4, lightp=(0.50, 0.18)))
+        P.append(part(ell(cx, 10.4, 5.0, 1.8), shell_dk, z=3.05, shade='flat', tone=2, outline=False, name='groove'))
+        
         for side in (-1, 1):
-            P.append(part(cap([(cx + side * 2.0, 8.2), (cx + side * 2.6, 6.6)], 0.6), shell, z=2.5, shade='flat', tone=3, name='stalk'))
-            P.append(part(cap([(cx + side * 6.0, 13.6), (cx + side * 7.4, 15.8)], 1.2), clawr, z=4, name='arm%d' % side))
-            P.append(part(ell(cx + side * 5.4, 17.0, 3.8, 2.2, -side * 12), clawr, z=4.1, name='claw%d' % side))
-            o = 0.6 * PH[f] if not idle else 0
-            P.append(part([(cx + side * 2.0, 16.2), (cx + side * -0.4, 16.6 - o), (cx + side * 1.8, 17.2)], tip, z=4.2, shade='flat', tone=3, outline=False, name='tip'))
-            P.append(part([(cx + side * 2.0, 17.8), (cx + side * 0.0, 18.4 + o), (cx + side * 2.2, 18.6)], tip, z=4.2, shade='flat', tone=2, outline=False, name='tip'))
-        return P, [(cx - 2.8, 6.0, EYE), (cx + 2.8, 6.0, EYE), (cx - 2.8, 5.0, HI), (cx + 2.8, 5.0, HI)]
-    return Crawler('blue_crab', frame, 48, 26)
+            P.append(part(cap([(cx + side * 2.2, 6.4), (cx + side * 2.8, 3.2)], 0.6), shell_rp, z=3.1, shade='flat', tone=3, name='stalk'))
+            
+            arm = [(cx + side * 5.0, 12.0), (cx + side * 6.8, 14.0)]
+            P.append(part(cap(arm, 1.2), blue_rp, z=3.8, name='cheliped_arm', tone=4))
+            
+            claw_cx = cx + side * 4.2
+            claw_cy = 15.2
+            P.append(part(ell(claw_cx, claw_cy, 3.4, 2.0, -side * 12), blue_rp, z=4.0, name='palm', tone=4, shade='dome'))
+            
+            pinch_o = 0.5 * PH[f] if not idle else 0.0
+            P.append(part(cap([(claw_cx - side * 1.8, claw_cy - 0.3), (claw_cx - side * 3.4, claw_cy - 0.2 - pinch_o)], 0.45), scarlet, z=4.2, shade='flat', tone=4, outline=False, name='scarlet_dactyl'))
+            P.append(part(cap([(claw_cx - side * 1.6, claw_cy + 0.6), (claw_cx - side * 3.2, claw_cy + 0.9 + pinch_o)], 0.45), scarlet, z=4.2, shade='flat', tone=4, outline=False, name='scarlet_pollex'))
+        
+        eyes = [
+            (cx - 2.8, 2.6, '#141410'), (cx - 2.8, 2.0, '#eef4d8'),
+            (cx + 2.8, 2.6, '#141410'), (cx + 2.8, 2.0, '#eef4d8')
+        ]
+        return P, eyes
+    return Crawler('blue_crab', frame, 38, 22)
 
 def red_swamp_crawfish():
-    # 5. Red Swamp Crawfish (Procambarus clarkii): blood-red body, black dorsal wedge, bright red tubercles on long narrow claws
-    wedge = lambda: [(lambda X, Y: (Y < 15.0) & (X < 22) & (X > 2), '#1e1410')]
-    bumps = [(lambda X, Y: ((np.round(X) + np.round(Y)) % 2 == 0), '#e04a36')]
-    return _crayfish('red_swamp_crawfish', '#86281c', '#94321e', '#8c2a1c', '#c03a28', wedge, claw_w=1.0, rostrum=4.0, claw_marks=bumps)
+    # 5. Red Swamp Crawfish (Procambarus clarkii): saturated deep blood-red body, dark dorsal wedge,
+    # bright red & ivory raised tubercles, narrow elongated bumpy chelae (52x14)
+    body = ramp('#801816', step=0.085)
+    clawr = ramp('#8c1c18', step=0.085)
+    clawf = [pal.mix(c, '#000000', 0.25) for c in clawr]
+    red_tub = '#f03830'
+    ivory_tub = '#fed4c8'
+    black_wedge = '#240608'
+    leg_c = '#942420'
+    ant_c = '#a82c28'
+    top = [(2.0, 15.0), (4.0, 14.0), (8.0, 13.0), (13.0, 12.4), (18.0, 11.8), (23.0, 11.4), (27.0, 11.4), (30.0, 12.2), (33.4, 13.2)]
+    bot = [(31.6, 14.6), (30.8, 17.2), (27.0, 18.2), (22.0, 18.2), (17.0, 17.8), (12.0, 17.4), (8.0, 17.2), (5.0, 17.4), (3.0, 18.2), (1.2, 17.6)]
+    wedge = [(lambda X, Y: (X > 4.0) & (X < 20.0) & (np.abs(Y - 14.6) < 0.6), black_wedge)]
+    rng = np.random.RandomState(83)
+    tubs = [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.35, red_tub) for p in zip(rng.uniform(22, 29, 6), rng.uniform(12.4, 16.4, 6))]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 14.0) * 0.22) < 0.5) & (Y > 11.8), -1) for x0 in (5.4, 8.6, 11.8, 15.0, 18.2)]
+    cerv = [(lambda X, Y: (np.abs(X - 22.2 - (Y - 14.0) * 0.3) < 0.5), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.40 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + wedge + tubs, lightp=(0.62, 0.18))]
+        P.append(part([(1.0, 15.6), (3.8, 15.2), (3.6, 19.2), (0.8, 18.8)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.6, 23.2, 20.8)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(part(cap([(x, 17.4), (x + 0.8 + 0.5 * up, 21.6 - up)], 0.42), ramp(leg_c), z=4, shade='flat', tone=3, name='leg%d' % k))
+            P.append(part(cap([(x + 1.2, 17.2), (x + 1.8, 21.4)], 0.42), ramp(leg_c), z=0.4, shade='flat', tone=1, name='legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            claw_studs = [
+                (lambda X, Y: (X - (38.0 + dx)) ** 2 + (Y - (14.6 + dy)) ** 2 < 0.35, ivory_tub),
+                (lambda X, Y: (X - (40.4 + dx)) ** 2 + (Y - (14.4 + dy)) ** 2 < 0.35, red_tub),
+                (lambda X, Y: (X - (39.2 + dx)) ** 2 + (Y - (15.6 + dy)) ** 2 < 0.35, red_tub)
+            ] if not far else []
+            return [
+                part(cap([(29.4 + dx, 15.4 + dy), (33.0 + dx, 16.6 + dy), (35.6 + dx, 16.0 + dy)], [1.0, 0.9, 0.9]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(39.6 + dx, 15.4 + dy, 4.2, 1.8, -4), rp, z=z + 0.05, name='palm%d' % far, marks=claw_studs, lightp=(0.5, 0.2)),
+                part([(43.2 + dx, 14.2 + dy), (47.8 + dx, 14.4 + dy - o), (43.4 + dx, 15.2 + dy)], rp, z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(43.2 + dx, 16.2 + dy), (47.2 + dx, 15.8 + dy + o), (43.2 + dx, 15.4 + dy)], rp, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.4, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.5 if not idle else 0.25) * ph
+        P.append(part(cap([(32.0, 12.6), (36.0, 10.6), (41.0, 9.6 + sw), (46.0, 9.6 + sw), (49.6, 10.4 + sw)], 0.44), ramp(ant_c), z=6, shade='flat', tone=3, name='ant'))
+        P.append(part(cap([(31.8, 13.0), (35.4, 12.0), (39.4, 11.8 - sw)], 0.44), ramp(ant_c), z=6, shade='flat', tone=2, name='ant2'))
+        eyes = [(30.8, 12.4, '#1c0608'), (30.8, 11.4, '#fed8d0'), (29.8, 12.4, '#801816')]
+        return P, eyes
+    return Crawler('red_swamp_crawfish', frame, 54, 24)
 
 def mississippi_grass_shrimp():
-    # 6. Mississippi Grass Shrimp (Palaemonetes kadiakensis): clear see-through shrimp, faint brown speckles, long rostrum, jet black eye
-    body = ramp('#c4ccb4'); X0 = 2.0
-    shape = [(1.0, 10.6), (2.6, 9.0), (5.4, 7.8), (8.6, 7.2), (12.0, 7.2), (15.4, 7.6), (18.6, 7.0), (21.6, 7.2), (23.6, 8.0), (28.8, 6.0), (24.2, 8.8), (23.8, 10.0),
-             (21.0, 11.0), (17.0, 11.2), (13.0, 10.8), (9.4, 10.6), (6.4, 11.0), (4.0, 11.8), (2.2, 12.2)]
-    fan = [(2.6, 10.0), (-0.4, 9.0), (-1.4, 10.8), (-0.2, 12.6), (2.4, 12.0)]
-    mk = [(lambda X, Y: (np.abs(X - x0 - X0) < 0.45) & (Y < 10.8), '#a07858') for x0 in (6.0, 9.4, 12.8, 16.2)] + [(lambda X, Y: (np.abs(Y - 9.2) < 0.45) & (X > 6) & (X < 20), '#6a5848')]
+    # 6. Mississippi Grass Shrimp (Palaemonetes kadiakensis): clear swamp glass shrimp with upturned toothed rostrum,
+    # arched caridean abdomen, tiny chelae, long whip antennae, and internal visceral line.
+    body_rp  = ramp('#bac4ae', step=0.08)
+    glass_rp = ramp('#cad4be', step=0.075)
+    gut_col  = '#846848'
+    
     def frame(f, idle):
-        ph = PH[f]; sw = (0.3 if idle else 0.7) * ph; S = lambda pts: [(x + X0, y) for x, y in pts]
-        P = [part(S(shape), body, z=3, name='body', marks=mk), part(S(fan), body, z=2.9, name='fan', tone=2)]
-        for k, x in enumerate((21.0, 19.4, 17.8, 16.2)):
-            up = 0.6 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
-            P.append(line(S([(x, 10.8), (x + 1.0, 12.6 - up), (x + 0.6 + 0.6 * up, 14.4 - up)]), body[1], z=4))
-        P.append(line(S([(22.4, 10.4), (25.4, 11.6), (27.6, 10.8 - sw * .5)]), body[1], z=4))
-        P.append(line(S([(23.6, 8.0), (27.0, 5.2 + sw), (31.0, 4.6 + sw), (34.0, 5.2 + sw)]), '#8a8c78', z=4))
-        P.append(line(S([(23.6, 8.4), (26.6, 7.4), (28.6, 7.8 - sw)]), '#8a8c78', z=4))
-        return P, [(23.0 + X0, 8.0, EYE)]
-    return _Glass('mississippi_grass_shrimp', frame, 40, 18)
+        ph = PH[f]
+        sw = (0.3 if idle else 0.7) * ph
+        P = []
+        
+        fan_pts = [(5.6, 9.4), (2.2, 7.8 - sw * 0.5), (1.4, 9.8), (2.4, 11.4 + sw * 0.5), (5.4, 10.8)]
+        P.append(part(cap(fan_pts, 0.45), glass_rp, z=2.8, name='fan', tone=3, alpha=170))
+        
+        P.append(part(ell(7.6, 9.6, 2.4, 1.8, -10), glass_rp, z=3.0, name='s6', tone=3, alpha=170))
+        P.append(part(ell(11.0, 8.6, 2.6, 2.0, -16), glass_rp, z=3.1, name='s5', tone=3, alpha=175))
+        P.append(part(ell(14.8, 7.6, 3.0, 2.4, -14), glass_rp, z=3.2, name='s4', tone=4, alpha=180))
+        P.append(part(ell(19.0, 6.6, 3.4, 2.8, -10), glass_rp, z=3.3, name='s3_hump', tone=4, shade='dome', alpha=185))
+        P.append(part(ell(23.2, 7.0, 3.4, 2.8, -4), glass_rp, z=3.4, name='s2', tone=4, alpha=185))
+        
+        gut_pts = [(7.6, 9.4), (11.4, 8.4), (15.0, 7.4), (19.0, 6.8), (23.2, 7.2), (26.6, 7.8)]
+        P.append(part(cap(gut_pts, 0.5), [gut_col]*6, z=3.25, shade='flat', tone=3, outline=False, sep=False, name='gut', alpha=200))
+        
+        carap_pts = [
+            (24.4, 6.0), (29.4, 5.8), (32.8, 6.8), (32.2, 9.2),
+            (28.4, 9.6), (24.4, 9.2)
+        ]
+        P.append(part(carap_pts, glass_rp, z=3.5, name='carapace', tone=4, alpha=190))
+        
+        rostrum_pts = [(30.8, 6.4), (33.8, 5.2), (36.0, 4.2), (33.4, 6.0), (30.8, 7.2)]
+        P.append(part(rostrum_pts, ramp('#90a082'), z=3.6, shade='flat', tone=3, name='rostrum'))
+        
+        for k in range(3):
+            lx = 27.4 - k * 3.0
+            up = 1.0 if (not idle and (k + f) % 2 == 1) else 0.0
+            P.append(part(cap([(lx, 9.0), (lx - 1.0, 13.8 - up)], 0.4), glass_rp, z=2.2, shade='flat', tone=3, name=f'leg_{k}', alpha=190))
+        
+        P.append(part(cap([(30.0, 8.8), (33.2, 10.6)], 0.4), glass_rp, z=3.8, shade='flat', tone=4, name='chela', alpha=210))
+        
+        P.append(part(cap([(31.8, 6.8), (34.8, 3.2 - sw), (36.4, 1.8 - sw)], 0.4), glass_rp, z=3.8, shade='flat', tone=4, name='ant1', alpha=210))
+        P.append(part(cap([(31.8, 7.4), (36.2, 7.6 + sw)], 0.4), glass_rp, z=1.2, shade='flat', tone=3, name='ant2', alpha=180))
+        
+        eyes = [(31.0, 6.8, '#101410'), (31.0, 6.2, '#e2f0d4')]
+        return P, eyes
+    return Crawler('mississippi_grass_shrimp', frame, 40, 18)
 
 def lesser_siren():
     # 7. Lesser Siren (Siren intermedia): bản chuẩn theo lựa chọn của Khôi

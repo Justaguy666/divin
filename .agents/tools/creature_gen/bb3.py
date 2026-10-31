@@ -94,107 +94,235 @@ def arafura_file_snake():
     return Crawler('arafura_file_snake', frame, 74, 18)
 
 def cherabin():
-    # 3. Cherabin (Macrobrachium spinipes): arched translucent olive-glass body, long toothed rostrum, banded abdomen, VIBRANT SAPPHIRE BLUE long slender claws
-    body = ramp('#82967e')
-    blue = ramp('#2a6ec4', sig=True)
-    blue_dk = ramp('#1a488a')
-    leg = ramp('#a0b298'); X0 = 3.0
-    S = lambda pts: [(x + X0, y) for x, y in pts]
-    shape = S([(1.6, 17.6), (3.0, 15.2), (5.4, 13.0), (8.6, 11.2), (12.4, 10.0), (16.4, 9.6), (20.4, 9.8), (24.0, 10.4), (28.0, 9.4), (32.0, 9.2), (35.6, 9.8),
-               (37.8, 11.0), (45.4, 9.2), (38.6, 12.2), (38.4, 13.6), (36.8, 15.6), (32.0, 16.6), (26.0, 17.0), (22.0, 16.2), (18.0, 15.8), (14.0, 15.6),
-               (10.4, 16.0), (7.6, 17.0), (5.4, 18.2), (3.4, 19.0)])
-    fan = S([(4.0, 17.0), (0.0, 15.2), (-2.4, 17.4), (-0.6, 20.0), (3.6, 19.2)])
-    seg = [(lambda X, Y, x0=x0: (np.abs(X - x0 - X0 + (Y - 13) * 0.25) < 0.5), -1) for x0 in (8.6, 12.2, 15.8, 19.4, 23.0)]
-    teeth = [(lambda X, Y: (Y < 10.4) & (X > 38 + X0) & ((np.round(X) % 2) == 0), -2)]
+    # 3. Cherabin (Macrobrachium spinipes): arched Caridea body with hump at somite 3,
+    # enormous elongated sapphire-blue chelipeds with spiny joints, long toothed rostrum.
+    body_rp  = ramp('#7e9276', step=0.085)
+    glass_rp = ramp('#9cb094', step=0.08)
+    blue_rp  = ramp('#2462b8', step=0.09, sig=True)
+    blue_dk  = ramp('#143e80', step=0.085)
+    
     def frame(f, idle):
-        ph = PH[f]; o = 0.4 * ph * (0 if idle else 1); sw = (0.3 if idle else 0.7) * ph
-        P = [part(shape, body, z=3, name='body', marks=seg + teeth, lightc=(0.3, 0.4, 1.5, 1.3)), part(fan, body, z=2.9, name='fan', tone=2, marks=[(lambda X, Y: np.abs(Y - 17.6) < 0.5, -1)])]
-        for k, x in enumerate((34.6, 32.4, 30.2, 28.0)):
-            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
-            P.append(line(S([(x, 16.4), (x + 1.4, 19.2 - up), (x + 0.4 + 0.8 * up, 21.6 - up)]), leg[2], z=4))
-            P.append(line(S([(x + 0.8, 16.2), (x + 2.2, 19.0), (x + 1.6, 21.6)]), leg[0], z=0.4))
-        for k, x in enumerate((10.0, 13.6, 17.2, 20.8)):
-            P.append(line(S([(x, 15.8), (x - 0.6 + 0.4 * sw * (1 if k % 2 else -1), 17.6)]), leg[3], z=4))
-        def arm(dx, dy, z, rp, tn):
-            pts = S([(35.0 + dx, 15.4 + dy), (41.0 + dx, 18.2 + dy), (49.0 + dx, 18.0 + dy), (53.0 + dx, 17.6 + dy)])
-            return [part(cap(pts, 0.6), rp, z=z, shade='flat', tone=tn, outline=False, name='arm%d' % z),
-                    part(ell(55.4 + dx + X0, 17.4 + dy, 2.6, 0.95, -4), rp, z=z + 0.05, name='claw%d' % z),
-                    part(cap(S([(57.6 + dx, 17.0 + dy), (60.0 + dx, 16.6 + dy - o)]), 0.45), rp, z=z + 0.06, shade='flat', tone=tn, outline=False, name='claw%d' % z),
-                    part(cap(S([(57.6 + dx, 17.8 + dy), (59.6 + dx, 18.0 + dy + o)]), 0.45), rp, z=z + 0.06, shade='flat', tone=tn - 1, outline=False, name='claw%d' % z)]
-        P += arm(-1.2, -1.2, 0.6, blue_dk, 2) + arm(0, 0, 5, blue, 3)
-        P.append(line(S([(37.6, 11.2), (42.0, 7.6), (48.0, 5.8 + sw), (54.0, 5.4 + sw), (58.4, 6.4 + sw)]), '#5a6250', z=6))
-        P.append(line(S([(37.8, 11.6), (41.6, 10.6), (44.4, 10.6 - sw)]), '#5a6250', z=6))
-        return P, [(37.0 + X0, 11.6, EYE), (37.0 + X0, 10.6, HI)]
-    return Crawler('cherabin', frame, 66, 26)
+        ph = PH[f]
+        sw = (0.3 if idle else 0.7) * ph
+        P = []
+        
+        fan_pts = [(7.2, 15.6), (2.8, 13.6 - sw * 0.5), (1.4, 16.0), (3.0, 17.8 + sw * 0.5), (7.0, 17.2)]
+        P.append(part(fan_pts, glass_rp, z=2.8, name='tail_fan', tone=3, shade='flat'))
+        
+        P.append(part(ell(9.2, 15.8, 3.2, 2.2, -10), body_rp, z=2.9, name='somite6', tone=3))
+        P.append(part(ell(13.6, 14.6, 3.6, 2.6, -14), body_rp, z=3.0, name='somite5', tone=3))
+        P.append(part(ell(18.4, 13.0, 4.0, 3.2, -18), body_rp, z=3.1, name='somite4', tone=4))
+        P.append(part(ell(23.6, 11.4, 4.4, 3.8, -12), body_rp, z=3.2, name='somite3_hump', tone=4, shade='dome', lightp=(0.55, 0.18)))
+        P.append(part(ell(28.8, 12.0, 4.6, 4.0, -6), body_rp, z=3.3, name='somite2', tone=4))
+        P.append(part(ell(34.2, 12.8, 4.8, 4.2, 0), body_rp, z=3.4, name='somite1', tone=4))
+        
+        carap_pts = [
+            (35.0, 10.2), (40.0, 10.0), (45.4, 10.4), (49.0, 11.8),
+            (48.6, 15.2), (44.0, 16.4), (37.0, 16.2), (34.0, 15.0)
+        ]
+        P.append(part(carap_pts, body_rp, z=3.5, name='carapace', shade='dome', tone=4, lightp=(0.58, 0.20)))
+        
+        rostrum_pts = [(45.0, 10.6), (51.0, 9.2), (56.4, 8.0), (51.2, 10.4), (46.0, 11.8)]
+        P.append(part(rostrum_pts, ramp('#687e60'), z=3.6, shade='flat', tone=3, name='rostrum'))
+        
+        for k in range(3):
+            lx = 38.0 - k * 3.4
+            up = 1.0 if (not idle and (k + f) % 2 == 1) else 0.0
+            knee = (lx - 1.2, 17.6 + up * 0.4)
+            foot = (lx - 2.4, 20.2 - up)
+            P.append(part(cap([(lx, 15.6), knee], 0.5), glass_rp, z=2.2 + k * 0.05, shade='flat', tone=3, name=f'leg_{k}'))
+            P.append(part(cap([knee, foot], 0.52), glass_rp, z=2.2 + k * 0.05, shade='flat', tone=4, name=f'leg_shin_{k}'))
+        
+        c_merus = [(45.0, 15.0), (52.0, 16.2), (56.8, 17.0)]
+        P.append(part(cap(c_merus, 1.2), blue_rp, z=4.0, name='cheliped_merus', tone=4))
+        c_carpus = [(56.8, 17.0), (61.4, 17.6)]
+        P.append(part(cap(c_carpus, 1.0), blue_dk, z=4.1, name='cheliped_carpus', tone=3))
+        P.append(part(cap([(61.4, 17.6), (62.8, 17.2)], 0.5), blue_rp, z=4.2, shade='flat', tone=4, name='dactyl'))
+        P.append(part(cap([(61.4, 17.6), (62.8, 18.2)], 0.5), blue_rp, z=4.2, shade='flat', tone=3, name='propodus_finger'))
+        
+        c2_merus = [(44.0, 14.2), (50.0, 15.0), (54.4, 15.6)]
+        P.append(part(cap(c2_merus, 1.0), blue_dk, z=1.5, name='cheliped2_merus', tone=3))
+        P.append(part(cap([(54.4, 15.6), (58.4, 16.0)], 0.8), blue_dk, z=1.5, name='cheliped2_carpus', tone=2))
+        
+        P.append(part(cap([(47.0, 11.2), (53.0, 7.2 - sw), (61.0, 3.2 - sw)], 0.45), glass_rp, z=4.4, shade='flat', tone=4, name='antenna1', alpha=210))
+        P.append(part(cap([(47.2, 12.0), (56.0, 11.4 + sw), (62.2, 12.2 + sw)], 0.45), glass_rp, z=1.2, shade='flat', tone=3, name='antenna2', alpha=190))
+        
+        eyes = [(46.4, 11.2, '#101410'), (46.4, 10.6, '#dcf4d0')]
+        return P, eyes
+    return Crawler('cherabin', frame, 66, 24)
 
 def glass_shrimp():
-    # 4. Glass Shrimp (Paratya australiensis): delicate see-through shrimp, warm amber gut line, reddish-brown lines, jet-black eye
-    body = ramp('#d6e2cc')
-    shape = [(2.4, 9.4), (4.0, 8.0), (7.0, 7.0), (10.0, 6.8), (13.0, 7.0), (16.0, 7.2), (19.0, 7.6), (21.0, 8.4), (24.4, 7.8), (21.8, 9.2), (21.0, 10.2),
-             (18.0, 10.6), (14.0, 10.4), (10.0, 10.2), (7.0, 10.4), (4.6, 11.0), (2.8, 11.6)]
-    fan = [(3.2, 9.6), (0.4, 8.6), (-0.6, 10.2), (0.6, 11.8), (3.0, 11.4)]
-    mk = [(lambda X, Y: (np.abs(Y - 8.7) < 0.5) & (X > 6) & (X < 17), '#c06436'), (lambda X, Y: (np.abs(Y - 7.6) < 0.45) & (X > 4) & (X < 19), '#d89478')]
+    # 4. Glass Shrimp (Paratya australiensis): delicate see-through shrimp, warm amber gut line,
+    # arched caridean abdomen, jet-black eye, sweeping antennae.
+    glass_rp = ramp('#d0dec8', step=0.075)
+    amber_gut= '#b86028'
+    
     def frame(f, idle):
-        ph = PH[f]; sw = (0.3 if idle else 0.6) * ph
-        P = [part([(x + 1, y) for x, y in shape], body, z=3, name='body', marks=[(lambda X, Y, m=m: m(X - 1, Y), c) for m, c in mk]), part([(x + 1, y) for x, y in fan], body, z=2.9, name='fan', tone=2)]
-        for k, x in enumerate((19.0, 17.6, 16.2, 14.8)):
-            up = 0.6 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
-            P.append(line([(x + 1, 10.2), (x + 1.8, 11.8 - up), (x + 1.4 + 0.6 * up, 13.4 - up)], body[1], z=4))
-        P.append(line([(22.0, 8.6), (25.0, 6.2 + sw), (27.6, 5.8 + sw)], '#9ca490', z=4))
-        return P, [(21.4, 8.4, EYE)]
-    return _Glass('glass_shrimp', frame, 30, 16)
+        ph = PH[f]
+        sw = (0.25 if idle else 0.6) * ph
+        P = []
+        
+        fan_pts = [(4.6, 7.2), (2.0, 6.0 - sw * 0.4), (1.6, 7.4), (2.2, 8.6 + sw * 0.4), (4.4, 8.2)]
+        P.append(part(cap(fan_pts, 0.4), glass_rp, z=2.8, name='fan', tone=3, alpha=160))
+        
+        P.append(part(ell(5.8, 7.4, 1.8, 1.3, -10), glass_rp, z=3.0, name='s6', tone=3, alpha=160))
+        P.append(part(ell(8.4, 6.4, 2.0, 1.5, -16), glass_rp, z=3.1, name='s5', tone=3, alpha=170))
+        P.append(part(ell(11.4, 4.6, 2.4, 1.8, -12), glass_rp, z=3.2, name='s3_hump', tone=4, alpha=180))
+        P.append(part(ell(14.8, 5.0, 2.4, 1.8, -4), glass_rp, z=3.3, name='s2', tone=4, alpha=180))
+        
+        gut_pts = [(5.8, 7.2), (8.8, 6.2), (11.6, 4.8), (14.8, 5.2), (17.4, 5.8)]
+        P.append(part(cap(gut_pts, 0.45), [amber_gut]*6, z=3.25, shade='flat', tone=3, outline=False, sep=False, name='gut', alpha=210))
+        
+        carap_pts = [(16.0, 4.4), (20.0, 4.4), (22.8, 5.4), (22.2, 7.4), (18.6, 7.6), (16.0, 7.2)]
+        P.append(part(carap_pts, glass_rp, z=3.4, name='carapace', tone=4, alpha=180))
+        P.append(part(cap([(21.6, 4.8), (25.0, 4.2)], 0.4), glass_rp, z=3.5, shade='flat', tone=4, name='rostrum', alpha=200))
+        
+        for k in range(3):
+            lx = 18.0 - k * 2.2
+            up = 0.8 if (not idle and (k + f) % 2 == 1) else 0.0
+            P.append(part(cap([(lx, 7.2), (lx - 0.8, 9.8 - up)], 0.5), glass_rp, z=2.2, shade='flat', tone=3, name=f'leg_{k}', alpha=190))
+        
+        P.append(part(cap([(22.2, 4.8), (25.0, 2.4 - sw), (27.4, 1.6 - sw)], 0.35), glass_rp, z=3.8, shade='flat', tone=4, name='ant1', alpha=210))
+        P.append(part(cap([(22.2, 5.6), (27.2, 6.2 + sw)], 0.35), glass_rp, z=1.2, shade='flat', tone=3, name='ant2', alpha=180))
+        
+        eyes = [(21.4, 4.8, '#101410'), (21.4, 4.4, '#eaf8e0')]
+        return P, eyes
+    return Crawler('glass_shrimp', frame, 32, 14)
 
 def redclaw_crayfish():
-    # 5. Redclaw Crayfish (Cherax quadricarinatus): smooth deep teal-blue body, cream speckles & head keels, big blue claws with GLOWING SCARLET-RED outer margins
-    rng = np.random.RandomState(9); sp = list(zip(rng.uniform(4, 28, 8), rng.uniform(14.4, 17.4, 8)))
-    mk = lambda: [(lambda X, Y: (np.abs(Y - 14.4) < 0.5) & (X > 23) & (X < 30), '#e2eee0'),
-                  (lambda X, Y: (np.abs(Y - 13.4) < 0.4) & (X > 24) & (X < 29), '#e2eee0')] +                  [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.35, '#c8dec2') for p in sp]
-    red = [(lambda X, Y: (Y > 17.8) & (X > 35.0), '#f4361e')]
-    return _crayfish('redclaw_crayfish', '#446e7e', '#528294', '#4a7688', '#f4361e', mk, claw_w=1.3, rostrum=3.0, claw_marks=red)
+    # 5. Redclaw Crayfish (Cherax quadricarinatus): smooth deep teal-blue body, 4 head carinae,
+    # brilliant scarlet-red patch on outer claw margin, sleek low antenna sweep (52x14)
+    body = ramp('#2a525a', step=0.085)
+    clawr = ramp('#326068', step=0.085)
+    clawf = [pal.mix(c, '#000000', 0.22) for c in clawr]
+    red_patch = '#dc2824'
+    red_light = '#f44c44'
+    teal_light = '#5898a4'
+    leg_c = '#386a74'
+    ant_c = '#4a7e88'
+    top = [(2.0, 15.0), (4.0, 14.0), (8.0, 13.2), (13.0, 12.6), (18.0, 12.0), (23.0, 11.6), (27.0, 11.6), (30.0, 12.4), (33.0, 13.4)]
+    bot = [(31.4, 14.8), (30.6, 17.2), (27.0, 18.2), (22.0, 18.2), (17.0, 17.8), (12.0, 17.4), (8.0, 17.2), (5.0, 17.4), (3.0, 18.2), (1.2, 17.6)]
+    carinae = [(lambda X, Y, y0=y0: (X > 24.0) & (X < 31.6) & (np.abs(Y - y0) < 0.45), teal_light) for y0 in (12.4, 13.2)]
+    segs = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 14.0) * 0.22) < 0.5) & (Y > 12.0), -1) for x0 in (5.4, 8.6, 11.8, 15.0, 18.2)]
+    cerv = [(lambda X, Y: (np.abs(X - 22.4 - (Y - 14.0) * 0.3) < 0.5), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.40 * ph
+        P = [part(top + bot, body, z=3, name='body', marks=segs + cerv + carinae, lightp=(0.62, 0.18))]
+        P.append(part([(1.0, 15.6), (3.8, 15.2), (3.6, 19.2), (0.8, 18.8)], body, z=2.9, name='fan', lightp=(0.5, 0.3)))
+        for k, x in enumerate((28.0, 25.6, 23.2, 20.8)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(part(cap([(x, 17.4), (x + 0.8 + 0.5 * up, 21.6 - up)], 0.42), ramp(leg_c), z=4, shade='flat', tone=3, name='leg%d' % k))
+            P.append(part(cap([(x + 1.2, 17.2), (x + 1.8, 21.4)], 0.42), ramp(leg_c), z=0.4, shade='flat', tone=1, name='legb%d' % k))
+        def claws(dx, dy, z, rp, far):
+            patch = [(lambda X, Y: (X > (39.0 + dx)) & (X < (43.2 + dx)) & (Y < (14.6 + dy)), red_patch if far else red_light)]
+            return [
+                part(cap([(29.4 + dx, 15.4 + dy), (33.0 + dx, 16.6 + dy), (35.6 + dx, 16.0 + dy)], [1.1, 1.0, 1.0]), rp, z=z, name='arm%d' % far, lightp=(0.5, 0.2)),
+                part(ell(39.4 + dx, 15.4 + dy, 4.0, 2.4, -4), rp, z=z + 0.05, name='palm%d' % far, marks=patch, lightp=(0.5, 0.2)),
+                part([(42.8 + dx, 14.2 + dy), (47.0 + dx, 14.6 + dy - o), (43.0 + dx, 15.4 + dy)], rp, z=z + 0.06, shade='flat', tone=4 - far, outline=False, name='tip%d' % far),
+                part([(42.8 + dx, 16.4 + dy), (46.4 + dx, 16.0 + dy + o), (42.8 + dx, 15.6 + dy)], rp, z=z + 0.06, shade='flat', tone=3 - far, outline=False, name='tip%d' % far)
+            ]
+        P += claws(1.2, -1.4, 0.6, clawf, 1) + claws(0, 0, 5, clawr, 0)
+        sw = (0.5 if not idle else 0.25) * ph
+        P.append(part(cap([(31.6, 12.8), (35.6, 10.6), (40.6, 9.6 + sw), (45.8, 9.6 + sw), (49.6, 10.4 + sw)], 0.44), ramp(ant_c), z=6, shade='flat', tone=3, name='ant'))
+        P.append(part(cap([(31.4, 13.2), (35.0, 12.0), (39.0, 11.8 - sw)], 0.44), ramp(ant_c), z=6, shade='flat', tone=2, name='ant2'))
+        eyes = [(30.4, 12.6, '#0e1c20'), (30.4, 11.6, '#d8eef4'), (29.4, 12.6, '#286874')]
+        return P, eyes
+    return Crawler('redclaw_crayfish', frame, 54, 24)
 
 def tadpole_shrimp():
-    # 6. Tadpole Shrimp (Triops australiensis): horseshoe shield, golden-amber, paler rim, 2 close-set dark eyes with bright glint, beating leaf legs
-    shield = ramp('#9e8c56'); abd = ramp('#b09e6c')
-    sh_mask = lambda X, Y: (((X - 21.0) / 9.4) ** 2 + ((Y - 13.0) / 5.2) ** 2 <= 1) & (Y < 13.2)
+    # 6. Tadpole Shrimp (Triops australiensis): horseshoe shield with median carina,
+    # segmented abdomen, twin long caudal cercopods (furca), beating phyllopods.
+    shield_rp = ramp('#988246', step=0.085)
+    abd_rp    = ramp('#aa9658', step=0.08)
+    cx = 21.0
+    
     def frame(f, idle):
-        ph = PH[f]; sw = (0.3 if idle else 0.8) * ph
-        P = [part(sh_mask, shield, z=3, name='shield', lightc=(0.3, 0.4, 1.4, 1.2), marks=[(lambda X, Y: np.abs(X - 21.4 + (Y - 10) * 0.4) < 0.5, -1), (lambda X, Y: Y > 12.2, '#ded298')])]
-        P.append(part(cap([(13.0, 12.2), (9.0, 12.6), (5.0, 13.0)], [1.7, 1.2, 0.8]), abd, z=2.6, name='abd', marks=[(lambda X, Y: np.abs((X % 1.6) - 0.8) < 0.3, -1)]))
-        P.append(line([(5.0, 13.0), (2.0, 12.0 + sw), (0.4, 11.4 + sw)], abd[2], z=2.5))
-        P.append(line([(5.0, 13.2), (2.0, 13.8 - sw), (0.6, 14.2 - sw)], abd[1], z=2.5))
-        for k, x in enumerate(np.linspace(14.0, 28.0, 8)):
-            d = 0.6 * ph * (1 if k % 2 else -1) * (0.4 if idle else 1)
-            P.append(line([(x, 13.0), (x - 0.6 + d, 14.4)], abd[1], z=2.8))
-        return P, [(25.6, 8.8, EYE), (25.6, 8.2, '#fff4d0'), (27.0, 9.2, EYE)]
-    return Crawler('tadpole_shrimp', frame, 36, 18)
+        ph = PH[f]
+        sw = (0.25 if idle else 0.6) * ph
+        P = []
+        
+        sh_mask = lambda X, Y: (((X - cx) / 9.2) ** 2 + ((Y - 4.4) / 3.0) ** 2 < 1.0) & (Y < 6.8)
+        keel = [(lambda X, Y: (np.abs(Y - 4.4) < 0.4) & (X > cx - 6.0) & (X < cx + 4.0), -1)]
+        P.append(part(sh_mask, shield_rp, z=3.0, name='shield', shade='dome', tone=4, marks=keel, lightp=(0.55, 0.20)))
+        
+        P.append(part(cap([(cx - 7.0, 4.4), (cx - 10.4, 4.4), (cx - 13.4, 4.4)], [1.5, 1.1, 0.7]), abd_rp, z=2.6, name='abdomen',
+                      marks=[(lambda X, Y: np.abs((X % 1.4) - 0.7) < 0.25, -1)]))
+        
+        P.append(part(cap([(cx - 13.4, 4.4), (cx - 20.0, 3.6 - sw * 0.5)], 0.35), abd_rp, z=2.5, shade='flat', tone=3, name='furca1', alpha=220))
+        P.append(part(cap([(cx - 13.4, 4.4), (cx - 20.0, 5.2 + sw * 0.5)], 0.35), abd_rp, z=2.5, shade='flat', tone=2, name='furca2', alpha=200))
+        
+        for k in range(4):
+            lx = cx - 4.0 + k * 2.4
+            P.append(part(cap([(lx, 5.6), (lx - 0.8, 6.8)], 0.35), abd_rp, z=2.0, shade='flat', tone=4, name=f'phyllopod_{k}', alpha=180))
+        
+        eyes = [
+            (cx + 4.0, 3.8, '#141008'), (cx + 4.0, 3.4, '#f0e6b8'),
+            (cx + 4.0, 5.0, '#141008'), (cx + 4.0, 4.6, '#f0e6b8')
+        ]
+        return P, eyes
+    return Crawler('tadpole_shrimp', frame, 34, 12)
 
 def notopala_river_snail():
-    # 7. Notopala River Snail: solid globular shell, olive-gold with bold dark mahogany spiral bands, round aperture, grey foot
-    shell = ramp('#847e4c'); foot = ramp('#8a8474')
-    bandm = [(lambda X, Y, k=k: np.abs(Y - 13.2 - k - 0.22 * (X - 13.6)) < 0.5, '#2e2010') for k in (-2.2, 0.2, 2.6)]
+    # 7. Notopala River Snail (Notopala sublineata): solid globular-turbinate shell with deep sutures,
+    # olive-gold with 3 bold dark mahogany bands, round aperture with concentric operculum, grey foot with yellow-gold dust flecks.
+    shell_rp = ramp('#847c46', step=0.085)
+    shell_dk = ramp('#5e562c', step=0.085)
+    foot_rp = ramp('#8c8470', step=0.08)
+    ap_rp = ramp('#3a2414', step=0.08)
+    band_col = '#30180a'
+    gold_dust = '#d8c870'
+    
     def frame(f, idle):
-        ext = 0.8 if idle else [0.8, 1.6, 0.8, 0][f]; sw = 0.5 * PH[f]
-        P = [part(cap([(7.0, 18.6), (19.0 + ext, 18.4), (22.4 + ext, 18.8)], [1.8, 1.8, 1.1]), foot, z=1, name='foot')]
-        P.append(part(ell(13.6, 13.2, 5.6, 5.0, -10), shell, z=3, name='bw', lightc=(0.3, 0.4, 1.5, 1.3), marks=bandm))
-        for i in range(3):
-            t = (i + 1) / 3.0; cx = 12.2 - 2.8 * t; cy = 9.4 - 2.6 * t; r = 3.6 - 2.3 * t
-            P.append(part(ell(cx, cy, r, r * 0.8, -30), shell, z=2.9 - i * 0.1, name='w%d' % i, lightc=(0.3, 0.4, 1.5, 1.3)))
-        P.append(part(ell(17.6, 15.2, 2.0, 2.4, 10), ramp('#342616'), z=3.5, shade='flat', tone=3, outline=False, name='ap'))
-        P.append(line([(21.0 + ext, 17.4), (23.6 + ext, 15.4 + sw)], '#686458', z=4))
-        P.append(line([(21.6 + ext, 17.8), (24.6 + ext, 17.0 - sw)], '#686458', z=4))
-        return P, [(21.2 + ext, 17.2, '#141210')]
-    return Crawler('notopala_river_snail', frame, 30, 24, prefix='crawl_')
+        ext = 0.8 if idle else [0.8, 1.6, 0.8, 0.0][f]
+        sw = 0.5 * PH[f]
+        P = []
+        
+        # Globular turbinate shell: 3 rounded whorls reaching up to y=4.4 for 16px height
+        # Apex whorl
+        P.append(part(ell(7.6, 6.0, 2.2, 1.8, -25), shell_dk, z=2.6, name='w2', shade='dome', tone=2))
+        # Penultimate whorl with upper band
+        P.append(part(ell(10.0, 8.4, 3.4, 2.8, -20), shell_rp, z=2.8, name='w1', shade='dome', tone=3,
+                      marks=[(lambda X, Y: np.abs(Y - 8.2 - 0.20 * (X - 10.0)) < 0.45, band_col)]))
+        # Solid globular body whorl with 3 bold dark mahogany bands
+        bands = [
+            (lambda X, Y: np.abs(Y - 10.2 - 0.22 * (X - 13.4)) < 0.46, band_col),
+            (lambda X, Y: np.abs(Y - 12.2 - 0.22 * (X - 13.4)) < 0.46, band_col),
+            (lambda X, Y: np.abs(Y - 14.2 - 0.22 * (X - 13.4)) < 0.46, band_col)
+        ]
+        P.append(part(ell(13.4, 11.8, 5.4, 4.6, -12), shell_rp, z=3.0, name='body_whorl', shade='dome', tone=4,
+                      marks=bands, lightp=(0.58, 0.22)))
+        
+        # Round aperture with dark interior and lighter rim
+        P.append(part(ell(17.2, 13.2, 1.8, 2.6, 10), ap_rp, z=3.3, shade='flat', tone=3, outline=False, name='ap'))
+        P.append(part(ell(17.8, 13.0, 0.8, 2.2, 10), ramp('#9c9060'), z=3.35, shade='flat', tone=4, outline=False, name='lip'))
+        
+        # Gliding foot with gold-dust speckles
+        rng = np.random.RandomState(37)
+        specks = [(lambda X, Y, sx=sx, sy=sy: (X - sx)**2 + (Y - sy)**2 < 0.35, gold_dust)
+                  for sx, sy in zip(rng.uniform(5.0, 18.0, 5), rng.uniform(16.0, 17.6, 5))]
+        foot_pts = [(4.8, 16.8), (11.4, 16.6 - 0.25 * abs(sw)), (16.8 + ext * 0.5, 16.6), (20.6 + ext, 17.0)]
+        P.append(part(cap(foot_pts, [1.5, 1.7, 1.5, 1.0]), foot_rp, z=1.8, name='foot', tone=3, marks=specks))
+        
+        # Concentric horny operculum on posterior foot
+        P.append(part(ell(6.8, 15.6, 1.2, 0.7, -10), ramp('#442614'), z=2.0, shade='flat', tone=2, name='operculum'))
+        
+        # Tapered tentacles
+        P.append(part(cap([(19.6 + ext, 15.8), (22.8 + ext, 13.8 - sw)], 0.42), ['#a09880']*6, z=3.8, shade='flat', tone=3, outline=False, sep=False, name='tent', alpha=210))
+        P.append(part(cap([(20.0 + ext, 16.2), (23.4 + ext, 15.4 + sw)], 0.42), ['#88806c']*6, z=0.5, shade='flat', tone=3, outline=False, sep=False, name='tent2', alpha=180))
+        
+        eyes = [(19.8 + ext, 15.8, '#14100c')]
+        return P, eyes
+    return Crawler('notopala_river_snail', frame, 28, 22, prefix='crawl_')
 
 def northern_snake_necked_turtle():
     # 8. Northern Snake-necked Turtle (Chelodina rugosa): broad flat dark brown carapace with concentric growth rings, pale margin, VERY LONG wrinkled snake-like neck with pale underside
     sc = ((11.6, 12.0), (16.9, 10.9), (22.5, 10.9), (28.0, 12.0))
     seams = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 12) * 0.12) < 0.5) & (Y > 9.6), '#2c1e10') for x0 in (14.2, 19.7, 25.3)] + [(lambda X, Y: np.abs(Y - 13.6) < 0.5, '#2c1e10')]
-    rings = [(lambda X, Y, c=c: np.abs(np.sqrt(((X - c[0]) / 2.3) ** 2 + ((Y - c[1]) / 1.3) ** 2) - 0.72) < 0.25, '#8c7450') for c in sc]
-    rim = [(lambda X, Y: (Y > 13.9) & (np.abs((X % 2.6) - 1.3) < 0.4), '#cca874'), (lambda X, Y: (Y < 12.6) & ((np.round(X) + 3 * np.round(Y)) % 7 == 0), 1)]
+    rings = [(lambda X, Y, c=c: np.abs(np.sqrt(((X - c[0]) / 2.3) ** 2 + ((Y - c[1]) / 1.3) ** 2) - 0.72) < 0.25, '#9e845c') for c in sc]
+    rim = [(lambda X, Y: (Y > 13.9) & (np.abs((X % 2.6) - 1.3) < 0.4), '#cca874')]
     nx = np.array([30.4, 35.4, 40.4, 45.0]); ny = np.array([14.2, 12.6, 11.8, 11.8]); yc = lambda X: np.interp(X, nx, ny)
-    nm = [(lambda X, Y: Y > yc(X) + 1.1, '#d8d0b2'), (lambda X, Y: Y < yc(X) - 1.0, '#3a3424'),
-          (lambda X, Y: ((3 * np.round(X) + 5 * np.round(Y)) % 4 == 0) & (Y < yc(X) + 0.4), '#443c2c')]
-    hm = [(lambda X, Y: Y > 12.9, '#e4dcb8'), (lambda X, Y: (np.abs(Y - 12.4) < 0.4) & (X > 48.6), '#3a3424'), (lambda X, Y: Y < 10.4, '#3a3424')]
+    nm = [(lambda X, Y: Y > yc(X) + 0.6, '#d8d0b2'), (lambda X, Y: Y < yc(X) - 0.8, '#3a3424')]
+    hm = [(lambda X, Y: Y >= 12.5, '#e4dcb8'), (lambda X, Y: Y <= 10.5, '#3a3424')]
     mk = _turtle('northern_snake_necked_turtle', 60, 24, _dome(8.0, 32.0, 6.0), '#6e583c', '#dcd09e', '#6e6c54', (48.8, 11.6, 4.2, 2.4, -4),
                  [(x, y) for x, y in zip(nx, ny)], _legs4(27.6, 12.6), [(8.4, 15.2), (5.6, 16.2)], seams, rings + rim, hm, (1.8, -0.8),
                  neck_r=[2.5, 2.3, 2.1, 2.0], neck_marks=nm)
@@ -246,15 +374,20 @@ def pig_nosed_turtle():
 def mary_river_turtle():
     # 11. Mary River Turtle (Elusor macrurus): streamlined elongated brown carapace with VIBRANT GREEN ALGAE TUFTS (punk mohawk), long thick tail, 2 chin barbels, pinkish throat
     seams = [(lambda X, Y, x0=x0: (np.abs(X - x0) < 0.5) & (Y > 9.8), '#2c1e10') for x0 in (15.0, 20.4, 25.8)] + [(lambda X, Y: np.abs(Y - 13.6) < 0.5, '#2c1e10')]
-    algae = [(lambda X, Y, p=p: ((X - p[0]) / 1.6) ** 2 + ((Y - p[1]) / 0.8) ** 2 < 1, '#56b82c') for p in ((16.0, 9.6), (23.4, 9.2), (19.6, 10.4))]
-    algae += [(lambda X, Y, p=p: ((X - p[0]) / 1.2) ** 2 + ((Y - p[1]) / 0.6) ** 2 < 1, '#7adc38') for p in ((16.0, 9.2), (23.4, 8.8))]
-    hm = [(lambda X, Y: (Y > 15.0) & (X > 34.0), '#d8ac9c'),
-          (lambda X, Y: (Y < 12.4) & (X > 35.0) & (X < 37.6), '#56b82c')]
+    algae = [(lambda X, Y, p=p: ((X - p[0]) / 2.0) ** 2 + ((Y - p[1]) / 1.1) ** 2 < 1.0, '#4ea826') for p in ((16.0, 10.8), (23.4, 10.4), (19.6, 11.2))]
+    algae += [(lambda X, Y, p=p: ((X - p[0]) / 1.4) ** 2 + ((Y - p[1]) / 0.7) ** 2 < 1.0, '#76dc36') for p in ((16.0, 10.4), (23.4, 10.0))]
+    hm = [(lambda X, Y: (Y >= 14.5) & (X > 33.6), '#d8ac9c'),
+          (lambda X, Y: (Y <= 12.5) & (X > 34.6) & (X < 38.0), '#4ea826')]
     skin = ramp('#7c7664')
     def extra(f, idle):
         sw = 0.5 * PH[f] * (0.3 if idle else 1); dy = 2.6
-        return [part(cap([(10.0, 14.6 + dy), (5.0, 15.8 + dy + sw * 0.5), (0.8, 16.8 + dy + sw)], [1.7, 1.2, 0.5]), skin, z=2.1, tone=2, name='tail2'),
-                line([(37.6, 15.6 + dy), (38.0, 17.6 + dy)], '#ded0b8', z=2.8), line([(36.4, 15.6 + dy), (36.6, 17.4 + dy)], '#ded0b8', z=2.8)]
+        out = [
+            part(cap([(10.0, 14.6 + dy), (5.0, 15.8 + dy + sw * 0.5), (0.8, 16.8 + dy + sw)], [1.7, 1.2, 0.5]), skin, z=2.1, tone=2, name='tail2'),
+            line([(37.6, 15.6 + dy), (38.0, 17.6 + dy)], '#ded0b8', z=2.8),
+            line([(36.4, 15.6 + dy), (36.6, 17.4 + dy)], '#ded0b8', z=2.8),
+            part(cap([(35.4, 11.8 + dy), (36.8, 10.4 + dy), (38.0, 11.2 + dy)], [0.9, 0.7, 0.5]), pal.ramp('#58c828'), z=3.0, tone=4, name='algae_crest')
+        ]
+        return out
     mk = _turtle('mary_river_turtle', 48, 26, _dome(9.0, 32.0, 6.0, flat=1.3), '#6e5638', '#ded2b0', '#7c7664', (36.2, 13.6, 3.4, 2.3), [(30.8, 14.6), (33.4, 14.0)],
                  _legs4(27.8, 13.4), [(9.6, 15.2), (7.0, 16.0)], seams, algae, hm, (1.4, -0.8), extra)
     return mk([(9.0, 14.8), (32.0, 14.8), (31.0, 16.4), (10.0, 16.4)])
