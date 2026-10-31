@@ -77,6 +77,10 @@ The user identifies `pf_`, `bw_` and `ac_` as the satisfying reference families.
   - Crustacean legs and antennae are separate crisp 1-px lines (each walking leg distinct, spaced ≥2 px); never a blob of legs.
   - Shelled species (whelk, hermit crab, triton, elimia): shell compact and low, angled back over the body.
   - Crabs are drawn from the front (they walk sideways).
+  - Non-fish animals (crayfish, crabs, snails, turtles, salamanders, newts): one rounded body mass lit from the upper front, natural
+    colour (not muted toward the water), segments / seams as soft grooves (no light / dark barcode), pale soft parts (snail foot and
+    head, thin translucent legs and antennae). Salamanders and newts keep the body still; legs bend at elbow and knee with three
+    toes on the floor. Draw them from photos of the species (proportions, eye position, colour, pattern).
 - **Canvas Sizes**: Match the creature's form factor and keep the size in the file name: `<prefix>_<name>_<swim|crawl>_<W>x<H>_4f.png` (e.g. small fish `32x28`, discus `44x44`, altum `44x52`, stingray `56x16`, arowana `64x24`). Tiny species (chili rasbora, ruby tetra) keep the 32x28 frame and simply draw a smaller body.
 - **Size hierarchy** (deep, full bodies but compact): small fish frame 32-36 x 28 (body 27-32 px); medium frame 34-44 (body 30-40); showpieces frame 46-62 (body 44-60, never wider than 62); small crawlers 24-38 px, large crawlers 34-48 px (long eels up to 58x16).
 - Prefer ≥1 px of safety margin where the species and frame allow it. Some accepted PF/BW/AC swimmer rows touch the cell boundary; inspect those tips in the real viewport and confirm they do not clip before treating contact as an error.
@@ -84,6 +88,7 @@ The user identifies `pf_`, `bw_` and `ac_` as the satisfying reference families.
 
 ## 2. Rendering & Shapes (Core Style)
 - **Silhouette first**: every species has its own body profile (depth, head shape, fin positions). Never reuse another species' body template and only recolour it.
+- **Photos first**: look at real photographs of a species (side views) before drawing or fixing it, and check its proportions, eye position, colours and signature parts against them.
 - **Form shading**: light usually comes from above. Measured on pf / bw / ac (October 2026): light tones climb in small even steps (about 0.10 OKLab L; pf 0.085) and sit in the upper third of the body (bw 0.33 from the back); the brightest tenth is only one small step (~0.13) above its neighbours; the back under the dorsal fin is not darker than the body. No round / elliptical highlight patch, and do not remove light by capping every tone at a mid value (that flattens the body). A matte species is fine on request, but it still mixes its tones visibly (steps 0.06-0.09).
 - **Value and colour vs the water** (measured on pf / bw / ac, Oct 2026): body median lightness about 0.54-0.58 in every biome (keep 0.50-0.64), belly rows not darker than the body median, head and tail a step darker than mid-body (round volume, not a cylinder), darks are dark shades of a hue (no near-black stripes); fish separate from the water by a body-coloured dark outline, chroma and hue, not by being darker than bright water. Natural species colours of any hue are fine (pf uses gold / orange on green water); muddy yellow-olive is what reads badly.
 - **Transitions**: flat colour regions and crisp boundaries are valid pixel-art choices. Add intermediate tones where a broad anatomical plane needs volume; do not force gradients or the same band shape onto every species. A belly may shift toward the body hue, but the 20–26% figure is a starting experiment, not a fixed formula.

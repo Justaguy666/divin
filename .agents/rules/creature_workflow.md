@@ -18,9 +18,9 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 ## Status
 | Biome | Prefix | Modules | Water L (avg) | Stage 1 (v3) | Stage 2 (v4) |
 |---|---|---|---|---|---|
-| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | all 40 installed 31 Oct 2026 (`v4/params/cs.json`): 30 swimmers + 5 bottom fish by the reference fit (`fit_light.py`), 5 part-built crawlers with `PILOT_PARTFLOOR` |
-| forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | all 40 installed 31 Oct 2026 (`v4/params/fs.json`): 31 swimmers + 3 bottom fish by the reference fit straight from stage 1 (no tune stages), 6 part-built / kept-drawing crawlers with `PILOT_PARTFLOOR` |
-| marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR` |
+| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | all 40 installed 31 Oct 2026 (`v4/params/cs.json`): 30 swimmers + 5 bottom fish by the reference fit (`fit_light.py`), 5 part-built crawlers with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
+| forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | all 40 installed 31 Oct 2026 (`v4/params/fs.json`): 31 swimmers + 3 bottom fish by the reference fit straight from stage 1 (no tune stages), 6 part-built / kept-drawing crawlers with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
+| marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
 | bayou | `by` | `by1-3` | 0.36 | v1 | - |
 | cold water | `cw` | `cw1-4` | 0.36 | v1 | - |
@@ -36,8 +36,16 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
   and the metrics, then **wait for "ok"** before the next batch. Nothing is installed before every batch of the biome is approved.
 - Fix what Khoi points out by re-rendering, not by arguing; when a request has more than one reasonable reading, ask once
   (e.g. brightness level of the colour fit: Khoi picked "C", lighter fish, for cs).
-- Kept drawings stay kept (hellbender, mudpuppy, axolotl, newts, turtles, siren, amphiuma): recolour them onto a family only.
+- **Look at real photos of the species before designing or fixing it** (Khoi, 31 Oct 2026). Side views first: body proportions
+  (depth vs length, head vs neck, tail length), where the eye sits, colour and pattern, the parts that make the species (gills,
+  crest, skin folds, fins). Write what you saw in the species' `# set (photos):` comment and check the sprite against it - the
+  first cute axolotl was twice as deep as a real one. The workspace shell cannot download images: open an image search (Bing
+  Images) in the built-in browser and look at the screenshots (decline optional cookies).
+- The non-fish animals of cs / fs / ms (crayfish, crabs, snails, turtles, salamanders, newts) were redrawn on 31 Oct 2026 at Khoi's
+  request, the earlier kept drawings included (`crawl2.py`). Other biomes' kept drawings (siren, amphiuma) stay kept until asked.
 - No horizontal mouth line on any creature.
+- For the non-fish animals Khoi wants them true to the photos and a little cute, inside `pixel_art_guidelines.md`; they have no
+  reference sprites to match (31 Oct 2026).
 - Commits: conventional type, e.g. `style(creatures): redraw <biome> creatures for smoothness and water fit`, body = what
   changed; **no `Co-Authored-By` / `Claude-Session` trailers**; only the biome's `assets/creatures/<cat>/<biome>` and
   `scenes/creatures/<cat>/<biome>` folders; **never push**. Since ms Khoi runs the final check and the commit himself - finish
@@ -186,6 +194,29 @@ bodies at half the water's chroma): those rules were invented, not taken from th
    (old sheets from `git archive HEAD`), metrics on the installed sheets.
 8. **Commit message** (or commit, if asked) - see Working agreements.
 
+### Non-fish animals (31 Oct 2026, cs / fs / ms; `crawl2.py`)
+Measured on the 12 ref crawlers (ac / bw / pf snails, shrimps, crab, amphipods) the old part-built drawings were half as colourful
+(chroma 0.034 vs 0.060), darker (L 0.37 vs 0.45), harsher (p5-p95 0.65 vs 0.55), barcode-segmented and spindly. The redraw:
+- **Photos first** (Working agreements), then one design per species in `crawl2.py`, wired into the biome module at its end
+  (`from crawl2 import ...`, the older definitions stay above for the record).
+- **One rounded body mass lit from the upper front** (`PILOT_PARTV2`: light falls off in 2D from a light point per part,
+  `lightp`, darker rim) - a ball or broad cone of a shell, a deep arched crayfish body, a domed crab, a turtle shell as one volume.
+- **Natural colour**: `crawl2.ramp` (no water cast, no v3 chroma cap; darks a little redder, lights a little yellower). The v3
+  `pal.ramp` mutes any hex to the water - do not use it for these animals. `PILOT_PARTV2C` (a colour pass over old v3 ramps)
+  exists for drawings not redrawn yet.
+- **Soft grooves**: segments, seams, spiral lines half a step darker (`PILOT_PARTV2` marks), never a light / dark barcode; near
+  twins merged (`PILOT_PARTMERGE`, 0.018) to stay near the refs' ~28 colours.
+- **Pale soft parts**: snail foot and head cream / pale grey with thin translucent tentacles; legs and antennae thin, lighter,
+  the far ones translucent (`_translucent`).
+- **Helpers**: `_cray` (crayfish), `_cone` (cone snails; shell low and angled back), `_salamander` (profiles `normal`, `flat` for
+  hellbender / mudpuppy, `axo`, `cute`; tail fin, crest, gills, blush, belly band; legs bend at elbow / knee with three toes),
+  `_ringed` (iris ring on turtle eyes), `PartSwimmer` in `parts.py` (a part-built swimmer with E SE SW W NW NE rows: the
+  analytic parts are sampled on a rotated grid, no pixel rotation). Turtles reuse `sp4._turtle` with natural ramps.
+- **Eyes** as in `pixel_art_guidelines.md` 2: catchlight directly over the pupil, an iris ring hugging it at the bottom-left.
+  Bodies stay still (no tail wave); legs, claws, antennae, gills and the snail foot carry the motion.
+- Review: now | new for all of them on a grey ground, plus a 7x page per group; Khoi judged the salamanders on looks ("đỡ kỳ
+  cục", "dễ thương hơn") and on truth to photos - check both.
+
 ### Designing a species (rules that came out of the reviews)
 - One memorable set per species: body shape + fin set + barbels / filaments + pattern + colour. Two species of one biome may share
   a family, never the whole set. Look at the batch as a group: if three fish in the same band read the same colour, move one.
@@ -218,9 +249,9 @@ Clear spring went through it in October 2026 (about 15 review rounds; result in 
   modules with `# set:` comments. v1 biomes (bb, by, cw, uc in Oct 2026) get v3 first.
 - The tune stages (`tune.py`) cover **swimmers**. The reference fit (`fit_light.py`) also covers **bottom fish** (a `Fish` with
   `crawl=True`, `--kind crawl`, compared with the refs' crawling fish; snails / shrimps / crabs are left out of the match).
-  **Part-built crawlers** (`parts.Crawler`: crayfish, crabs, turtles, snails) and **kept drawings** (`recol.Recolor`: fs
-  hellbender, mudpuppy) keep their drawing; their params entry only sets `PILOT_PARTFLOOR` (outlines and near-black marks become
-  dark shades, refs L >= ~0.15). Clear spring and forest stream did all 40 this way.
+  **Non-fish animals** (crayfish, crabs, snails, turtles, salamanders, newts) are drawn in `crawl2.py` (see "Non-fish animals"
+  below); their params entry (`stage: parts2`) sets `PILOT_FIT=ref`, `PILOT_PARTV2=1` and `PILOT_PARTFLOOR=0.16`. Biomes not
+  yet redrawn keep their part-built / kept drawings with `PILOT_PARTFLOOR` only.
 - v4 never changes anatomy, sets, markings or families. It changes how bodies are lit and textured and how fins are drawn and
   move. Swimmer frame sizes stay fixed so file names, `.import` files and scenes stay valid; a bottom fish entering v4 can change
   height by a pixel or two through the fin model (cs cascudo 48x22 -> 48x20) - `install.py` rewrites its scene, and the old sheet
@@ -401,5 +432,8 @@ tinted by the water (`v4env.eye_colours`). Reference-fit switches: `FIT=ref` (no
 - Deleting old-size sheets in the project folder can need a permission grant; `install.py` stops half way without it.
 - `git` in the project folder: a stale `.git/index.lock` blocks commits; remove it only when no git process runs.
 - `pgrep -f <pattern>` in a wait loop matches the loop's own shell command and never ends -> wait on a PID or an output file.
+- The workspace shell cannot download images (the proxy refuses image hosts) -> look at species photos in the built-in browser.
+- A "cute" profile without photos made the axolotl about 1/3.6 deep (real ~1/7) and a fin the colour of the body read as more
+  body -> check proportions against photos; fins translucent and a little lighter than the body.
 - Constructing a species object outside `render.py` needs `swim.use_v3(pre)` first (the species code reads the v3 colour families;
   without it `ramp('R1')` fails) - `fit_light.py` does this before sorting fish from part-built crawlers.
