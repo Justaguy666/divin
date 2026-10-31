@@ -18,7 +18,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 ## Status
 | Biome | Prefix | Modules | Water L (avg) | Stage 1 (v3) | Stage 2 (v4) |
 |---|---|---|---|---|---|
-| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | 30 swimmers installed Oct 2026 (`v4/params/cs.json`) |
+| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | 30 swimmers installed Oct 2026 (`v4/params/cs.json`); reference method (`fit_light.py`) installed 31 Oct |
 | forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | tools smoke-tested on 2 species |
 | marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | - |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
@@ -113,7 +113,7 @@ install that species only (`install.py <module> <name>`), run `readme_sets.py` i
 - `pf`, `bw`, `ac` (hand-drawn references): fix only the defect Khoi names, by hand in the species' `.aseprite`, then re-export
   the sheet; change nothing else (hand process: `blackwater/README_creatures.md`).
 
-## Stage 1 - design (v3): colour fitted to the water, one set per species
+## Stage 1 - design (v3): one set per species
 Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what the v1 / v2 looks got wrong.
 
 ### Why (what the first two styles got wrong)
@@ -127,22 +127,26 @@ Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what th
 4. Many species of a biome shared one template; in bw every species is its own set of body shape + fins + barbels / filaments +
    pattern + colour. Khoi: "mỗi loài ở BW lại là một bộ texture ... rất độc đáo".
 
-### Colour theory
-- Measure the water (`study/bgfit.py`, `study/genpal.py`): one hue, its chroma, and L by depth (surface, mid, low, floor).
-- **Bracket the water.** Bright water (cs 0.73, fs 0.68): lit parts above the water, body tones below it, outline well below
-  (cs +0.13 / -0.21 / -0.36). Dark water (ms 0.42, like bw 0.46 / ac 0.49): the fish read as lighter shapes with a darker outline -
-  body a little above the water, lit parts well above, outline below (bw +0.08 / +0.33 / -0.13; ms +0.05 / +0.38 / -0.16). Bottom
-  crawlers are measured against the floor water, which is darker than the average.
-- **Hue rule** around the water hue: analogous within 45 deg, neutral (chroma < 0.025), complement over 110 deg; the 45-110 deg band
-  is discord and is kept off bodies (`pal.ramp` steers stray colours out of it). Complements are muted on bodies and saturated
-  only as accents (fins, throats, spots, eyes). What counts as analogous depends on the water: in ms (olive, hue 130) gold and
-  brass are analogous and orange is discord; in fs (green, 150) copper is complement and gold is discord.
-- **Chroma**: bodies at about half the water's chroma (bw 0.47, ac 0.25); neutrals 30-50% of pixels.
-- **Families**: 8-10 families of 6 tones at fixed L, chosen so body tones (0-3) and lit tones (4-5) fall on the right sides of the
-  water: cs `0.28 0.40 0.52 0.63 | 0.86 0.95`, fs `0.26 0.37 0.48 0.60 | 0.82 0.93`, ms `0.24 0.36 0.48 0.60 | 0.80 0.92`. Name
-  them by role: A/G/O analogous, N neutral, S/M/C/R muted or accent complements, T/B/Y accents. The tables are in `pal.py` and in
-  each biome README.
-- Highlights become the water's own light (cool water-white), not warm cream; shadows / outline tint stay in the biome's dark.
+### Colour and value (reference method, Oct 2026)
+Measured on all 90 ac / bw / pf swimmers (study in `v4/lib/refprofile.py`; pilot on 14 species of cs, fs, ms, bb, by, cw, uc approved
+by Khoi on 31 Oct 2026). This replaces the earlier "v3 colour theory" (bodies bracketing the water, a banned 45-110 deg hue band,
+bodies at half the water's chroma): those rules were invented, not taken from the references, and made cs / fs fish dark and muddy.
+- **Body lightness belongs to the fish, not to the water.** Reference bodies sit at a median L of about 0.54-0.58 in every biome
+  (body vs water: pf -0.02, bw +0.08, ac +0.05); keep body medians inside 0.50-0.64. Fish separate from the water by a dark
+  outline coloured by the body, by chroma and by hue - not by being darker than bright water.
+- **Value layout over the body**: a light band across the upper-middle flank; the back row about -0.1 under the body median (never
+  the brightest); the belly rows about 0 to +0.1 (bellies are not dark); only the bottom row -0.2 to -0.3; head and tail ends a step
+  darker. The per-species fit (`v4/fit_light.py`) matches each swimmer to the profile of its 3 nearest-shape reference fish.
+- **Regions keep their own local value**: a darker back, a mid-light flank, a light belly (`PILOT_REGDL`), instead of one value
+  ladder shared by every region.
+- **Natural local colour per species**, one dominant colour family over two thirds or more of the body (refs 66-83%). Any hue is
+  allowed if it is the animal's own colour (pf keeps 24% of its pixels in yellow / orange on green water); muddy low-chroma
+  yellow-olive is what reads badly, not the hue.
+- **Darks**: the darkest colours are dark shades of a hue (L about 0.15-0.25), few pixels; no near-black stripes or outlines
+  (`PILOT_DARKMAP`). **Fins** carry the body's own hue, about +0.1 lighter than the body, never pale ghost shapes.
+- **Proportions**: minnow-type bodies at aspect about 2.5-2.8 like the references, a little deeper than nature.
+- Colour families in `pal.py` (`FAM_*`) remain as named colour sets for the species code; the water-band gap and hue steer are off
+  in the reference method (`PILOT_FIT=ref`).
 
 ### Steps
 0. **Baseline** (restyle only). `study/tankshot.py <pre> - <pre>_before.png`, `harmony.py <pre>`, `bgfit.py <pre>` (also `KIND=crawl`),
@@ -163,8 +167,8 @@ Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what th
    `_gen/out_<pre>` sheets with the approved pilot folders (must be identical); `install.py` per module; `mkimport.py
    assets/creatures/<cat>/<biome>`; grep the repo for old sheet names that changed size; review the scene diffs (frame size,
    gait fps).
-6. **README** of the biome: hand-write the intro "Style v3" paragraph, "Water and colour families (v3)" (measurements, bracketing
-   numbers, hue rule, family table with uses, highlight / cast, signature accents, fins), "Rendering (v3)", "Sheets", "Swimming
+6. **README** of the biome: hand-write the intro "Style v3" paragraph, "Water and colour families (v3)" (measurements, body value and
+   colour relation, family table with uses, highlight / cast, signature accents, fins), "Rendering (v3)", "Sheets", "Swimming
    gait" (table from `gait.py`); then `PRE=<pre> python3 readme_sets.py <pre>` refreshes frame sizes and the species notes from the
    `# set:` comments. Use the cs / fs / ms READMEs as templates.
 7. **Final check**: `creature_audit.py <cat>/<biome> --montage _audit/<pre>-v3.png`, `tankshot.py <pre> <old>,- <pre>_tank.png`
@@ -185,9 +189,9 @@ Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what th
 - Kept drawings (`Recolor`): if the result is too loud or pale, pass the family shifted one step darker as the base.
 
 ### Review checklist (before sending a batch)
-- Each fish separates from the water at its own depth (`sceneband`), by value first.
-- Nothing in the discord band (harmony 45-90 under ~5%); chroma ratio near half; bracketing numbers on the right sides.
-- No pale / washed bodies, no muddy patches, no pink where brown was meant, no body that matches the water L.
+- Each fish separates from the water at its own depth (`sceneband`): dark coloured outline, chroma and hue, body median L 0.50-0.64.
+- Value layout like its 3 nearest-shape refs (`v4/lib/refprofile.py`): light band upper-middle, belly not dark, back row not the brightest.
+- No pale / washed bodies, no muddy patches, no pink where brown was meant, no near-black stripes, no ghost-pale fins.
 - Every `# set:` element is actually visible at 1:1 (`pxview`); if a planned element does not read (e.g. tiny head stripes),
   say so in the message instead of claiming it.
 - `check.py` clean (kept drawings may legitimately fail A=C - say which and why).
@@ -253,6 +257,7 @@ Clear spring went through it in October 2026 (about 15 review rounds; result in 
 | review | `python3 v4/review.py <pre> _gen/v4_<pre>/fins --prev <previous round dir> --refs 6` | pages, sheets, GIFs, nearest-shape refs, codes.txt |
 | verify | `python3 v4/verify.py <pre> _gen/v4_<pre>/fins --prev <dir>` | report.txt: battery, light, profile, fins, motion |
 | fix one species | `OV_<name>="tmx=3;dith=1.3;kt=0.7" python3 v4/tune.py <pre> body <name>` | seeds / fixes knobs before the search (see below) |
+| reference fit | `python3 v4/fit_light.py <pre> [names] [-j 4]` | reference method: light fitted to the 3 nearest-shape refs, region values, dark marks; writes `_gen/v4_<pre>/ref/` and `params/<pre>_ref.json` (copy over `params/<pre>.json` after Khoi's ok) |
 | freeze | `python3 v4/export_params.py <pre>` | writes `v4/params/<pre>.json` (exact PILOT_* env per species) |
 | build | `DIVIN_GEN_OUT=<fresh dir> STYLE=v3 PRE=<pre> python3 build.py <module> /tmp/p.png`, then `DIVIN_GEN_OUT=<same dir> python3 v4/build_v4.py <pre>` | build.py gives the crawlers, build_v4 overwrites every swimmer with the v4 look (sheet + .aseprite in `paths.out_dir(pre)`); the swimmers must equal the approved pilots pixel for pixel |
 | install | `DIVIN_GEN_OUT=<same dir> STYLE=v3 PRE=<pre> python3 install.py <module> [names]` | per module; scenes get the gait fps. Without the build.py step pass the swimmer names (install stops at a species missing from the build folder) |
@@ -327,6 +332,8 @@ tinted by the water (`v4env.eye_colours`).
 - The FS family change for batch 2 (R1 light tones) altered four approved batch-1 species slightly - report such knock-on effects.
 
 ### Stage 2
+- The v3 colour theory (bracket the water, banned hue band, half chroma) was never measured on the references; it made cs / fs
+  bodies 0.2 darker than their water and muddy. Measure the references first, then design (see "Colour and value").
 - Rebuilding a v4 biome with `build.py` alone puts the v3 look back: `install.py` copies whatever is in the build folder -> always
   run `build_v4.py` after `build.py` for that biome.
 - Capping tones to kill a highlight flattens the body -> use small even steps + tone mixing; cap only for an explicit matte request.

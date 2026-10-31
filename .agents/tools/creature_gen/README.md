@@ -137,8 +137,10 @@ so `build.py` and every biome without v4 settings render exactly as before.
 | `v4/render.py <pre> <module> <name> <tag>` | one render with the current environment (used by the tuner) |
 | `v4/review.py <pre> <dir> [--prev dir] [--refs N]` | review pages with species codes + diagnostic maps, fin / alpha pages, full sheets, motion GIFs, nearest-shape reference sheets |
 | `v4/verify.py <pre> <dir> [--prev dir]` | distribution report vs the refs: 110-feature battery, kNN calibration, light rules, light profile, fin rules, fin motion |
+| `v4/fit_light.py <pre> [names] [-j N]` | reference method: fits each swimmer's light, region values and tone mixing to its 3 nearest-shape refs (`lib/refprofile.py`), body L 0.50-0.64, dark marks re-coloured; `_gen/v4_<pre>/ref/` + `params/<pre>_ref.json` |
 | `v4/export_params.py <pre>` | freezes the tuned settings into `v4/params/<pre>.json` |
 | `v4/build_v4.py <pre> [names]` | builds the approved sheets (+ .aseprite) into `paths.out_dir(pre)` from `v4/params/<pre>.json`; then `install.py` |
 | `v4/lib/` | measurement code: `battery.py` (110 features), `rulecheck*.py` (body bands), `hlstudy.py` (light handling), `finstudy.py` / `rimstudy.py` / `phase.py` / `fincheck3.py` (fins and their motion), `diaglib.py` (diagnostic map) |
 | `v4/params/cs.json` | clear spring settings (Oct 2026) |
+Reference-method switches in `v4/render.py` (default off): `PILOT_FIT=ref` (no water-band gap or hue steer), `PILOT_REGDL_<name>=back,flank,belly` (region value offsets), `PILOT_DARKMAP=1` (+ `PILOT_DARKL`, near-black marks lifted to a dark shade).
 Run from this folder; `DIVIN_GEN_OUT=<fresh folder>` when old build output cannot be deleted (Claude desktop device shell).
