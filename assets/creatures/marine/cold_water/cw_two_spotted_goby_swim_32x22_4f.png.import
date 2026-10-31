@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drt4k5sjany3y"
-path="res://.godot/imported/cw_fifteen_spined_stickleback_swim_44x16_4f.png-535ff1835fde1a7aa4a8a945fb2e3db5.ctex"
+uid="uid://b3b64h8sh01wv"
+path="res://.godot/imported/cw_two_spotted_goby_swim_32x22_4f.png-27b8d9736ce39957d93c271ab9124b6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_fifteen_spined_stickleback_swim_44x16_4f.png"
-dest_files=["res://.godot/imported/cw_fifteen_spined_stickleback_swim_44x16_4f.png-535ff1835fde1a7aa4a8a945fb2e3db5.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_two_spotted_goby_swim_32x22_4f.png"
+dest_files=["res://.godot/imported/cw_two_spotted_goby_swim_32x22_4f.png-27b8d9736ce39957d93c271ab9124b6d.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pgwb16gcvxpb"
-path="res://.godot/imported/cw_corkwing_wrasse_swim_36x22_4f.png-c5499e090bf61ea3ae7e1c9dff2edca0.ctex"
+uid="uid://b7i8x0u6lm0al"
+path="res://.godot/imported/cw_atlantic_herring_swim_48x26_4f.png-9ba678d3d8f392ff1d92cee348b27346.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_corkwing_wrasse_swim_36x22_4f.png"
-dest_files=["res://.godot/imported/cw_corkwing_wrasse_swim_36x22_4f.png-c5499e090bf61ea3ae7e1c9dff2edca0.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_atlantic_herring_swim_48x26_4f.png"
+dest_files=["res://.godot/imported/cw_atlantic_herring_swim_48x26_4f.png-9ba678d3d8f392ff1d92cee348b27346.ctex"]
 
 [params]
 

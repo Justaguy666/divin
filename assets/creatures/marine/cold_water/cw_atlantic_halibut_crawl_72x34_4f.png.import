@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dggqstxghtqfc"
-path="res://.godot/imported/cw_rock_cook_wrasse_swim_34x22_4f.png-a6a8d6b860059eae4581b9aacc8a7233.ctex"
+uid="uid://68hqm6u1goft"
+path="res://.godot/imported/cw_atlantic_halibut_crawl_72x34_4f.png-fd8aad8fb251511737578b5e32718e81.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_rock_cook_wrasse_swim_34x22_4f.png"
-dest_files=["res://.godot/imported/cw_rock_cook_wrasse_swim_34x22_4f.png-a6a8d6b860059eae4581b9aacc8a7233.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_atlantic_halibut_crawl_72x34_4f.png"
+dest_files=["res://.godot/imported/cw_atlantic_halibut_crawl_72x34_4f.png-fd8aad8fb251511737578b5e32718e81.ctex"]
 
 [params]
 

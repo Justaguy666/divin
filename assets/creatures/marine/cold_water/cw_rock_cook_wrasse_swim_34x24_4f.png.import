@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y44i4vpgk7v6"
-path="res://.godot/imported/cw_black_goby_crawl_34x16_4f.png-a08623215db2f403b605d338bfefaa05.ctex"
+uid="uid://cnt4hs6iif071"
+path="res://.godot/imported/cw_rock_cook_wrasse_swim_34x24_4f.png-2ff9558bc6e78e9598e610ea69b28f1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_black_goby_crawl_34x16_4f.png"
-dest_files=["res://.godot/imported/cw_black_goby_crawl_34x16_4f.png-a08623215db2f403b605d338bfefaa05.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_rock_cook_wrasse_swim_34x24_4f.png"
+dest_files=["res://.godot/imported/cw_rock_cook_wrasse_swim_34x24_4f.png-2ff9558bc6e78e9598e610ea69b28f1f.ctex"]
 
 [params]
 

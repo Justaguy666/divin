@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgnnmr0bk5ufu"
-path="res://.godot/imported/cw_atlantic_halibut_crawl_70x34_4f.png-047b1c561a8f2546e68da92f19af1d77.ctex"
+uid="uid://dwxjv4rprnev0"
+path="res://.godot/imported/cw_rock_gunnel_swim_48x20_4f.png-84a5f34586d4ea2bde6d22ba1fbb6faf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_atlantic_halibut_crawl_70x34_4f.png"
-dest_files=["res://.godot/imported/cw_atlantic_halibut_crawl_70x34_4f.png-047b1c561a8f2546e68da92f19af1d77.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_rock_gunnel_swim_48x20_4f.png"
+dest_files=["res://.godot/imported/cw_rock_gunnel_swim_48x20_4f.png-84a5f34586d4ea2bde6d22ba1fbb6faf.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dosvimljjbnm8"
-path="res://.godot/imported/cw_shorthorn_sculpin_crawl_40x20_4f.png-adb4389ff6e5b018aa966e2a69f09c50.ctex"
+uid="uid://dktwv7ht8w51y"
+path="res://.godot/imported/cw_cunner_swim_38x26_4f.png-dd3c5b71b0244ef44a4f45a0b43e9d02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_shorthorn_sculpin_crawl_40x20_4f.png"
-dest_files=["res://.godot/imported/cw_shorthorn_sculpin_crawl_40x20_4f.png-adb4389ff6e5b018aa966e2a69f09c50.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_cunner_swim_38x26_4f.png"
+dest_files=["res://.godot/imported/cw_cunner_swim_38x26_4f.png-dd3c5b71b0244ef44a4f45a0b43e9d02.ctex"]
 
 [params]
 

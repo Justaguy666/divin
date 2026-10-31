@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://icvhipnt4enf"
-path="res://.godot/imported/cw_lesser_sandeel_swim_42x18_4f.png-19f277372cc6dfce6a911e973d5ed531.ctex"
+uid="uid://b5iyuhjum12yf"
+path="res://.godot/imported/cw_shorthorn_sculpin_crawl_42x20_4f.png-0f6c8b2d9e1a6134b42a87b6c2bc99c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_lesser_sandeel_swim_42x18_4f.png"
-dest_files=["res://.godot/imported/cw_lesser_sandeel_swim_42x18_4f.png-19f277372cc6dfce6a911e973d5ed531.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_shorthorn_sculpin_crawl_42x20_4f.png"
+dest_files=["res://.godot/imported/cw_shorthorn_sculpin_crawl_42x20_4f.png-0f6c8b2d9e1a6134b42a87b6c2bc99c2.ctex"]
 
 [params]
 

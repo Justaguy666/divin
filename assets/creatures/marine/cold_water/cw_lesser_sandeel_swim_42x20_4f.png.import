@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt6017qc4cvn8"
-path="res://.godot/imported/cw_cunner_swim_38x24_4f.png-106d65d4ec99e33367cea494faed4fd1.ctex"
+uid="uid://cdecv3mtdv4be"
+path="res://.godot/imported/cw_lesser_sandeel_swim_42x20_4f.png-56b228572b8bc8f94e2a2434fbbd3767.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_cunner_swim_38x24_4f.png"
-dest_files=["res://.godot/imported/cw_cunner_swim_38x24_4f.png-106d65d4ec99e33367cea494faed4fd1.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_lesser_sandeel_swim_42x20_4f.png"
+dest_files=["res://.godot/imported/cw_lesser_sandeel_swim_42x20_4f.png-56b228572b8bc8f94e2a2434fbbd3767.ctex"]
 
 [params]
 

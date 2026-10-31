@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tv7lhdh54bt"
-path="res://.godot/imported/cw_rock_gunnel_swim_48x18_4f.png-4f605959acd6cd4cea287532a6a4c882.ctex"
+uid="uid://p8w0pehq6q3b"
+path="res://.godot/imported/cw_monkfish_crawl_68x26_4f.png-aab76627c45959f179eee177cfc10a65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_rock_gunnel_swim_48x18_4f.png"
-dest_files=["res://.godot/imported/cw_rock_gunnel_swim_48x18_4f.png-4f605959acd6cd4cea287532a6a4c882.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_monkfish_crawl_68x26_4f.png"
+dest_files=["res://.godot/imported/cw_monkfish_crawl_68x26_4f.png-aab76627c45959f179eee177cfc10a65.ctex"]
 
 [params]
 

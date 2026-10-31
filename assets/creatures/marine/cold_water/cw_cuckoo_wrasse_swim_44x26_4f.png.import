@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yof1itsru8cb"
-path="res://.godot/imported/cw_cuckoo_wrasse_swim_44x24_4f.png-100dd725c5ecd61c5fab55428330ea2b.ctex"
+uid="uid://coxo72np2g866"
+path="res://.godot/imported/cw_cuckoo_wrasse_swim_44x26_4f.png-6469f7a1ab6483ec931f6d9e258a2839.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_cuckoo_wrasse_swim_44x24_4f.png"
-dest_files=["res://.godot/imported/cw_cuckoo_wrasse_swim_44x24_4f.png-100dd725c5ecd61c5fab55428330ea2b.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_cuckoo_wrasse_swim_44x26_4f.png"
+dest_files=["res://.godot/imported/cw_cuckoo_wrasse_swim_44x26_4f.png-6469f7a1ab6483ec931f6d9e258a2839.ctex"]
 
 [params]
 

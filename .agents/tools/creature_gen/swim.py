@@ -646,21 +646,23 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
                 for j, i in pts: img[j, i, :3] = nc
     # eye (screen space)
     if F.eye:
-        eu, et, size, ring = F.eye; ex, ey = eu * B.L - F.piv[0], B.yat(eu, et) - F.piv[1]
-        xr = ex * math.cos(th) - ey * math.sin(th); yr = ex * math.sin(th) + ey * math.cos(th)
-        sx = cx + facing * xr; sy = cy - yr
-        # BW eye: warm highlight pixel on top of a dark pupil, coloured iris pixels on the back side,
-        # and a dark socket pixel under the pupil (a darker shade of the body colour there).
-        x0 = int(math.floor(sx)); y0 = int(math.floor(sy + 0.5)); bk = -facing
-        def put(yy, xx, c):
-            if 0 <= yy < H and 0 <= xx < W and img[yy, xx, 3] > 0: img[yy, xx] = c
-        sock = rgba(pal.shade(pal.r2h(img[min(H - 1, y0 + 1), x0, :3] / 255), k=0.45)) if 0 <= y0 + 1 < H and 0 <= x0 < W else None
-        put(y0, x0, rgba(PILOT['pupil'])); put(y0 - 1, x0, rgba(_os.environ.get('PILOT_CATCH', '#fff0c4')))
-        put(y0, x0 + bk, rgba(ring))
-        if size >= 2: put(y0 - 1, x0 + bk, rgba(pal.mix(ring, '#000000', 0.15)))
-        if sock is not None: put(y0 + 1, x0, sock)
-        if size >= 3:
-            put(y0 + 1, x0 + bk, rgba(pal.mix(ring, '#000000', 0.3))); put(y0, x0 + facing, rgba(PILOT['pupil']))
+        eyes = F.eye if (isinstance(F.eye, list) or (isinstance(F.eye, tuple) and len(F.eye) > 0 and isinstance(F.eye[0], (list, tuple)))) else [F.eye]
+        for (eu, et, size, ring) in eyes:
+            ex, ey = eu * B.L - F.piv[0], B.yat(eu, et) - F.piv[1]
+            xr = ex * math.cos(th) - ey * math.sin(th); yr = ex * math.sin(th) + ey * math.cos(th)
+            sx = cx + facing * xr; sy = cy - yr
+            # BW eye: warm highlight pixel on top of a dark pupil, coloured iris pixels on the back side,
+            # and a dark socket pixel under the pupil (a darker shade of the body colour there).
+            x0 = int(math.floor(sx)); y0 = int(math.floor(sy + 0.5)); bk = -facing
+            def put(yy, xx, c):
+                if 0 <= yy < H and 0 <= xx < W and img[yy, xx, 3] > 0: img[yy, xx] = c
+            sock = rgba(pal.shade(pal.r2h(img[min(H - 1, y0 + 1), x0, :3] / 255), k=0.45)) if 0 <= y0 + 1 < H and 0 <= x0 < W else None
+            put(y0, x0, rgba(PILOT['pupil'])); put(y0 - 1, x0, rgba(_os.environ.get('PILOT_CATCH', '#fff0c4')))
+            put(y0, x0 + bk, rgba(ring))
+            if size >= 2: put(y0 - 1, x0 + bk, rgba(pal.mix(ring, '#000000', 0.15)))
+            if sock is not None: put(y0 + 1, x0, sock)
+            if size >= 3:
+                put(y0 + 1, x0 + bk, rgba(pal.mix(ring, '#000000', 0.3))); put(y0, x0 + facing, rgba(PILOT['pupil']))
     return np.clip(np.round(img), 0, 255).astype(np.uint8)
 def extents(F, rows, phases=(-1, 0, 1)):
     B = F.B; pts = list(B.outline_pts())

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buulbp2q6eqry"
-path="res://.godot/imported/cw_snake_pipefish_swim_64x16_4f.png-80afbb7b30abd66f62c229ad963ddef2.ctex"
+uid="uid://bt7d8r66qx74i"
+path="res://.godot/imported/cw_snake_pipefish_swim_64x18_4f.png-0bd8128111158590ea7390af0bb952ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_snake_pipefish_swim_64x16_4f.png"
-dest_files=["res://.godot/imported/cw_snake_pipefish_swim_64x16_4f.png-80afbb7b30abd66f62c229ad963ddef2.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_snake_pipefish_swim_64x18_4f.png"
+dest_files=["res://.godot/imported/cw_snake_pipefish_swim_64x18_4f.png-0bd8128111158590ea7390af0bb952ef.ctex"]
 
 [params]
 

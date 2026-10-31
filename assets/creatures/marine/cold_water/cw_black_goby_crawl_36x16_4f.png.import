@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by6pafw84ifhn"
-path="res://.godot/imported/cw_monkfish_crawl_66x26_4f.png-0bb1bb091a61b61553ffacf24fcf88bc.ctex"
+uid="uid://rur5q45pntob"
+path="res://.godot/imported/cw_black_goby_crawl_36x16_4f.png-e93c6e3c6b4a24da9a6a7f133f2e9095.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/marine/cold_water/cw_monkfish_crawl_66x26_4f.png"
-dest_files=["res://.godot/imported/cw_monkfish_crawl_66x26_4f.png-0bb1bb091a61b61553ffacf24fcf88bc.ctex"]
+source_file="res://assets/creatures/marine/cold_water/cw_black_goby_crawl_36x16_4f.png"
+dest_files=["res://.godot/imported/cw_black_goby_crawl_36x16_4f.png-e93c6e3c6b4a24da9a6a7f133f2e9095.ctex"]
 
 [params]
 
