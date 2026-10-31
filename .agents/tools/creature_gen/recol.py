@@ -38,6 +38,15 @@ class Recolor:
             k = (0.58 if side else 0.64) if (up[j, i] and not dn[j, i]) else ((0.36 if side else 0.32) if (dn[j, i] and not up[j, i]) else 0.48)
             if sigm[j, i]: k = max(k, 0.8); jj = j   # thin signature parts (gills) keep their colour
             res[j, i, :3] = rgba(pal.shade(pal.r2h(out[jj, i, :3] / 255), k=k))[:3]
+        fl = float(os.environ.get('PILOT_PARTFLOOR', '0'))
+        if fl:   # reference darks (Oct 2026): outlines and dark spots are dark shades of their colour, never near-black (refs L >= ~0.15)
+            cache = {}
+            for j, i in zip(*np.where(op)):
+                key = tuple(int(v) for v in np.round(res[j, i, :3]))
+                if key not in cache:
+                    c = pal.lab(np.array(key) / 255.0); cache[key] = key
+                    if c[0] < fl: c[0] = fl; c[1:] *= 1.15; cache[key] = tuple(rgba(pal.hexl(c))[:3])
+                res[j, i, :3] = cache[key]
         return np.clip(np.round(res), 0, 255).astype(np.uint8), W, H, s.tags
 def add_eye(sheet, W, H, facings, back=4, down=2, ring='#c8a050', size=2):
     """BW eye on a kept drawing: find the snout (outermost opaque column of the frame on the facing side), step `back` px toward the

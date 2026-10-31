@@ -106,7 +106,8 @@ def main():
     kind = a[a.index('--kind') + 1] if '--kind' in a else 'swim'
     skip = {a[a.index(o) + 1] for o in ('-j', '--tag', '--kind') if o in a}
     names = [x for x in a[1:] if not x.startswith('-') and x not in skip]
-    import importlib
+    import importlib, swim
+    swim.use_v3(pre)   # species code reads the biome's v3 colour families (pal.FAM) when it is constructed
     fishy = lambda m, n: kind == 'swim' or hasattr(getattr(importlib.import_module(m), n)(), 'lightc')   # a Fish, not a part-built crawler
     jobs = [(pre, m, n, tag, kind) for m, n in v4env.species(pre, kind) if (not names or n in names) and fishy(m, n)]
     with Pool(j) as P: R = dict(P.map(job, jobs))
