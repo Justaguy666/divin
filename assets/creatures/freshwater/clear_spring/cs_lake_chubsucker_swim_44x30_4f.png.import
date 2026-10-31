@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dymwwm1v5nle4"
-path="res://.godot/imported/cs_swamp_darter_swim_30x20_4f.png-280cf4de4dea0596a31c152c54015a8f.ctex"
+uid="uid://dcn1hy2qml5tu"
+path="res://.godot/imported/cs_lake_chubsucker_swim_44x30_4f.png-e2a9b911e7c48b9f5cb6a1990403f2da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_swamp_darter_swim_30x20_4f.png"
-dest_files=["res://.godot/imported/cs_swamp_darter_swim_30x20_4f.png-280cf4de4dea0596a31c152c54015a8f.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_lake_chubsucker_swim_44x30_4f.png"
+dest_files=["res://.godot/imported/cs_lake_chubsucker_swim_44x30_4f.png-e2a9b911e7c48b9f5cb6a1990403f2da.ctex"]
 
 [params]
 

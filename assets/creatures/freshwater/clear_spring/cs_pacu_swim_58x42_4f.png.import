@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mmaxvu4g5k7k"
-path="res://.godot/imported/cs_lake_chubsucker_swim_46x30_4f.png-450a646ea1171d514289dd885cf8b9e1.ctex"
+uid="uid://faxy8hdya64n"
+path="res://.godot/imported/cs_pacu_swim_58x42_4f.png-18fb9909da808863c499eab7a4b1decc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_lake_chubsucker_swim_46x30_4f.png"
-dest_files=["res://.godot/imported/cs_lake_chubsucker_swim_46x30_4f.png-450a646ea1171d514289dd885cf8b9e1.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_pacu_swim_58x42_4f.png"
+dest_files=["res://.godot/imported/cs_pacu_swim_58x42_4f.png-18fb9909da808863c499eab7a4b1decc.ctex"]
 
 [params]
 

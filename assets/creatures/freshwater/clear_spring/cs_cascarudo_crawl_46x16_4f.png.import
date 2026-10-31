@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dberin4wb3f8x"
-path="res://.godot/imported/cs_pintado_swim_84x28_4f.png-1739f4a79d6daa58062ce587a11f3e5e.ctex"
+uid="uid://d5t15jc76bm4"
+path="res://.godot/imported/cs_cascarudo_crawl_46x16_4f.png-792c29391ae147af738f1e75839dcfb6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_pintado_swim_84x28_4f.png"
-dest_files=["res://.godot/imported/cs_pintado_swim_84x28_4f.png-1739f4a79d6daa58062ce587a11f3e5e.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_cascarudo_crawl_46x16_4f.png"
+dest_files=["res://.godot/imported/cs_cascarudo_crawl_46x16_4f.png-792c29391ae147af738f1e75839dcfb6.ctex"]
 
 [params]
 

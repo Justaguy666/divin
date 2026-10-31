@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctytviwo3iwcr"
-path="res://.godot/imported/cs_seminole_killifish_swim_38x26_4f.png-680b3051ea8146a0ede76b7371632591.ctex"
+uid="uid://bjfyxh1hditjj"
+path="res://.godot/imported/cs_yellowtail_lambari_swim_42x30_4f.png-325c70c46001819bba6f78a0e645ef86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_seminole_killifish_swim_38x26_4f.png"
-dest_files=["res://.godot/imported/cs_seminole_killifish_swim_38x26_4f.png-680b3051ea8146a0ede76b7371632591.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_yellowtail_lambari_swim_42x30_4f.png"
+dest_files=["res://.godot/imported/cs_yellowtail_lambari_swim_42x30_4f.png-325c70c46001819bba6f78a0e645ef86.ctex"]
 
 [params]
 

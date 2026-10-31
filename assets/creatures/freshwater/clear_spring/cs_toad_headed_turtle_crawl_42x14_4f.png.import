@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ehaehury47d8"
-path="res://.godot/imported/cs_florida_flagfish_swim_36x26_4f.png-1b6a5df0631a8e099958434eb4d45821.ctex"
+uid="uid://c8t0jkjgu755n"
+path="res://.godot/imported/cs_toad_headed_turtle_crawl_42x14_4f.png-abc653a229dd58343560584c0b717ab7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_florida_flagfish_swim_36x26_4f.png"
-dest_files=["res://.godot/imported/cs_florida_flagfish_swim_36x26_4f.png-1b6a5df0631a8e099958434eb4d45821.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_toad_headed_turtle_crawl_42x14_4f.png"
+dest_files=["res://.godot/imported/cs_toad_headed_turtle_crawl_42x14_4f.png-abc653a229dd58343560584c0b717ab7.ctex"]
 
 [params]
 

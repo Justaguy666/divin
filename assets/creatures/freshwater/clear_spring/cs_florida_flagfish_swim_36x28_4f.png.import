@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://t0fqg2txrws7"
-path="res://.godot/imported/cs_buenos_aires_tetra_swim_38x28_4f.png-11858eccf72852326ff26f19d4c88fed.ctex"
+uid="uid://b2m6k5jkyjq30"
+path="res://.godot/imported/cs_florida_flagfish_swim_36x28_4f.png-9089300fcbf655ec78e42ca3deeef890.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_buenos_aires_tetra_swim_38x28_4f.png"
-dest_files=["res://.godot/imported/cs_buenos_aires_tetra_swim_38x28_4f.png-11858eccf72852326ff26f19d4c88fed.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_florida_flagfish_swim_36x28_4f.png"
+dest_files=["res://.godot/imported/cs_florida_flagfish_swim_36x28_4f.png-9089300fcbf655ec78e42ca3deeef890.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c50kw28eblon5"
-path="res://.godot/imported/cs_sailfin_molly_swim_38x30_4f.png-62205c6e62c9171cb1884ebaead831d2.ctex"
+uid="uid://esfvxman08ex"
+path="res://.godot/imported/cs_sailfin_molly_swim_40x32_4f.png-a3424fb2ea873a4c1df0135ef4ef458e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_sailfin_molly_swim_38x30_4f.png"
-dest_files=["res://.godot/imported/cs_sailfin_molly_swim_38x30_4f.png-62205c6e62c9171cb1884ebaead831d2.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_sailfin_molly_swim_40x32_4f.png"
+dest_files=["res://.godot/imported/cs_sailfin_molly_swim_40x32_4f.png-a3424fb2ea873a4c1df0135ef4ef458e.ctex"]
 
 [params]
 

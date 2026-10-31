@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm51w0sb5kqc3"
-path="res://.godot/imported/cs_pike_cichlid_swim_50x22_4f.png-e6295c84e07d9004f13a0ff83d97314d.ctex"
+uid="uid://dun8it1fohucy"
+path="res://.godot/imported/cs_pike_cichlid_swim_48x22_4f.png-1848380bb168a0a7a2b6b13093d5b33d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_pike_cichlid_swim_50x22_4f.png"
-dest_files=["res://.godot/imported/cs_pike_cichlid_swim_50x22_4f.png-e6295c84e07d9004f13a0ff83d97314d.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_pike_cichlid_swim_48x22_4f.png"
+dest_files=["res://.godot/imported/cs_pike_cichlid_swim_48x22_4f.png-1848380bb168a0a7a2b6b13093d5b33d.ctex"]
 
 [params]
 

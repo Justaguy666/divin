@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtus0rbm4w84m"
-path="res://.godot/imported/cs_pacu_swim_58x40_4f.png-94dd3dfcf425abddbe9a6c6c6ca6fb26.ctex"
+uid="uid://by7h44g2u8nt4"
+path="res://.godot/imported/cs_swamp_darter_swim_32x20_4f.png-dd4ad59595569fbba3a21a80986a4835.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_pacu_swim_58x40_4f.png"
-dest_files=["res://.godot/imported/cs_pacu_swim_58x40_4f.png-94dd3dfcf425abddbe9a6c6c6ca6fb26.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_swamp_darter_swim_32x20_4f.png"
+dest_files=["res://.godot/imported/cs_swamp_darter_swim_32x20_4f.png-dd4ad59595569fbba3a21a80986a4835.ctex"]
 
 [params]
 

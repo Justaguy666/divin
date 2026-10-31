@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dki6v3mny3wug"
-path="res://.godot/imported/cs_cascarudo_crawl_46x14_4f.png-872e31b26105108ee37ce08da5c8f997.ctex"
+uid="uid://d1c244m7fgm0r"
+path="res://.godot/imported/cs_florida_cave_crayfish_crawl_52x18_4f.png-aa99bc148b01b49010177cab78a1b760.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_cascarudo_crawl_46x14_4f.png"
-dest_files=["res://.godot/imported/cs_cascarudo_crawl_46x14_4f.png-872e31b26105108ee37ce08da5c8f997.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_florida_cave_crayfish_crawl_52x18_4f.png"
+dest_files=["res://.godot/imported/cs_florida_cave_crayfish_crawl_52x18_4f.png-aa99bc148b01b49010177cab78a1b760.ctex"]
 
 [params]
 

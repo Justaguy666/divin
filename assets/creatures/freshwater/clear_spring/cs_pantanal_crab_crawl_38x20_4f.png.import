@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpb8gdwoufyi"
-path="res://.godot/imported/cs_cascudo_crawl_48x20_4f.png-7ea25a781758b87c6a8f9198bd32e913.ctex"
+uid="uid://dow6sw0oaw6c8"
+path="res://.godot/imported/cs_pantanal_crab_crawl_38x20_4f.png-b54004e9e04925ad5b82e58de2291078.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_cascudo_crawl_48x20_4f.png"
-dest_files=["res://.godot/imported/cs_cascudo_crawl_48x20_4f.png-7ea25a781758b87c6a8f9198bd32e913.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_pantanal_crab_crawl_38x20_4f.png"
+dest_files=["res://.godot/imported/cs_pantanal_crab_crawl_38x20_4f.png-b54004e9e04925ad5b82e58de2291078.ctex"]
 
 [params]
 

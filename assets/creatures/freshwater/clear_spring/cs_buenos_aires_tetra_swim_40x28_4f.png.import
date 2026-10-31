@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tolqkhgy5w8h"
-path="res://.godot/imported/cs_yellowtail_lambari_swim_40x30_4f.png-61dda085e57091127fcc65e8cb4a17ac.ctex"
+uid="uid://ftymboau1idk"
+path="res://.godot/imported/cs_buenos_aires_tetra_swim_40x28_4f.png-7cee018bc9afedc1214d708d4f909b6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_yellowtail_lambari_swim_40x30_4f.png"
-dest_files=["res://.godot/imported/cs_yellowtail_lambari_swim_40x30_4f.png-61dda085e57091127fcc65e8cb4a17ac.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_buenos_aires_tetra_swim_40x28_4f.png"
+dest_files=["res://.godot/imported/cs_buenos_aires_tetra_swim_40x28_4f.png-7cee018bc9afedc1214d708d4f909b6d.ctex"]
 
 [params]
 
