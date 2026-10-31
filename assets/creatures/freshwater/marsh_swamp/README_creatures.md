@@ -33,6 +33,11 @@ dace and snakehead (0.24) and blackbanded sunfish (0.36) stay dark because their
 species do (black molly 0.24). The axolotl, newts, turtles, snail and crayfish keep their drawings; their outlines and near-black
 marks became dark shades (`PILOT_PARTFLOOR`). Sets and colour families are unchanged; the stone loach frame is 40x12 (was 40x14).
 
+Non-fish animals (31 October 2026): the axolotl, two newts, softshell and pond turtles, pond snail and noble crayfish were redrawn from photos of each species in `crawl2.py` (wired into the biome
+module; settings `stage: parts2` in `v4/params/ms.json`): one rounded body mass lit from the upper front, natural colour, soft
+grooves instead of light / dark segment stripes, pale soft parts and thin translucent legs / antennae / tentacles, guideline eyes
+with an iris ring. Their frame sizes changed (scenes rewritten; the old sheets were moved to `_gen/_to_delete`).
+
 ## Water and colour families (v3)
 - The background is one murky olive-green hue (OKLab hue 130) at chroma 0.05-0.08, dark like bw (0.46) and ac (0.49): L 0.67 at
   the surface, 0.57 in the upper water, 0.52 mid, 0.35 low and 0.29 at the floor (0.42 on average). A dark brown cypress trunk and

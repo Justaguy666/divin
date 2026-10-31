@@ -45,6 +45,11 @@ their hue. Golden dorado keeps its first-fit light (the refit made the gold mudd
 turtles, snail) keep their drawing; their outlines and near-black marks became dark shades (`PILOT_PARTFLOOR`). Colours, sets and
 scenes are unchanged; cascudo's frame is 48x20 (was 48x22).
 
+Non-fish animals (31 October 2026): the crab, cave crayfish, two musk / toad-headed turtles and the elimia were redrawn from photos of each species in `crawl2.py` (wired into the biome
+module; settings `stage: parts2` in `v4/params/cs.json`): one rounded body mass lit from the upper front, natural colour, soft
+grooves instead of light / dark segment stripes, pale soft parts and thin translucent legs / antennae / tentacles, guideline eyes
+with an iris ring. Their frame sizes changed (scenes rewritten; the old sheets were moved to `_gen/_to_delete`).
+
 ## Water and colour families (v3)
 For the 30 swimmers the v4 pass ("Shading and fins" below) replaces the lit tones 4-5, the highlight colour and the fin
 rendering described here; the families, hue rule, chroma and tones 0-3 still apply. Crawlers keep v3 as written.

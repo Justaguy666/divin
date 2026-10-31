@@ -35,6 +35,11 @@ in 6 (worst warpaint shiner -0.07, stonecat -0.06), body L 0.44-0.67 (blacknose 
 band / bars are the species). The hellbender, mudpuppy, crayfish, turtle and snail keep their drawings; their outlines and
 near-black marks became dark shades (`PILOT_PARTFLOOR`). Colours per family, sets, frame sizes and scenes are unchanged.
 
+Non-fish animals (31 October 2026): the hellbender, mudpuppy, two crayfish, musk turtle and hornsnail were redrawn from photos of each species in `crawl2.py` (wired into the biome
+module; settings `stage: parts2` in `v4/params/fs.json`): one rounded body mass lit from the upper front, natural colour, soft
+grooves instead of light / dark segment stripes, pale soft parts and thin translucent legs / antennae / tentacles, guideline eyes
+with an iris ring. Their frame sizes changed (scenes rewritten; the old sheets were moved to `_gen/_to_delete`).
+
 ## Water and colour families (v3)
 - The background is one leaf-green hue (OKLab hue 150) at chroma about 0.09: L 0.74 at the surface, 0.68 at mid depth, 0.58-0.50
   in the low water and 0.42-0.46 just above the floor (0.68 on average). Roots and the floor are dark moss green and brown; dark

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buhhgnbdo46xe"
-path="res://.godot/imported/fs_appalachian_brook_crayfish_crawl_52x14_4f.png-99c7637df94548b1ca94ee676474964c.ctex"
+uid="uid://cr32d0twtkdks"
+path="res://.godot/imported/ms_stone_loach_crawl_40x12_4f.png-da7c37573b3097430b68d3a284683092.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_appalachian_brook_crayfish_crawl_52x14_4f.png"
-dest_files=["res://.godot/imported/fs_appalachian_brook_crayfish_crawl_52x14_4f.png-99c7637df94548b1ca94ee676474964c.ctex"]
+source_file="res://assets/creatures/freshwater/marsh_swamp/ms_stone_loach_crawl_40x12_4f.png"
+dest_files=["res://.godot/imported/ms_stone_loach_crawl_40x12_4f.png-da7c37573b3097430b68d3a284683092.ctex"]
 
 [params]
 
