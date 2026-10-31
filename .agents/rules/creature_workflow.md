@@ -20,7 +20,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 |---|---|---|---|---|---|
 | clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | all 40 installed 31 Oct 2026 (`v4/params/cs.json`): 30 swimmers + 5 bottom fish by the reference fit (`fit_light.py`), 5 part-built crawlers with `PILOT_PARTFLOOR` |
 | forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | all 40 installed 31 Oct 2026 (`v4/params/fs.json`): 31 swimmers + 3 bottom fish by the reference fit straight from stage 1 (no tune stages), 6 part-built / kept-drawing crawlers with `PILOT_PARTFLOOR` |
-| marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | - |
+| marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR` |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
 | bayou | `by` | `by1-3` | 0.36 | v1 | - |
 | cold water | `cw` | `cw1-4` | 0.36 | v1 | - |
@@ -148,7 +148,8 @@ bodies at half the water's chroma): those rules were invented, not taken from th
   allowed if it is the animal's own colour (pf keeps 24% of its pixels in yellow / orange on green water); muddy low-chroma
   yellow-olive is what reads badly, not the hue.
 - **Darks**: the darkest colours are dark shades of a hue (L about 0.15-0.25), few pixels; no near-black stripes or outlines
-  (`PILOT_DARKMAP`).
+  (`PILOT_DARKMAP`). Dark species exist in the refs (black molly, black ghost knifefish: body L 0.22-0.24), but no ref has an
+  outline pixel below L 0.15: an outline next to a black mark is still a dark shade (`PILOT_OLFLOOR`, 0.16; needed for ms).
 - **Fins** carry the body's own hue and sit lighter than the body like the nearest refs' fins (ac +0.12, bw +0.09, pf +0.03), with
   clean margins: no one-pixel spikes or ragged tips (`PILOT_FINCLEAN`), never grey ghost shapes or murky smudges over the water.
   Spiky, dull fins were the main reason cs first read "gai góc" next to ac / bw / pf.
@@ -336,7 +337,8 @@ Fixed switches (all off by default in `swim.py`, so other biomes and `build.py` 
 outline at fin junctions, `FINLOOP` dorsal / anal loop motion, `STEER` outline hue out of the discord band, pupil / catchlight
 tinted by the water (`v4env.eye_colours`). Reference-fit switches: `FIT=ref` (no water-band gap / hue steer), `DARKMAP` (+ `DARKL`),
 `REGDL_<name>` (back / flank / belly value offsets), `ENDK_<name>` (end darkening), `MARKJIT_<name>` (mark wobble),
-`FINCLEAN_<name>` (fin spikes removed) in `swim.py` / `v4/render.py` / `v4/build_v4.py`; `PARTFLOOR` in `parts.py` and `recol.py`.
+`FINCLEAN_<name>` (fin spikes removed), `OLFLOOR_<name>` (outline floor, set by `fit_light.py` from ms on) in `swim.py` /
+`v4/render.py` / `v4/build_v4.py`; `PARTFLOOR` in `parts.py` and `recol.py`.
 
 ### Acceptance (targets from ac / bw / pf; `v4/lib/rulecheck4.py`, `v4/lib/fincheck3.py`)
 - Body: largest one-colour area <= 26% of the body; top-3 colours <= 59%; brightest 5% at L 0.72-0.91 (matte species excepted);
