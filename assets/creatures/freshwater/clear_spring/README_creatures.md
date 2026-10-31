@@ -33,6 +33,13 @@ the body. Fins drew their rays as alpha stripes, used 6-7 colours (refs 10-13), 
 rendered (generator `v4/build_v4.py cs`, settings per species in `v4/params/cs.json`; process in
 `.agents/rules/creature_workflow.md`, stage 2). Pacu and banded cichlid are kept matte on purpose.
 
+Reference method (31 October 2026, the 30 swimmers): a study of all 90 ac / bw / pf swimmers showed that their light is a band
+across the upper-middle flank, the back row sits about 0.1 under the body median, bellies stay at or above the body median and
+body medians stay near L 0.55 whatever the water. Each swimmer's light, back / belly region values and tone mixing were fitted to
+its 3 nearest-shape reference fish (`v4/fit_light.py`; settings in `v4/params/cs.json`), near-black marks became dark shades of
+their hue, and the v3 water-bracketing gap and hue steer are off. Bellies not darker than the body: 25 -> 29 of 30; body median
+L 0.63 -> 0.56. Colours, sets, frame sizes and scenes are unchanged.
+
 ## Water and colour families (v3)
 For the 30 swimmers the v4 pass ("Shading and fins" below) replaces the lit tones 4-5, the highlight colour and the fin
 rendering described here; the families, hue rule, chroma and tones 0-3 still apply. Crawlers keep v3 as written.
