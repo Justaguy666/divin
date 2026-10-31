@@ -9,14 +9,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_banded_cichlid": "0.750,1.200,1,1,1.000,1.500",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_banded_cichlid": "1.012",
+   "PILOT_DITH_banded_cichlid": "0.724",
    "PILOT_DKC_banded_cichlid": "0.850",
+   "PILOT_ENDK_banded_cichlid": "0.008",
    "PILOT_FAMID_banded_cichlid": "174.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_banded_cichlid": "0.500",
+   "PILOT_FINCLEAN_banded_cichlid": "1",
    "PILOT_FINDL_CAUD_banded_cichlid": "0.060",
-   "PILOT_FINDL_banded_cichlid": "0.035",
+   "PILOT_FINDL_banded_cichlid": "0.153",
    "PILOT_FINGRAD_banded_cichlid": "0.120",
    "PILOT_FINGS_banded_cichlid": "4",
    "PILOT_FINJ": "1",
@@ -30,7 +32,8 @@
    "PILOT_FLOORREL_banded_cichlid": "0.650",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_banded_cichlid": "0.280,0.314,1.375,1.6",
+   "PILOT_LIGHTC_banded_cichlid": "0.280,0.518,1.525,1.6",
+   "PILOT_MARKJIT_banded_cichlid": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_banded_cichlid": "0.000",
    "PILOT_OLC_banded_cichlid": "1.200",
@@ -39,7 +42,7 @@
    "PILOT_RAYA_banded_cichlid": "0",
    "PILOT_RAYDL_banded_cichlid": "0.060",
    "PILOT_RAYMIX_banded_cichlid": "0.750",
-   "PILOT_REGDL_banded_cichlid": "-0.100,0.040,0.000",
+   "PILOT_REGDL_banded_cichlid": "-0.140,0.040,0.000",
    "PILOT_RIMDA_banded_cichlid": "-10",
    "PILOT_ROT_banded_cichlid": "-10.00,-5.00,0,3,9.20,11.50",
    "PILOT_SHMODE": "ramp",
@@ -48,14 +51,72 @@
    "PILOT_TAILK_banded_cichlid": "0.390",
    "PILOT_TEX": "0",
    "PILOT_TMAX_banded_cichlid": "4",
-   "PILOT_TONE0_banded_cichlid": "-0.608",
+   "PILOT_TONE0_banded_cichlid": "-0.428",
    "PILOT_TOPSTEP_banded_cichlid": "0.060",
-   "PILOT_TSPANK_banded_cichlid": "1.200",
+   "PILOT_TSPANK_banded_cichlid": "1.277",
    "PILOT_VIVC_banded_cichlid": "1.000",
    "PILOT_VIVL_banded_cichlid": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09871371356904544,
+    0.10925580366228904
+   ],
+   "body_L": 0.5503705165764678,
+   "cost": 0.061182810949772626,
+   "ends": [
+    -0.07010072056137304,
+    -0.06711237292575638
+   ],
+   "fin": [
+    0.11645862896369208,
+    0.11765947282856888
+   ],
+   "findl": 0.1533227331670407,
+   "knobs": {
+    "dith": 0.7240000000000001,
+    "ek": 0.008000000000000021,
+    "kb": 1.525,
+    "kt": 0.518,
+    "lc": 0.28,
+    "rb": -0.14,
+    "rf": 0.04,
+    "rl": 0.0,
+    "spk": 1.2768,
+    "t0": -0.428
+   },
+   "profile": [
+    -0.12724721392393948,
+    0.012928203219098924,
+    0.011814894690591618,
+    0.10457608522218655,
+    0.14537511266159187,
+    0.17214880875376223,
+    0.10926412976934045,
+    0.0012656596482175345,
+    -0.11769489658429101,
+    -0.2315770400252413
+   ],
+   "refs": [
+    "ac_gengoro_buna_swim_40x34_4f.png",
+    "ac_nigorobuna_swim_40x34_4f.png",
+    "pf_congo_tetra_swim_40x34_4f.png"
+   ],
+   "target": [
+    -0.12991013571886897,
+    0.0036678405660847974,
+    0.009744313132605369,
+    0.11322836325288535,
+    0.17464088718889365,
+    0.14760820326476412,
+    0.08540629411823485,
+    0.01519192491813275,
+    -0.09559423421128338,
+    -0.3234411349194435
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "banded_knifefish": {
   "env": {
@@ -67,14 +128,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_banded_knifefish": "0.850,0.820,1,1,1.550,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_banded_knifefish": "0.753",
+   "PILOT_DITH_banded_knifefish": "0.465",
    "PILOT_DKC_banded_knifefish": "0.500",
+   "PILOT_ENDK_banded_knifefish": "0.000",
    "PILOT_FAMID_banded_knifefish": "186.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_banded_knifefish": "0.500",
+   "PILOT_FINCLEAN_banded_knifefish": "1",
    "PILOT_FINDL_CAUD_banded_knifefish": "0.060",
-   "PILOT_FINDL_banded_knifefish": "-0.025",
+   "PILOT_FINDL_banded_knifefish": "0.177",
    "PILOT_FINGRAD_banded_knifefish": "0.045",
    "PILOT_FINGS_banded_knifefish": "4",
    "PILOT_FINJ": "1",
@@ -88,7 +151,8 @@
    "PILOT_FLOORREL_banded_knifefish": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_banded_knifefish": "0.322,0.825,0.510,1.6",
+   "PILOT_LIGHTC_banded_knifefish": "0.322,0.879,0.760,1.6",
+   "PILOT_MARKJIT_banded_knifefish": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_banded_knifefish": "0.000",
    "PILOT_OLC_banded_knifefish": "1.400",
@@ -97,7 +161,7 @@
    "PILOT_RAYA_banded_knifefish": "0",
    "PILOT_RAYDL_banded_knifefish": "0.100",
    "PILOT_RAYMIX_banded_knifefish": "1.000",
-   "PILOT_REGDL_banded_knifefish": "-0.124,-0.014,0.060",
+   "PILOT_REGDL_banded_knifefish": "-0.140,-0.014,0.060",
    "PILOT_RIMDA_banded_knifefish": "-10",
    "PILOT_ROT_banded_knifefish": "-8.00,-4.00,0,3,11.60,14.50",
    "PILOT_SHMODE": "ramp",
@@ -106,14 +170,72 @@
    "PILOT_TAILK_banded_knifefish": "0.360",
    "PILOT_TEX": "0",
    "PILOT_TMAX_banded_knifefish": "4",
-   "PILOT_TONE0_banded_knifefish": "-0.300",
+   "PILOT_TONE0_banded_knifefish": "-0.192",
    "PILOT_TOPSTEP_banded_knifefish": "0.095",
-   "PILOT_TSPANK_banded_knifefish": "0.950",
+   "PILOT_TSPANK_banded_knifefish": "0.907",
    "PILOT_VIVC_banded_knifefish": "1.000",
    "PILOT_VIVL_banded_knifefish": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09239773431735782,
+    0.10143104970190929
+   ],
+   "body_L": 0.5067585836326364,
+   "cost": 0.22033736581530852,
+   "ends": [
+    -0.015464512621097114,
+    0.05385474326488921
+   ],
+   "fin": [
+    0.13797086016017857,
+    0.1393916593499235
+   ],
+   "findl": 0.17683031933251403,
+   "knobs": {
+    "dith": 0.46499999999999997,
+    "ek": 0.0,
+    "kb": 0.76,
+    "kt": 0.879,
+    "lc": 0.322,
+    "rb": -0.14,
+    "rf": -0.014,
+    "rl": 0.06,
+    "spk": 0.9067999999999999,
+    "t0": -0.192
+   },
+   "profile": [
+    -0.11794615463126402,
+    0.0008466471206541633,
+    0.0335243035526225,
+    0.18345125449717758,
+    0.20560253597154923,
+    0.15055229074834667,
+    0.12973586793393158,
+    0.1009244575600647,
+    -0.07259360333991917,
+    -0.2073001046213141
+   ],
+   "refs": [
+    "ac_burbot_swim_48x22_4f.png",
+    "bw_black_ghost_knifefish_swim_56x16_4f.png",
+    "bw_freshwater_needlefish_swim_48x14_4f.png"
+   ],
+   "target": [
+    -0.1242441296355726,
+    -0.025999386209753218,
+    -0.04546400498389272,
+    0.08750239348480447,
+    0.04004276982411197,
+    0.10062893709015461,
+    0.05718931118893193,
+    0.21962639876734927,
+    0.10308835069315812,
+    -0.21235359663332215
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "buenos_aires_tetra": {
   "env": {
@@ -125,12 +247,14 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_buenos_aires_tetra": "0.800,1.100,1,1,1.650,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_buenos_aires_tetra": "0.325",
+   "PILOT_DITH_buenos_aires_tetra": "0.433",
    "PILOT_DKC_buenos_aires_tetra": "0.650",
+   "PILOT_ENDK_buenos_aires_tetra": "0.037",
    "PILOT_FAMID_buenos_aires_tetra": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_buenos_aires_tetra": "0.500",
+   "PILOT_FINCLEAN_buenos_aires_tetra": "1",
    "PILOT_FINDL_CAUD_buenos_aires_tetra": "0.060",
    "PILOT_FINDL_buenos_aires_tetra": "0.035",
    "PILOT_FINGRAD_buenos_aires_tetra": "0.250",
@@ -146,7 +270,8 @@
    "PILOT_FLOORREL_buenos_aires_tetra": "0.395",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_buenos_aires_tetra": "0.280,0.696,1.285,1.6",
+   "PILOT_LIGHTC_buenos_aires_tetra": "0.310,0.696,1.285,1.6",
+   "PILOT_MARKJIT_buenos_aires_tetra": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_buenos_aires_tetra": "0.150",
    "PILOT_OLC_buenos_aires_tetra": "1.000",
@@ -155,7 +280,7 @@
    "PILOT_RAYA_buenos_aires_tetra": "0",
    "PILOT_RAYDL_buenos_aires_tetra": "0.000",
    "PILOT_RAYMIX_buenos_aires_tetra": "1.000",
-   "PILOT_REGDL_buenos_aires_tetra": "-0.074,0.014,0.138",
+   "PILOT_REGDL_buenos_aires_tetra": "-0.112,-0.000,0.140",
    "PILOT_RIMDA_buenos_aires_tetra": "-10",
    "PILOT_ROT_buenos_aires_tetra": "-11.00,-5.50,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -164,14 +289,429 @@
    "PILOT_TAILK_buenos_aires_tetra": "0.350",
    "PILOT_TEX": "0",
    "PILOT_TMAX_buenos_aires_tetra": "4",
-   "PILOT_TONE0_buenos_aires_tetra": "-0.372",
+   "PILOT_TONE0_buenos_aires_tetra": "-0.072",
    "PILOT_TOPSTEP_buenos_aires_tetra": "0.103",
-   "PILOT_TSPANK_buenos_aires_tetra": "0.950",
+   "PILOT_TSPANK_buenos_aires_tetra": "1.070",
    "PILOT_VIVC_buenos_aires_tetra": "1.000",
    "PILOT_VIVL_buenos_aires_tetra": "0.080"
   },
+  "fit": {
+   "across": [
+    0.10034284653252455,
+    0.09141628698143284
+   ],
+   "body_L": 0.6192738763017417,
+   "cost": 0.18598077377495453,
+   "ends": [
+    -0.04274953961328134,
+    -0.01336042643034988
+   ],
+   "fin": [
+    -0.09436269342935288,
+    -0.010998243995668325
+   ],
+   "findl": 0.035,
+   "knobs": {
+    "dith": 0.433,
+    "ek": 0.03680000000000002,
+    "kb": 1.285,
+    "kt": 0.696,
+    "lc": 0.31000000000000005,
+    "rb": -0.1124,
+    "rf": -0.0003999999999999993,
+    "rl": 0.14,
+    "spk": 1.0699999999999998,
+    "t0": -0.07200000000000001
+   },
+   "profile": [
+    -0.1280319544412132,
+    0.051301524348795424,
+    0.11087521128795633,
+    0.1779543719845079,
+    0.2521112743750059,
+    0.15994046565379247,
+    0.0929669204163588,
+    0.023489747156923004,
+    -0.05979350658382059,
+    -0.24605843457712653
+   ],
+   "refs": [
+    "bw_checkerboard_cichlid_swim_40x30_4f.png",
+    "pf_threadfin_rainbow_swim_40x34_4f.png",
+    "ac_biwa_higai_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.2073999366007721,
+    0.12376828254720994,
+    0.14818599171177613,
+    0.06242598272507748,
+    0.005975766072870063,
+    -0.06374424693463383,
+    0.0034973159549076364,
+    0.021847330838532693,
+    0.035930210264405266,
+    -0.2350020695153905
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "cambeva": {
+  "env": {
+   "PILOT_AMPD_cambeva": "1.100",
+   "PILOT_AMPV_cambeva": "1.300",
+   "PILOT_BANDC_cambeva": "0.360",
+   "PILOT_BANDW_cambeva": "0.000",
+   "PILOT_CATCH": "#e3eeec",
+   "PILOT_CPROF": "1",
+   "PILOT_CS_cambeva": "0.750,0.900,1,1,1.300,1.800",
+   "PILOT_DARKMAP": "1",
+   "PILOT_DITH_cambeva": "0.592",
+   "PILOT_DKC_cambeva": "1.000",
+   "PILOT_ENDK_cambeva": "0.008",
+   "PILOT_FAMID_cambeva": "168.0",
+   "PILOT_FIN": "1",
+   "PILOT_FIN2": "1",
+   "PILOT_FINBASEW_cambeva": "0.500",
+   "PILOT_FINCLEAN_cambeva": "1",
+   "PILOT_FINDL_CAUD_cambeva": "0.060",
+   "PILOT_FINDL_cambeva": "-0.055",
+   "PILOT_FINGRAD_cambeva": "0.120",
+   "PILOT_FINGS_cambeva": "4",
+   "PILOT_FINJ": "1",
+   "PILOT_FINK_cambeva": "0.850",
+   "PILOT_FINMOTL_cambeva": "0.060",
+   "PILOT_FINMOT_cambeva": "0.350",
+   "PILOT_FINSTEP": "4",
+   "PILOT_FINSTEP_cambeva": "4",
+   "PILOT_FIT": "ref",
+   "PILOT_FLOOR": "0.21",
+   "PILOT_FLOORREL_cambeva": "0.420",
+   "PILOT_HEAD": "0",
+   "PILOT_HUE": "1",
+   "PILOT_LIGHTC_cambeva": "0.310,0.450,1.000,1.6",
+   "PILOT_MARKJIT_cambeva": "0.70",
+   "PILOT_MOTP": "2",
+   "PILOT_MOT_cambeva": "0.000",
+   "PILOT_OLC_cambeva": "1.000",
+   "PILOT_PUPIL": "#060d0c",
+   "PILOT_RAMP0": "0.15",
+   "PILOT_RAYA_cambeva": "0",
+   "PILOT_RAYDL_cambeva": "0.040",
+   "PILOT_RAYMIX_cambeva": "0.600",
+   "PILOT_REGDL_cambeva": "0.000,-0.060,0.060",
+   "PILOT_RIMDA_cambeva": "-10",
+   "PILOT_ROT_cambeva": "-8.00,-4.00,0,3,8.00,10.00",
+   "PILOT_SHMODE": "ramp",
+   "PILOT_SHOULDER": "0",
+   "PILOT_STEER": "0",
+   "PILOT_TAILK_cambeva": "0.350",
+   "PILOT_TEX": "0",
+   "PILOT_TMAX_cambeva": "4",
+   "PILOT_TONE0_cambeva": "0.000",
+   "PILOT_TOPSTEP_cambeva": "0.110",
+   "PILOT_TSPANK_cambeva": "1.000",
+   "PILOT_VIVC_cambeva": "1.000",
+   "PILOT_VIVL_cambeva": "0.080"
+  },
+  "fit": {
+   "across": [
+    0.07942722894109855,
+    0.1130922779709917
+   ],
+   "body_L": 0.49256543536627245,
+   "cost": 0.3026984244425518,
+   "ends": [
+    0.004685323659519215,
+    0.04580887835944802
+   ],
+   "fin": [
+    -0.0051800238403804655,
+    -0.12094262651846227
+   ],
+   "findl": -0.05500000000000001,
+   "knobs": {
+    "dith": 0.592,
+    "ek": 0.008000000000000021,
+    "kb": 1.0,
+    "kt": 0.45,
+    "lc": 0.31000000000000005,
+    "rb": 0.0,
+    "rf": -0.06,
+    "rl": 0.06,
+    "spk": 1.0,
+    "t0": 0.0
+   },
+   "profile": [
+    0.025384759919219384,
+    0.1417872282478309,
+    0.3257450621507979,
+    0.1417872282478309,
+    0.24212786492217653,
+    0.11706260035253213,
+    0.06632708816890007,
+    NaN,
+    -0.0684726345859957,
+    -0.20493021307910353
+   ],
+   "refs": [
+    "ac_ohrid_spined_loach_crawl_34x12_4f.png",
+    "bw_farlowella_crawl_44x12_4f.png",
+    "bw_banjo_catfish_crawl_40x14_4f.png"
+   ],
+   "target": [
+    -0.17147169991000455,
+    -0.0057258607792972475,
+    0.19564701930682538,
+    0.11475162293433823,
+    0.10755672557351852,
+    -0.08549779851063803,
+    -0.033698282520499986,
+    0.16015846733268854,
+    0.25550420548579916,
+    -0.22672183125738005
+   ]
+  },
+  "module": "sp4",
+  "stage": "ref3"
+ },
+ "cascarudo": {
+  "env": {
+   "PILOT_AMPD_cascarudo": "1.100",
+   "PILOT_AMPV_cascarudo": "1.300",
+   "PILOT_BANDC_cascarudo": "0.360",
+   "PILOT_BANDW_cascarudo": "0.000",
+   "PILOT_CATCH": "#e3eeec",
+   "PILOT_CPROF": "1",
+   "PILOT_CS_cascarudo": "0.750,0.900,1,1,1.300,1.800",
+   "PILOT_DARKMAP": "1",
+   "PILOT_DITH_cascarudo": "0.520",
+   "PILOT_DKC_cascarudo": "1.000",
+   "PILOT_ENDK_cascarudo": "0.152",
+   "PILOT_FAMID_cascarudo": "168.0",
+   "PILOT_FIN": "1",
+   "PILOT_FIN2": "1",
+   "PILOT_FINBASEW_cascarudo": "0.500",
+   "PILOT_FINCLEAN_cascarudo": "1",
+   "PILOT_FINDL_CAUD_cascarudo": "0.060",
+   "PILOT_FINDL_cascarudo": "-0.100",
+   "PILOT_FINGRAD_cascarudo": "0.120",
+   "PILOT_FINGS_cascarudo": "4",
+   "PILOT_FINJ": "1",
+   "PILOT_FINK_cascarudo": "0.850",
+   "PILOT_FINMOTL_cascarudo": "0.060",
+   "PILOT_FINMOT_cascarudo": "0.350",
+   "PILOT_FINSTEP": "4",
+   "PILOT_FINSTEP_cascarudo": "4",
+   "PILOT_FIT": "ref",
+   "PILOT_FLOOR": "0.21",
+   "PILOT_FLOORREL_cascarudo": "0.420",
+   "PILOT_HEAD": "0",
+   "PILOT_HUE": "1",
+   "PILOT_LIGHTC_cascarudo": "0.340,0.690,1.000,1.6",
+   "PILOT_MARKJIT_cascarudo": "0.70",
+   "PILOT_MOTP": "2",
+   "PILOT_MOT_cascarudo": "0.000",
+   "PILOT_OLC_cascarudo": "1.000",
+   "PILOT_PUPIL": "#060d0c",
+   "PILOT_RAMP0": "0.15",
+   "PILOT_RAYA_cascarudo": "0",
+   "PILOT_RAYDL_cascarudo": "0.040",
+   "PILOT_RAYMIX_cascarudo": "0.600",
+   "PILOT_REGDL_cascarudo": "-0.084,0.038,0.060",
+   "PILOT_RIMDA_cascarudo": "-10",
+   "PILOT_ROT_cascarudo": "-8.00,-4.00,0,3,8.00,10.00",
+   "PILOT_SHMODE": "ramp",
+   "PILOT_SHOULDER": "0",
+   "PILOT_STEER": "0",
+   "PILOT_TAILK_cascarudo": "0.350",
+   "PILOT_TEX": "0",
+   "PILOT_TMAX_cascarudo": "4",
+   "PILOT_TONE0_cascarudo": "0.300",
+   "PILOT_TOPSTEP_cascarudo": "0.110",
+   "PILOT_TSPANK_cascarudo": "1.120",
+   "PILOT_VIVC_cascarudo": "1.000",
+   "PILOT_VIVL_cascarudo": "0.080"
+  },
+  "fit": {
+   "across": [
+    0.12295805517432895,
+    0.10712486190742461
+   ],
+   "body_L": 0.5443441551086646,
+   "cost": 0.2544176564740549,
+   "ends": [
+    -0.05484423725566504,
+    0.002851563397948481
+   ],
+   "fin": [
+    -0.029294328850189344,
+    -0.08374332830007497
+   ],
+   "findl": -0.1,
+   "knobs": {
+    "dith": 0.52,
+    "ek": 0.15200000000000002,
+    "kb": 1.0,
+    "kt": 0.69,
+    "lc": 0.34,
+    "rb": -0.08399999999999999,
+    "rf": 0.038400000000000004,
+    "rl": 0.06,
+    "spk": 1.12,
+    "t0": 0.3
+   },
+   "profile": [
+    -0.14016617670926457,
+    -0.00021398502257163193,
+    0.09292564978263239,
+    NaN,
+    0.29240155435616183,
+    0.10104468841312,
+    NaN,
+    0.010189462093579404,
+    -0.1598610809666265,
+    -0.3083540846155667
+   ],
+   "refs": [
+    "ac_ohrid_spined_loach_crawl_34x12_4f.png",
+    "bw_banjo_catfish_crawl_40x14_4f.png",
+    "pf_kuhli_loach_crawl_40x14_4f.png"
+   ],
+   "target": [
+    -0.13560769630412683,
+    0.0012256118055443896,
+    0.1408823301753515,
+    0.050440049851395496,
+    0.09401850599885905,
+    0.020646512398696554,
+    0.17579767676249414,
+    0.17963348496650983,
+    0.11856305603051435,
+    -0.30328285424804075
+   ]
+  },
+  "module": "sp4",
+  "stage": "ref3"
+ },
+ "cascudo": {
+  "env": {
+   "PILOT_AMPD_cascudo": "1.100",
+   "PILOT_AMPV_cascudo": "1.300",
+   "PILOT_BANDC_cascudo": "0.360",
+   "PILOT_BANDW_cascudo": "0.000",
+   "PILOT_CATCH": "#e3eeec",
+   "PILOT_CPROF": "1",
+   "PILOT_CS_cascudo": "0.750,0.900,1,1,1.300,1.800",
+   "PILOT_DARKMAP": "1",
+   "PILOT_DITH_cascudo": "0.712",
+   "PILOT_DKC_cascudo": "1.000",
+   "PILOT_ENDK_cascudo": "0.080",
+   "PILOT_FAMID_cascudo": "168.0",
+   "PILOT_FIN": "1",
+   "PILOT_FIN2": "1",
+   "PILOT_FINBASEW_cascudo": "0.500",
+   "PILOT_FINCLEAN_cascudo": "1",
+   "PILOT_FINDL_CAUD_cascudo": "0.060",
+   "PILOT_FINDL_cascudo": "0.004",
+   "PILOT_FINGRAD_cascudo": "0.120",
+   "PILOT_FINGS_cascudo": "4",
+   "PILOT_FINJ": "1",
+   "PILOT_FINK_cascudo": "0.850",
+   "PILOT_FINMOTL_cascudo": "0.060",
+   "PILOT_FINMOT_cascudo": "0.350",
+   "PILOT_FINSTEP": "4",
+   "PILOT_FINSTEP_cascudo": "4",
+   "PILOT_FIT": "ref",
+   "PILOT_FLOOR": "0.21",
+   "PILOT_FLOORREL_cascudo": "0.420",
+   "PILOT_HEAD": "0",
+   "PILOT_HUE": "1",
+   "PILOT_LIGHTC_cascudo": "0.372,0.594,1.250,1.6",
+   "PILOT_MARKJIT_cascudo": "0.70",
+   "PILOT_MOTP": "2",
+   "PILOT_MOT_cascudo": "0.000",
+   "PILOT_OLC_cascudo": "1.000",
+   "PILOT_PUPIL": "#060d0c",
+   "PILOT_RAMP0": "0.15",
+   "PILOT_RAYA_cascudo": "0",
+   "PILOT_RAYDL_cascudo": "0.040",
+   "PILOT_RAYMIX_cascudo": "0.600",
+   "PILOT_REGDL_cascudo": "-0.060,0.054,0.000",
+   "PILOT_RIMDA_cascudo": "-10",
+   "PILOT_ROT_cascudo": "-8.00,-4.00,0,3,8.00,10.00",
+   "PILOT_SHMODE": "ramp",
+   "PILOT_SHOULDER": "0",
+   "PILOT_STEER": "0",
+   "PILOT_TAILK_cascudo": "0.350",
+   "PILOT_TEX": "0",
+   "PILOT_TMAX_cascudo": "4",
+   "PILOT_TONE0_cascudo": "0.000",
+   "PILOT_TOPSTEP_cascudo": "0.110",
+   "PILOT_TSPANK_cascudo": "1.000",
+   "PILOT_VIVC_cascudo": "1.000",
+   "PILOT_VIVL_cascudo": "0.080"
+  },
+  "fit": {
+   "across": [
+    0.08571600329359239,
+    0.10712486190742461
+   ],
+   "body_L": 0.5715459866602348,
+   "cost": 0.15328172679945007,
+   "ends": [
+    0.0033811494311622257,
+    0.002851563397948481
+   ],
+   "fin": [
+    -0.08414172420780669,
+    -0.08374332830007497
+   ],
+   "findl": 0.004340951684646413,
+   "knobs": {
+    "dith": 0.7120000000000001,
+    "ek": 0.08000000000000002,
+    "kb": 1.25,
+    "kt": 0.5940000000000001,
+    "lc": 0.372,
+    "rb": -0.06,
+    "rf": 0.054400000000000004,
+    "rl": 0.0,
+    "spk": 1.0,
+    "t0": 0.0
+   },
+   "profile": [
+    -0.042461805365502425,
+    0.0997505262926267,
+    0.14292365335227794,
+    0.13532247077635254,
+    0.2311796665947093,
+    0.09900364949982364,
+    0.10376185141059721,
+    0.04994322218451171,
+    -0.10316231400046731,
+    -0.22236052419784555
+   ],
+   "refs": [
+    "pf_kuhli_loach_crawl_40x14_4f.png",
+    "bw_banjo_catfish_crawl_40x14_4f.png",
+    "ac_ohrid_spined_loach_crawl_34x12_4f.png"
+   ],
+   "target": [
+    -0.1356076963041268,
+    0.0012256118055443965,
+    0.1408823301753515,
+    0.05044004985139548,
+    0.09401850599885904,
+    0.020646512398696557,
+    0.1757976767624941,
+    0.17963348496650977,
+    0.11856305603051433,
+    -0.30328285424804063
+   ]
+  },
+  "module": "sp4",
+  "stage": "ref3"
  },
  "chanchito": {
   "env": {
@@ -183,14 +723,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_chanchito": "0.900,0.900,1,1,1.250,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_chanchito": "0.037",
+   "PILOT_DITH_chanchito": "0.000",
    "PILOT_DKC_chanchito": "1.000",
+   "PILOT_ENDK_chanchito": "0.435",
    "PILOT_FAMID_chanchito": "168.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_chanchito": "0.500",
+   "PILOT_FINCLEAN_chanchito": "1",
    "PILOT_FINDL_CAUD_chanchito": "0.075",
-   "PILOT_FINDL_chanchito": "-0.010",
+   "PILOT_FINDL_chanchito": "0.128",
    "PILOT_FINGRAD_chanchito": "0.135",
    "PILOT_FINGS_chanchito": "4",
    "PILOT_FINJ": "1",
@@ -204,7 +746,8 @@
    "PILOT_FLOORREL_chanchito": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_chanchito": "0.363,0.300,1.000,1.6",
+   "PILOT_LIGHTC_chanchito": "0.313,0.354,1.340,1.6",
+   "PILOT_MARKJIT_chanchito": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_chanchito": "0.000",
    "PILOT_OLC_chanchito": "1.000",
@@ -213,7 +756,7 @@
    "PILOT_RAYA_chanchito": "0",
    "PILOT_RAYDL_chanchito": "0.070",
    "PILOT_RAYMIX_chanchito": "0.675",
-   "PILOT_REGDL_chanchito": "-0.060,0.000,0.036",
+   "PILOT_REGDL_chanchito": "-0.060,0.000,0.022",
    "PILOT_RIMDA_chanchito": "-10",
    "PILOT_ROT_chanchito": "-8.00,-4.00,0,3,6.80,8.50",
    "PILOT_SHMODE": "ramp",
@@ -222,14 +765,72 @@
    "PILOT_TAILK_chanchito": "0.430",
    "PILOT_TEX": "0",
    "PILOT_TMAX_chanchito": "4",
-   "PILOT_TONE0_chanchito": "0.100",
+   "PILOT_TONE0_chanchito": "-0.200",
    "PILOT_TOPSTEP_chanchito": "0.095",
-   "PILOT_TSPANK_chanchito": "0.850",
+   "PILOT_TSPANK_chanchito": "1.013",
    "PILOT_VIVC_chanchito": "1.000",
    "PILOT_VIVL_chanchito": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09045577338137528,
+    0.11898748972273092
+   ],
+   "body_L": 0.5206342075200029,
+   "cost": 0.19618178526451388,
+   "ends": [
+    -0.018898544449323314,
+    -0.06879506352456945
+   ],
+   "fin": [
+    0.09896433691130002,
+    0.10042085306616526
+   ],
+   "findl": 0.1284480731419113,
+   "knobs": {
+    "dith": 0.0,
+    "ek": 0.43520000000000003,
+    "kb": 1.34,
+    "kt": 0.354,
+    "lc": 0.313,
+    "rb": -0.06,
+    "rf": 0.0,
+    "rl": 0.021599999999999998,
+    "spk": 1.0131999999999999,
+    "t0": -0.19999999999999998
+   },
+   "profile": [
+    -0.04821807033020342,
+    0.13828102117157862,
+    0.13633801988644464,
+    0.10379488295429004,
+    0.040590122182717465,
+    -0.01005134647248436,
+    0.047310885196551675,
+    -0.022027955059720862,
+    -0.051073340422423966,
+    -0.23720607431199564
+   ],
+   "refs": [
+    "ac_nigorobuna_swim_40x34_4f.png",
+    "pf_pearl_gourami_swim_40x34_4f.png",
+    "pf_congo_tetra_swim_40x34_4f.png"
+   ],
+   "target": [
+    -0.12442169675589973,
+    0.05569701897188192,
+    0.0805161591251073,
+    0.10582019724763148,
+    0.12748389396230822,
+    0.10202025465541412,
+    0.057100659953165725,
+    -0.014918870200265218,
+    -0.15720719379386425,
+    -0.3572718350820231
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "coastal_shiner": {
   "env": {
@@ -241,14 +842,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_coastal_shiner": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_coastal_shiner": "1.200",
+   "PILOT_DITH_coastal_shiner": "0.900",
    "PILOT_DKC_coastal_shiner": "1.000",
+   "PILOT_ENDK_coastal_shiner": "0.272",
    "PILOT_FAMID_coastal_shiner": "189.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_coastal_shiner": "0.650",
+   "PILOT_FINCLEAN_coastal_shiner": "1",
    "PILOT_FINDL_CAUD_coastal_shiner": "0.015",
-   "PILOT_FINDL_coastal_shiner": "-0.085",
+   "PILOT_FINDL_coastal_shiner": "0.172",
    "PILOT_FINGRAD_coastal_shiner": "0.030",
    "PILOT_FINGS_coastal_shiner": "4",
    "PILOT_FINJ": "1",
@@ -262,7 +865,8 @@
    "PILOT_FLOORREL_coastal_shiner": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_coastal_shiner": "0.290,0.450,0.975,1.6",
+   "PILOT_LIGHTC_coastal_shiner": "0.358,0.600,1.125,1.6",
+   "PILOT_MARKJIT_coastal_shiner": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_coastal_shiner": "0.000",
    "PILOT_OLC_coastal_shiner": "1.150",
@@ -271,7 +875,7 @@
    "PILOT_RAYA_coastal_shiner": "0",
    "PILOT_RAYDL_coastal_shiner": "0.090",
    "PILOT_RAYMIX_coastal_shiner": "0.825",
-   "PILOT_REGDL_coastal_shiner": "-0.098,0.040,0.070",
+   "PILOT_REGDL_coastal_shiner": "-0.140,0.024,0.030",
    "PILOT_RIMDA_coastal_shiner": "-10",
    "PILOT_ROT_coastal_shiner": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -280,14 +884,72 @@
    "PILOT_TAILK_coastal_shiner": "0.390",
    "PILOT_TEX": "0",
    "PILOT_TMAX_coastal_shiner": "5",
-   "PILOT_TONE0_coastal_shiner": "0.140",
+   "PILOT_TONE0_coastal_shiner": "0.620",
    "PILOT_TOPSTEP_coastal_shiner": "0.130",
-   "PILOT_TSPANK_coastal_shiner": "0.800",
+   "PILOT_TSPANK_coastal_shiner": "0.920",
    "PILOT_VIVC_coastal_shiner": "1.000",
    "PILOT_VIVL_coastal_shiner": "0.080"
   },
+  "fit": {
+   "across": [
+    0.10594352137161282,
+    0.11114833786085576
+   ],
+   "body_L": 0.5741091792636986,
+   "cost": 0.2882945022544383,
+   "ends": [
+    -0.04678495982779398,
+    -0.11068879590050008
+   ],
+   "fin": [
+    0.13116550689849416,
+    0.18843893072830595
+   ],
+   "findl": 0.17241362100192154,
+   "knobs": {
+    "dith": 0.8999999999999999,
+    "ek": 0.272,
+    "kb": 1.125,
+    "kt": 0.6,
+    "lc": 0.358,
+    "rb": -0.14,
+    "rf": 0.024,
+    "rl": 0.030000000000000006,
+    "spk": 0.92,
+    "t0": 0.62
+   },
+   "profile": [
+    0.007859198730933483,
+    0.18868564460813214,
+    0.26431599238506004,
+    -0.10100403325240104,
+    0.01617953067427051,
+    -0.042353988172751086,
+    0.26839625334467276,
+    0.2582042923949556,
+    -0.0024886322641020997,
+    -0.18955675006134134
+   ],
+   "refs": [
+    "pf_celestial_pearl_danio_swim_32x28_4f.png",
+    "ac_ohrid_spirlin_swim_32x28_4f.png",
+    "pf_rummy_nose_tetra_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.10708135869030853,
+    0.08167565754141634,
+    0.20052667844003152,
+    0.13327710741205878,
+    0.30667818677203246,
+    0.1565239091523858,
+    0.168724575444121,
+    0.020545882153104655,
+    -0.14128475297634707,
+    -0.312937899121947
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "common_snook": {
   "env": {
@@ -299,14 +961,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_common_snook": "0.750,1.060,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_common_snook": "0.662",
+   "PILOT_DITH_common_snook": "0.074",
    "PILOT_DKC_common_snook": "1.000",
+   "PILOT_ENDK_common_snook": "0.008",
    "PILOT_FAMID_common_snook": "165.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_common_snook": "0.500",
+   "PILOT_FINCLEAN_common_snook": "1",
    "PILOT_FINDL_CAUD_common_snook": "0.060",
-   "PILOT_FINDL_common_snook": "0.125",
+   "PILOT_FINDL_common_snook": "0.150",
    "PILOT_FINGRAD_common_snook": "0.045",
    "PILOT_FINGS_common_snook": "4",
    "PILOT_FINJ": "1",
@@ -320,7 +984,8 @@
    "PILOT_FLOORREL_common_snook": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_common_snook": "0.328,1.146,1.315,1.6",
+   "PILOT_LIGHTC_common_snook": "0.346,1.056,1.465,1.6",
+   "PILOT_MARKJIT_common_snook": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_common_snook": "0.000",
    "PILOT_OLC_common_snook": "1.000",
@@ -329,7 +994,7 @@
    "PILOT_RAYA_common_snook": "0",
    "PILOT_RAYDL_common_snook": "0.030",
    "PILOT_RAYMIX_common_snook": "1.000",
-   "PILOT_REGDL_common_snook": "-0.124,0.000,0.060",
+   "PILOT_REGDL_common_snook": "-0.124,0.016,0.000",
    "PILOT_RIMDA_common_snook": "-10",
    "PILOT_ROT_common_snook": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -338,14 +1003,72 @@
    "PILOT_TAILK_common_snook": "0.350",
    "PILOT_TEX": "0",
    "PILOT_TMAX_common_snook": "4",
-   "PILOT_TONE0_common_snook": "-0.588",
+   "PILOT_TONE0_common_snook": "-0.696",
    "PILOT_TOPSTEP_common_snook": "0.117",
-   "PILOT_TSPANK_common_snook": "0.900",
+   "PILOT_TSPANK_common_snook": "0.943",
    "PILOT_VIVC_common_snook": "1.000",
    "PILOT_VIVL_common_snook": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09837828586839827,
+    0.12057622867874597
+   ],
+   "body_L": 0.5075845321171464,
+   "cost": 0.17159283587901408,
+   "ends": [
+    -0.021287899940188697,
+    0.003469816693872941
+   ],
+   "fin": [
+    0.1470566770994688,
+    0.14293313384020748
+   ],
+   "findl": 0.14984346964101913,
+   "knobs": {
+    "dith": 0.07400000000000005,
+    "ek": 0.008000000000000021,
+    "kb": 1.4649999999999999,
+    "kt": 1.0559999999999998,
+    "lc": 0.34600000000000003,
+    "rb": -0.124,
+    "rf": 0.016,
+    "rl": 0.0,
+    "spk": 0.9432,
+    "t0": -0.696
+   },
+   "profile": [
+    -0.15047065129146286,
+    0.05254945505302404,
+    0.1100979143900491,
+    0.015336374015797545,
+    -0.04882455009616917,
+    0.18264877262214083,
+    0.14185670451615115,
+    0.131887495819029,
+    0.007258946288619787,
+    -0.20262847941090464
+   ],
+   "refs": [
+    "bw_silver_arowana_swim_64x24_4f.png",
+    "ac_biwa_trout_swim_52x24_4f.png",
+    "ac_sevan_trout_swim_52x24_4f.png"
+   ],
+   "target": [
+    -0.16987973480051705,
+    -0.08928661777014921,
+    0.019307461845156543,
+    0.05933176211565503,
+    0.2015563512215282,
+    0.16707596291961116,
+    0.134685366061746,
+    0.0711808972394915,
+    0.04489769728773901,
+    -0.23636613952175395
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "curimbata": {
   "env": {
@@ -357,14 +1080,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_curimbata": "0.750,0.900,1,1,1.350,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_curimbata": "0.842",
+   "PILOT_DITH_curimbata": "1.022",
    "PILOT_DKC_curimbata": "1.000",
+   "PILOT_ENDK_curimbata": "0.000",
    "PILOT_FAMID_curimbata": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_curimbata": "0.500",
+   "PILOT_FINCLEAN_curimbata": "1",
    "PILOT_FINDL_CAUD_curimbata": "0.045",
-   "PILOT_FINDL_curimbata": "-0.040",
+   "PILOT_FINDL_curimbata": "0.226",
    "PILOT_FINGRAD_curimbata": "0.210",
    "PILOT_FINGS_curimbata": "4",
    "PILOT_FINJ": "1",
@@ -378,7 +1103,8 @@
    "PILOT_FLOORREL_curimbata": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_curimbata": "0.252,0.985,1.225,1.6",
+   "PILOT_LIGHTC_curimbata": "0.270,1.039,1.225,1.6",
+   "PILOT_MARKJIT_curimbata": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_curimbata": "0.000",
    "PILOT_OLC_curimbata": "1.000",
@@ -387,7 +1113,7 @@
    "PILOT_RAYA_curimbata": "0",
    "PILOT_RAYDL_curimbata": "0.000",
    "PILOT_RAYMIX_curimbata": "0.825",
-   "PILOT_REGDL_curimbata": "-0.074,-0.010,0.114",
+   "PILOT_REGDL_curimbata": "-0.048,0.016,0.074",
    "PILOT_RIMDA_curimbata": "-10",
    "PILOT_ROT_curimbata": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -396,14 +1122,201 @@
    "PILOT_TAILK_curimbata": "0.440",
    "PILOT_TEX": "0",
    "PILOT_TMAX_curimbata": "4",
-   "PILOT_TONE0_curimbata": "-0.132",
+   "PILOT_TONE0_curimbata": "-0.420",
    "PILOT_TOPSTEP_curimbata": "0.117",
-   "PILOT_TSPANK_curimbata": "1.000",
+   "PILOT_TSPANK_curimbata": "1.072",
    "PILOT_VIVC_curimbata": "1.000",
    "PILOT_VIVL_curimbata": "0.080"
   },
+  "fit": {
+   "across": [
+    0.10787322882095259,
+    0.10598989097265425
+   ],
+   "body_L": 0.5819209185064845,
+   "cost": 0.11017672142253632,
+   "ends": [
+    -0.031074498830600587,
+    -0.0009601383594969627
+   ],
+   "fin": [
+    0.20940315629404127,
+    0.20895816753630006
+   ],
+   "findl": 0.2264779595864473,
+   "knobs": {
+    "dith": 1.022,
+    "ek": 0.0,
+    "kb": 1.225,
+    "kt": 1.039,
+    "lc": 0.27,
+    "rb": -0.0484,
+    "rf": 0.0156,
+    "rl": 0.07400000000000001,
+    "spk": 1.072,
+    "t0": -0.42
+   },
+   "profile": [
+    -0.13857175542535666,
+    0.1238999541607436,
+    0.1520114603653086,
+    0.08204952058858901,
+    0.21696569848042355,
+    0.15698421985082997,
+    0.059507682248979905,
+    0.011526602957093374,
+    -0.035299196325839076,
+    -0.28375989944365493
+   ],
+   "refs": [
+    "ac_sevan_khramulya_swim_40x28_4f.png",
+    "bw_eartheater_swim_44x32_4f.png",
+    "bw_banded_leporinus_swim_48x22_4f.png"
+   ],
+   "target": [
+    -0.09987620426630688,
+    0.0809100813363357,
+    0.11417305121196697,
+    0.12662179836566076,
+    0.18703080673563682,
+    0.15303743632100908,
+    0.08782916142973066,
+    0.0858007774699828,
+    0.05172946951953472,
+    -0.2100695604671035
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "fat_sleeper": {
+  "env": {
+   "PILOT_AMPD_fat_sleeper": "1.100",
+   "PILOT_AMPV_fat_sleeper": "1.300",
+   "PILOT_BANDC_fat_sleeper": "0.360",
+   "PILOT_BANDW_fat_sleeper": "0.000",
+   "PILOT_CATCH": "#e3eeec",
+   "PILOT_CPROF": "1",
+   "PILOT_CS_fat_sleeper": "0.750,0.900,1,1,1.300,1.800",
+   "PILOT_DARKMAP": "1",
+   "PILOT_DITH_fat_sleeper": "1.120",
+   "PILOT_DKC_fat_sleeper": "1.000",
+   "PILOT_ENDK_fat_sleeper": "0.200",
+   "PILOT_FAMID_fat_sleeper": "168.0",
+   "PILOT_FIN": "1",
+   "PILOT_FIN2": "1",
+   "PILOT_FINBASEW_fat_sleeper": "0.500",
+   "PILOT_FINCLEAN_fat_sleeper": "1",
+   "PILOT_FINDL_CAUD_fat_sleeper": "0.060",
+   "PILOT_FINDL_fat_sleeper": "0.131",
+   "PILOT_FINGRAD_fat_sleeper": "0.120",
+   "PILOT_FINGS_fat_sleeper": "4",
+   "PILOT_FINJ": "1",
+   "PILOT_FINK_fat_sleeper": "0.850",
+   "PILOT_FINMOTL_fat_sleeper": "0.060",
+   "PILOT_FINMOT_fat_sleeper": "0.350",
+   "PILOT_FINSTEP": "4",
+   "PILOT_FINSTEP_fat_sleeper": "4",
+   "PILOT_FIT": "ref",
+   "PILOT_FLOOR": "0.21",
+   "PILOT_FLOORREL_fat_sleeper": "0.420",
+   "PILOT_HEAD": "0",
+   "PILOT_HUE": "1",
+   "PILOT_LIGHTC_fat_sleeper": "0.320,0.300,1.000,1.6",
+   "PILOT_MARKJIT_fat_sleeper": "0.70",
+   "PILOT_MOTP": "2",
+   "PILOT_MOT_fat_sleeper": "0.000",
+   "PILOT_OLC_fat_sleeper": "1.000",
+   "PILOT_PUPIL": "#060d0c",
+   "PILOT_RAMP0": "0.15",
+   "PILOT_RAYA_fat_sleeper": "0",
+   "PILOT_RAYDL_fat_sleeper": "0.040",
+   "PILOT_RAYMIX_fat_sleeper": "0.600",
+   "PILOT_REGDL_fat_sleeper": "-0.074,-0.054,0.084",
+   "PILOT_RIMDA_fat_sleeper": "-10",
+   "PILOT_ROT_fat_sleeper": "-8.00,-4.00,0,3,8.00,10.00",
+   "PILOT_SHMODE": "ramp",
+   "PILOT_SHOULDER": "0",
+   "PILOT_STEER": "0",
+   "PILOT_TAILK_fat_sleeper": "0.350",
+   "PILOT_TEX": "0",
+   "PILOT_TMAX_fat_sleeper": "4",
+   "PILOT_TONE0_fat_sleeper": "0.300",
+   "PILOT_TOPSTEP_fat_sleeper": "0.110",
+   "PILOT_TSPANK_fat_sleeper": "1.000",
+   "PILOT_VIVC_fat_sleeper": "1.000",
+   "PILOT_VIVL_fat_sleeper": "0.080"
+  },
+  "fit": {
+   "across": [
+    0.10061652659161346,
+    0.08400590852245964
+   ],
+   "body_L": 0.5544043714568861,
+   "cost": 0.17177926234878538,
+   "ends": [
+    -0.02689175474435891,
+    -0.01489063188858381
+   ],
+   "fin": [
+    0.11712237103432244,
+    0.11453081711956299
+   ],
+   "findl": 0.13062899775725786,
+   "knobs": {
+    "dith": 1.12,
+    "ek": 0.2,
+    "kb": 1.0,
+    "kt": 0.30000000000000004,
+    "lc": 0.32000000000000006,
+    "rb": -0.0744,
+    "rf": -0.054400000000000004,
+    "rl": 0.08399999999999999,
+    "spk": 1.0,
+    "t0": 0.3
+   },
+   "profile": [
+    -0.10347776420907795,
+    0.01703102946594868,
+    0.14586605861324384,
+    0.1748236422922099,
+    0.18384236638362536,
+    0.18575642632826198,
+    0.09289407977511545,
+    0.10319928167344253,
+    -0.014931034943337267,
+    -0.18931487499849972
+   ],
+   "refs": [
+    "bw_clown_pleco_crawl_40x18_4f.png",
+    "ac_stone_sculpin_crawl_32x16_4f.png",
+    "bw_spotted_raphael_crawl_36x18_4f.png"
+   ],
+   "target": [
+    0.0028423075664000125,
+    0.11168099181276556,
+    0.1881276203019273,
+    0.05878000432608045,
+    0.22256560355762273,
+    0.09092247717323088,
+    0.0030225432943753183,
+    -0.03690602518977236,
+    0.17690952635327886,
+    -0.022204897805606832
+   ]
+  },
+  "module": "sp4",
+  "stage": "ref3"
+ },
+ "florida_cave_crayfish": {
+  "env": {
+   "PILOT_PARTFLOOR": "0.16"
+  },
+  "fit": {
+   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+  },
+  "module": "sp4",
+  "stage": "parts"
  },
  "florida_flagfish": {
   "env": {
@@ -415,14 +1328,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_florida_flagfish": "0.750,0.860,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_florida_flagfish": "0.717",
+   "PILOT_DITH_florida_flagfish": "0.909",
    "PILOT_DKC_florida_flagfish": "1.000",
+   "PILOT_ENDK_florida_flagfish": "0.085",
    "PILOT_FAMID_florida_flagfish": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_florida_flagfish": "0.500",
+   "PILOT_FINCLEAN_florida_flagfish": "1",
    "PILOT_FINDL_CAUD_florida_flagfish": "0.060",
-   "PILOT_FINDL_florida_flagfish": "0.150",
+   "PILOT_FINDL_florida_flagfish": "0.097",
    "PILOT_FINGRAD_florida_flagfish": "0.120",
    "PILOT_FINGS_florida_flagfish": "4",
    "PILOT_FINJ": "1",
@@ -436,7 +1351,8 @@
    "PILOT_FLOORREL_florida_flagfish": "0.470",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_florida_flagfish": "0.398,0.390,1.160,1.6",
+   "PILOT_LIGHTC_florida_flagfish": "0.418,0.480,1.160,1.6",
+   "PILOT_MARKJIT_florida_flagfish": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_florida_flagfish": "0.100",
    "PILOT_OLC_florida_flagfish": "1.150",
@@ -445,7 +1361,7 @@
    "PILOT_RAYA_florida_flagfish": "0",
    "PILOT_RAYDL_florida_flagfish": "0.040",
    "PILOT_RAYMIX_florida_flagfish": "0.600",
-   "PILOT_REGDL_florida_flagfish": "0.000,-0.054,0.084",
+   "PILOT_REGDL_florida_flagfish": "0.000,-0.060,0.084",
    "PILOT_RIMDA_florida_flagfish": "-10",
    "PILOT_ROT_florida_flagfish": "-7.50,-3.75,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -454,14 +1370,72 @@
    "PILOT_TAILK_florida_flagfish": "0.590",
    "PILOT_TEX": "0",
    "PILOT_TMAX_florida_flagfish": "4",
-   "PILOT_TONE0_florida_flagfish": "-0.180",
+   "PILOT_TONE0_florida_flagfish": "0.120",
    "PILOT_TOPSTEP_florida_flagfish": "0.130",
-   "PILOT_TSPANK_florida_flagfish": "0.900",
+   "PILOT_TSPANK_florida_flagfish": "0.977",
    "PILOT_VIVC_florida_flagfish": "1.000",
    "PILOT_VIVL_florida_flagfish": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09363367593226547,
+    0.11332213155088883
+   ],
+   "body_L": 0.6299383694079186,
+   "cost": 0.08881251795147942,
+   "ends": [
+    0.0024151573467600476,
+    -0.003249884026028602
+   ],
+   "fin": [
+    0.07158842406253962,
+    0.06782636475210674
+   ],
+   "findl": 0.09749525242054094,
+   "knobs": {
+    "dith": 0.9089999999999999,
+    "ek": 0.08480000000000001,
+    "kb": 1.16,
+    "kt": 0.48,
+    "lc": 0.41800000000000004,
+    "rb": 0.0,
+    "rf": -0.06,
+    "rl": 0.084,
+    "spk": 0.9768,
+    "t0": 0.12
+   },
+   "profile": [
+    -0.07382322903622122,
+    0.13617529709204015,
+    0.11479119855826347,
+    0.08270328068088159,
+    -0.002799652387931486,
+    0.06508795952509032,
+    0.032100957127022066,
+    0.008536705701204104,
+    -0.012338590733526758,
+    -0.2794539706562176
+   ],
+   "refs": [
+    "ac_biwa_higai_swim_32x28_4f.png",
+    "bw_checkerboard_cichlid_swim_40x30_4f.png",
+    "pf_betta_swim_44x40_4f.png"
+   ],
+   "target": [
+    -0.13526352879104964,
+    0.16792289836185217,
+    0.15727816539464226,
+    0.09554207872451392,
+    0.006384026857022942,
+    -0.029731496057599796,
+    0.02869908453426101,
+    0.027760676736963995,
+    -0.024305059051848987,
+    -0.24735632524556245
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "florida_gar": {
   "env": {
@@ -473,14 +1447,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_florida_gar": "0.750,0.900,1,1,1.400,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_florida_gar": "0.520",
+   "PILOT_DITH_florida_gar": "0.000",
    "PILOT_DKC_florida_gar": "1.000",
+   "PILOT_ENDK_florida_gar": "0.080",
    "PILOT_FAMID_florida_gar": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_florida_gar": "0.500",
+   "PILOT_FINCLEAN_florida_gar": "1",
    "PILOT_FINDL_CAUD_florida_gar": "-0.015",
-   "PILOT_FINDL_florida_gar": "0.080",
+   "PILOT_FINDL_florida_gar": "0.231",
    "PILOT_FINGRAD_florida_gar": "0.135",
    "PILOT_FINGS_florida_gar": "4",
    "PILOT_FINJ": "1",
@@ -494,7 +1470,8 @@
    "PILOT_FLOORREL_florida_gar": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_florida_gar": "0.402,0.654,0.750,1.6",
+   "PILOT_LIGHTC_florida_gar": "0.470,0.654,1.150,1.6",
+   "PILOT_MARKJIT_florida_gar": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_florida_gar": "0.000",
    "PILOT_OLC_florida_gar": "1.100",
@@ -503,7 +1480,7 @@
    "PILOT_RAYA_florida_gar": "0",
    "PILOT_RAYDL_florida_gar": "0.070",
    "PILOT_RAYMIX_florida_gar": "0.525",
-   "PILOT_REGDL_florida_gar": "-0.138,-0.060,0.060",
+   "PILOT_REGDL_florida_gar": "-0.140,0.018,0.000",
    "PILOT_RIMDA_florida_gar": "-10",
    "PILOT_ROT_florida_gar": "-8.00,-4.00,0,3,6.80,8.50",
    "PILOT_SHMODE": "ramp",
@@ -512,14 +1489,72 @@
    "PILOT_TAILK_florida_gar": "0.450",
    "PILOT_TEX": "0",
    "PILOT_TMAX_florida_gar": "4",
-   "PILOT_TONE0_florida_gar": "-0.042",
+   "PILOT_TONE0_florida_gar": "0.366",
    "PILOT_TOPSTEP_florida_gar": "0.103",
-   "PILOT_TSPANK_florida_gar": "0.850",
+   "PILOT_TSPANK_florida_gar": "0.970",
    "PILOT_VIVC_florida_gar": "1.000",
    "PILOT_VIVL_florida_gar": "0.080"
   },
+  "fit": {
+   "across": [
+    0.07800694122226172,
+    0.12874119642804382
+   ],
+   "body_L": 0.5939857354268036,
+   "cost": 0.39921249254598407,
+   "ends": [
+    -0.05836176100830988,
+    0.05060476226033497
+   ],
+   "fin": [
+    0.1397562834285585,
+    0.13997620947099662
+   ],
+   "findl": 0.2314673956701367,
+   "knobs": {
+    "dith": 0.0,
+    "ek": 0.08000000000000002,
+    "kb": 1.15,
+    "kt": 0.654,
+    "lc": 0.47000000000000003,
+    "rb": -0.14,
+    "rf": 0.018400000000000003,
+    "rl": 0.0,
+    "spk": 0.97,
+    "t0": 0.366
+   },
+   "profile": [
+    -0.12093537555423468,
+    0.0002267043690260632,
+    0.01651264843168727,
+    0.14772101099890475,
+    0.15409225943367583,
+    0.22057729155760528,
+    0.2027311104597974,
+    0.16958643994124245,
+    -0.05517398258095824,
+    -0.22423731791705062
+   ],
+   "refs": [
+    "ac_taimen_swim_64x24_4f.png",
+    "bw_black_ghost_knifefish_swim_56x16_4f.png",
+    "ac_burbot_swim_48x22_4f.png"
+   ],
+   "target": [
+    -0.08349972708270248,
+    -0.03183966985245641,
+    -0.0311288314449656,
+    0.042671768824828274,
+    0.11262378310595778,
+    0.03837295882450203,
+    -0.0030998864206578866,
+    0.2536978540056025,
+    0.29466326996744047,
+    -0.04413355187864092
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "golden_dorado": {
   "env": {
@@ -533,10 +1568,12 @@
    "PILOT_DARKMAP": "1",
    "PILOT_DITH_golden_dorado": "1.300",
    "PILOT_DKC_golden_dorado": "1.000",
+   "PILOT_ENDK_golden_dorado": "0.150",
    "PILOT_FAMID_golden_dorado": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_golden_dorado": "0.500",
+   "PILOT_FINCLEAN_golden_dorado": "1",
    "PILOT_FINDL_CAUD_golden_dorado": "0.060",
    "PILOT_FINDL_golden_dorado": "-0.010",
    "PILOT_FINGRAD_golden_dorado": "0.250",
@@ -553,6 +1590,7 @@
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
    "PILOT_LIGHTC_golden_dorado": "0.340,0.675,1.000,1.6",
+   "PILOT_MARKJIT_golden_dorado": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_golden_dorado": "0.000",
    "PILOT_OLC_golden_dorado": "1.350",
@@ -576,8 +1614,67 @@
    "PILOT_VIVC_golden_dorado": "1.000",
    "PILOT_VIVL_golden_dorado": "0.080"
   },
+  "fit": {
+   "across": [
+    0.053798523102801324,
+    0.08716861773056823
+   ],
+   "body_L": 0.48080487642641684,
+   "cost": 0.2264692622756788,
+   "ends": [
+    0.00047812880121951735,
+    0.04416305481576748
+   ],
+   "fin": [
+    0.0645709225619881,
+    0.2605363079570869
+   ],
+   "findl": -0.01,
+   "knobs": {
+    "dith": 1.3,
+    "ek": 0.08000000000000002,
+    "kb": 1.0,
+    "kt": 0.7290000000000001,
+    "lc": 0.37,
+    "rb": -0.124,
+    "rf": -0.04,
+    "rl": 0.07600000000000001,
+    "spk": 0.73,
+    "t0": -0.03
+   },
+   "note": "kept the first reference fit (the refit turned the gold body muddy, body L 0.48); new fin / mark switches and end darkening 0.15 added by hand",
+   "profile": [
+    -0.14804261004063807,
+    0.01691145979905419,
+    0.033661865902834875,
+    0.10531792024714083,
+    0.054802202310986634,
+    0.12357568128744253,
+    0.08510596946335489,
+    0.13066612736079047,
+    0.11735983050207412,
+    -0.07777950992216147
+   ],
+   "refs": [
+    "ac_sevan_trout_swim_52x24_4f.png",
+    "bw_banded_leporinus_swim_48x22_4f.png",
+    "ac_lenok_swim_44x28_4f.png"
+   ],
+   "target": [
+    -0.04926882533642178,
+    0.041241818338541514,
+    0.04146067334913763,
+    0.03931148589129624,
+    0.06520055765153612,
+    0.08359201181314893,
+    0.06025393214454408,
+    0.16945587469277346,
+    0.24653935364362434,
+    -0.06701003732012216
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "gulf_sturgeon": {
   "env": {
@@ -589,14 +1686,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_gulf_sturgeon": "0.750,0.900,1,1,1.450,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_gulf_sturgeon": "0.412",
+   "PILOT_DITH_gulf_sturgeon": "0.112",
    "PILOT_DKC_gulf_sturgeon": "1.000",
+   "PILOT_ENDK_gulf_sturgeon": "0.037",
    "PILOT_FAMID_gulf_sturgeon": "186.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_gulf_sturgeon": "0.500",
+   "PILOT_FINCLEAN_gulf_sturgeon": "1",
    "PILOT_FINDL_CAUD_gulf_sturgeon": "0.030",
-   "PILOT_FINDL_gulf_sturgeon": "-0.010",
+   "PILOT_FINDL_gulf_sturgeon": "-0.100",
    "PILOT_FINGRAD_gulf_sturgeon": "0.075",
    "PILOT_FINGS_gulf_sturgeon": "4",
    "PILOT_FINJ": "1",
@@ -610,7 +1709,8 @@
    "PILOT_FLOORREL_gulf_sturgeon": "0.495",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_gulf_sturgeon": "0.502,0.615,0.510,1.6",
+   "PILOT_LIGHTC_gulf_sturgeon": "0.490,0.615,0.510,1.6",
+   "PILOT_MARKJIT_gulf_sturgeon": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_gulf_sturgeon": "0.000",
    "PILOT_OLC_gulf_sturgeon": "1.050",
@@ -619,7 +1719,7 @@
    "PILOT_RAYA_gulf_sturgeon": "0",
    "PILOT_RAYDL_gulf_sturgeon": "0.090",
    "PILOT_RAYMIX_gulf_sturgeon": "0.825",
-   "PILOT_REGDL_gulf_sturgeon": "-0.138,-0.060,0.098",
+   "PILOT_REGDL_gulf_sturgeon": "-0.140,0.004,0.034",
    "PILOT_RIMDA_gulf_sturgeon": "-10",
    "PILOT_ROT_gulf_sturgeon": "-8.00,-4.00,0,3,11.60,14.50",
    "PILOT_SHMODE": "ramp",
@@ -628,14 +1728,72 @@
    "PILOT_TAILK_gulf_sturgeon": "0.460",
    "PILOT_TEX": "0",
    "PILOT_TMAX_gulf_sturgeon": "4",
-   "PILOT_TONE0_gulf_sturgeon": "0.030",
+   "PILOT_TONE0_gulf_sturgeon": "-0.150",
    "PILOT_TOPSTEP_gulf_sturgeon": "0.130",
    "PILOT_TSPANK_gulf_sturgeon": "1.000",
    "PILOT_VIVC_gulf_sturgeon": "1.000",
    "PILOT_VIVL_gulf_sturgeon": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09630076442499555,
+    0.11654560933199172
+   ],
+   "body_L": 0.5240903978871156,
+   "cost": 0.1485177055110377,
+   "ends": [
+    -0.025827488403734014,
+    -0.015801705181594336
+   ],
+   "fin": [
+    -0.08656785057281957,
+    -0.0658077882500545
+   ],
+   "findl": -0.1,
+   "knobs": {
+    "dith": 0.11199999999999999,
+    "ek": 0.03680000000000002,
+    "kb": 0.51,
+    "kt": 0.615,
+    "lc": 0.49,
+    "rb": -0.14,
+    "rf": 0.0040000000000000036,
+    "rl": 0.034,
+    "spk": 1.0,
+    "t0": -0.15
+   },
+   "profile": [
+    -0.12297609821431735,
+    -0.1240141710492604,
+    0.0049811218404144375,
+    -0.013628557220013021,
+    0.277723897200752,
+    0.11523013070397492,
+    0.1264861570390965,
+    0.15317634039994335,
+    0.16191713469262134,
+    -0.19376266491272706
+   ],
+   "refs": [
+    "ac_biwa_giant_catfish_swim_64x24_4f.png",
+    "ac_taimen_swim_64x24_4f.png",
+    "ac_baikal_sturgeon_swim_72x24_4f.png"
+   ],
+   "target": [
+    -0.1591604907978448,
+    -0.08616244456233665,
+    -0.014465184297114013,
+    -0.02080326226256876,
+    0.06138052560119308,
+    0.03720678718051987,
+    0.03221546407481231,
+    0.22373084083045097,
+    0.25363461311375485,
+    -0.03350535410997791
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "ironcolor_shiner": {
   "env": {
@@ -647,14 +1805,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_ironcolor_shiner": "0.750,0.900,1,1,1.550,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_ironcolor_shiner": "0.412",
+   "PILOT_DITH_ironcolor_shiner": "0.232",
    "PILOT_DKC_ironcolor_shiner": "0.800",
+   "PILOT_ENDK_ironcolor_shiner": "0.320",
    "PILOT_FAMID_ironcolor_shiner": "174.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_ironcolor_shiner": "0.725",
+   "PILOT_FINCLEAN_ironcolor_shiner": "1",
    "PILOT_FINDL_CAUD_ironcolor_shiner": "0.060",
-   "PILOT_FINDL_ironcolor_shiner": "0.125",
+   "PILOT_FINDL_ironcolor_shiner": "0.225",
    "PILOT_FINGRAD_ironcolor_shiner": "0.180",
    "PILOT_FINGS_ironcolor_shiner": "4",
    "PILOT_FINJ": "1",
@@ -668,7 +1828,8 @@
    "PILOT_FLOORREL_ironcolor_shiner": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_ironcolor_shiner": "0.360,0.675,0.625,1.6",
+   "PILOT_LIGHTC_ironcolor_shiner": "0.360,0.729,0.400,1.6",
+   "PILOT_MARKJIT_ironcolor_shiner": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_ironcolor_shiner": "0.000",
    "PILOT_OLC_ironcolor_shiner": "1.400",
@@ -677,7 +1838,7 @@
    "PILOT_RAYA_ironcolor_shiner": "0",
    "PILOT_RAYDL_ironcolor_shiner": "0.100",
    "PILOT_RAYMIX_ironcolor_shiner": "0.975",
-   "PILOT_REGDL_ironcolor_shiner": "-0.060,0.000,0.060",
+   "PILOT_REGDL_ironcolor_shiner": "-0.062,0.060,0.100",
    "PILOT_RIMDA_ironcolor_shiner": "-10",
    "PILOT_ROT_ironcolor_shiner": "-8.00,-4.00,0,3,4.40,5.50",
    "PILOT_SHMODE": "ramp",
@@ -686,14 +1847,72 @@
    "PILOT_TAILK_ironcolor_shiner": "0.230",
    "PILOT_TEX": "0",
    "PILOT_TMAX_ironcolor_shiner": "4",
-   "PILOT_TONE0_ironcolor_shiner": "0.060",
+   "PILOT_TONE0_ironcolor_shiner": "0.360",
    "PILOT_TOPSTEP_ironcolor_shiner": "0.103",
    "PILOT_TSPANK_ironcolor_shiner": "0.900",
    "PILOT_VIVC_ironcolor_shiner": "1.000",
    "PILOT_VIVL_ironcolor_shiner": "0.080"
   },
+  "fit": {
+   "across": [
+    0.1602649417888653,
+    0.12045766591381364
+   ],
+   "body_L": 0.5419098903125125,
+   "cost": 0.2055194901938476,
+   "ends": [
+    -0.039352951208235565,
+    -0.025729365970899618
+   ],
+   "fin": [
+    0.0703280036094176,
+    0.01854344937577675
+   ],
+   "findl": 0.225,
+   "knobs": {
+    "dith": 0.23199999999999998,
+    "ek": 0.32,
+    "kb": 0.4,
+    "kt": 0.7290000000000001,
+    "lc": 0.36,
+    "rb": -0.061600000000000016,
+    "rf": 0.06,
+    "rl": 0.1,
+    "spk": 0.9,
+    "t0": 0.36
+   },
+   "profile": [
+    -0.009476187021838183,
+    0.14929977550960086,
+    0.37695409726393053,
+    0.2479548714898401,
+    0.016287714156923278,
+    -0.07115371003936868,
+    -0.16019390212273107,
+    0.007011573584457753,
+    -0.017993477424001165,
+    -0.17437437175207465
+   ],
+   "refs": [
+    "pf_harlequin_rasbora_swim_32x28_4f.png",
+    "pf_sparkling_gourami_swim_32x28_4f.png",
+    "bw_apistogramma_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.14014755195284445,
+    0.1670850209855471,
+    0.22955479626546837,
+    0.1961492872451869,
+    0.13494073105654333,
+    -0.11755791864530196,
+    0.10467115170919652,
+    0.09471579049721379,
+    -0.06632026445362213,
+    -0.28929308155882594
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "lake_chubsucker": {
   "env": {
@@ -705,14 +1924,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_lake_chubsucker": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_lake_chubsucker": "0.787",
+   "PILOT_DITH_lake_chubsucker": "0.979",
    "PILOT_DKC_lake_chubsucker": "1.000",
+   "PILOT_ENDK_lake_chubsucker": "0.080",
    "PILOT_FAMID_lake_chubsucker": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_lake_chubsucker": "0.500",
+   "PILOT_FINCLEAN_lake_chubsucker": "1",
    "PILOT_FINDL_CAUD_lake_chubsucker": "0.060",
-   "PILOT_FINDL_lake_chubsucker": "0.005",
+   "PILOT_FINDL_lake_chubsucker": "-0.023",
    "PILOT_FINGRAD_lake_chubsucker": "0.180",
    "PILOT_FINGS_lake_chubsucker": "4",
    "PILOT_FINJ": "1",
@@ -726,7 +1947,8 @@
    "PILOT_FLOORREL_lake_chubsucker": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_lake_chubsucker": "0.518,0.600,1.000,1.6",
+   "PILOT_LIGHTC_lake_chubsucker": "0.500,0.600,1.250,1.6",
+   "PILOT_MARKJIT_lake_chubsucker": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_lake_chubsucker": "0.000",
    "PILOT_OLC_lake_chubsucker": "1.000",
@@ -735,7 +1957,7 @@
    "PILOT_RAYA_lake_chubsucker": "0",
    "PILOT_RAYDL_lake_chubsucker": "0.040",
    "PILOT_RAYMIX_lake_chubsucker": "0.200",
-   "PILOT_REGDL_lake_chubsucker": "-0.074,0.000,0.060",
+   "PILOT_REGDL_lake_chubsucker": "-0.074,0.000,0.000",
    "PILOT_RIMDA_lake_chubsucker": "-10",
    "PILOT_ROT_lake_chubsucker": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -744,14 +1966,82 @@
    "PILOT_TAILK_lake_chubsucker": "0.330",
    "PILOT_TEX": "0",
    "PILOT_TMAX_lake_chubsucker": "4",
-   "PILOT_TONE0_lake_chubsucker": "-0.320",
+   "PILOT_TONE0_lake_chubsucker": "-0.020",
    "PILOT_TOPSTEP_lake_chubsucker": "0.095",
    "PILOT_TSPANK_lake_chubsucker": "0.900",
    "PILOT_VIVC_lake_chubsucker": "1.000",
    "PILOT_VIVL_lake_chubsucker": "0.080"
   },
+  "fit": {
+   "across": [
+    0.07739160952133482,
+    0.11337861239760734
+   ],
+   "body_L": 0.519682328497656,
+   "cost": 0.13691124270215627,
+   "ends": [
+    -0.0409414089006782,
+    -0.03977721639273219
+   ],
+   "fin": [
+    0.029987561878443758,
+    0.034623463011993184
+   ],
+   "findl": -0.02347765867442757,
+   "knobs": {
+    "dith": 0.979,
+    "ek": 0.08000000000000002,
+    "kb": 1.25,
+    "kt": 0.6,
+    "lc": 0.5,
+    "rb": -0.074,
+    "rf": 0.0,
+    "rl": 0.0,
+    "spk": 0.9,
+    "t0": -0.020000000000000018
+   },
+   "profile": [
+    -0.14251236305962794,
+    0.04921584212130575,
+    0.11101192676970138,
+    0.13734557754862725,
+    0.05745088809647416,
+    -0.014000682255256169,
+    0.05672092001780928,
+    0.10032882496148683,
+    0.04768422734889777,
+    -0.2543431382280462
+   ],
+   "refs": [
+    "ac_sevan_khramulya_swim_40x28_4f.png",
+    "bw_eartheater_swim_44x32_4f.png",
+    "ac_baikal_whitefish_swim_40x28_4f.png"
+   ],
+   "target": [
+    -0.20840851902459107,
+    -0.007844886778226354,
+    0.024977634386571877,
+    0.08701277373761145,
+    0.17596811827164804,
+    0.12002951326623529,
+    0.061205276187685745,
+    0.07279161601196384,
+    0.03185234024967833,
+    -0.2743098725345406
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "loggerhead_musk_turtle": {
+  "env": {
+   "PILOT_PARTFLOOR": "0.16"
+  },
+  "fit": {
+   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+  },
+  "module": "sp4",
+  "stage": "parts"
  },
  "moenkhausia_bonita": {
   "env": {
@@ -765,12 +2055,14 @@
    "PILOT_DARKMAP": "1",
    "PILOT_DITH_moenkhausia_bonita": "1.267",
    "PILOT_DKC_moenkhausia_bonita": "0.800",
+   "PILOT_ENDK_moenkhausia_bonita": "0.200",
    "PILOT_FAMID_moenkhausia_bonita": "183.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_moenkhausia_bonita": "0.500",
+   "PILOT_FINCLEAN_moenkhausia_bonita": "1",
    "PILOT_FINDL_CAUD_moenkhausia_bonita": "0.030",
-   "PILOT_FINDL_moenkhausia_bonita": "-0.055",
+   "PILOT_FINDL_moenkhausia_bonita": "-0.007",
    "PILOT_FINGRAD_moenkhausia_bonita": "0.000",
    "PILOT_FINGS_moenkhausia_bonita": "4",
    "PILOT_FINJ": "1",
@@ -784,7 +2076,8 @@
    "PILOT_FLOORREL_moenkhausia_bonita": "0.620",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_moenkhausia_bonita": "0.290,1.104,1.225,1.6",
+   "PILOT_LIGHTC_moenkhausia_bonita": "0.290,1.014,1.225,1.6",
+   "PILOT_MARKJIT_moenkhausia_bonita": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_moenkhausia_bonita": "0.000",
    "PILOT_OLC_moenkhausia_bonita": "0.900",
@@ -804,12 +2097,70 @@
    "PILOT_TMAX_moenkhausia_bonita": "4",
    "PILOT_TONE0_moenkhausia_bonita": "0.288",
    "PILOT_TOPSTEP_moenkhausia_bonita": "0.130",
-   "PILOT_TSPANK_moenkhausia_bonita": "1.000",
+   "PILOT_TSPANK_moenkhausia_bonita": "1.120",
    "PILOT_VIVC_moenkhausia_bonita": "1.000",
    "PILOT_VIVL_moenkhausia_bonita": "0.080"
   },
+  "fit": {
+   "across": [
+    0.10276828332833227,
+    0.0871590423471006
+   ],
+   "body_L": 0.6283017933798906,
+   "cost": 0.22591593582724537,
+   "ends": [
+    -0.10600036053309764,
+    -0.025689784768187746
+   ],
+   "fin": [
+    -0.05002871570261502,
+    -0.03407785119592153
+   ],
+   "findl": -0.006718590085165288,
+   "knobs": {
+    "dith": 1.267,
+    "ek": 0.2,
+    "kb": 1.225,
+    "kt": 1.014,
+    "lc": 0.29,
+    "rb": -0.06,
+    "rf": -0.04,
+    "rl": 0.084,
+    "spk": 1.12,
+    "t0": 0.288
+   },
+   "profile": [
+    -0.14481943600957495,
+    0.07331676039271237,
+    0.12970479224178985,
+    0.07356506312415081,
+    0.22030134028178527,
+    0.08083693254549404,
+    0.05734456312560419,
+    0.0,
+    -0.1384808199357697,
+    -0.23731250735041245
+   ],
+   "refs": [
+    "ac_biwa_higai_swim_32x28_4f.png",
+    "pf_betta_swim_44x40_4f.png",
+    "pf_threadfin_rainbow_swim_40x34_4f.png"
+   ],
+   "target": [
+    -0.15883113939816546,
+    0.1471766551154388,
+    0.1263801786759873,
+    0.048305897290689,
+    0.11642821698006287,
+    0.04614566271207314,
+    0.06930223567644851,
+    0.0072004302027961105,
+    0.02627191865006927,
+    -0.18746659940338348
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "pacu": {
   "env": {
@@ -821,12 +2172,14 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_pacu": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_pacu": "0.337",
+   "PILOT_DITH_pacu": "0.000",
    "PILOT_DKC_pacu": "1.000",
+   "PILOT_ENDK_pacu": "0.080",
    "PILOT_FAMID_pacu": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_pacu": "0.500",
+   "PILOT_FINCLEAN_pacu": "1",
    "PILOT_FINDL_CAUD_pacu": "0.060",
    "PILOT_FINDL_pacu": "0.005",
    "PILOT_FINGRAD_pacu": "0.210",
@@ -842,7 +2195,8 @@
    "PILOT_FLOORREL_pacu": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_pacu": "0.350,0.640,1.650,1.6",
+   "PILOT_LIGHTC_pacu": "0.350,0.490,1.650,1.6",
+   "PILOT_MARKJIT_pacu": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_pacu": "0.000",
    "PILOT_OLC_pacu": "1.150",
@@ -851,7 +2205,7 @@
    "PILOT_RAYA_pacu": "0",
    "PILOT_RAYDL_pacu": "0.090",
    "PILOT_RAYMIX_pacu": "0.600",
-   "PILOT_REGDL_pacu": "0.000,0.024,0.060",
+   "PILOT_REGDL_pacu": "0.000,0.048,0.100",
    "PILOT_RIMDA_pacu": "-10",
    "PILOT_ROT_pacu": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -862,12 +2216,80 @@
    "PILOT_TMAX_pacu": "3",
    "PILOT_TONE0_pacu": "0.008",
    "PILOT_TOPSTEP_pacu": "0.110",
-   "PILOT_TSPANK_pacu": "1.250",
+   "PILOT_TSPANK_pacu": "1.365",
    "PILOT_VIVC_pacu": "1.000",
    "PILOT_VIVL_pacu": "0.080"
   },
+  "fit": {
+   "across": [
+    0.07252733653975443,
+    0.10779789880158054
+   ],
+   "body_L": 0.6288489315891511,
+   "cost": 0.1417868189052005,
+   "ends": [
+    -0.04763676689583114,
+    -0.0351404246594354
+   ],
+   "fin": [
+    0.010350699037885991,
+    0.12535925563283526
+   ],
+   "findl": 0.005,
+   "knobs": {
+    "dith": 0.0,
+    "ek": 0.08000000000000002,
+    "kb": 1.65,
+    "kt": 0.49,
+    "lc": 0.35,
+    "rb": 0.0,
+    "rf": 0.048,
+    "rl": 0.1,
+    "spk": 1.3652,
+    "t0": 0.008
+   },
+   "profile": [
+    -0.06767231351899186,
+    0.05935890924535936,
+    0.05935890924535936,
+    0.056328471090386405,
+    0.08738894553077578,
+    0.09884953986334319,
+    0.04561945222717285,
+    -0.03764513086121574,
+    -0.049073315725084665,
+    -0.19009855524144736
+   ],
+   "refs": [
+    "ac_gengoro_buna_swim_40x34_4f.png",
+    "pf_boesemani_rainbow_swim_40x34_4f.png",
+    "bw_leaf_fish_swim_36x28_4f.png"
+   ],
+   "target": [
+    -0.09942129020465364,
+    0.04695952482427815,
+    0.12808990119028102,
+    0.17934529277109584,
+    0.07313890409318809,
+    0.1571551703339647,
+    0.10029459029386825,
+    0.04825758163831005,
+    -0.07976220610476573,
+    -0.30524775567193757
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "pantanal_crab": {
+  "env": {
+   "PILOT_PARTFLOOR": "0.16"
+  },
+  "fit": {
+   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+  },
+  "module": "sp4",
+  "stage": "parts"
  },
  "pike_cichlid": {
   "env": {
@@ -881,12 +2303,14 @@
    "PILOT_DARKMAP": "1",
    "PILOT_DITH_pike_cichlid": "1.000",
    "PILOT_DKC_pike_cichlid": "0.900",
+   "PILOT_ENDK_pike_cichlid": "0.037",
    "PILOT_FAMID_pike_cichlid": "174.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_pike_cichlid": "0.500",
+   "PILOT_FINCLEAN_pike_cichlid": "1",
    "PILOT_FINDL_CAUD_pike_cichlid": "0.000",
-   "PILOT_FINDL_pike_cichlid": "-0.040",
+   "PILOT_FINDL_pike_cichlid": "0.102",
    "PILOT_FINGRAD_pike_cichlid": "0.030",
    "PILOT_FINGS_pike_cichlid": "4",
    "PILOT_FINJ": "1",
@@ -900,7 +2324,8 @@
    "PILOT_FLOORREL_pike_cichlid": "0.445",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_pike_cichlid": "0.430,0.450,1.250,1.6",
+   "PILOT_LIGHTC_pike_cichlid": "0.430,0.450,1.000,1.6",
+   "PILOT_MARKJIT_pike_cichlid": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_pike_cichlid": "0.000",
    "PILOT_OLC_pike_cichlid": "1.150",
@@ -909,7 +2334,7 @@
    "PILOT_RAYA_pike_cichlid": "0",
    "PILOT_RAYDL_pike_cichlid": "0.070",
    "PILOT_RAYMIX_pike_cichlid": "0.975",
-   "PILOT_REGDL_pike_cichlid": "-0.114,0.026,0.060",
+   "PILOT_REGDL_pike_cichlid": "-0.114,0.050,0.076",
    "PILOT_RIMDA_pike_cichlid": "-10",
    "PILOT_ROT_pike_cichlid": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -924,8 +2349,66 @@
    "PILOT_VIVC_pike_cichlid": "1.000",
    "PILOT_VIVL_pike_cichlid": "0.080"
   },
+  "fit": {
+   "across": [
+    0.0882980002982844,
+    0.10550303105791568
+   ],
+   "body_L": 0.5152451091457795,
+   "cost": 0.21099289293978107,
+   "ends": [
+    -0.06433867288258655,
+    -0.017142810354565503
+   ],
+   "fin": [
+    0.05041027012218646,
+    0.04599073321427142
+   ],
+   "findl": 0.10219751183863529,
+   "knobs": {
+    "dith": 1.0,
+    "ek": 0.03680000000000002,
+    "kb": 1.0,
+    "kt": 0.45,
+    "lc": 0.43,
+    "rb": -0.114,
+    "rf": 0.05,
+    "rl": 0.07600000000000001,
+    "spk": 0.9,
+    "t0": -0.24
+   },
+   "profile": [
+    -0.08646613009123225,
+    0.033240603637850884,
+    0.14924646829280236,
+    0.13396574041791262,
+    -0.10042760816239826,
+    -0.0935623934782217,
+    0.27143289817307137,
+    0.23697334095283842,
+    -0.0029226239914690415,
+    -0.17824384481448335
+   ],
+   "refs": [
+    "bw_dwarf_pike_cichlid_swim_48x24_4f.png",
+    "ac_biwa_rock_catfish_swim_44x24_4f.png",
+    "ac_biwa_trout_swim_52x24_4f.png"
+   ],
+   "target": [
+    -0.2050665009563403,
+    0.02198138081574885,
+    0.11351748765033202,
+    0.13051048949831165,
+    0.09387400589473568,
+    0.03409456998175417,
+    0.16435850516417005,
+    0.12805934997136817,
+    0.006078904363244672,
+    -0.3048811946872595
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "pintado": {
   "env": {
@@ -937,14 +2420,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_pintado": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_pintado": "1.125",
+   "PILOT_DITH_pintado": "0.537",
    "PILOT_DKC_pintado": "1.000",
+   "PILOT_ENDK_pintado": "0.320",
    "PILOT_FAMID_pintado": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_pintado": "0.500",
+   "PILOT_FINCLEAN_pintado": "1",
    "PILOT_FINDL_CAUD_pintado": "0.075",
-   "PILOT_FINDL_pintado": "0.035",
+   "PILOT_FINDL_pintado": "-0.057",
    "PILOT_FINGRAD_pintado": "0.105",
    "PILOT_FINGS_pintado": "4",
    "PILOT_FINJ": "1",
@@ -958,7 +2443,8 @@
    "PILOT_FLOORREL_pintado": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_pintado": "0.480,0.825,1.315,1.6",
+   "PILOT_LIGHTC_pintado": "0.510,0.915,1.465,1.6",
+   "PILOT_MARKJIT_pintado": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_pintado": "0.000",
    "PILOT_OLC_pintado": "1.000",
@@ -967,7 +2453,7 @@
    "PILOT_RAYA_pintado": "0",
    "PILOT_RAYDL_pintado": "0.060",
    "PILOT_RAYMIX_pintado": "0.600",
-   "PILOT_REGDL_pintado": "-0.020,-0.040,0.100",
+   "PILOT_REGDL_pintado": "-0.084,-0.060,0.086",
    "PILOT_RIMDA_pintado": "-10",
    "PILOT_ROT_pintado": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -976,14 +2462,72 @@
    "PILOT_TAILK_pintado": "0.560",
    "PILOT_TEX": "0",
    "PILOT_TMAX_pintado": "4",
-   "PILOT_TONE0_pintado": "-0.230",
+   "PILOT_TONE0_pintado": "0.250",
    "PILOT_TOPSTEP_pintado": "0.125",
-   "PILOT_TSPANK_pintado": "0.900",
+   "PILOT_TSPANK_pintado": "0.785",
    "PILOT_VIVC_pintado": "1.000",
    "PILOT_VIVL_pintado": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09889715115647947,
+    0.11654560933199172
+   ],
+   "body_L": 0.5450871459999076,
+   "cost": 0.15645926563054893,
+   "ends": [
+    -0.016648008177670245,
+    -0.015801705181594336
+   ],
+   "fin": [
+    -0.06428426869306941,
+    -0.0658077882500545
+   ],
+   "findl": -0.05662968570658254,
+   "knobs": {
+    "dith": 0.537,
+    "ek": 0.32,
+    "kb": 1.4649999999999999,
+    "kt": 0.9149999999999999,
+    "lc": 0.51,
+    "rb": -0.08399999999999999,
+    "rf": -0.06,
+    "rl": 0.08560000000000001,
+    "spk": 0.7848,
+    "t0": 0.24999999999999997
+   },
+   "profile": [
+    -0.15073933347332572,
+    -0.04249718533522789,
+    0.03778172446829988,
+    0.06834768928715952,
+    0.08754839397610757,
+    0.1837719338266101,
+    0.1271640007304096,
+    0.10836440195535998,
+    0.018002503992293768,
+    -0.22756274265272483
+   ],
+   "refs": [
+    "ac_biwa_giant_catfish_swim_64x24_4f.png",
+    "ac_taimen_swim_64x24_4f.png",
+    "ac_baikal_sturgeon_swim_72x24_4f.png"
+   ],
+   "target": [
+    -0.1591604907978448,
+    -0.08616244456233665,
+    -0.014465184297114013,
+    -0.02080326226256876,
+    0.06138052560119308,
+    0.03720678718051987,
+    0.03221546407481231,
+    0.22373084083045097,
+    0.25363461311375485,
+    -0.03350535410997791
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "piracanjuba": {
   "env": {
@@ -995,12 +2539,14 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_piracanjuba": "0.750,0.900,1,1,1.350,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_piracanjuba": "0.162",
+   "PILOT_DITH_piracanjuba": "0.000",
    "PILOT_DKC_piracanjuba": "1.000",
+   "PILOT_ENDK_piracanjuba": "0.085",
    "PILOT_FAMID_piracanjuba": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_piracanjuba": "0.425",
+   "PILOT_FINCLEAN_piracanjuba": "1",
    "PILOT_FINDL_CAUD_piracanjuba": "0.060",
    "PILOT_FINDL_piracanjuba": "0.035",
    "PILOT_FINGRAD_piracanjuba": "0.105",
@@ -1016,7 +2562,8 @@
    "PILOT_FLOORREL_piracanjuba": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_piracanjuba": "0.378,0.606,1.000,1.6",
+   "PILOT_LIGHTC_piracanjuba": "0.330,0.612,1.150,1.6",
+   "PILOT_MARKJIT_piracanjuba": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_piracanjuba": "0.150",
    "PILOT_OLC_piracanjuba": "1.000",
@@ -1025,7 +2572,7 @@
    "PILOT_RAYA_piracanjuba": "0",
    "PILOT_RAYDL_piracanjuba": "0.090",
    "PILOT_RAYMIX_piracanjuba": "0.200",
-   "PILOT_REGDL_piracanjuba": "-0.046,-0.040,0.100",
+   "PILOT_REGDL_piracanjuba": "0.000,-0.060,0.086",
    "PILOT_RIMDA_piracanjuba": "-10",
    "PILOT_ROT_piracanjuba": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1034,14 +2581,72 @@
    "PILOT_TAILK_piracanjuba": "0.520",
    "PILOT_TEX": "0",
    "PILOT_TMAX_piracanjuba": "4",
-   "PILOT_TONE0_piracanjuba": "-0.258",
+   "PILOT_TONE0_piracanjuba": "-0.366",
    "PILOT_TOPSTEP_piracanjuba": "0.117",
-   "PILOT_TSPANK_piracanjuba": "0.800",
+   "PILOT_TSPANK_piracanjuba": "0.843",
    "PILOT_VIVC_piracanjuba": "1.000",
    "PILOT_VIVL_piracanjuba": "0.080"
   },
+  "fit": {
+   "across": [
+    0.08208865946776961,
+    0.08716861773056823
+   ],
+   "body_L": 0.5457740658345195,
+   "cost": 0.23281427860510973,
+   "ends": [
+    -0.020211277203372763,
+    0.04416305481576748
+   ],
+   "fin": [
+    -0.03654533957497097,
+    0.2605363079570869
+   ],
+   "findl": 0.035,
+   "knobs": {
+    "dith": 0.0,
+    "ek": 0.08480000000000001,
+    "kb": 1.15,
+    "kt": 0.612,
+    "lc": 0.32999999999999996,
+    "rb": 0.0,
+    "rf": -0.06,
+    "rl": 0.08560000000000001,
+    "spk": 0.8432000000000001,
+    "t0": -0.366
+   },
+   "profile": [
+    -0.01252376163181366,
+    0.12192602850444945,
+    0.11087294525733513,
+    0.08838828235666422,
+    0.057189691234822,
+    0.08174661585598628,
+    0.07215172780975021,
+    -0.0007424095019197269,
+    -0.06617257801226337,
+    -0.22001984543844227
+   ],
+   "refs": [
+    "ac_sevan_trout_swim_52x24_4f.png",
+    "bw_banded_leporinus_swim_48x22_4f.png",
+    "ac_lenok_swim_44x28_4f.png"
+   ],
+   "target": [
+    -0.04926882533642178,
+    0.041241818338541514,
+    0.04146067334913763,
+    0.03931148589129624,
+    0.06520055765153612,
+    0.08359201181314893,
+    0.06025393214454408,
+    0.16945587469277346,
+    0.24653935364362434,
+    -0.06701003732012216
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "piraputanga": {
   "env": {
@@ -1053,14 +2658,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_piraputanga": "0.650,1.140,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_piraputanga": "0.412",
+   "PILOT_DITH_piraputanga": "0.000",
    "PILOT_DKC_piraputanga": "1.000",
+   "PILOT_ENDK_piraputanga": "0.000",
    "PILOT_FAMID_piraputanga": "174.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_piraputanga": "0.650",
+   "PILOT_FINCLEAN_piraputanga": "1",
    "PILOT_FINDL_CAUD_piraputanga": "0.060",
-   "PILOT_FINDL_piraputanga": "0.020",
+   "PILOT_FINDL_piraputanga": "0.120",
    "PILOT_FINGRAD_piraputanga": "0.000",
    "PILOT_FINGS_piraputanga": "4",
    "PILOT_FINJ": "1",
@@ -1074,7 +2681,8 @@
    "PILOT_FLOORREL_piraputanga": "0.595",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_piraputanga": "0.290,1.125,0.975,1.6",
+   "PILOT_LIGHTC_piraputanga": "0.260,1.200,1.315,1.6",
+   "PILOT_MARKJIT_piraputanga": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_piraputanga": "0.000",
    "PILOT_OLC_piraputanga": "0.950",
@@ -1083,7 +2691,7 @@
    "PILOT_RAYA_piraputanga": "0",
    "PILOT_RAYDL_piraputanga": "0.010",
    "PILOT_RAYMIX_piraputanga": "1.000",
-   "PILOT_REGDL_piraputanga": "-0.084,0.000,0.100",
+   "PILOT_REGDL_piraputanga": "-0.108,-0.016,0.126",
    "PILOT_RIMDA_piraputanga": "-10",
    "PILOT_ROT_piraputanga": "-6.50,-3.25,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1092,14 +2700,82 @@
    "PILOT_TAILK_piraputanga": "0.070",
    "PILOT_TEX": "0",
    "PILOT_TMAX_piraputanga": "4",
-   "PILOT_TONE0_piraputanga": "-0.400",
+   "PILOT_TONE0_piraputanga": "0.008",
    "PILOT_TOPSTEP_piraputanga": "0.095",
-   "PILOT_TSPANK_piraputanga": "1.000",
+   "PILOT_TSPANK_piraputanga": "0.952",
    "PILOT_VIVC_piraputanga": "1.000",
    "PILOT_VIVL_piraputanga": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09633456935201234,
+    0.09875495898009588
+   ],
+   "body_L": 0.6151786261896393,
+   "cost": 0.21945520770605592,
+   "ends": [
+    -0.06453435442272087,
+    -0.0017223430110632765
+   ],
+   "fin": [
+    -0.06875499072209346,
+    0.13941827694599251
+   ],
+   "findl": 0.12000000000000001,
+   "knobs": {
+    "dith": 0.0,
+    "ek": 0.0,
+    "kb": 1.3150000000000002,
+    "kt": 1.2,
+    "lc": 0.26,
+    "rb": -0.10800000000000001,
+    "rf": -0.016,
+    "rl": 0.12560000000000002,
+    "spk": 0.952,
+    "t0": 0.007999999999999965
+   },
+   "profile": [
+    -0.14884681589074697,
+    0.07496623450424908,
+    0.08279491717943983,
+    0.1476359442393582,
+    0.17339565709551039,
+    0.11007737248989365,
+    0.11114348619864345,
+    0.003871062016840425,
+    -0.031134618525856195,
+    -0.21230261091170943
+   ],
+   "refs": [
+    "ac_sevan_trout_swim_52x24_4f.png",
+    "ac_lenok_swim_44x28_4f.png",
+    "ac_ohrid_trout_swim_44x28_4f.png"
+   ],
+   "target": [
+    -0.14516656622887752,
+    -0.03402490647686481,
+    -0.05986429205687388,
+    -0.04642195225220465,
+    0.090511985055456,
+    0.10803351752504921,
+    0.08754032055699434,
+    0.14922412064919988,
+    0.18288199158503196,
+    -0.15215840550038925
+   ]
+  },
   "module": "sp3",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "rasp_elimia": {
+  "env": {
+   "PILOT_PARTFLOOR": "0.16"
+  },
+  "fit": {
+   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+  },
+  "module": "sp4",
+  "stage": "parts"
  },
  "redbreast_sunfish": {
   "env": {
@@ -1111,14 +2787,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_redbreast_sunfish": "0.750,0.900,1,1,1.000,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_redbreast_sunfish": "1.012",
+   "PILOT_DITH_redbreast_sunfish": "0.532",
    "PILOT_DKC_redbreast_sunfish": "1.000",
+   "PILOT_ENDK_redbreast_sunfish": "0.392",
    "PILOT_FAMID_redbreast_sunfish": "183.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_redbreast_sunfish": "0.500",
+   "PILOT_FINCLEAN_redbreast_sunfish": "1",
    "PILOT_FINDL_CAUD_redbreast_sunfish": "0.060",
-   "PILOT_FINDL_redbreast_sunfish": "0.005",
+   "PILOT_FINDL_redbreast_sunfish": "0.170",
    "PILOT_FINGRAD_redbreast_sunfish": "0.150",
    "PILOT_FINGS_redbreast_sunfish": "4",
    "PILOT_FINJ": "1",
@@ -1132,7 +2810,8 @@
    "PILOT_FLOORREL_redbreast_sunfish": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_redbreast_sunfish": "0.330,0.300,1.085,1.6",
+   "PILOT_LIGHTC_redbreast_sunfish": "0.428,0.210,1.335,1.6",
+   "PILOT_MARKJIT_redbreast_sunfish": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_redbreast_sunfish": "0.000",
    "PILOT_OLC_redbreast_sunfish": "1.000",
@@ -1141,7 +2820,7 @@
    "PILOT_RAYA_redbreast_sunfish": "0",
    "PILOT_RAYDL_redbreast_sunfish": "0.050",
    "PILOT_RAYMIX_redbreast_sunfish": "0.675",
-   "PILOT_REGDL_redbreast_sunfish": "-0.036,0.060,0.060",
+   "PILOT_REGDL_redbreast_sunfish": "-0.022,0.050,0.060",
    "PILOT_RIMDA_redbreast_sunfish": "-10",
    "PILOT_ROT_redbreast_sunfish": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1150,14 +2829,72 @@
    "PILOT_TAILK_redbreast_sunfish": "0.340",
    "PILOT_TEX": "0",
    "PILOT_TMAX_redbreast_sunfish": "4",
-   "PILOT_TONE0_redbreast_sunfish": "-0.080",
+   "PILOT_TONE0_redbreast_sunfish": "0.028",
    "PILOT_TOPSTEP_redbreast_sunfish": "0.090",
    "PILOT_TSPANK_redbreast_sunfish": "0.900",
    "PILOT_VIVC_redbreast_sunfish": "1.000",
    "PILOT_VIVL_redbreast_sunfish": "0.080"
   },
+  "fit": {
+   "across": [
+    0.08186888105156276,
+    0.11898748972273092
+   ],
+   "body_L": 0.6307908930730834,
+   "cost": 0.169467009182023,
+   "ends": [
+    -0.03980540186220955,
+    -0.06879506352456945
+   ],
+   "fin": [
+    0.12773351956110712,
+    0.10042085306616526
+   ],
+   "findl": 0.17046921676613888,
+   "knobs": {
+    "dith": 0.532,
+    "ek": 0.392,
+    "kb": 1.335,
+    "kt": 0.21,
+    "lc": 0.42800000000000005,
+    "rb": -0.021599999999999998,
+    "rf": 0.0504,
+    "rl": 0.06,
+    "spk": 0.9,
+    "t0": 0.027999999999999997
+   },
+   "profile": [
+    -0.09874066552028296,
+    0.08542123163598692,
+    0.07574533214829514,
+    -0.05879413268308263,
+    0.08444718701453022,
+    0.14883679727874924,
+    0.03448648256737181,
+    -0.0050012395731775195,
+    -0.0857516762243512,
+    -0.2955733233578326
+   ],
+   "refs": [
+    "ac_nigorobuna_swim_40x34_4f.png",
+    "pf_pearl_gourami_swim_40x34_4f.png",
+    "pf_congo_tetra_swim_40x34_4f.png"
+   ],
+   "target": [
+    -0.12442169675589973,
+    0.05569701897188192,
+    0.0805161591251073,
+    0.10582019724763148,
+    0.12748389396230822,
+    0.10202025465541412,
+    0.057100659953165725,
+    -0.014918870200265218,
+    -0.15720719379386425,
+    -0.3572718350820231
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "sailfin_molly": {
   "env": {
@@ -1169,14 +2906,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_sailfin_molly": "0.750,0.460,1,1,1.550,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_sailfin_molly": "0.770",
+   "PILOT_DITH_sailfin_molly": "0.182",
    "PILOT_DKC_sailfin_molly": "1.000",
+   "PILOT_ENDK_sailfin_molly": "0.435",
    "PILOT_FAMID_sailfin_molly": "168.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_sailfin_molly": "0.575",
+   "PILOT_FINCLEAN_sailfin_molly": "1",
    "PILOT_FINDL_CAUD_sailfin_molly": "0.060",
-   "PILOT_FINDL_sailfin_molly": "0.020",
+   "PILOT_FINDL_sailfin_molly": "0.271",
    "PILOT_FINGRAD_sailfin_molly": "0.090",
    "PILOT_FINGS_sailfin_molly": "4",
    "PILOT_FINJ": "1",
@@ -1190,7 +2929,8 @@
    "PILOT_FLOORREL_sailfin_molly": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_sailfin_molly": "0.290,0.231,1.000,1.6",
+   "PILOT_LIGHTC_sailfin_molly": "0.290,0.100,1.000,1.6",
+   "PILOT_MARKJIT_sailfin_molly": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_sailfin_molly": "0.000",
    "PILOT_OLC_sailfin_molly": "0.900",
@@ -1199,7 +2939,7 @@
    "PILOT_RAYA_sailfin_molly": "0",
    "PILOT_RAYDL_sailfin_molly": "0.070",
    "PILOT_RAYMIX_sailfin_molly": "0.675",
-   "PILOT_REGDL_sailfin_molly": "-0.034,-0.040,0.100",
+   "PILOT_REGDL_sailfin_molly": "0.000,-0.040,0.100",
    "PILOT_RIMDA_sailfin_molly": "-10",
    "PILOT_ROT_sailfin_molly": "-14.50,-7.25,0,3,9.20,11.50",
    "PILOT_SHMODE": "ramp",
@@ -1208,14 +2948,72 @@
    "PILOT_TAILK_sailfin_molly": "0.550",
    "PILOT_TEX": "0",
    "PILOT_TMAX_sailfin_molly": "4",
-   "PILOT_TONE0_sailfin_molly": "-0.680",
+   "PILOT_TONE0_sailfin_molly": "-0.500",
    "PILOT_TOPSTEP_sailfin_molly": "0.125",
    "PILOT_TSPANK_sailfin_molly": "1.000",
    "PILOT_VIVC_sailfin_molly": "1.000",
    "PILOT_VIVL_sailfin_molly": "0.080"
   },
+  "fit": {
+   "across": [
+    0.1332684532772948,
+    0.13717968006804318
+   ],
+   "body_L": 0.5896466676910459,
+   "cost": 0.09167263970523697,
+   "ends": [
+    -0.09227197928119003,
+    -0.09126397542773208
+   ],
+   "fin": [
+    0.2137670013248334,
+    0.21804237863320455
+   ],
+   "findl": 0.2714591276426214,
+   "knobs": {
+    "dith": 0.18200000000000005,
+    "ek": 0.43520000000000003,
+    "kb": 1.0,
+    "kt": 0.1,
+    "lc": 0.29,
+    "rb": 0.0,
+    "rf": -0.04,
+    "rl": 0.1,
+    "spk": 1.0,
+    "t0": -0.5
+   },
+   "profile": [
+    -0.0204054427138024,
+    0.16013392711470845,
+    0.2750498498464197,
+    0.2644035564196843,
+    0.23499479690366223,
+    0.12026164023077543,
+    0.09643715777288457,
+    -0.025871608703815156,
+    -0.07053011722826096,
+    -0.2447056112648766
+   ],
+   "refs": [
+    "bw_spotted_headstander_swim_36x28_4f.png",
+    "ac_ohrid_spirlin_swim_32x28_4f.png",
+    "pf_rummy_nose_tetra_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.08530848455601125,
+    0.15988989859916536,
+    0.24915062211209735,
+    0.1556201977093908,
+    0.3598728530250928,
+    0.012849230411430053,
+    0.1609261810001902,
+    0.01937229971666879,
+    -0.16293519870907336,
+    -0.34179172707852984
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "seminole_killifish": {
   "env": {
@@ -1227,14 +3025,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_seminole_killifish": "0.750,0.900,1,1,1.550,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_seminole_killifish": "1.267",
+   "PILOT_DITH_seminole_killifish": "1.387",
    "PILOT_DKC_seminole_killifish": "1.000",
+   "PILOT_ENDK_seminole_killifish": "0.349",
    "PILOT_FAMID_seminole_killifish": "180.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_seminole_killifish": "0.500",
+   "PILOT_FINCLEAN_seminole_killifish": "1",
    "PILOT_FINDL_CAUD_seminole_killifish": "0.030",
-   "PILOT_FINDL_seminole_killifish": "0.080",
+   "PILOT_FINDL_seminole_killifish": "0.300",
    "PILOT_FINGRAD_seminole_killifish": "0.015",
    "PILOT_FINGS_seminole_killifish": "4",
    "PILOT_FINJ": "1",
@@ -1248,7 +3048,8 @@
    "PILOT_FLOORREL_seminole_killifish": "0.395",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_seminole_killifish": "0.290,0.825,1.085,1.6",
+   "PILOT_LIGHTC_seminole_killifish": "0.290,0.621,1.235,1.6",
+   "PILOT_MARKJIT_seminole_killifish": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_seminole_killifish": "0.150",
    "PILOT_OLC_seminole_killifish": "0.800",
@@ -1257,7 +3058,7 @@
    "PILOT_RAYA_seminole_killifish": "0",
    "PILOT_RAYDL_seminole_killifish": "0.050",
    "PILOT_RAYMIX_seminole_killifish": "0.375",
-   "PILOT_REGDL_seminole_killifish": "-0.074,-0.024,0.000",
+   "PILOT_REGDL_seminole_killifish": "0.000,-0.060,0.000",
    "PILOT_RIMDA_seminole_killifish": "-10",
    "PILOT_ROT_seminole_killifish": "-8.50,-4.25,0,3,6.40,8.00",
    "PILOT_SHMODE": "ramp",
@@ -1266,14 +3067,191 @@
    "PILOT_TAILK_seminole_killifish": "0.550",
    "PILOT_TEX": "0",
    "PILOT_TMAX_seminole_killifish": "4",
-   "PILOT_TONE0_seminole_killifish": "-0.035",
+   "PILOT_TONE0_seminole_killifish": "0.265",
    "PILOT_TOPSTEP_seminole_killifish": "0.117",
-   "PILOT_TSPANK_seminole_killifish": "0.750",
+   "PILOT_TSPANK_seminole_killifish": "0.793",
    "PILOT_VIVC_seminole_killifish": "1.000",
    "PILOT_VIVL_seminole_killifish": "0.080"
   },
+  "fit": {
+   "across": [
+    0.11845167461357167,
+    0.17769819381545227
+   ],
+   "body_L": 0.5700127411212954,
+   "cost": 0.2559644768575896,
+   "ends": [
+    -0.08196397333141917,
+    -0.06760057150706882
+   ],
+   "fin": [
+    0.2475761958125805,
+    0.26185222614087905
+   ],
+   "findl": 0.3,
+   "knobs": {
+    "dith": 1.387,
+    "ek": 0.3488,
+    "kb": 1.2349999999999999,
+    "kt": 0.6209999999999999,
+    "lc": 0.29,
+    "rb": 0.0,
+    "rf": -0.06,
+    "rl": 0.0,
+    "spk": 0.7932,
+    "t0": 0.265
+   },
+   "profile": [
+    -0.006502638557958866,
+    0.17293283681345725,
+    0.21411602763465498,
+    0.2488648077232485,
+    0.17396302795989532,
+    0.16976887520290831,
+    0.07535016995027694,
+    0.04356583767118274,
+    -0.13382155785858227,
+    -0.25533903588243334
+   ],
+   "refs": [
+    "bw_black_neon_tetra_swim_32x28_4f.png",
+    "bw_cardinal_tetra_swim_32x28_4f.png",
+    "bw_green_neon_tetra_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.03024987542740408,
+    0.1044682292213292,
+    0.22301853442748154,
+    0.3881493986456649,
+    0.5061513301216591,
+    0.0241561287866388,
+    0.025387241056074795,
+    -0.05703181442245367,
+    -0.19598347688113374,
+    -0.2804775824882799
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "southern_flounder": {
+  "env": {
+   "PILOT_AMPD_southern_flounder": "1.100",
+   "PILOT_AMPV_southern_flounder": "1.300",
+   "PILOT_BANDC_southern_flounder": "0.360",
+   "PILOT_BANDW_southern_flounder": "0.000",
+   "PILOT_CATCH": "#e3eeec",
+   "PILOT_CPROF": "1",
+   "PILOT_CS_southern_flounder": "0.750,0.900,1,1,1.300,1.800",
+   "PILOT_DARKMAP": "1",
+   "PILOT_DITH_southern_flounder": "0.892",
+   "PILOT_DKC_southern_flounder": "1.000",
+   "PILOT_ENDK_southern_flounder": "0.200",
+   "PILOT_FAMID_southern_flounder": "168.0",
+   "PILOT_FIN": "1",
+   "PILOT_FIN2": "1",
+   "PILOT_FINBASEW_southern_flounder": "0.500",
+   "PILOT_FINCLEAN_southern_flounder": "1",
+   "PILOT_FINDL_CAUD_southern_flounder": "0.060",
+   "PILOT_FINDL_southern_flounder": "0.199",
+   "PILOT_FINGRAD_southern_flounder": "0.120",
+   "PILOT_FINGS_southern_flounder": "4",
+   "PILOT_FINJ": "1",
+   "PILOT_FINK_southern_flounder": "0.850",
+   "PILOT_FINMOTL_southern_flounder": "0.060",
+   "PILOT_FINMOT_southern_flounder": "0.350",
+   "PILOT_FINSTEP": "4",
+   "PILOT_FINSTEP_southern_flounder": "4",
+   "PILOT_FIT": "ref",
+   "PILOT_FLOOR": "0.21",
+   "PILOT_FLOORREL_southern_flounder": "0.420",
+   "PILOT_HEAD": "0",
+   "PILOT_HUE": "1",
+   "PILOT_LIGHTC_southern_flounder": "0.290,0.390,0.750,1.6",
+   "PILOT_MARKJIT_southern_flounder": "0.70",
+   "PILOT_MOTP": "2",
+   "PILOT_MOT_southern_flounder": "0.000",
+   "PILOT_OLC_southern_flounder": "1.000",
+   "PILOT_PUPIL": "#060d0c",
+   "PILOT_RAMP0": "0.15",
+   "PILOT_RAYA_southern_flounder": "0",
+   "PILOT_RAYDL_southern_flounder": "0.040",
+   "PILOT_RAYMIX_southern_flounder": "0.600",
+   "PILOT_REGDL_southern_flounder": "-0.036,-0.014,0.060",
+   "PILOT_RIMDA_southern_flounder": "-10",
+   "PILOT_ROT_southern_flounder": "-8.00,-4.00,0,3,8.00,10.00",
+   "PILOT_SHMODE": "ramp",
+   "PILOT_SHOULDER": "0",
+   "PILOT_STEER": "0",
+   "PILOT_TAILK_southern_flounder": "0.350",
+   "PILOT_TEX": "0",
+   "PILOT_TMAX_southern_flounder": "4",
+   "PILOT_TONE0_southern_flounder": "0.300",
+   "PILOT_TOPSTEP_southern_flounder": "0.110",
+   "PILOT_TSPANK_southern_flounder": "1.000",
+   "PILOT_VIVC_southern_flounder": "1.000",
+   "PILOT_VIVL_southern_flounder": "0.080"
+  },
+  "fit": {
+   "across": [
+    0.062260718567131314,
+    0.056286594178338874
+   ],
+   "body_L": 0.6183087226673122,
+   "cost": 0.12664146386683994,
+   "ends": [
+    -0.045643199769915155,
+    -0.042135994960433826
+   ],
+   "fin": [
+    0.16243907357659748,
+    0.16686255156683447
+   ],
+   "findl": 0.19898987906785526,
+   "knobs": {
+    "dith": 0.892,
+    "ek": 0.2,
+    "kb": 0.75,
+    "kt": 0.39,
+    "lc": 0.29000000000000004,
+    "rb": -0.036,
+    "rf": -0.0144,
+    "rl": 0.06,
+    "spk": 1.0,
+    "t0": 0.3
+   },
+   "profile": [
+    -0.12755745779104222,
+    0.12420801980479523,
+    0.11536321079295526,
+    0.14609146510488874,
+    0.101160366312352,
+    0.034944862770026286,
+    0.024466382406698378,
+    0.007497365791073555,
+    0.029733397772897414,
+    -0.24338280583317332
+   ],
+   "refs": [
+    "ac_fat_sculpin_crawl_34x18_4f.png",
+    "bw_bumblebee_catfish_crawl_32x18_4f.png",
+    "bw_sterbai_cory_crawl_32x18_4f.png"
+   ],
+   "target": [
+    -0.03849855508990144,
+    0.08365397799283372,
+    0.19106475644279053,
+    0.16356668579692052,
+    0.15341732931071644,
+    0.13910029971803725,
+    0.047718371693304916,
+    0.1729209812293525,
+    0.16252404507878215,
+    -0.06340767297620187
+   ]
+  },
+  "module": "sp4",
+  "stage": "ref3"
  },
  "spotted_pyrrhulina": {
   "env": {
@@ -1285,14 +3263,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_spotted_pyrrhulina": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_spotted_pyrrhulina": "0.537",
+   "PILOT_DITH_spotted_pyrrhulina": "0.237",
    "PILOT_DKC_spotted_pyrrhulina": "0.900",
+   "PILOT_ENDK_spotted_pyrrhulina": "0.080",
    "PILOT_FAMID_spotted_pyrrhulina": "168.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_spotted_pyrrhulina": "0.500",
+   "PILOT_FINCLEAN_spotted_pyrrhulina": "1",
    "PILOT_FINDL_CAUD_spotted_pyrrhulina": "0.015",
-   "PILOT_FINDL_spotted_pyrrhulina": "-0.040",
+   "PILOT_FINDL_spotted_pyrrhulina": "0.213",
    "PILOT_FINGRAD_spotted_pyrrhulina": "0.090",
    "PILOT_FINGS_spotted_pyrrhulina": "4",
    "PILOT_FINJ": "1",
@@ -1306,7 +3286,8 @@
    "PILOT_FLOORREL_spotted_pyrrhulina": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_spotted_pyrrhulina": "0.450,0.600,1.090,1.6",
+   "PILOT_LIGHTC_spotted_pyrrhulina": "0.400,0.450,1.090,1.6",
+   "PILOT_MARKJIT_spotted_pyrrhulina": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_spotted_pyrrhulina": "0.000",
    "PILOT_OLC_spotted_pyrrhulina": "1.000",
@@ -1315,7 +3296,7 @@
    "PILOT_RAYA_spotted_pyrrhulina": "0",
    "PILOT_RAYDL_spotted_pyrrhulina": "0.030",
    "PILOT_RAYMIX_spotted_pyrrhulina": "0.450",
-   "PILOT_REGDL_spotted_pyrrhulina": "-0.124,-0.040,0.060",
+   "PILOT_REGDL_spotted_pyrrhulina": "-0.124,-0.060,0.084",
    "PILOT_RIMDA_spotted_pyrrhulina": "-10",
    "PILOT_ROT_spotted_pyrrhulina": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1324,14 +3305,72 @@
    "PILOT_TAILK_spotted_pyrrhulina": "0.310",
    "PILOT_TEX": "0",
    "PILOT_TMAX_spotted_pyrrhulina": "5",
-   "PILOT_TONE0_spotted_pyrrhulina": "-0.180",
+   "PILOT_TONE0_spotted_pyrrhulina": "-0.480",
    "PILOT_TOPSTEP_spotted_pyrrhulina": "0.095",
-   "PILOT_TSPANK_spotted_pyrrhulina": "1.000",
+   "PILOT_TSPANK_spotted_pyrrhulina": "1.120",
    "PILOT_VIVC_spotted_pyrrhulina": "1.000",
    "PILOT_VIVL_spotted_pyrrhulina": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09134603469447251,
+    0.09506502156881573
+   ],
+   "body_L": 0.5715459866602348,
+   "cost": 0.22260470546406808,
+   "ends": [
+    -0.09499209890083146,
+    -0.07520857017001746
+   ],
+   "fin": [
+    0.15903266504266322,
+    0.15393164511951304
+   ],
+   "findl": 0.2129869649412394,
+   "knobs": {
+    "dith": 0.23700000000000004,
+    "ek": 0.08000000000000002,
+    "kb": 1.09,
+    "kt": 0.44999999999999996,
+    "lc": 0.4,
+    "rb": -0.124,
+    "rf": -0.06,
+    "rl": 0.08399999999999999,
+    "spk": 1.12,
+    "t0": -0.48
+   },
+   "profile": [
+    -0.04585488888869549,
+    0.12273423380343337,
+    0.1481510185174164,
+    NaN,
+    0.10886651119968258,
+    0.1317190087940728,
+    -0.14155543285943994,
+    0.09186602327812099,
+    -0.12302069535550986,
+    -0.2692096608435685
+   ],
+   "refs": [
+    "pf_celestial_pearl_danio_swim_32x28_4f.png",
+    "ac_honmoroko_swim_32x28_4f.png",
+    "pf_clown_killifish_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.029622536269647157,
+    0.13439655968232295,
+    0.32007236254469795,
+    0.181466399604128,
+    0.19828360072994689,
+    0.11563556734253949,
+    0.12194503947054669,
+    0.13812073903939256,
+    -0.056116287397515535,
+    -0.25760673088390407
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "spotted_sunfish": {
   "env": {
@@ -1343,14 +3382,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_spotted_sunfish": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_spotted_sunfish": "0.412",
+   "PILOT_DITH_spotted_sunfish": "0.004",
    "PILOT_DKC_spotted_sunfish": "1.000",
+   "PILOT_ENDK_spotted_sunfish": "0.320",
    "PILOT_FAMID_spotted_sunfish": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_spotted_sunfish": "0.425",
+   "PILOT_FINCLEAN_spotted_sunfish": "1",
    "PILOT_FINDL_CAUD_spotted_sunfish": "0.090",
-   "PILOT_FINDL_spotted_sunfish": "0.005",
+   "PILOT_FINDL_spotted_sunfish": "0.075",
    "PILOT_FINGRAD_spotted_sunfish": "0.120",
    "PILOT_FINGS_spotted_sunfish": "4",
    "PILOT_FINJ": "1",
@@ -1364,7 +3405,8 @@
    "PILOT_FLOORREL_spotted_sunfish": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_spotted_sunfish": "0.252,0.654,1.160,1.6",
+   "PILOT_LIGHTC_spotted_sunfish": "0.240,0.654,1.160,1.6",
+   "PILOT_MARKJIT_spotted_sunfish": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_spotted_sunfish": "0.000",
    "PILOT_OLC_spotted_sunfish": "1.000",
@@ -1373,7 +3415,7 @@
    "PILOT_RAYA_spotted_sunfish": "0",
    "PILOT_RAYDL_spotted_sunfish": "0.060",
    "PILOT_RAYMIX_spotted_sunfish": "0.750",
-   "PILOT_REGDL_spotted_sunfish": "-0.022,0.024,0.036",
+   "PILOT_REGDL_spotted_sunfish": "0.000,0.024,0.000",
    "PILOT_RIMDA_spotted_sunfish": "-10",
    "PILOT_ROT_spotted_sunfish": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1388,8 +3430,66 @@
    "PILOT_VIVC_spotted_sunfish": "1.000",
    "PILOT_VIVL_spotted_sunfish": "0.080"
   },
+  "fit": {
+   "across": [
+    0.0891928824891259,
+    0.12596753682564188
+   ],
+   "body_L": 0.5440460450444033,
+   "cost": 0.12107966888683674,
+   "ends": [
+    -0.05769712201245217,
+    -0.054886972351754985
+   ],
+   "fin": [
+    0.08178380900062843,
+    0.08129811938237079
+   ],
+   "findl": 0.07545005612463333,
+   "knobs": {
+    "dith": 0.00399999999999999,
+    "ek": 0.32,
+    "kb": 1.16,
+    "kt": 0.654,
+    "lc": 0.24,
+    "rb": 0.0,
+    "rf": 0.024,
+    "rl": 0.0,
+    "spk": 1.0,
+    "t0": 0.0
+   },
+   "profile": [
+    -0.07001383397599643,
+    0.09286161462725288,
+    0.19244188739128373,
+    0.10322084895608767,
+    0.09335061803097817,
+    0.07328976894065575,
+    0.029658762256992443,
+    -0.016015526960229527,
+    -0.04742501085096742,
+    -0.2361681521271505
+   ],
+   "refs": [
+    "bw_checkerboard_cichlid_swim_40x30_4f.png",
+    "ac_nigorobuna_swim_40x34_4f.png",
+    "pf_pearl_gourami_swim_40x34_4f.png"
+   ],
+   "target": [
+    -0.14137710523688543,
+    0.1150925465602075,
+    0.16423174933629395,
+    0.16969075491030608,
+    0.041067276958465924,
+    0.007786504394040774,
+    0.023191143401798744,
+    -0.0005278198993297865,
+    -0.13534897424692477,
+    -0.3465540854188111
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "striped_mullet": {
   "env": {
@@ -1401,14 +3501,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_striped_mullet": "0.750,0.900,1,1,1.300,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_striped_mullet": "0.825",
+   "PILOT_DITH_striped_mullet": "0.345",
    "PILOT_DKC_striped_mullet": "1.000",
+   "PILOT_ENDK_striped_mullet": "0.123",
    "PILOT_FAMID_striped_mullet": "177.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_striped_mullet": "0.500",
+   "PILOT_FINCLEAN_striped_mullet": "1",
    "PILOT_FINDL_CAUD_striped_mullet": "0.030",
-   "PILOT_FINDL_striped_mullet": "0.035",
+   "PILOT_FINDL_striped_mullet": "0.135",
    "PILOT_FINGRAD_striped_mullet": "0.150",
    "PILOT_FINGS_striped_mullet": "4",
    "PILOT_FINJ": "1",
@@ -1422,7 +3524,8 @@
    "PILOT_FLOORREL_striped_mullet": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_striped_mullet": "0.360,0.210,1.250,1.6",
+   "PILOT_LIGHTC_striped_mullet": "0.440,0.100,0.940,1.6",
+   "PILOT_MARKJIT_striped_mullet": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_striped_mullet": "0.000",
    "PILOT_OLC_striped_mullet": "1.000",
@@ -1431,7 +3534,7 @@
    "PILOT_RAYA_striped_mullet": "0",
    "PILOT_RAYDL_striped_mullet": "0.090",
    "PILOT_RAYMIX_striped_mullet": "1.000",
-   "PILOT_REGDL_striped_mullet": "-0.124,-0.024,0.100",
+   "PILOT_REGDL_striped_mullet": "-0.140,-0.024,0.100",
    "PILOT_RIMDA_striped_mullet": "-10",
    "PILOT_ROT_striped_mullet": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1442,12 +3545,70 @@
    "PILOT_TMAX_striped_mullet": "5",
    "PILOT_TONE0_striped_mullet": "-0.240",
    "PILOT_TOPSTEP_striped_mullet": "0.110",
-   "PILOT_TSPANK_striped_mullet": "1.100",
+   "PILOT_TSPANK_striped_mullet": "0.980",
    "PILOT_VIVC_striped_mullet": "1.000",
    "PILOT_VIVL_striped_mullet": "0.080"
   },
+  "fit": {
+   "across": [
+    0.08460716550154922,
+    0.08315150210678028
+   ],
+   "body_L": 0.6057049418097255,
+   "cost": 0.1369071385426623,
+   "ends": [
+    -0.023103261450091794,
+    -0.018696743089332654
+   ],
+   "fin": [
+    0.08754451990095313,
+    0.2676978671800588
+   ],
+   "findl": 0.135,
+   "knobs": {
+    "dith": 0.3449999999999999,
+    "ek": 0.1232,
+    "kb": 0.94,
+    "kt": 0.1,
+    "lc": 0.43999999999999995,
+    "rb": -0.14,
+    "rf": -0.024,
+    "rl": 0.1,
+    "spk": 0.9800000000000001,
+    "t0": -0.24
+   },
+   "profile": [
+    -0.1841137263311146,
+    -0.055267488495349015,
+    0.008889910488454411,
+    0.035862976246866615,
+    0.13302100212584878,
+    0.11379071000808894,
+    0.08740137870849007,
+    0.08740137870849007,
+    -0.055270665894213845,
+    -0.2735742819680522
+   ],
+   "refs": [
+    "ac_lenok_swim_44x28_4f.png",
+    "ac_ohrid_trout_swim_44x28_4f.png",
+    "bw_banded_leporinus_swim_48x22_4f.png"
+   ],
+   "target": [
+    -0.051513599267375004,
+    0.08387847448970497,
+    0.06299686968306534,
+    0.06406588682725545,
+    0.14684602581836864,
+    0.17015995598945566,
+    0.13882907845147746,
+    0.15635525906081643,
+    0.09722656847254027,
+    -0.18811995330676165
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "suwannee_bass": {
   "env": {
@@ -1459,14 +3620,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_suwannee_bass": "0.750,0.900,1,1,1.400,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_suwannee_bass": "0.662",
+   "PILOT_DITH_suwannee_bass": "0.074",
    "PILOT_DKC_suwannee_bass": "0.950",
+   "PILOT_ENDK_suwannee_bass": "0.200",
    "PILOT_FAMID_suwannee_bass": "174.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_suwannee_bass": "0.500",
+   "PILOT_FINCLEAN_suwannee_bass": "1",
    "PILOT_FINDL_CAUD_suwannee_bass": "0.060",
-   "PILOT_FINDL_suwannee_bass": "0.035",
+   "PILOT_FINDL_suwannee_bass": "0.048",
    "PILOT_FINGRAD_suwannee_bass": "0.195",
    "PILOT_FINGS_suwannee_bass": "4",
    "PILOT_FINJ": "1",
@@ -1480,7 +3643,8 @@
    "PILOT_FLOORREL_suwannee_bass": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_suwannee_bass": "0.360,0.765,1.090,1.6",
+   "PILOT_LIGHTC_suwannee_bass": "0.390,0.765,1.240,1.6",
+   "PILOT_MARKJIT_suwannee_bass": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_suwannee_bass": "0.000",
    "PILOT_OLC_suwannee_bass": "1.150",
@@ -1489,7 +3653,7 @@
    "PILOT_RAYA_suwannee_bass": "0",
    "PILOT_RAYDL_suwannee_bass": "0.070",
    "PILOT_RAYMIX_suwannee_bass": "0.600",
-   "PILOT_REGDL_suwannee_bass": "-0.074,-0.014,0.100",
+   "PILOT_REGDL_suwannee_bass": "-0.034,-0.030,0.124",
    "PILOT_RIMDA_suwannee_bass": "-10",
    "PILOT_ROT_suwannee_bass": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1498,14 +3662,72 @@
    "PILOT_TAILK_suwannee_bass": "0.350",
    "PILOT_TEX": "0",
    "PILOT_TMAX_suwannee_bass": "4",
-   "PILOT_TONE0_suwannee_bass": "-0.720",
+   "PILOT_TONE0_suwannee_bass": "-0.420",
    "PILOT_TOPSTEP_suwannee_bass": "0.125",
-   "PILOT_TSPANK_suwannee_bass": "0.900",
+   "PILOT_TSPANK_suwannee_bass": "1.020",
    "PILOT_VIVC_suwannee_bass": "1.000",
    "PILOT_VIVL_suwannee_bass": "0.080"
   },
+  "fit": {
+   "across": [
+    0.09351928795239076,
+    0.09860546300851968
+   ],
+   "body_L": 0.5307203581342836,
+   "cost": 0.1208906450991416,
+   "ends": [
+    -0.03496041475122286,
+    -0.03359306704161714
+   ],
+   "fin": [
+    0.03872350068894714,
+    0.041398426156386746
+   ],
+   "findl": 0.0477909149551064,
+   "knobs": {
+    "dith": 0.07400000000000005,
+    "ek": 0.2,
+    "kb": 1.24,
+    "kt": 0.765,
+    "lc": 0.39,
+    "rb": -0.033999999999999996,
+    "rf": -0.03,
+    "rl": 0.124,
+    "spk": 1.02,
+    "t0": -0.42
+   },
+   "profile": [
+    -0.12455061797116393,
+    0.11965343669960368,
+    0.23269866978027792,
+    0.1204163364228036,
+    -0.05439218369501721,
+    -0.07045468490379099,
+    0.09995694309794259,
+    0.016055093688176116,
+    -0.06408998486198025,
+    -0.23193688010355876
+   ],
+   "refs": [
+    "ac_sevan_khramulya_swim_40x28_4f.png",
+    "bw_eartheater_swim_44x32_4f.png",
+    "ac_longfin_sculpin_swim_36x28_4f.png"
+   ],
+   "target": [
+    -0.24016385158139475,
+    0.017191924681079926,
+    0.07206323621604123,
+    0.07710874344853463,
+    0.1251856189109918,
+    0.08770575181258355,
+    0.026475543278294933,
+    0.049040327167110695,
+    0.01736061191033773,
+    -0.24234277920433092
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "swamp_darter": {
   "env": {
@@ -1517,14 +3739,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_swamp_darter": "0.750,0.900,1,1,1.300,1.700",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_swamp_darter": "1.420",
+   "PILOT_DITH_swamp_darter": "0.940",
    "PILOT_DKC_swamp_darter": "1.000",
+   "PILOT_ENDK_swamp_darter": "0.243",
    "PILOT_FAMID_swamp_darter": "192.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_swamp_darter": "0.575",
+   "PILOT_FINCLEAN_swamp_darter": "1",
    "PILOT_FINDL_CAUD_swamp_darter": "0.015",
-   "PILOT_FINDL_swamp_darter": "-0.085",
+   "PILOT_FINDL_swamp_darter": "0.015",
    "PILOT_FINGRAD_swamp_darter": "0.015",
    "PILOT_FINGS_swamp_darter": "4",
    "PILOT_FINJ": "1",
@@ -1538,7 +3762,8 @@
    "PILOT_FLOORREL_swamp_darter": "0.395",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_swamp_darter": "0.398,0.600,1.490,1.6",
+   "PILOT_LIGHTC_swamp_darter": "0.348,0.654,1.830,1.6",
+   "PILOT_MARKJIT_swamp_darter": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_swamp_darter": "0.000",
    "PILOT_OLC_swamp_darter": "0.850",
@@ -1547,7 +3772,7 @@
    "PILOT_RAYA_swamp_darter": "0",
    "PILOT_RAYDL_swamp_darter": "0.100",
    "PILOT_RAYMIX_swamp_darter": "1.000",
-   "PILOT_REGDL_swamp_darter": "-0.114,0.000,0.036",
+   "PILOT_REGDL_swamp_darter": "-0.104,0.038,0.000",
    "PILOT_RIMDA_swamp_darter": "-10",
    "PILOT_ROT_swamp_darter": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1558,12 +3783,70 @@
    "PILOT_TMAX_swamp_darter": "5",
    "PILOT_TONE0_swamp_darter": "0.528",
    "PILOT_TOPSTEP_swamp_darter": "0.095",
-   "PILOT_TSPANK_swamp_darter": "1.000",
+   "PILOT_TSPANK_swamp_darter": "1.120",
    "PILOT_VIVC_swamp_darter": "1.000",
    "PILOT_VIVL_swamp_darter": "0.080"
   },
+  "fit": {
+   "across": [
+    0.13202308820025765,
+    0.12103811795015684
+   ],
+   "body_L": 0.6071152874685255,
+   "cost": 0.10764515372550525,
+   "ends": [
+    -0.0996006826659668,
+    -0.09050607416647449
+   ],
+   "fin": [
+    -0.05922774310784462,
+    -0.01982369391835633
+   ],
+   "findl": 0.015,
+   "knobs": {
+    "dith": 0.94,
+    "ek": 0.2432,
+    "kb": 1.83,
+    "kt": 0.654,
+    "lc": 0.34800000000000003,
+    "rb": -0.10439999999999999,
+    "rf": 0.038400000000000004,
+    "rl": 0.0,
+    "spk": 1.12,
+    "t0": 0.528
+   },
+   "profile": [
+    0.0010230870585723353,
+    0.1877942955079793,
+    0.2102328244305815,
+    0.2400208981411392,
+    0.14977273607399577,
+    0.03396586536457433,
+    0.053164504558945974,
+    0.14947095298037832,
+    -0.109068904543794,
+    -0.2495509856242404
+   ],
+   "refs": [
+    "pf_ember_tetra_swim_32x28_4f.png",
+    "pf_endler_guppy_swim_32x28_4f.png",
+    "pf_guppy_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.0664248502943161,
+    0.14341109602112873,
+    0.19579890723221627,
+    0.1659388357686326,
+    0.18985441132466208,
+    0.1496347467221943,
+    0.09285976414765297,
+    0.10633538901696861,
+    -0.17565557668420462,
+    -0.35603872122029795
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "three_spot_piau": {
   "env": {
@@ -1575,12 +3858,14 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_three_spot_piau": "0.750,0.980,1,1,1.450,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_three_spot_piau": "0.517",
+   "PILOT_DITH_three_spot_piau": "0.637",
    "PILOT_DKC_three_spot_piau": "0.750",
+   "PILOT_ENDK_three_spot_piau": "0.200",
    "PILOT_FAMID_three_spot_piau": "171.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_three_spot_piau": "0.650",
+   "PILOT_FINCLEAN_three_spot_piau": "1",
    "PILOT_FINDL_CAUD_three_spot_piau": "0.060",
    "PILOT_FINDL_three_spot_piau": "0.065",
    "PILOT_FINGRAD_three_spot_piau": "0.195",
@@ -1596,7 +3881,8 @@
    "PILOT_FLOORREL_three_spot_piau": "0.595",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_three_spot_piau": "0.358,0.831,1.375,1.6",
+   "PILOT_LIGHTC_three_spot_piau": "0.376,0.591,1.625,1.6",
+   "PILOT_MARKJIT_three_spot_piau": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_three_spot_piau": "0.000",
    "PILOT_OLC_three_spot_piau": "1.000",
@@ -1605,7 +3891,7 @@
    "PILOT_RAYA_three_spot_piau": "0",
    "PILOT_RAYDL_three_spot_piau": "0.000",
    "PILOT_RAYMIX_three_spot_piau": "0.750",
-   "PILOT_REGDL_three_spot_piau": "-0.100,0.024,0.100",
+   "PILOT_REGDL_three_spot_piau": "-0.124,0.036,0.114",
    "PILOT_RIMDA_three_spot_piau": "-10",
    "PILOT_ROT_three_spot_piau": "-8.00,-4.00,0,3,8.00,10.00",
    "PILOT_SHMODE": "ramp",
@@ -1614,14 +3900,72 @@
    "PILOT_TAILK_three_spot_piau": "0.310",
    "PILOT_TEX": "0",
    "PILOT_TMAX_three_spot_piau": "4",
-   "PILOT_TONE0_three_spot_piau": "-0.318",
+   "PILOT_TONE0_three_spot_piau": "-0.498",
    "PILOT_TOPSTEP_three_spot_piau": "0.095",
    "PILOT_TSPANK_three_spot_piau": "0.900",
    "PILOT_VIVC_three_spot_piau": "1.000",
    "PILOT_VIVL_three_spot_piau": "0.075"
   },
+  "fit": {
+   "across": [
+    0.08270476323410425,
+    0.08315150210678028
+   ],
+   "body_L": 0.503471618466794,
+   "cost": 0.06442257352884695,
+   "ends": [
+    -0.01888553475685388,
+    -0.018696743089332654
+   ],
+   "fin": [
+    0.11879798187148094,
+    0.2676978671800588
+   ],
+   "findl": 0.065,
+   "knobs": {
+    "dith": 0.637,
+    "ek": 0.2,
+    "kb": 1.625,
+    "kt": 0.591,
+    "lc": 0.376,
+    "rb": -0.124,
+    "rf": 0.036,
+    "rl": 0.1144,
+    "spk": 0.9,
+    "t0": -0.498
+   },
+   "profile": [
+    -0.09343140716420058,
+    0.008529690178208068,
+    0.09909082453684528,
+    0.15400681244603254,
+    0.144108751252185,
+    0.10714711094004069,
+    0.15244618574593014,
+    0.15454711476270583,
+    0.0038963260695956533,
+    -0.1342752775400585
+   ],
+   "refs": [
+    "ac_lenok_swim_44x28_4f.png",
+    "ac_ohrid_trout_swim_44x28_4f.png",
+    "bw_banded_leporinus_swim_48x22_4f.png"
+   ],
+   "target": [
+    -0.051513599267375004,
+    0.08387847448970497,
+    0.06299686968306534,
+    0.06406588682725545,
+    0.14684602581836864,
+    0.17015995598945566,
+    0.13882907845147746,
+    0.15635525906081643,
+    0.09722656847254027,
+    -0.18811995330676165
+   ]
+  },
   "module": "sp2",
-  "stage": "ref"
+  "stage": "ref3"
  },
  "tidewater_silverside": {
   "env": {
@@ -1633,14 +3977,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_tidewater_silverside": "0.750,0.900,1,1,1.300,1.700",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_tidewater_silverside": "1.087",
+   "PILOT_DITH_tidewater_silverside": "0.979",
    "PILOT_DKC_tidewater_silverside": "0.900",
+   "PILOT_ENDK_tidewater_silverside": "0.320",
    "PILOT_FAMID_tidewater_silverside": "183.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_tidewater_silverside": "0.800",
+   "PILOT_FINCLEAN_tidewater_silverside": "1",
    "PILOT_FINDL_CAUD_tidewater_silverside": "-0.030",
-   "PILOT_FINDL_tidewater_silverside": "0.035",
+   "PILOT_FINDL_tidewater_silverside": "0.135",
    "PILOT_FINGRAD_tidewater_silverside": "0.240",
    "PILOT_FINGS_tidewater_silverside": "4",
    "PILOT_FINJ": "1",
@@ -1654,7 +4000,8 @@
    "PILOT_FLOORREL_tidewater_silverside": "0.470",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_tidewater_silverside": "0.470,0.450,1.250,1.6",
+   "PILOT_LIGHTC_tidewater_silverside": "0.470,0.360,1.250,1.6",
+   "PILOT_MARKJIT_tidewater_silverside": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_tidewater_silverside": "0.000",
    "PILOT_OLC_tidewater_silverside": "1.300",
@@ -1663,7 +4010,7 @@
    "PILOT_RAYA_tidewater_silverside": "0",
    "PILOT_RAYDL_tidewater_silverside": "0.050",
    "PILOT_RAYMIX_tidewater_silverside": "1.000",
-   "PILOT_REGDL_tidewater_silverside": "-0.124,-0.060,0.100",
+   "PILOT_REGDL_tidewater_silverside": "-0.124,0.018,0.100",
    "PILOT_RIMDA_tidewater_silverside": "-10",
    "PILOT_ROT_tidewater_silverside": "-8.00,-4.00,0,3,11.60,14.50",
    "PILOT_SHMODE": "ramp",
@@ -1678,8 +4025,76 @@
    "PILOT_VIVC_tidewater_silverside": "1.000",
    "PILOT_VIVL_tidewater_silverside": "0.080"
   },
+  "fit": {
+   "across": [
+    0.11738313962795098,
+    0.09506502156881573
+   ],
+   "body_L": 0.6319185310700693,
+   "cost": 0.30167850092883974,
+   "ends": [
+    -0.13884713643024577,
+    -0.07520857017001746
+   ],
+   "fin": [
+    0.10587567092817107,
+    0.15393164511951304
+   ],
+   "findl": 0.135,
+   "knobs": {
+    "dith": 0.979,
+    "ek": 0.32,
+    "kb": 1.25,
+    "kt": 0.36,
+    "lc": 0.47,
+    "rb": -0.124,
+    "rf": 0.018400000000000003,
+    "rl": 0.1,
+    "spk": 1.2,
+    "t0": 0.12
+   },
+   "profile": [
+    -0.09597189942616254,
+    0.043320811761691926,
+    0.009788485918001914,
+    0.3162897612401521,
+    0.25256181266527306,
+    0.4110476625668466,
+    0.30838009892386575,
+    0.2212554334541309,
+    0.017473864297646143,
+    -0.2246136098786278
+   ],
+   "refs": [
+    "pf_celestial_pearl_danio_swim_32x28_4f.png",
+    "ac_honmoroko_swim_32x28_4f.png",
+    "pf_clown_killifish_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.029622536269647157,
+    0.13439655968232295,
+    0.32007236254469795,
+    0.181466399604128,
+    0.19828360072994689,
+    0.11563556734253949,
+    0.12194503947054669,
+    0.13812073903939256,
+    -0.056116287397515535,
+    -0.25760673088390407
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
+ },
+ "toad_headed_turtle": {
+  "env": {
+   "PILOT_PARTFLOOR": "0.16"
+  },
+  "fit": {
+   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+  },
+  "module": "sp4",
+  "stage": "parts"
  },
  "yellowtail_lambari": {
   "env": {
@@ -1691,14 +4106,16 @@
    "PILOT_CPROF": "1",
    "PILOT_CS_yellowtail_lambari": "0.750,0.900,1,1,1.500,1.800",
    "PILOT_DARKMAP": "1",
-   "PILOT_DITH_yellowtail_lambari": "1.142",
+   "PILOT_DITH_yellowtail_lambari": "0.554",
    "PILOT_DKC_yellowtail_lambari": "1.000",
+   "PILOT_ENDK_yellowtail_lambari": "0.200",
    "PILOT_FAMID_yellowtail_lambari": "180.0",
    "PILOT_FIN": "1",
    "PILOT_FIN2": "1",
    "PILOT_FINBASEW_yellowtail_lambari": "0.500",
+   "PILOT_FINCLEAN_yellowtail_lambari": "1",
    "PILOT_FINDL_CAUD_yellowtail_lambari": "0.060",
-   "PILOT_FINDL_yellowtail_lambari": "0.050",
+   "PILOT_FINDL_yellowtail_lambari": "0.150",
    "PILOT_FINGRAD_yellowtail_lambari": "0.045",
    "PILOT_FINGS_yellowtail_lambari": "4",
    "PILOT_FINJ": "1",
@@ -1712,7 +4129,8 @@
    "PILOT_FLOORREL_yellowtail_lambari": "0.420",
    "PILOT_HEAD": "0",
    "PILOT_HUE": "1",
-   "PILOT_LIGHTC_yellowtail_lambari": "0.290,0.450,1.150,1.6",
+   "PILOT_LIGHTC_yellowtail_lambari": "0.240,0.540,1.150,1.6",
+   "PILOT_MARKJIT_yellowtail_lambari": "0.70",
    "PILOT_MOTP": "2",
    "PILOT_MOT_yellowtail_lambari": "0.000",
    "PILOT_OLC_yellowtail_lambari": "1.000",
@@ -1721,7 +4139,7 @@
    "PILOT_RAYA_yellowtail_lambari": "0",
    "PILOT_RAYDL_yellowtail_lambari": "0.090",
    "PILOT_RAYMIX_yellowtail_lambari": "0.200",
-   "PILOT_REGDL_yellowtail_lambari": "-0.098,-0.040,0.100",
+   "PILOT_REGDL_yellowtail_lambari": "-0.098,-0.016,0.126",
    "PILOT_RIMDA_yellowtail_lambari": "-10",
    "PILOT_ROT_yellowtail_lambari": "-8.00,-4.00,0,3,12.80,16.00",
    "PILOT_SHMODE": "ramp",
@@ -1730,13 +4148,71 @@
    "PILOT_TAILK_yellowtail_lambari": "0.350",
    "PILOT_TEX": "0",
    "PILOT_TMAX_yellowtail_lambari": "4",
-   "PILOT_TONE0_yellowtail_lambari": "-0.300",
+   "PILOT_TONE0_yellowtail_lambari": "0.000",
    "PILOT_TOPSTEP_yellowtail_lambari": "0.125",
    "PILOT_TSPANK_yellowtail_lambari": "0.900",
    "PILOT_VIVC_yellowtail_lambari": "1.000",
    "PILOT_VIVL_yellowtail_lambari": "0.075"
   },
+  "fit": {
+   "across": [
+    0.09220925132993446,
+    0.09141628698143284
+   ],
+   "body_L": 0.6124178658133548,
+   "cost": 0.0922316562136971,
+   "ends": [
+    -0.013494145738119136,
+    -0.01336042643034988
+   ],
+   "fin": [
+    0.059309387390707125,
+    -0.010998243995668325
+   ],
+   "findl": 0.15000000000000002,
+   "knobs": {
+    "dith": 0.5539999999999999,
+    "ek": 0.2,
+    "kb": 1.15,
+    "kt": 0.54,
+    "lc": 0.24,
+    "rb": -0.098,
+    "rf": -0.016,
+    "rl": 0.12560000000000002,
+    "spk": 0.9,
+    "t0": 0.0
+   },
+   "profile": [
+    -0.0870067943931923,
+    0.09037726301747011,
+    0.12932343231933635,
+    0.06323899244732063,
+    0.034964343951075304,
+    0.09804566990219002,
+    0.11965956298390346,
+    0.015483246546051281,
+    -0.08738077413241595,
+    -0.2672770308505114
+   ],
+   "refs": [
+    "bw_checkerboard_cichlid_swim_40x30_4f.png",
+    "pf_threadfin_rainbow_swim_40x34_4f.png",
+    "ac_biwa_higai_swim_32x28_4f.png"
+   ],
+   "target": [
+    -0.2073999366007721,
+    0.12376828254720994,
+    0.14818599171177613,
+    0.06242598272507748,
+    0.005975766072870063,
+    -0.06374424693463383,
+    0.0034973159549076364,
+    0.021847330838532693,
+    0.035930210264405266,
+    -0.2350020695153905
+   ]
+  },
   "module": "sp1",
-  "stage": "ref"
+  "stage": "ref3"
  }
 }

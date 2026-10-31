@@ -1,7 +1,7 @@
 """Clear Spring part-based crawler renderer (crayfish, crab, turtles, snail). Side view facing right in screen space
 (y down). Each part is shaded with the same BW-style light (bright upper middle, darker toward the lower edge and the ends),
 gets a selective outline against empty space and a darker contour where it overlaps a part behind it."""
-import math, numpy as np
+import math, os, numpy as np
 from matplotlib.path import Path
 import pal
 from swim import rgba
@@ -52,9 +52,13 @@ def render(parts, W, H, eyes=(), ox=0.0, oy=0.0):
             if isinstance(mc, (int, float)):
                 tt = np.clip(tone + int(mc), 0, 5)
                 for t in range(6): col[mm & (tt == t)] = rgba(p['ramp'][t])
-            else: col[mm] = rgba(mc)
+            else:
+                if float(os.environ.get('PILOT_PARTFLOOR', '0')) and pal.lab(mc)[0] < 0.24:   # near-black marks: a dark shade of their hue (as PILOT_DARKMAP)
+                    c = pal.lab(mc); c[0] = 0.24; c[1:] *= 1.15; mc = pal.hexl(c)
+                col[mm] = rgba(mc)
         if p.get('alpha', 255) < 255: col[m, 3] = p['alpha']
         img[m] = col[m]; pid[m] = k; zz[m] = p['z']
+    _fl = float(os.environ.get('PILOT_PARTFLOOR', '0'))
     op = img[..., 3] > 0; pad = np.pad(op, 1, constant_values=False)
     up = ~pad[:-2, 1:-1]; dn = ~pad[2:, 1:-1]; lf = ~pad[1:-1, :-2]; rt = ~pad[1:-1, 2:]
     out = img.copy(); pp = np.pad(pid, 1, constant_values=-1); pz = np.pad(zz, 1, constant_values=-1e9)
@@ -70,6 +74,9 @@ def render(parts, W, H, eyes=(), ox=0.0, oy=0.0):
             elif dn[j, i] and not up[j, i]: k = 0.36 if side else 0.32
             else: k = 0.48
             out[j, i] = rgba(pal.shade(pal.r2h(img[jj, ii, :3] / 255), k=k))
+            if _fl:   # reference darks (Oct 2026): an outline is a dark shade of its part, never near-black (refs: L >= ~0.15)
+                c = pal.lab(pal.r2h(out[j, i, :3] / 255))
+                if c[0] < _fl: c[0] = _fl; out[j, i, :3] = rgba(pal.hexl(c))[:3]
         elif p['sep']:
             nb = [(pp[j, i + 1], pz[j, i + 1]), (pp[j + 2, i + 1], pz[j + 2, i + 1]), (pp[j + 1, i], pz[j + 1, i]), (pp[j + 1, i + 2], pz[j + 1, i + 2])]
             if any(q >= 0 and q != pid[j, i] and qz < p['z'] and parts[q]['name'] != p['name'] for q, qz in nb):

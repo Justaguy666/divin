@@ -74,7 +74,7 @@ def one(pre, name):
         if 'PILOT_TONE0_' + name in os.environ and hasattr(F, 'tone0'): F.tone0 += float(os.environ['PILOT_TONE0_' + name])
         for k in ('TAILK', 'HEAD', 'RAMP0', 'FINLOOP', 'LOOPK', 'FINBASEW', 'FINMOT', 'FINMOTL', 'RAYA', 'FAMID', 'FAK', 'FINGRAD', 'FINGS', 'RAYMIX', 'RIMDA',
                   'AMPV', 'AMPD', 'FINDL_CAUD', 'TOPSTEP', 'DITH', 'BANDW', 'BANDC', 'BANDU', 'MOT', 'MOTP', 'FINSTEP', 'RAYDL', 'FLOORREL', 'CATCH', 'FINJ',
-                  'DKC', 'TMAX', 'CAP', 'FINK', 'VIVC', 'VIVL'):
+                  'DKC', 'TMAX', 'CAP', 'FINK', 'VIVC', 'VIVL', 'ENDK', 'MARKJIT', 'FINCLEAN'):
             if f'PILOT_{k}_' + name in os.environ: os.environ['PILOT_' + k] = os.environ[f'PILOT_{k}_' + name]
         if 'PILOT_SHOULDER_' + name in os.environ: swim.PILOT['shoulder'] = float(os.environ['PILOT_SHOULDER_' + name])
         if 'PILOT_PUPIL_' + name in os.environ: swim.PILOT['pupil'] = os.environ['PILOT_PUPIL_' + name]
@@ -106,7 +106,8 @@ def one(pre, name):
     sh, W, H, tags = render()
     if swim.PILOT['fin']:   # second pass: fin membranes are set relative to the body's mean lightness
         fr = sh[:H, :W]; bl = float(_L(fr[..., :3].astype(float))[_body(fr)].mean()); sh, W, H, tags = render(bl)
-    build.export(pre + '_' + name, sh, W, H, tags, 'swim'); print(name, W, H)
+    kind = 'crawl' if getattr(getattr(m, name)(), 'crawl', False) else 'swim'
+    build.export(pre + '_' + name, sh, W, H, tags, kind); print(name, kind, W, H)
 if __name__ == '__main__':
     if len(sys.argv) > 3 and sys.argv[1] == '--one': one(sys.argv[2], sys.argv[3]); sys.exit()
     pre = sys.argv[1]; names = sys.argv[2:] or sorted(params(pre))

@@ -294,6 +294,11 @@ def _smooth_silhouette(inside):
     m = _sil_edge(inside, True); m = _sil_edge(m, False)
     m = _sil_edge(m.T, True).T; m = _sil_edge(m.T, False).T   # snout and tail ends (contour as a function of y)
     return m
+def _vnoise(x, y, cell, seed):   # smooth value noise in [0, 1] (bilinear over a hashed grid of `cell` px)
+    gx, gy = x / cell, y / cell; ix, iy = np.floor(gx), np.floor(gy); fx, fy = gx - ix, gy - iy
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    def h(i, j): return np.modf(np.abs(np.sin(i * 127.1 + j * 311.7 + seed * 74.7) * 43758.5453))[0]
+    return (h(ix, iy) * (1 - fx) + h(ix + 1, iy) * fx) * (1 - fy) + (h(ix, iy + 1) * (1 - fx) + h(ix + 1, iy + 1) * fx) * fy
 def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
     _FIN2 = PILOT['fin'] and _os.environ.get('PILOT_FIN2') == '1'
     """one frame. facing 1 right / -1 left; tdir -1 nose down, 0 level, 1 nose up; phase -1/0/1 fin flutter."""
@@ -407,6 +412,8 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
     lc, kt, kb, pb = F.lightc
     v = np.where(T < lc, 1 - kt * (np.clip(lc - T, 0, 1) / lc) ** 2, 1 - kb * (np.clip(T - lc, 0, 1) / (1 - lc)) ** pb)
     v = v - float(_os.environ.get('PILOT_TAILK', '0.55')) * np.clip((0.16 - U) / 0.16, 0, 1) - 0.4 * np.clip((U - 0.88) / 0.12, 0, 1)
+    _ek = float(_os.environ.get('PILOT_ENDK', '0'))
+    if _ek > 0: v = v - _ek * np.clip((np.abs(U - 0.5) - 0.1) / 0.4, 0, 1) ** 2   # round volume (refs): value also falls toward both ends, not only by row
     if PILOT['shoulder']:
         if _os.environ.get('PILOT_SHMODE') == 'ramp':   # value rises gently from the tail to the shoulder, then the head darkens as before (no spot)
             _r0 = float(_os.environ.get('PILOT_RAMP0', '0.15')); v = v + PILOT['shoulder'] * (np.clip((U - _r0) / (0.70 - _r0), 0, 1) - 0.5)
@@ -506,8 +513,21 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
         gu, gt0, gt1, bow = F.gill; gx = gu * B.L + bow * (2 * (T - 0.5)) ** 2 * -1
         m = inside & (np.abs(X - gx) < 0.55) & (T > gt0) & (T < gt1)
         body[m, :3] = body[m, :3] * 0.8
+    _mj = float(_os.environ.get('PILOT_MARKJIT', '0'))
+    if _mj > 0 and F.marks:   # organic marks (refs): edges and rhythm wobble by up to _mj px; smooth noise in body coords -> stable across frames
+        XJ = X + _mj * (2 * _vnoise(X, Y, 3.0, 1.7) - 1); YJ = Y + _mj * (2 * _vnoise(X, Y, 3.0, 9.3) - 1)
+        tj, bj = B.top(XJ), B.bot(XJ); UJ = np.clip(XJ / B.L, 0, 1); TJ = np.clip((tj - YJ) / np.maximum(tj - bj, 1e-6), 0, 1)
+    else: XJ, YJ, UJ, TJ = X, Y, U, T
     for (fn, col) in F.marks:
-        m = inside & fn(X, Y, U, T)
+        m = inside & fn(XJ, YJ, UJ, TJ)
+        if XJ is not X:   # small or thin pieces (spots up to ~15 px, dashes, scute rows, 1-2 px lines, rings) keep their shape: wobbled they
+            from scipy import ndimage as _nd   # turn into glyphs, blobs or broken dotted lines; only thick marks (bars, blotches) wobble
+            m0 = inside & fn(X, Y, U, T); lb, nl = _nd.label(m0)
+            if nl:
+                sz = _nd.sum(m0, lb, range(1, nl + 1)); core_ = _nd.binary_erosion(m0)
+                thick = _nd.sum(core_, lb, range(1, nl + 1))
+                keep = np.isin(lb, 1 + np.where((sz < 16) | (thick == 0))[0])
+                if keep.any(): m = (m & ~_nd.binary_dilation(keep)) | keep
         if isinstance(col, (int, float)): paint(m, np.clip(tone + int(col), 0, 5))   # shaded mark: body tone shifted darker
         else: body[m] = rgba(col)
     if PILOT['tex']:   # scattered single-pixel half-tones in the lit zone; hash of body coordinates -> same pixels in every frame of a row
@@ -532,12 +552,13 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
         body[m, :3] = body[m, :3] * 0.72
     body[~inside] = 0
     m = body[..., 3] > 0; img[m] = body[m]; kind[m] = 2
+    linem = np.zeros((H, W), bool)   # barbels and other line fins (kept thin on purpose)
     for f in front:
         if 'line' in f:
             P = _flut(f, eff(f, phase)); d = np.min([_segdist(X, Y, P[i], P[i + 1]) for i in range(len(P) - 1)], 0)
             m = (d < f['thick']) & ~(kind == 2) | ((d < f['thick']) & (kind == 2) & False)
             mm = (d < f['thick']) & ~(kind == 2) if f.get('outside') else (d < f['thick'])
-            img[mm] = rgba(f['col']); kind[mm] = 3
+            img[mm] = rgba(f['col']); kind[mm] = 3; linem |= mm
         else:
             r = put_fin(f, phase)
             if r: comp(r[0], r[1], 3)
@@ -545,6 +566,12 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
     op = img[..., 3] > 0; pad = np.pad(op, 1)
     nb = sum(np.roll(np.roll(pad, a, 0), b, 1) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a, b) != (0, 0))[1:-1, 1:-1]
     img[op & (nb == 0)] = 0
+    if _os.environ.get('PILOT_FINCLEAN') == '1':   # clean fin margins (refs): no one-pixel spikes on fin edges and tips (two passes = spikes up to 2 px)
+        for _ in range(2):
+            op = img[..., 3] > 0; pad = np.pad(op, 1, constant_values=False)
+            cnt = pad[:-2, 1:-1].astype(int) + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]
+            spk = op & ((kind == 1) | (kind == 3)) & ~linem & (cnt <= 1)
+            img[spk] = 0; kind[spk] = 0
     # silhouette cleanup: drop stair-corner nubs (body pixel with exactly two opaque 4-neighbours forming an L)
     for _ in range(1 if STYLE.get('nub', True) else 0):
         op = img[..., 3] > 0; pad = np.pad(op, 1, constant_values=False)
