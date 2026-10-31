@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn1htmvgo27fi"
-path="res://.godot/imported/fs_stonecat_crawl_46x14_4f.png-79eb4c587f62e815281e9994cf328864.ctex"
+uid="uid://dva8g0juooqu5"
+path="res://.godot/imported/fs_fantail_darter_swim_34x22_4f.png-0c7da8afc4cd6938589f166ddd52c2a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_stonecat_crawl_46x14_4f.png"
-dest_files=["res://.godot/imported/fs_stonecat_crawl_46x14_4f.png-79eb4c587f62e815281e9994cf328864.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_fantail_darter_swim_34x22_4f.png"
+dest_files=["res://.godot/imported/fs_fantail_darter_swim_34x22_4f.png-0c7da8afc4cd6938589f166ddd52c2a6.ctex"]
 
 [params]
 

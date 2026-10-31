@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oovdn6mv0jf1"
-path="res://.godot/imported/fs_saffron_shiner_swim_34x24_4f.png-f2b555242685e7c65a9722fe472c8d77.ctex"
+uid="uid://bc1coi5kau6xu"
+path="res://.godot/imported/fs_northern_studfish_swim_40x26_4f.png-4fea0cb3b9d6a17fd0c47a143d85f8be.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_saffron_shiner_swim_34x24_4f.png"
-dest_files=["res://.godot/imported/fs_saffron_shiner_swim_34x24_4f.png-f2b555242685e7c65a9722fe472c8d77.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_northern_studfish_swim_40x26_4f.png"
+dest_files=["res://.godot/imported/fs_northern_studfish_swim_40x26_4f.png-4fea0cb3b9d6a17fd0c47a143d85f8be.ctex"]
 
 [params]
 

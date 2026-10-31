@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caa1gs56rmxe0"
-path="res://.godot/imported/fs_warpaint_shiner_swim_38x28_4f.png-77f6043b0013eb4e3c6d99073d876887.ctex"
+uid="uid://dgxtybrie5iv7"
+path="res://.godot/imported/fs_greenside_darter_swim_36x24_4f.png-49a257f483920c05d08a5f10938deccd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_warpaint_shiner_swim_38x28_4f.png"
-dest_files=["res://.godot/imported/fs_warpaint_shiner_swim_38x28_4f.png-77f6043b0013eb4e3c6d99073d876887.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_greenside_darter_swim_36x24_4f.png"
+dest_files=["res://.godot/imported/fs_greenside_darter_swim_36x24_4f.png-49a257f483920c05d08a5f10938deccd.ctex"]
 
 [params]
 

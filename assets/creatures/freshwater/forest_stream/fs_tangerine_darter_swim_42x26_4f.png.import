@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hs102kmmyf7e"
-path="res://.godot/imported/fs_northern_studfish_swim_38x26_4f.png-692a3b0a872b57158dc359634dce65cc.ctex"
+uid="uid://hfw0lj1b7xsv"
+path="res://.godot/imported/fs_tangerine_darter_swim_42x26_4f.png-0c6662f23706a80ab4c3dfb1a21c89d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_northern_studfish_swim_38x26_4f.png"
-dest_files=["res://.godot/imported/fs_northern_studfish_swim_38x26_4f.png-692a3b0a872b57158dc359634dce65cc.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_tangerine_darter_swim_42x26_4f.png"
+dest_files=["res://.godot/imported/fs_tangerine_darter_swim_42x26_4f.png-0c6662f23706a80ab4c3dfb1a21c89d5.ctex"]
 
 [params]
 

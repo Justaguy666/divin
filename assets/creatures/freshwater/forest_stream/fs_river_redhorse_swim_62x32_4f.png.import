@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csf2oby61or6v"
-path="res://.godot/imported/fs_rainbow_darter_swim_32x20_4f.png-c32d03e5524d410e2c87d1e7136d4d66.ctex"
+uid="uid://df1gryulvbxxq"
+path="res://.godot/imported/fs_river_redhorse_swim_62x32_4f.png-92bb7574c8bd22510d13fc129376efe1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_rainbow_darter_swim_32x20_4f.png"
-dest_files=["res://.godot/imported/fs_rainbow_darter_swim_32x20_4f.png-c32d03e5524d410e2c87d1e7136d4d66.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_river_redhorse_swim_62x32_4f.png"
+dest_files=["res://.godot/imported/fs_river_redhorse_swim_62x32_4f.png-92bb7574c8bd22510d13fc129376efe1.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd5herpjb1713"
-path="res://.godot/imported/fs_southern_redbelly_dace_swim_34x24_4f.png-74016f3025017562a5c6c4c246b3c82a.ctex"
+uid="uid://cddt7jihxw2e"
+path="res://.godot/imported/fs_rainbow_darter_swim_32x22_4f.png-2c34e77ff1220d911a868a3f70fd34b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_southern_redbelly_dace_swim_34x24_4f.png"
-dest_files=["res://.godot/imported/fs_southern_redbelly_dace_swim_34x24_4f.png-74016f3025017562a5c6c4c246b3c82a.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_rainbow_darter_swim_32x22_4f.png"
+dest_files=["res://.godot/imported/fs_rainbow_darter_swim_32x22_4f.png-2c34e77ff1220d911a868a3f70fd34b2.ctex"]
 
 [params]
 

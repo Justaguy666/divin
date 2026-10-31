@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8a6mvp78pt2e"
-path="res://.godot/imported/fs_river_redhorse_swim_60x32_4f.png-0f5c4988cd2f33aaa4e675ac4c4af6c5.ctex"
+uid="uid://bi5fxawuc21kx"
+path="res://.godot/imported/fs_southern_redbelly_dace_swim_36x24_4f.png-7fa0397098d6a0a647fddb111f323137.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_river_redhorse_swim_60x32_4f.png"
-dest_files=["res://.godot/imported/fs_river_redhorse_swim_60x32_4f.png-0f5c4988cd2f33aaa4e675ac4c4af6c5.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_southern_redbelly_dace_swim_36x24_4f.png"
+dest_files=["res://.godot/imported/fs_southern_redbelly_dace_swim_36x24_4f.png-7fa0397098d6a0a647fddb111f323137.ctex"]
 
 [params]
 
