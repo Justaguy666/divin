@@ -1,0 +1,522 @@
+{
+  "two_spotted_goby": {
+    "env": {
+      "PILOT_DITH_two_spotted_goby": "0.000",
+      "PILOT_TMAX_two_spotted_goby": "5",
+      "PILOT_TOPSTEP_two_spotted_goby": "0.10",
+      "PILOT_FINMOT_two_spotted_goby": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "fifteen_spined_stickleback": {
+    "env": {
+      "PILOT_DITH_fifteen_spined_stickleback": "0.000",
+      "PILOT_TMAX_fifteen_spined_stickleback": "5",
+      "PILOT_TOPSTEP_fifteen_spined_stickleback": "0.10",
+      "PILOT_FINMOT_fifteen_spined_stickleback": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "snake_pipefish": {
+    "env": {
+      "PILOT_DITH_snake_pipefish": "0.000",
+      "PILOT_TMAX_snake_pipefish": "5",
+      "PILOT_TOPSTEP_snake_pipefish": "0.10",
+      "PILOT_FINMOT_snake_pipefish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "lesser_sandeel": {
+    "env": {
+      "PILOT_DITH_lesser_sandeel": "0.000",
+      "PILOT_TMAX_lesser_sandeel": "5",
+      "PILOT_TOPSTEP_lesser_sandeel": "0.10",
+      "PILOT_FINMOT_lesser_sandeel": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "atlantic_herring": {
+    "env": {
+      "PILOT_DITH_atlantic_herring": "0.000",
+      "PILOT_TMAX_atlantic_herring": "5",
+      "PILOT_TOPSTEP_atlantic_herring": "0.10",
+      "PILOT_FINMOT_atlantic_herring": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "poor_cod": {
+    "env": {
+      "PILOT_DITH_poor_cod": "0.000",
+      "PILOT_TMAX_poor_cod": "5",
+      "PILOT_TOPSTEP_poor_cod": "0.10",
+      "PILOT_FINMOT_poor_cod": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "goldsinny_wrasse": {
+    "env": {
+      "PILOT_DITH_goldsinny_wrasse": "0.000",
+      "PILOT_TMAX_goldsinny_wrasse": "5",
+      "PILOT_TOPSTEP_goldsinny_wrasse": "0.10",
+      "PILOT_FINMOT_goldsinny_wrasse": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "rock_cook_wrasse": {
+    "env": {
+      "PILOT_DITH_rock_cook_wrasse": "0.000",
+      "PILOT_TMAX_rock_cook_wrasse": "5",
+      "PILOT_TOPSTEP_rock_cook_wrasse": "0.10",
+      "PILOT_FINMOT_rock_cook_wrasse": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "corkwing_wrasse": {
+    "env": {
+      "PILOT_DITH_corkwing_wrasse": "0.000",
+      "PILOT_TMAX_corkwing_wrasse": "5",
+      "PILOT_TOPSTEP_corkwing_wrasse": "0.10",
+      "PILOT_FINMOT_corkwing_wrasse": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "cuckoo_wrasse": {
+    "env": {
+      "PILOT_DITH_cuckoo_wrasse": "0.000",
+      "PILOT_TMAX_cuckoo_wrasse": "5",
+      "PILOT_TOPSTEP_cuckoo_wrasse": "0.10",
+      "PILOT_FINMOT_cuckoo_wrasse": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "cunner": {
+    "env": {
+      "PILOT_DITH_cunner": "0.000",
+      "PILOT_TMAX_cunner": "5",
+      "PILOT_TOPSTEP_cunner": "0.10",
+      "PILOT_FINMOT_cunner": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "rock_gunnel": {
+    "env": {
+      "PILOT_DITH_rock_gunnel": "0.000",
+      "PILOT_TMAX_rock_gunnel": "5",
+      "PILOT_TOPSTEP_rock_gunnel": "0.10",
+      "PILOT_FINMOT_rock_gunnel": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "atlantic_cod": {
+    "env": {
+      "PILOT_DITH_atlantic_cod": "0.000",
+      "PILOT_TMAX_atlantic_cod": "5",
+      "PILOT_TOPSTEP_atlantic_cod": "0.10",
+      "PILOT_FINMOT_atlantic_cod": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "haddock": {
+    "env": {
+      "PILOT_DITH_haddock": "0.000",
+      "PILOT_TMAX_haddock": "5",
+      "PILOT_TOPSTEP_haddock": "0.10",
+      "PILOT_FINMOT_haddock": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "pollock": {
+    "env": {
+      "PILOT_DITH_pollock": "0.000",
+      "PILOT_TMAX_pollock": "5",
+      "PILOT_TOPSTEP_pollock": "0.10",
+      "PILOT_FINMOT_pollock": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "ling": {
+    "env": {
+      "PILOT_DITH_ling": "0.000",
+      "PILOT_TMAX_ling": "5",
+      "PILOT_TOPSTEP_ling": "0.10",
+      "PILOT_FINMOT_ling": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "atlantic_mackerel": {
+    "env": {
+      "PILOT_DITH_atlantic_mackerel": "0.000",
+      "PILOT_TMAX_atlantic_mackerel": "5",
+      "PILOT_TOPSTEP_atlantic_mackerel": "0.10",
+      "PILOT_FINMOT_atlantic_mackerel": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "john_dory": {
+    "env": {
+      "PILOT_DITH_john_dory": "0.000",
+      "PILOT_TMAX_john_dory": "5",
+      "PILOT_TOPSTEP_john_dory": "0.10",
+      "PILOT_FINMOT_john_dory": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "ballan_wrasse": {
+    "env": {
+      "PILOT_DITH_ballan_wrasse": "0.000",
+      "PILOT_TMAX_ballan_wrasse": "5",
+      "PILOT_TOPSTEP_ballan_wrasse": "0.10",
+      "PILOT_FINMOT_ballan_wrasse": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "tautog": {
+    "env": {
+      "PILOT_DITH_tautog": "0.000",
+      "PILOT_TMAX_tautog": "5",
+      "PILOT_TOPSTEP_tautog": "0.10",
+      "PILOT_FINMOT_tautog": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "lumpfish": {
+    "env": {
+      "PILOT_DITH_lumpfish": "0.000",
+      "PILOT_TMAX_lumpfish": "5",
+      "PILOT_TOPSTEP_lumpfish": "0.10",
+      "PILOT_FINMOT_lumpfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "spiny_dogfish": {
+    "env": {
+      "PILOT_DITH_spiny_dogfish": "0.000",
+      "PILOT_TMAX_spiny_dogfish": "5",
+      "PILOT_TOPSTEP_spiny_dogfish": "0.10",
+      "PILOT_FINMOT_spiny_dogfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "atlantic_wolffish": {
+    "env": {
+      "PILOT_DITH_atlantic_wolffish": "0.000",
+      "PILOT_TMAX_atlantic_wolffish": "5",
+      "PILOT_TOPSTEP_atlantic_wolffish": "0.10",
+      "PILOT_FINMOT_atlantic_wolffish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "common_cuttlefish": {
+    "env": {
+      "PILOT_DITH_common_cuttlefish": "0.000",
+      "PILOT_TMAX_common_cuttlefish": "5",
+      "PILOT_TOPSTEP_common_cuttlefish": "0.10",
+      "PILOT_FINMOT_common_cuttlefish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "red_gurnard": {
+    "env": {
+      "PILOT_DITH_red_gurnard": "0.000",
+      "PILOT_TMAX_red_gurnard": "5",
+      "PILOT_TOPSTEP_red_gurnard": "0.10",
+      "PILOT_FINMOT_red_gurnard": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "monkfish": {
+    "env": {
+      "PILOT_DITH_monkfish": "0.000",
+      "PILOT_TMAX_monkfish": "5",
+      "PILOT_TOPSTEP_monkfish": "0.10",
+      "PILOT_FINMOT_monkfish": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "atlantic_halibut": {
+    "env": {
+      "PILOT_DITH_atlantic_halibut": "0.000",
+      "PILOT_TMAX_atlantic_halibut": "5",
+      "PILOT_TOPSTEP_atlantic_halibut": "0.10",
+      "PILOT_FINMOT_atlantic_halibut": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "thornback_ray": {
+    "env": {
+      "PILOT_DITH_thornback_ray": "0.000",
+      "PILOT_TMAX_thornback_ray": "5",
+      "PILOT_TOPSTEP_thornback_ray": "0.10",
+      "PILOT_FINMOT_thornback_ray": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "sea_raven": {
+    "env": {
+      "PILOT_DITH_sea_raven": "0.000",
+      "PILOT_TMAX_sea_raven": "5",
+      "PILOT_TOPSTEP_sea_raven": "0.10",
+      "PILOT_FINMOT_sea_raven": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "shorthorn_sculpin": {
+    "env": {
+      "PILOT_DITH_shorthorn_sculpin": "0.000",
+      "PILOT_TMAX_shorthorn_sculpin": "5",
+      "PILOT_TOPSTEP_shorthorn_sculpin": "0.10",
+      "PILOT_FINMOT_shorthorn_sculpin": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "montagus_sea_snail": {
+    "env": {
+      "PILOT_DITH_montagus_sea_snail": "0.000",
+      "PILOT_TMAX_montagus_sea_snail": "5",
+      "PILOT_TOPSTEP_montagus_sea_snail": "0.10",
+      "PILOT_FINMOT_montagus_sea_snail": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "black_goby": {
+    "env": {
+      "PILOT_DITH_black_goby": "0.000",
+      "PILOT_TMAX_black_goby": "5",
+      "PILOT_TOPSTEP_black_goby": "0.10",
+      "PILOT_FINMOT_black_goby": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "radiated_shanny": {
+    "env": {
+      "PILOT_DITH_radiated_shanny": "0.000",
+      "PILOT_TMAX_radiated_shanny": "5",
+      "PILOT_TOPSTEP_radiated_shanny": "0.10",
+      "PILOT_FINMOT_radiated_shanny": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "common_hermit_crab": {
+    "env": {
+      "PILOT_DITH_common_hermit_crab": "0.000",
+      "PILOT_TMAX_common_hermit_crab": "5",
+      "PILOT_TOPSTEP_common_hermit_crab": "0.10",
+      "PILOT_FINMOT_common_hermit_crab": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "common_whelk": {
+    "env": {
+      "PILOT_DITH_common_whelk": "0.000",
+      "PILOT_TMAX_common_whelk": "5",
+      "PILOT_TOPSTEP_common_whelk": "0.10",
+      "PILOT_FINMOT_common_whelk": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "edible_crab": {
+    "env": {
+      "PILOT_DITH_edible_crab": "0.000",
+      "PILOT_TMAX_edible_crab": "5",
+      "PILOT_TOPSTEP_edible_crab": "0.10",
+      "PILOT_FINMOT_edible_crab": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "european_lobster": {
+    "env": {
+      "PILOT_DITH_european_lobster": "0.000",
+      "PILOT_TMAX_european_lobster": "5",
+      "PILOT_TOPSTEP_european_lobster": "0.10",
+      "PILOT_FINMOT_european_lobster": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "northern_shrimp": {
+    "env": {
+      "PILOT_DITH_northern_shrimp": "0.000",
+      "PILOT_TMAX_northern_shrimp": "5",
+      "PILOT_TOPSTEP_northern_shrimp": "0.10",
+      "PILOT_FINMOT_northern_shrimp": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "squat_lobster": {
+    "env": {
+      "PILOT_DITH_squat_lobster": "0.000",
+      "PILOT_TMAX_squat_lobster": "5",
+      "PILOT_TOPSTEP_squat_lobster": "0.10",
+      "PILOT_FINMOT_squat_lobster": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  },
+  "orange_footed_sea_cucumber": {
+    "env": {
+      "PILOT_DITH_orange_footed_sea_cucumber": "0.000",
+      "PILOT_TMAX_orange_footed_sea_cucumber": "5",
+      "PILOT_TOPSTEP_orange_footed_sea_cucumber": "0.10",
+      "PILOT_FINMOT_orange_footed_sea_cucumber": "0.0"
+    },
+    "fit": {
+      "knobs": {
+        "dith": 0.0
+      }
+    }
+  }
+}
