@@ -241,13 +241,15 @@
  },
  "axolotl": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "banded_killifish": {
   "env": {
@@ -731,23 +733,27 @@
  },
  "chinese_fire_bellied_newt": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "chinese_softshell_turtle": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "crucian_carp": {
   "env": {
@@ -1351,13 +1357,15 @@
  },
  "european_pond_turtle": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "european_weatherfish": {
   "env": {
@@ -1841,23 +1849,27 @@
  },
  "great_crested_newt": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "great_pond_snail": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "mandarin_fish": {
   "env": {
@@ -2221,13 +2233,15 @@
  },
  "noble_crayfish": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing animal: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "ms3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "northern_pike": {
   "env": {

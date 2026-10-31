@@ -29,7 +29,8 @@ differences"). **A biome with v4 settings (`v4/params/<pre>.json`; today `cs`) t
 | `pal.py` | colour: OKLab helpers (`lab`, `hexl`, `mix`), `ramp()`, per-biome grades `BIOMES`, v3 fit `BG_L` / `BIOMES_V3` / `FIT_V3`, colour families `FAM_CS` / `FAM_FS` / `FAM_MS`, active `FAM` and `fc(key, i=4)` |
 | `gait.py` | swimming gaits: profiles `P` and per-biome tables (`CS`, `FS`, `MS`); `lookup(pre, name)` |
 | `v3h.py` | v3 design helpers: `m_hline` (straight line), `scatter` (natural spot layout), `fin_spots` (spots on fins), `trail` (trailing fin lobes) |
-| `parts.py` | part-built crawlers: `Crawler(name, frame_fn, W, H, prefix)`, `part`, `line`, `ell`, `cap` |
+| `parts.py` | part-built crawlers: `Crawler(name, frame_fn, W, H, prefix)`, `part`, `line`, `ell`, `cap`; `PartSwimmer` (a part-built swimmer, rows pitched on a rotated sampling grid); switches `PILOT_PARTV2` (round 2D light per part, `lightp`; half-step grooves; colour merge `PILOT_PARTMERGE`), `PILOT_PARTV2C` (colour pass for old v3 ramps), `PILOT_PARTFLOOR` |
+| `crawl2.py` | the non-fish animals of cs / fs / ms redrawn from photos (Oct 2026): `ramp` (natural ramp), `_cray`, `_cone`, `_salamander`, `_ringed`; wired into `sp4` / `fs3` / `ms3` at their end |
 | `recol.py` | `Recolor(src, base, sig=..., tags=...)`: re-maps a kept older drawing (in `old_*/`) onto a ramp / family |
 | `tidy.py`, `ase.py` | sheet clean-up; `.aseprite` writer |
 | `sp1-4.py`, `fs1-3.py`, `ms1-3.py`, `bb1-3.py`, `by1-3.py`, `cw1-4.py`, `uc1-3.py` | species modules: `ALL` (order), one function per species, `SCENE` (band / speed / fps / crowd per species) |

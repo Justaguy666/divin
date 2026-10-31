@@ -19,20 +19,52 @@ def cap(pts, r):
             out |= d <= r[i] + (r[i + 1] - r[i]) * t
         return out
     return m
-def part(shape, ramp, z=0, shade='dome', tone=3, outline=True, marks=(), sep=True, lightc=(0.3, 0.45, 1.6, 1.3), name='', alpha=255):
+def part(shape, ramp, z=0, shade='dome', tone=3, outline=True, marks=(), sep=True, lightc=(0.3, 0.45, 1.6, 1.3), name='', alpha=255, lightp=None):
     if isinstance(shape, list): P = Path(np.array(shape)); fn = lambda X, Y: P.contains_points(np.stack([X.ravel(), Y.ravel()], 1)).reshape(X.shape)
     else: fn = shape
-    return dict(fn=fn, ramp=ramp, z=z, shade=shade, tone=tone, outline=outline, marks=list(marks), sep=sep, lightc=lightc, name=name, alpha=alpha)
+    return dict(fn=fn, ramp=ramp, z=z, shade=shade, tone=tone, outline=outline, marks=list(marks), sep=sep, lightc=lightc, name=name, alpha=alpha,
+                lightp=lightp)   # lightp: (u, t) light point of the PILOT_PARTV2 round shading (default upper front)
 def line(pts, col, z=5, w=0.5):
     return dict(fn=cap(pts, w), ramp=[col] * 6, z=z, shade='flat', tone=3, outline=False, marks=[], sep=False, lightc=None, name='line')
-def render(parts, W, H, eyes=(), ox=0.0, oy=0.0):
-    I, J = np.meshgrid(np.arange(W) + 0.5 + ox, np.arange(H) + 0.5 + oy)
+_V2C = {}
+def v2ramp(rp):
+    """PILOT_PARTV2 colour (Oct 2026, measured on the ref crawlers - snails, shrimps, crab, amphipods): natural colour about 1.6x the
+    chroma of the v3 ramps (refs median 0.060 vs 0.034), a little lighter (refs L 0.45 vs 0.37) and a softer range (p5-p95 0.55 vs
+    0.65). Near-neutral tones stay neutral."""
+    key = tuple(rp)
+    if key not in _V2C:
+        out = []
+        for h in rp:
+            c = pal.lab(h); C = math.hypot(c[1], c[2]); c[0] = min(0.93, 0.48 + (c[0] - 0.46) * 0.84)
+            if C >= 0.012: k = min(1.6, 0.16 / C); c[1:] *= k
+            out.append(pal.hexl(c))
+        _V2C[key] = out
+    return _V2C[key]
+def render(parts, W, H, eyes=(), ox=0.0, oy=0.0, rot=0.0, rc=None):
+    """rot: degrees clockwise on screen (y down) about rc (default the canvas centre) - a right-facing animal noses down for rot > 0"""
+    V2 = os.environ.get('PILOT_PARTV2') == '1'
+    I0, J0 = np.meshgrid(np.arange(W) + 0.5 + ox, np.arange(H) + 0.5 + oy); I, J = I0, J0
+    if rot:
+        th = math.radians(rot); c_, s_ = math.cos(th), math.sin(th); rcx, rcy = rc or (W / 2 + ox, H / 2 + oy)
+        I = rcx + c_ * (I0 - rcx) + s_ * (J0 - rcy); J = rcy - s_ * (I0 - rcx) + c_ * (J0 - rcy)
+        eyes = [(rcx + c_ * (x - rcx) - s_ * (y - rcy), rcy + s_ * (x - rcx) + c_ * (y - rcy), col) for x, y, col in eyes]
     img = np.zeros((H, W, 4)); pid = np.full((H, W), -1); zz = np.full((H, W), -1e9)
     order = sorted(range(len(parts)), key=lambda k: parts[k]['z'])
     for k in order:
         p = parts[k]; m = p['fn'](I, J)
         if not m.any(): continue
+        RP = v2ramp(p['ramp']) if os.environ.get('PILOT_PARTV2C') == '1' else p['ramp']   # colour pass for old (v3) designs only
         if p['shade'] == 'flat': tone = np.full((H, W), p['tone'])
+        elif V2:   # round volume (refs: snail shells, crab carapace, shrimp body): light falls off in 2D from a point in the upper
+            ys_, xs_ = np.nonzero(m); x0, x1, y0, y1 = xs_.min(), xs_.max(), ys_.min(), ys_.max()   # front of the part, darker rim
+            U = (I0 - ox - x0) / max(1.0, x1 - x0 + 1); T = (J0 - oy - y0) / max(1.0, y1 - y0 + 1)
+            lu, lt = p.get('lightp') or (0.58, 0.26)
+            d = ((U - lu) / 0.7) ** 2 + ((T - lt) / 0.9) ** 2
+            from scipy import ndimage as _nd
+            rim = _nd.distance_transform_edt(m) <= 1.0
+            v = 1.0 - 1.1 * d - 0.12 * rim
+            tone = np.clip(np.round(1.2 + v * 3.0), 0, 5).astype(int) + (p['tone'] - 3)
+            tone = np.clip(tone, 0, 5)
         else:
             cols = m.any(0); T = np.zeros((H, W)); U = np.zeros((H, W))
             xs = np.where(cols)[0]; x0, x1 = xs.min(), xs.max()
@@ -46,12 +78,17 @@ def render(parts, W, H, eyes=(), ox=0.0, oy=0.0):
             tone = np.clip(np.round(1.0 + v * 3.4), 0, 5).astype(int) + (p['tone'] - 3)
             tone = np.clip(tone, 0, 5)
         col = np.zeros((H, W, 4))
-        for t in range(6): col[m & (tone == t)] = rgba(p['ramp'][t])
+        for t in range(6): col[m & (tone == t)] = rgba(RP[t])
         for (mf, mc) in p['marks']:
             mm = m & mf(I, J)
             if isinstance(mc, (int, float)):
                 tt = np.clip(tone + int(mc), 0, 5)
-                for t in range(6): col[mm & (tt == t)] = rgba(p['ramp'][t])
+                for t in range(6):
+                    if V2:   # seams and segment lines a half step darker: soft grooves instead of a light / dark barcode
+                        for t0 in range(6):
+                            sel = mm & (tt == t) & (tone == t0)
+                            if sel.any(): col[sel] = rgba(pal.mix(RP[t0], RP[t], 0.55))
+                    else: col[mm & (tt == t)] = rgba(p['ramp'][t])
             else:
                 if float(os.environ.get('PILOT_PARTFLOOR', '0')) and pal.lab(mc)[0] < 0.24:   # near-black marks: a dark shade of their hue (as PILOT_DARKMAP)
                     c = pal.lab(mc); c[0] = 0.24; c[1:] *= 1.15; mc = pal.hexl(c)
@@ -103,6 +140,34 @@ class Crawler:
             c = np.zeros((H, W, 4), np.uint8); sub = f[y0:y1 + 1, x0:x1 + 1]
             c[H - sub.shape[0]:, safety:safety + sub.shape[1]] = sub; return c
         R = [[crop(f) for f in raw[0]], [crop(f)[:, ::-1] for f in raw[0]], [crop(f) for f in raw[1]], [crop(f)[:, ::-1] for f in raw[1]]]
+        if os.environ.get('PILOT_PARTV2') == '1':   # round shading + half-step grooves make near-twins: merge them (refs ~28 colours)
+            import swim; swim._merge_colours(R, float(os.environ.get('PILOT_PARTMERGE', '0.018')))
         sheet = np.concatenate([np.concatenate(r, 1) for r in R], 0)
         tags = [s.prefix + 'R', s.prefix + 'L', 'idle_R', 'idle_L']
         return sheet, W, H, tags
+
+class PartSwimmer:
+    """a part-built swimmer (Oct 2026, e.g. a softshell turtle): frame(f, idle) -> (parts, eyes) for a right-facing animal; rows
+    E SE SW W NW NE like the fish sheets, the body pitched by `tilt` degrees for the up / down rows (the analytic parts are sampled
+    on a rotated grid, so no pixel rotation), left rows mirrored."""
+    crawl = False
+    ROWS = [('E', 1, 0), ('SE', 1, -1), ('SW', -1, -1), ('W', -1, 0), ('NW', -1, 1), ('NE', 1, 1)]
+    def __init__(s, name, frame, CW, CH, tilt=12.0):
+        s.name, s.frame, s.CW, s.CH, s.tilt = name, frame, CW, CH, tilt
+    def sheet(s, safety=1):
+        raw = []
+        for _, facing, td in s.ROWS:
+            fr = [render(*s.frame(f, False)[:1], s.CW, s.CH, eyes=s.frame(f, False)[1], rot=-td * s.tilt) for f in range(4)]
+            raw.append([f if facing > 0 else f[:, ::-1] for f in fr])
+        allm = np.zeros((s.CH, s.CW), bool)
+        for r in raw:
+            for f in r: allm |= f[..., 3] > 0
+        ys, xs = np.where(allm); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+        W = x1 - x0 + 1 + 2 * safety; W += W % 2; H = y1 - y0 + 1 + 2 * safety; H += H % 2
+        def crop(f):
+            c = np.zeros((H, W, 4), np.uint8); sub = f[y0:y1 + 1, x0:x1 + 1]; c[safety:safety + sub.shape[0], safety:safety + sub.shape[1]] = sub; return c
+        R = [[crop(f) for f in r] for r in raw]
+        if os.environ.get('PILOT_PARTV2') == '1':
+            import swim; swim._merge_colours(R, float(os.environ.get('PILOT_PARTMERGE', '0.018')))
+        sheet = np.concatenate([np.concatenate(r, 1) for r in R], 0)
+        return sheet, W, H, [r[0] for r in s.ROWS]

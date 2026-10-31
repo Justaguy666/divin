@@ -162,3 +162,6 @@ SCENE = {
     'eastern_musk_turtle': dict(speed=6, fps=6, bob_amount=0.5, move_time=(2, 5), idle_time=(2, 5), crowd_radius=(55, 8)),
     'silty_hornsnail': dict(speed=2, fps=5, move_prefix='crawl_', bob_amount=0.0, move_time=(6, 10), idle_time=(2, 6), crowd_radius=(30, 8)),
 }
+# Oct 2026: the non-fish animals are redrawn in the reference crawler style (crawl2.py, from photos of each species); they render with
+# PILOT_PARTV2 / PILOT_PARTFLOOR from v4/params/<pre>.json (build with v4/build_v4.py). The definitions above stay for the record.
+from crawl2 import hellbender, mudpuppy, appalachian_brook_crayfish, rusty_crayfish, eastern_musk_turtle, silty_hornsnail  # noqa: E402,F811

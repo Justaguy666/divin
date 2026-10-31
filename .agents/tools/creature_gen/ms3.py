@@ -181,3 +181,6 @@ SCENE = {
     'great_pond_snail': dict(speed=2, fps=5, move_prefix='crawl_', bob_amount=0.0, move_time=(6, 10), idle_time=(2, 6), crowd_radius=(30, 8)),
     'noble_crayfish': dict(speed=10, fps=8, bob_amount=0.5, move_time=(1, 4), idle_time=(1, 3), crowd_radius=(55, 8)),
 }
+# Oct 2026: the non-fish animals are redrawn in the reference crawler style (crawl2.py, from photos of each species); they render with
+# PILOT_PARTV2 / PILOT_PARTFLOOR from v4/params/<pre>.json (build with v4/build_v4.py). The definitions above stay for the record.
+from crawl2 import axolotl, chinese_fire_bellied_newt, great_crested_newt, chinese_softshell_turtle, european_pond_turtle, great_pond_snail, noble_crayfish  # noqa: E402,F811

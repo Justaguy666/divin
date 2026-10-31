@@ -15,6 +15,8 @@ class Recolor:
         for j, i in zip(*np.where(op)):
             l = pal.lab(a[j, i, :3] / 255); L[j, i] = l[0]; C[j, i] = np.hypot(l[1], l[2]); Hh[j, i] = np.degrees(np.arctan2(l[2], l[1])) % 360
         body = ramp_ = list(s.base) if isinstance(s.base, (list, tuple)) else (list(pal.FAM[s.base]) if s.base in pal.FAM else pal.ramp(s.base))   # hex base or a v3 colour family
+        if os.environ.get('PILOT_PARTV2C') == '1':   # ref crawler colour (parts.v2ramp): more chroma, a little lighter, softer range
+            import parts; body = parts.v2ramp(body)
         q = np.percentile(L[op], s.cuts); out = a.copy()
         sigm = np.zeros(op.shape, bool); sramp = None
         smax = 5

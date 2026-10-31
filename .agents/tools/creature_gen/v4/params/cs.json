@@ -1310,13 +1310,15 @@
  },
  "florida_cave_crayfish": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "sp4",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "florida_flagfish": {
   "env": {
@@ -2035,13 +2037,15 @@
  },
  "loggerhead_musk_turtle": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "sp4",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "moenkhausia_bonita": {
   "env": {
@@ -2283,13 +2287,15 @@
  },
  "pantanal_crab": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "sp4",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "pike_cichlid": {
   "env": {
@@ -2769,13 +2775,15 @@
  },
  "rasp_elimia": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "sp4",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "redbreast_sunfish": {
   "env": {
@@ -4088,13 +4096,15 @@
  },
  "toad_headed_turtle": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "sp4",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "yellowtail_lambari": {
   "env": {

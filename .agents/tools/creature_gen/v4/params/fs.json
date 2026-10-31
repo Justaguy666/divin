@@ -239,13 +239,15 @@
  },
  "appalachian_brook_crayfish": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "blacknose_dace": {
   "env": {
@@ -844,13 +846,15 @@
  },
  "eastern_musk_turtle": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "fallfish": {
   "env": {
@@ -1211,13 +1215,15 @@
  },
  "hellbender": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "logperch": {
   "env": {
@@ -1697,13 +1703,15 @@
  },
  "mudpuppy": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "muskellunge": {
   "env": {
@@ -2897,13 +2905,15 @@
  },
  "rusty_crayfish": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "saffron_shiner": {
   "env": {
@@ -3145,13 +3155,15 @@
  },
  "silty_hornsnail": {
   "env": {
-   "PILOT_PARTFLOOR": "0.16"
+   "PILOT_FIT": "ref",
+   "PILOT_PARTFLOOR": "0.16",
+   "PILOT_PARTV2": "1"
   },
   "fit": {
-   "note": "part-built / kept-drawing crawler: no fish body to fit; outlines and near-black marks lifted to dark shades (refs: L >= ~0.15)"
+   "note": "non-fish animal redrawn in crawl2.py from photos (Oct 2026): round lit volume, natural colour, soft grooves, pale soft parts, guideline eyes; no fish body to fit"
   },
   "module": "fs3",
-  "stage": "parts"
+  "stage": "parts2"
  },
  "smallmouth_bass": {
   "env": {
