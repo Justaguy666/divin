@@ -36,10 +36,12 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
   and the metrics, then **wait for "ok"** before the next batch. Nothing is installed before every batch of the biome is approved.
 - Fix what Khoi points out by re-rendering, not by arguing; when a request has more than one reasonable reading, ask once
   (e.g. brightness level of the colour fit: Khoi picked "C", lighter fish, for cs).
-- **Look at real photos of the species before designing or fixing it** (Khoi, 31 Oct 2026). Side views first: body proportions
-  (depth vs length, head vs neck, tail length), where the eye sits, colour and pattern, the parts that make the species (gills,
-  crest, skin folds, fins). Write what you saw in the species' `# set (photos):` comment and check the sprite against it - the
-  first cute axolotl was twice as deep as a real one. The workspace shell cannot download images: open an image search (Bing
+- **Look at real photos of the species before designing or fixing it** (Khoi, 31 Oct 2026). The photos are for the species'
+  traits, not its real size: body shape (depth vs length, head vs neck, tail length), where the eye sits, colour and pattern,
+  the parts that make the species (gills, crest, skin folds, fins). Sprite size follows the size hierarchy in
+  `pixel_art_guidelines.md` 1, so a giant species still fits a game frame (Khoi: "chỉ cần thể hiện được đặc điểm của loài, không
+  cần đúng kích thước thực tế"). Write what you saw in the species' `# set (photos):` comment and check the sprite's shape
+  against it - the first cute axolotl was twice as deep as a real one, which hid what an axolotl looks like. The workspace shell cannot download images: open an image search (Bing
   Images) in the built-in browser and look at the screenshots (decline optional cookies).
 - The non-fish animals of cs / fs / ms (crayfish, crabs, snails, turtles, salamanders, newts) were redrawn on 31 Oct 2026 at Khoi's
   request, the earlier kept drawings included (`crawl2.py`). Other biomes' kept drawings (siren, amphiuma) stay kept until asked.
