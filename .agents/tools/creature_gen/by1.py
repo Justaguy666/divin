@@ -1,172 +1,524 @@
-"""Bayou batch 1 - small swimmers (topminnows, killifish, minnows, darter, small sunfish), defined from species names only."""
+"""Bayou batch 1 - small swimmers (topminnows, killifish, minnows, darter, small sunfish), defined from species names only.
+v5 Cel-Shading Redesign: Unique silhouettes per species (no KILL/MIN archetypes), zero dithering (PILOT_DITH=0.0),
+clean cel-shaded palettes with distinct markings, high contrast against tea-dark olive bayou water."""
 import numpy as np
-from swim import Fish, dorsal, anal, adipose, caudal, pectoral, pelvic, barbel, m_stripe, m_bar, m_spot, m_region, m_poly, m_dash
-from sp1 import bands, np_r
 import pal; pal.use('by')
+from swim import Fish, dorsal, anal, adipose, caudal, pectoral, pelvic, barbel, m_stripe, m_bar, m_spot, m_region, m_poly, m_dash
 from pal import ramp
+from v3h import scatter, fin_spots
+
 ALL = ['bantam_sunfish', 'flier', 'pirate_perch', 'central_mudminnow', 'blackstripe_topminnow', 'golden_topminnow', 'bluefin_killifish',
        'rainwater_killifish', 'least_killifish', 'western_mosquitofish', 'brook_silverside', 'pugnose_minnow', 'taillight_shiner', 'cypress_darter']
-SUN = [(0, .34, -.34), (.1, .52, -.5), (.26, .86, -.84), (.44, 1, -.98), (.6, 1, -.96), (.74, .92, -.84), (.85, .72, -.62), (.93, .46, -.38), (.97, .24, -.24), (1, .06, -.14)]
-KILL = [(0, .36, -.36), (.1, .46, -.46), (.3, .78, -.8), (.5, .94, -1.0), (.66, .96, -.96), (.8, .86, -.8), (.9, .66, -.56), (.96, .44, -.3), (1, .22, -.06)]
-MIN = [(0, .32, -.32), (.1, .42, -.42), (.28, .74, -.72), (.45, .94, -.92), (.6, 1, -.98), (.74, .92, -.9), (.86, .7, -.66), (.94, .42, -.38), (1, .08, -.1)]
-def _tidy(F):
-    """drop specks of fewer than 6 pixels left detached from the animal (a fin tip cut loose by the tilt)"""
-    import swim
-    from scipy import ndimage
-    def sheet(F=F):
-        sh, W, H, tags = swim.sheet(F)
-        for r in range(sh.shape[0] // H):
-            for c in range(4):
-                fr = sh[r * H:(r + 1) * H, c * W:(c + 1) * W]; lab, n = ndimage.label(fr[..., 3] > 0, structure=np.ones((3, 3)))
-                for k in range(1, n + 1):
-                    if (lab == k).sum() < 6: fr[lab == k] = 0
-        return sh, W, H, tags
-    F.sheet = sheet; return F
-def kfins(B, col, d=(.22, .4, 3.2), a=(.2, .4, 3.0), cau=('round', 5.2), dcol=None, acol=None, sig=False):
-    """killifish / topminnow: one rounded dorsal set far back over the anal, rounded or truncate tail"""
-    return [caudal(B, cau[0], cau[1], col=col, sig=sig), dorsal(B, d[0], d[1], d[2], 'round', col=dcol or col, n=8, sig=sig),
-            anal(B, a[0], a[1], a[2], 'round', col=acol or col, n=8, sig=sig), pelvic(B, .5, 2.0, col=col), pectoral(B, .76, .58, 2.8, col=col)]
+
+def make_bands(back, flank, belly, b1=(0.34, 0.38), b2=(0.84, 0.84)):
+    return [(b1[0], b1[1], back), (b2[0], b2[1], flank), (1.01, 1.01, belly)]
+
+def np_r(a, b, n):
+    return np.linspace(a, b, n)
+
 def bantam_sunfish():
-    # Lepomis symmetricus: small, deep, rounded sunfish, olive-green flecked with dark spots and faint bars, a plain black ear spot,
-    # a dark blotch at the rear base of the soft dorsal, rounded tail
-    F = Fish('bantam_sunfish', 22, 13, SUN, bands('#3e4426', '#7e8450', '#bcb488'), tilt=16, eye=(0.8, 0.38, 2, '#b84a28'))
-    B = F.B; rng = np.random.RandomState(1)
-    F.marks += [m_spot(B, u, t, .45, '#262a16') for u, t in zip(rng.uniform(.16, .7, 16), rng.uniform(.16, .76, 16))] + [m_bar(B, u, 1.6, .08, .86, -1) for u in (.24, .42, .6)]
-    F.marks += [m_spot(B, .73, .36, 1.0, '#10120a')]
-    d = dorsal(B, .16, .66, 4.4, 'round', col='#6e7446', lean=0.2, n=14); d['band'] = [(lambda X, Y, B=B: (X > .16 * B.L) & (X < .3 * B.L) & (Y < B.top(np.clip(X, 0, B.L)) + 2.2), '#1c1e10')]
-    F.fins += [caudal(B, 'round', 6.0, col='#747a4c'), d, anal(B, .14, .4, 3.8, 'round', col='#7a8050', n=10), pelvic(B, .6, 3.2, col='#888c5c'), pectoral(B, .72, .58, 3.6, col='#a0a274')]
-    F.gill = (.74, .22, .85, 1.3); F.mouth = (.5, 1.2); return F
+    # 1. Bantam Sunfish: Lepomis symmetricus - small deep rounded disc, olive-green with dark spots/bars, plain black ear spot, rounded tail
+    P = [
+        (0.00, .32, -.30),
+        (0.12, .48, -.46),
+        (0.28, .86, -.84),
+        (0.48, 1.0, -.98),
+        (0.64, 1.0, -.96),
+        (0.78, .88, -.82),
+        (0.88, .64, -.56),
+        (0.96, .36, -.28),
+        (1.00, .10, -.10)
+    ]
+    back  = ['#1e2416', '#343c24', '#4e5a36', '#6e7e4c', '#98ac6c', '#cadcaa']
+    flank = ['#262816', '#424424', '#666a36', '#92964e', '#c4c872', '#eceea6']
+    belly = ['#2a2c1c', '#464a2c', '#6c7244', '#969e62', '#c6cca8', '#f2f4dc']
+    F = Fish('bantam_sunfish', 22, 13.0, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=16, eye=(0.81, 0.38, 2, '#c85028'))
+    B = F.B
+    # Plain black ear flap (opercular spot)
+    F.marks += [m_spot(B, .74, .36, 1.1, '#12140c')]
+    # Dark pepper spots & faint bars
+    rng = np.random.RandomState(1)
+    for u, t in zip(rng.uniform(.16, .70, 14), rng.uniform(.16, .76, 14)):
+        F.marks += [m_spot(B, u, t, 0.45, '#202414')]
+    for u in (.24, .42, .60):
+        F.marks += [m_bar(B, u, 1.6, .08, .86, -1)]
+    # Fins: soft dorsal carries dark blotch at rear base
+    d = dorsal(B, .16, .66, 4.4, 'round', col='#92964e', lean=0.2, n=14)
+    d['band'] = [(lambda X, Y, B=B: (X > .16 * B.L) & (X < .30 * B.L) & (Y < B.top(np.clip(X, 0, B.L)) + 2.2), '#12140c')]
+    a = anal(B, .14, .42, 3.8, 'round', col='#969e62', n=10)
+    c = caudal(B, 'round', 6.0, col='#92964e')
+    pel = pelvic(B, .60, 3.2, col='#969e62')
+    pec = pectoral(B, .72, .58, 3.6, col='#c4c872')
+    F.fins += [c, d, a, pel, pec]
+    F.gill = (.74, .22, .85, 1.3)
+    F.mouth = (.50, 1.2)
+    return F
+
 def flier():
-    # Centrarchus macropterus: round, compressed sunfish with huge dorsal and anal fins of equal size, olive-silver with rows of dark
-    # spots forming lines along the sides, a dark teardrop under the eye, an orange-ringed black eyespot on the soft dorsal
-    P = [(0, .34, -.34), (.1, .54, -.52), (.26, .88, -.86), (.44, 1, -1), (.6, 1, -.98), (.74, .9, -.86), (.85, .7, -.66), (.93, .44, -.42), (.97, .24, -.28), (1, .08, -.18)]
-    F = Fish('flier', 26, 15.6, P, bands('#5a5a3a', '#b0ae8a', '#d0ccb0'), tilt=15, eye=(0.81, 0.38, 2, '#c8a050'))
+    # 2. Flier: Centrarchus macropterus - round compressed disc, olive-silver, huge symmetrical dorsal/anal, ocellus eyespot on rear dorsal
+    P = [
+        (0.00, .34, -.34),
+        (0.12, .56, -.54),
+        (0.28, .90, -.88),
+        (0.46, 1.0, -1.0),
+        (0.62, 1.0, -.98),
+        (0.76, .90, -.86),
+        (0.86, .68, -.64),
+        (0.94, .42, -.40),
+        (0.98, .22, -.26),
+        (1.00, .08, -.16)
+    ]
+    back  = ['#20241c', '#363c30', '#525a48', '#748068', '#9ea892', '#cad6be']
+    flank = ['#282c22', '#444a3a', '#68725a', '#94a080', '#c2ceb0', '#e6eedc']
+    belly = ['#2e322a', '#4c5244', '#727a68', '#9ea694', '#cbd4c4', '#f4f8f0']
+    F = Fish('flier', 26, 15.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=15, eye=(0.81, 0.38, 2, '#d4a848'))
     B = F.B
-    F.marks += [m_dash(B, .1, .72, t, .8, '#2a2a1a', 1.8, .8, off=k * .9) for k, t in enumerate((.22, .34, .46, .58, .7, .82))]
-    F.marks += [m_stripe(B, .78, .84, [(.78, .48), (.84, .9)], 1.0, '#1c1c10')]
-    d = dorsal(B, .14, .62, 6.4, 'round', col='#8c8a66', lean=0.4, n=14)
-    d['band'] = [(lambda X, Y, B=B: ((X - .22 * B.L) ** 2 + (Y - B.top(.22 * B.L) - 2.6) ** 2) < 1.4, '#141410'), (lambda X, Y, B=B: ((X - .22 * B.L) ** 2 + (Y - B.top(.22 * B.L) - 2.6) ** 2) < 3.4, '#d8782c')]
-    F.fins += [caudal(B, 'emarg', 7.0, col='#8c8a66'), d, anal(B, .1, .42, 6.0, 'round', col='#8c8a66', lean=0.4, n=12), pelvic(B, .6, 3.6, col='#9c9a76'), pectoral(B, .72, .58, 4.2, col='#b4b28e')]
-    F.gill = (.74, .2, .85, 1.4); F.mouth = (.42, 1.4); return F
+    # Teardrop under eye
+    F.marks += [m_stripe(B, .78, .84, [(.78, .48), (.84, .90)], 1.1, '#141610')]
+    # Rows of dashed dots forming lines along sides
+    for k, t in enumerate((.22, .34, .46, .58, .70, .82)):
+        F.marks += [m_dash(B, .10, .72, t, 0.8, '#262a1c', 1.8, 0.8, off=k * 0.9)]
+    # Symmetrical huge dorsal and anal fins
+    d = dorsal(B, .14, .64, 6.4, 'round', col='#94a080', lean=0.4, n=14)
+    # Orange-ringed black ocellus eyespot on rear dorsal
+    d['band'] = [
+        (lambda X, Y, B=B: ((X - .22 * B.L) ** 2 + (Y - B.top(.22 * B.L) - 2.6) ** 2) < 1.4, '#141410'),
+        (lambda X, Y, B=B: ((X - .22 * B.L) ** 2 + (Y - B.top(.22 * B.L) - 2.6) ** 2) < 3.4, '#f07820')
+    ]
+    a = anal(B, .10, .44, 6.2, 'round', col='#94a080', lean=0.4, n=14)
+    c = caudal(B, 'emarg', 7.0, col='#94a080')
+    pel = pelvic(B, .60, 3.6, col='#c2ceb0')
+    pec = pectoral(B, .72, .58, 4.2, col='#cbd4c4')
+    F.fins += [c, d, a, pel, pec]
+    F.gill = (.74, .20, .85, 1.4)
+    F.mouth = (.42, 1.4)
+    return F
+
 def pirate_perch():
-    # Aphredoderus sayanus: stout, big-headed little perch, dark purplish-brown peppered with darker specks, a dark bar at the tail
-    # base and a dark teardrop under the eye, one dorsal with a few short spines in front, slightly notched tail
-    P = [(0, .4, -.4), (.1, .54, -.52), (.3, .86, -.84), (.5, 1, -.98), (.66, 1, -.98), (.8, .92, -.9), (.9, .72, -.7), (.96, .46, -.48), (1, .18, -.28)]
-    F = Fish('pirate_perch', 26, 11, P, bands('#3a2c2a', '#6a5650', '#9a8a78'), tilt=18, eye=(0.82, 0.38, 2, '#a88858'))
-    B = F.B; rng = np.random.RandomState(4)
-    F.marks += [m_spot(B, u, t, .4, '#1e1614') for u, t in zip(rng.uniform(.08, .9, 30), rng.uniform(.1, .8, 30))]
-    F.marks += [m_bar(B, .03, 1.6, .06, .94, '#1a1210'), m_stripe(B, .8, .86, [(.8, .5), (.86, .92)], 1.0, '#1a1210')]
-    F.fins += [caudal(B, 'emarg', 6.0, col='#5e4c46'), dorsal(B, .3, .56, 3.8, 'round', col='#5a4842', lean=0.3, n=10), anal(B, .16, .32, 3.0, 'round', col='#62504a', n=7),
-               pelvic(B, .56, 2.6, col='#6e5c54'), pectoral(B, .74, .58, 3.4, col='#86746a')]
-    F.gill = (.76, .22, .85, 1.4); F.mouth = (.56, 1.6); return F
+    # 3. Pirate Perch: Aphredoderus sayanus - stout big-headed, slate purple-brown peppered dark, tail bar & eye teardrop
+    P = [
+        (0.00, .40, -.38),
+        (0.12, .54, -.52),
+        (0.30, .86, -.84),
+        (0.50, 1.0, -.98),
+        (0.68, 1.0, -.98),
+        (0.82, .92, -.90),
+        (0.90, .72, -.68),
+        (0.96, .46, -.44),
+        (1.00, .18, -.26)
+    ]
+    back  = ['#221820', '#382634', '#543a4e', '#76526e', '#9e7294', '#cca0c2']
+    flank = ['#281e26', '#423240', '#644c60', '#8c6c86', '#b694b0', '#e0c4dc']
+    belly = ['#2c242c', '#463a46', '#6a5a6a', '#948294', '#c0b0c0', '#eedeee']
+    F = Fish('pirate_perch', 26, 11.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=18, eye=(0.82, 0.38, 2, '#c49a5e'))
+    B = F.B
+    # Pepper spots
+    rng = np.random.RandomState(4)
+    for u, t in zip(rng.uniform(.08, .90, 26), rng.uniform(.10, .80, 26)):
+        F.marks += [m_spot(B, u, t, 0.45, '#181216')]
+    # Black vertical bar at tail base
+    F.marks += [m_bar(B, .03, 1.6, .06, .94, '#141014')]
+    # Teardrop under eye
+    F.marks += [m_stripe(B, .80, .86, [(.80, .50), (.86, .92)], 1.0, '#141014')]
+    # Fins: single dorsal with spines in front, slightly notched tail
+    c = caudal(B, 'emarg', 6.0, col='#8c6c86')
+    d = dorsal(B, .28, .58, 3.8, 'round', col='#8c6c86', lean=0.3, n=10)
+    a = anal(B, .16, .34, 3.0, 'round', col='#8c6c86', n=8)
+    pel = pelvic(B, .56, 2.6, col='#b694b0')
+    pec = pectoral(B, .74, .58, 3.4, col='#c0b0c0')
+    F.fins += [c, d, a, pel, pec]
+    F.gill = (.76, .22, .85, 1.4)
+    F.mouth = (.56, 1.6)
+    return F
+
 def central_mudminnow():
-    # Umbra limi: chunky little cylinder with a blunt head, dark olive-brown with about a dozen faint narrow pale bars, a black bar
-    # across the tail base, rounded tail and fins, dorsal set well back over the anal
-    P = [(0, .46, -.46), (.1, .58, -.58), (.3, .86, -.86), (.5, .98, -1.0), (.66, 1, -.98), (.8, .9, -.86), (.9, .7, -.64), (.96, .46, -.4), (1, .2, -.18)]
-    F = Fish('central_mudminnow', 24, 9.2, P, bands('#3a3420', '#7a6c40', '#aa9c6c'), tilt=20, eye=(0.83, 0.38, 2, '#b89850'))
+    # 4. Central Mudminnow: Umbra limi - chunky cylinder with blunt head, dark olive-brown, ~11 narrow pale bars, black bar across tail base
+    P = [
+        (0.00, .44, -.44),
+        (0.12, .56, -.56),
+        (0.30, .86, -.86),
+        (0.50, .98, -1.0),
+        (0.68, 1.0, -.98),
+        (0.82, .90, -.86),
+        (0.90, .70, -.64),
+        (0.96, .46, -.40),
+        (1.00, .20, -.18)
+    ]
+    back  = ['#201c10', '#362e1c', '#52462a', '#76643c', '#a28a54', '#d2ba84']
+    flank = ['#282214', '#423820', '#645432', '#8c7648', '#b8a066', '#e4ce96']
+    belly = ['#2c281a', '#463e28', '#6a603e', '#948658', '#c2b484', '#eee2b6']
+    F = Fish('central_mudminnow', 24, 9.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=20, eye=(0.83, 0.38, 2, '#c6a454'))
     B = F.B
-    F.marks += [m_bar(B, u, .8, .12, .86, 1) for u in np_r(.1, .74, 11)] + [m_bar(B, .03, 1.8, .02, .98, '#12100a')]
-    F.fins += kfins(B, '#6a5e38', d=(.22, .42, 3.4), a=(.2, .34, 2.8), cau=('round', 5.4)); F.gill = (.76, .26, .85, 1.2); F.mouth = (.5, 1.2); return F
+    # ~11 faint narrow pale vertical bars
+    for u in np_r(.10, .74, 11):
+        F.marks += [m_bar(B, u, 0.8, .12, .86, 1)]
+    # Bold black bar at tail base
+    F.marks += [m_bar(B, .03, 1.8, .02, .98, '#100e08')]
+    # Rounded fins set well back
+    c = caudal(B, 'round', 5.4, col='#8c7648')
+    d = dorsal(B, .22, .42, 3.4, 'round', col='#8c7648', n=8)
+    a = anal(B, .20, .34, 2.8, 'round', col='#8c7648', n=8)
+    pel = pelvic(B, .50, 2.0, col='#b8a066')
+    pec = pectoral(B, .76, .58, 2.8, col='#c2b484')
+    F.fins += [c, d, a, pel, pec]
+    F.gill = (.76, .26, .85, 1.2)
+    F.mouth = (.50, 1.2)
+    return F
+
 def blackstripe_topminnow():
-    # Fundulus notatus: slender surface killifish with a flat head and upturned mouth, a broad black stripe from the snout to the tail,
-    # pale olive back dotted dark, white belly, a shiny gold spot on top of the head, dorsal set far back
-    F = Fish('blackstripe_topminnow', 26, 7.8, KILL, bands('#7a7a50', '#c8c6a4', '#ecead8'), tilt=22, eye=(0.82, 0.38, 2, '#c8c090'))
+    # 5. Blackstripe Topminnow: Fundulus notatus - slender flat-headed surface killifish, broad black stripe snout to tail, shiny gold head spot
+    P = [
+        (0.00, .32, -.32),
+        (0.12, .44, -.42),
+        (0.30, .74, -.74),
+        (0.50, .92, -.96),
+        (0.68, .96, -.92),
+        (0.82, .84, -.78),
+        (0.90, .64, -.52),
+        (0.96, .40, -.28),
+        (1.00, .18, -.06)
+    ]
+    back  = ['#222416', '#383a24', '#545836', '#767c4e', '#a0a86c', '#d0d89c']
+    flank = ['#2a2c1e', '#444630', '#666a4a', '#8e946a', '#bcc296', '#e8eec6']
+    belly = ['#2e3024', '#484c3c', '#6c705a', '#949a80', '#c2c8b0', '#f2f6e6']
+    F = Fish('blackstripe_topminnow', 26, 7.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.82, 0.38, 2, '#d0c896'))
     B = F.B
-    F.marks += [m_stripe(B, .02, 1.0, [(0, .52), (.8, .5), (1, .46)], 1.5, '#18180e')]
-    F.marks += [m_spot(B, u, .2, .45, '#3a3a24') for u in np_r(.12, .7, 6)] + [m_spot(B, .88, .04, .7, '#ecd88a')]
-    F.fins += kfins(B, '#b0ae8c', cau=('round', 5.4)); F.mouth = (.3, 1.4); return F
+    # Broad black stripe from snout to tail
+    F.marks += [m_stripe(B, .02, 1.0, [(0, .52), (.8, .50), (1, .46)], 1.6, '#12120a')]
+    # Lưng chấm tối
+    for u in np_r(.12, .70, 6):
+        F.marks += [m_spot(B, u, .20, 0.45, '#3a3a24')]
+    # Shiny gold spot on top of head
+    F.marks += [m_spot(B, .88, .04, 0.8, '#ffe258')]
+    # Vây
+    c = caudal(B, 'round', 5.4, col='#8e946a')
+    d = dorsal(B, .22, .40, 3.2, 'round', col='#8e946a', n=8)
+    a = anal(B, .20, .40, 3.0, 'round', col='#8e946a', n=8)
+    pel = pelvic(B, .50, 2.0, col='#bcc296')
+    pec = pectoral(B, .76, .58, 2.8, col='#c2c8b0')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.30, 1.4)
+    return F
+
 def golden_topminnow():
-    # Fundulus chrysotus: stocky topminnow, olive-gold sprinkled with shining brassy flecks, males with rows of small red-brown spots,
-    # rounded fins with a few red dots, gold spot on the head, dorsal far back
-    F = Fish('golden_topminnow', 25, 8.8, KILL, bands('#6a6436', '#bca870', '#dcd0a4'), tilt=22, eye=(0.82, 0.38, 2, '#c8b070'))
-    B = F.B; rng = np.random.RandomState(7)
-    F.marks += [m_spot(B, u, t, .45, '#f0d878') for u, t in zip(rng.uniform(.1, .8, 14), rng.uniform(.2, .7, 14))]
-    F.marks += [m_spot(B, u, t, .45, '#a8482a') for u, t in zip(rng.uniform(.1, .7, 9), rng.uniform(.3, .75, 9))] + [m_spot(B, .88, .04, .7, '#f0dc8a')]
-    fins = kfins(B, '#a89c64', cau=('round', 5.4))
-    for f in fins[:3]: f['band'] = [(lambda X, Y: (np.round(X * 1.3) + np.round(Y * 1.3)) % 4 == 0, '#a8482a')]
-    F.fins += fins; F.mouth = (.3, 1.4); return F
+    # 6. Golden Topminnow: Fundulus chrysotus - stocky olive-gold, glittering brass flecks, rows of red-brown spots, gold spot on head
+    P = [
+        (0.00, .34, -.34),
+        (0.12, .46, -.44),
+        (0.30, .78, -.78),
+        (0.50, .96, -.98),
+        (0.68, .98, -.94),
+        (0.82, .86, -.80),
+        (0.90, .66, -.56),
+        (0.96, .44, -.32),
+        (1.00, .20, -.08)
+    ]
+    back  = ['#282410', '#423c1c', '#645a2c', '#8e803e', '#bead56', '#edd874']
+    flank = ['#302a14', '#4e4420', '#746630', '#a49046', '#d6be60', '#fae486']
+    belly = ['#342e18', '#524a26', '#7a703c', '#a89c56', '#d8cc80', '#faf2b4']
+    F = Fish('golden_topminnow', 25, 8.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.82, 0.38, 2, '#f0d068'))
+    B = F.B
+    # Glittering brassy/gold flecks
+    rng = np.random.RandomState(7)
+    for u, t in zip(rng.uniform(.10, .80, 14), rng.uniform(.20, .70, 14)):
+        F.marks += [m_spot(B, u, t, 0.50, '#fff28a')]
+    # Red-brown spots
+    for u, t in zip(rng.uniform(.10, .70, 9), rng.uniform(.30, .75, 9)):
+        F.marks += [m_spot(B, u, t, 0.45, '#c44826')]
+    # Shiny gold spot on top of head
+    F.marks += [m_spot(B, .88, .04, 0.8, '#fff080')]
+    # Vây tròn có chấm đỏ cam
+    fin_col = '#d6be60'
+    c = caudal(B, 'round', 5.4, col=fin_col)
+    d = dorsal(B, .22, .40, 3.2, 'round', col=fin_col, n=8)
+    a = anal(B, .20, .40, 3.0, 'round', col=fin_col, n=8)
+    for f in (c, d, a):
+        f['band'] = [(lambda X, Y: (np.round(X * 1.3) + np.round(Y * 1.3)) % 4 == 0, '#c44826')]
+    pel = pelvic(B, .50, 2.0, col='#d8cc80')
+    pec = pectoral(B, .76, .58, 2.8, col='#faf2b4')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.30, 1.4)
+    return F
+
 def bluefin_killifish():
-    # Lucania goodei: small slender killifish with a dark zigzag stripe from the snout to the tail, straw-olive back, males with
-    # brilliant blue dorsal and anal fins edged black and a red-orange tail base
-    F = Fish('bluefin_killifish', 22, 6.8, KILL, bands('#7a7448', '#c8c098', '#e6e0c6'), tilt=22, eye=(0.82, 0.4, 2, '#c8c090'))
+    # 7. Bluefin Killifish: Lucania goodei - slender zigzag stripe, brilliant blue dorsal/anal edged black, fiery red-orange tail base
+    P = [
+        (0.00, .32, -.32),
+        (0.12, .42, -.42),
+        (0.30, .74, -.74),
+        (0.50, .92, -.96),
+        (0.68, .96, -.94),
+        (0.82, .84, -.78),
+        (0.90, .64, -.52),
+        (0.96, .40, -.28),
+        (1.00, .18, -.06)
+    ]
+    back  = ['#242216', '#3c3824', '#5a5436', '#7e764e', '#a89e6c', '#d6cb92']
+    flank = ['#2a281e', '#444030', '#66604a', '#8e886a', '#b8b292', '#e4dec0']
+    belly = ['#2e2c24', '#484438', '#6a6454', '#928c78', '#beb8a4', '#eeeae0']
+    F = Fish('bluefin_killifish', 22, 6.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.82, 0.40, 2, '#d4cca0'))
     B = F.B
-    F.marks += [m_stripe(B, .02, .98, [(u, .5 + (.08 if k % 2 else -.08)) for k, u in enumerate(np_r(0, 1, 11))], 1.4, '#1c1a10')]
-    blue = '#3a7ad0'
-    F.fins += [caudal(B, 'round', 4.8, col='#c8643a', sig=True), dorsal(B, .22, .44, 3.4, 'round', col=blue, n=8, sig=True), anal(B, .2, .42, 3.2, 'round', col=blue, n=8, sig=True),
-               pelvic(B, .5, 1.8, col='#c8c0a0'), pectoral(B, .76, .58, 2.6, col='#d4ccae')]
-    for f in F.fins[1:3]: f['band'] = [(lambda X, Y, B=B: (Y > B.top(np.clip(X, 0, B.L)) + 2.4) | (Y < B.bot(np.clip(X, 0, B.L)) - 2.2), '#141820')]
-    F.mouth = (.3, 1.2); return F
+    # Dark zigzag stripe from snout to tail
+    F.marks += [m_stripe(B, .02, .98, [(u, .50 + (.08 if k % 2 else -.08)) for k, u in enumerate(np_r(0, 1, 11))], 1.4, '#16140e')]
+    # Red-orange caudal tail base
+    c = caudal(B, 'round', 5.0, col='#e65426', sig=True)
+    # Brilliant sapphire blue dorsal and anal fins edged in jet-black
+    blue = '#1e88e5'
+    d = dorsal(B, .22, .44, 3.4, 'round', col=blue, n=8, sig=True)
+    d['band'] = [(lambda X, Y, B=B: Y > B.top(np.clip(X, 0, B.L)) + 2.3, '#10141a')]
+    a = anal(B, .20, .42, 3.2, 'round', col=blue, n=8, sig=True)
+    a['band'] = [(lambda X, Y, B=B: Y < B.bot(np.clip(X, 0, B.L)) - 2.1, '#10141a')]
+    pel = pelvic(B, .50, 1.8, col='#b8b292')
+    pec = pectoral(B, .76, .58, 2.6, col='#beb8a4')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.30, 1.2)
+    return F
+
 def rainwater_killifish():
-    # Lucania parva: small, fairly deep killifish, straw-olive with dark-edged scales giving a crosshatched look, males with an
-    # orange-tinted dorsal and anal edged black and a dark spot at the front of the dorsal
-    P = [(0, .36, -.36), (.1, .48, -.48), (.3, .82, -.84), (.5, .98, -1.0), (.66, .98, -.96), (.8, .86, -.8), (.9, .64, -.56), (.96, .42, -.32), (1, .2, -.1)]
-    F = Fish('rainwater_killifish', 22, 8.8, P, bands('#706a42', '#c0b88c', '#e0d8bc'), tilt=22, eye=(0.82, 0.38, 2, '#c8c090'))
+    # 8. Rainwater Killifish: Lucania parva - fairly deep killifish, straw-olive crosshatched scales, orange dorsal/anal edged black, black spot on dorsal
+    P = [
+        (0.00, .36, -.36),
+        (0.12, .48, -.48),
+        (0.30, .82, -.84),
+        (0.50, .98, -1.0),
+        (0.66, .98, -.96),
+        (0.80, .86, -.80),
+        (0.90, .64, -.56),
+        (0.96, .42, -.32),
+        (1.00, .20, -.10)
+    ]
+    back  = ['#242216', '#3c3824', '#585236', '#7c744e', '#a69c6c', '#d6ca94']
+    flank = ['#2a261a', '#443e2a', '#665e40', '#8e845c', '#bcaf80', '#ebdcae']
+    belly = ['#2e2c20', '#484434', '#6a644e', '#928c70', '#c0baa0', '#eee8d4']
+    F = Fish('rainwater_killifish', 22, 8.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.82, 0.38, 2, '#d2c696'))
     B = F.B
-    F.marks += [m_dash(B, .06, .78, t, .7, '#4a4428', 1.6, .7, off=k * .8) for k, t in enumerate((.2, .32, .44, .56, .68))]
-    fins = kfins(B, '#c49a5a', d=(.24, .44, 3.4), a=(.2, .4, 3.0), cau=('round', 5.0), sig=True)
-    fins[1]['band'] = [(lambda X, Y, B=B: (X > .38 * B.L), '#141410'), (lambda X, Y, B=B: Y > B.top(np.clip(X, 0, B.L)) + 2.6, '#141410')]
-    fins[2]['band'] = [(lambda X, Y, B=B: Y < B.bot(np.clip(X, 0, B.L)) - 2.4, '#141410')]
-    F.fins += fins; F.mouth = (.32, 1.2); return F
+    # Crosshatched scale margins
+    for k, t in enumerate((.20, .32, .44, .56, .68)):
+        F.marks += [m_dash(B, .06, .78, t, 0.7, '#423c26', 1.6, 0.7, off=k * 0.8)]
+    # Orange-tinted dorsal and anal edged black, dark spot at front of dorsal
+    fin_col = '#f09838'
+    d = dorsal(B, .24, .44, 3.4, 'round', col=fin_col, n=8, sig=True)
+    d['band'] = [
+        (lambda X, Y, B=B: (X > .38 * B.L), '#12120e'),
+        (lambda X, Y, B=B: Y > B.top(np.clip(X, 0, B.L)) + 2.5, '#12120e')
+    ]
+    a = anal(B, .20, .40, 3.0, 'round', col=fin_col, n=8, sig=True)
+    a['band'] = [(lambda X, Y, B=B: Y < B.bot(np.clip(X, 0, B.L)) - 2.3, '#12120e')]
+    c = caudal(B, 'round', 5.0, col='#bcaf80')
+    pel = pelvic(B, .50, 2.0, col='#c0baa0')
+    pec = pectoral(B, .76, .58, 2.8, col='#eee8d4')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.32, 1.2)
+    return F
+
 def least_killifish():
-    # Heterandria formosa: one of the tiniest fish, olive-tan with a dark stripe from the eye to the tail crossed by faint narrow bars,
-    # a dark spot at the base of the dorsal, rounded tail
-    F = Fish('least_killifish', 15, 5.4, KILL, bands('#6e6844', '#bab28c', '#e0d8c0'), tilt=24, eye=(0.82, 0.4, 1, '#c8c090'))
+    # 9. Least Killifish: Heterandria formosa - tiniest fish, olive-tan, dark lateral stripe crossed by faint bars, black spot at dorsal base
+    P = [
+        (0.00, .30, -.30),
+        (0.12, .42, -.40),
+        (0.30, .72, -.74),
+        (0.50, .92, -.96),
+        (0.68, .96, -.92),
+        (0.82, .84, -.78),
+        (0.90, .62, -.50),
+        (0.96, .38, -.26),
+        (1.00, .16, -.06)
+    ]
+    back  = ['#222014', '#383422', '#524c32', '#726a48', '#9a8e64', '#c6b886']
+    flank = ['#282418', '#403a26', '#5e563a', '#827854', '#ac9e72', '#d8ca9a']
+    belly = ['#2c281e', '#444030', '#625c48', '#867e64', '#b0a88c', '#ded8c0']
+    F = Fish('least_killifish', 15, 5.4, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=24, eye=(0.82, 0.40, 1, '#d0c89c'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .9, .5, 1.0, '#26241a')] + [m_bar(B, u, .7, .3, .76, -1) for u in np_r(.16, .66, 5)]
-    d = dorsal(B, .34, .5, 2.4, 'round', col='#aca480', n=6); d['band'] = [(lambda X, Y, B=B: Y < B.top(np.clip(X, 0, B.L)) + 1.4, '#1a180e')]
-    F.fins += [caudal(B, 'round', 3.6, col='#aca480'), d, anal(B, .28, .4, 2.0, 'round', col='#b4ac88', n=5), pectoral(B, .76, .58, 2.0, col='#c8c0a0')]
-    F.mouth = (.32, .8); return F
+    # Lateral stripe crossed by 5 faint bars
+    F.marks += [m_stripe(B, .04, .90, .50, 0.9, '#1e1c12')]
+    for u in np_r(.16, .66, 5):
+        F.marks += [m_bar(B, u, 0.6, .30, .76, -1)]
+    # Dark spot at base of dorsal fin
+    d = dorsal(B, .34, .50, 2.4, 'round', col='#ac9e72', n=6)
+    d['band'] = [(lambda X, Y, B=B: Y < B.top(np.clip(X, 0, B.L)) + 1.2, '#14140e')]
+    a = anal(B, .28, .40, 2.0, 'round', col='#ac9e72', n=5)
+    c = caudal(B, 'round', 3.6, col='#ac9e72')
+    pec = pectoral(B, .76, .58, 2.0, col='#b0a88c')
+    F.fins += [c, d, a, pec]
+    F.mouth = (.32, 0.8)
+    return F
+
 def western_mosquitofish():
-    # Gambusia affinis (female): small and plump-bellied, translucent grey-olive with dark-edged scales, a black teardrop under the
-    # eye, a dark gravid spot above the anal fin, dorsal set far back, rounded tail with rows of tiny dots
-    P = [(0, .34, -.34), (.1, .44, -.46), (.3, .74, -.86), (.5, .9, -1.0), (.66, .96, -.98), (.8, .88, -.8), (.9, .68, -.56), (.96, .44, -.3), (1, .22, -.08)]
-    F = Fish('western_mosquitofish', 20, 7.6, P, bands('#6a6a4c', '#b4b49a', '#dcdccc'), tilt=22, eye=(0.82, 0.38, 2, '#c8c8a0'))
+    # 10. Western Mosquitofish: Gambusia affinis (female) - plump belly, translucent grey-olive, black teardrop, dark gravid spot above anal
+    P = [
+        (0.00, .34, -.34),
+        (0.12, .44, -.46),
+        (0.30, .74, -.86),
+        (0.50, .90, -1.0),
+        (0.66, .96, -.98),
+        (0.80, .88, -.80),
+        (0.90, .68, -.56),
+        (0.96, .44, -.30),
+        (1.00, .22, -.08)
+    ]
+    back  = ['#22241e', '#383c32', '#52584a', '#747c6a', '#9ca490', '#c8d2bc']
+    flank = ['#282c24', '#40463c', '#5e6658', '#848e7e', '#acb6a6', '#d8e2d4']
+    belly = ['#2c3028', '#444a42', '#646c62', '#8c948a', '#b8c0b6', '#eef2ec']
+    F = Fish('western_mosquitofish', 20, 7.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.82, 0.38, 2, '#d4d8c8'))
     B = F.B
-    F.marks += [m_dash(B, .1, .72, t, .6, -1, 1.6, .7, off=k * .8) for k, t in enumerate((.22, .36, .5))]
-    F.marks += [m_stripe(B, .8, .86, [(.8, .52), (.86, .92)], .9, '#16160e'), m_spot(B, .4, .74, 1.1, '#2a2a1e')]
-    tail = caudal(B, 'round', 4.8, col='#a8a88c'); tail['band'] = [(lambda X, Y: (np.round(X * 1.2) % 2 == 0) & (np.round(Y * 1.2) % 2 == 0), '#4a4a36')]
-    F.fins += [tail, dorsal(B, .24, .38, 2.8, 'round', col='#a8a88c', n=6), anal(B, .3, .42, 2.6, 'round', col='#b0b094', n=6), pelvic(B, .54, 1.8, col='#c0c0a8'), pectoral(B, .76, .58, 2.4, col='#c8c8b2')]
-    F.mouth = (.3, 1.0); return F
+    # Dark teardrop under eye
+    F.marks += [m_stripe(B, .80, .86, [(.80, .52), (.86, .92)], 0.9, '#141812')]
+    # Black gravid spot above anal fin
+    F.marks += [m_spot(B, .40, .74, 1.2, '#141812')]
+    # Faint scale dashes
+    for k, t in enumerate((.22, .36, .50)):
+        F.marks += [m_dash(B, .10, .72, t, 0.6, -1, 1.6, 0.7, off=k * 0.8)]
+    # Tail with rows of tiny dots
+    tail = caudal(B, 'round', 4.8, col='#acb6a6')
+    tail['band'] = [(lambda X, Y: (np.round(X * 1.2) % 2 == 0) & (np.round(Y * 1.2) % 2 == 0), '#42483c')]
+    d = dorsal(B, .24, .38, 2.8, 'round', col='#acb6a6', n=6)
+    a = anal(B, .30, .42, 2.6, 'round', col='#acb6a6', n=6)
+    pel = pelvic(B, .54, 1.8, col='#b8c0b6')
+    pec = pectoral(B, .76, .58, 2.4, col='#eef2ec')
+    F.fins += [tail, d, a, pel, pec]
+    F.mouth = (.30, 1.0)
+    return F
+
 def brook_silverside():
-    # Labidesthes sicculus: very slender, glassy pale green, a bright silver stripe along the side, a long beak-like snout and big eye,
-    # two small dorsals, a long sickle-shaped anal, forked tail
-    P = [(0, .3, -.3), (.1, .4, -.4), (.3, .74, -.76), (.5, .94, -.98), (.66, .98, -.96), (.78, .84, -.8), (.86, .6, -.54), (.93, .4, -.34), (.97, .26, -.22), (1, .12, -.1)]
-    F = Fish('brook_silverside', 30, 6.6, P, bands('#8a9a70', '#d8e0c8', '#f2f4ea'), tilt=20, eye=(0.82, 0.42, 2, '#d8dcc8'))
+    # 11. Brook Silverside: Labidesthes sicculus - very slender arrow-like, glassy pale green, bright silver stripe, beak-like snout, forked tail
+    P = [
+        (0.00, .28, -.28),
+        (0.12, .38, -.38),
+        (0.30, .72, -.74),
+        (0.50, .92, -.96),
+        (0.66, .96, -.94),
+        (0.78, .82, -.78),
+        (0.86, .58, -.52),
+        (0.93, .38, -.32),
+        (0.97, .24, -.20),
+        (1.00, .10, -.08)
+    ]
+    back  = ['#1e261e', '#303e30', '#485c48', '#668066', '#8eaa8e', '#bedcbd']
+    flank = ['#242e24', '#384838', '#526852', '#729072', '#9cbca0', '#d0ecd4']
+    belly = ['#2a342c', '#404e44', '#5c6e62', '#80968a', '#aec4be', '#e2f4ee']
+    F = Fish('brook_silverside', 30, 6.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=20, eye=(0.82, 0.42, 2, '#e0eee4'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .8, [(0, .48), (.8, .44)], 1.2, '#f6faf0'), m_stripe(B, .04, .78, [(0, .36), (.78, .32)], .8, '#5a6a4c')]
-    F.fins += [caudal(B, 'deepfork', 6.0, col='#c8d0bc'), dorsal(B, .46, .54, 2.2, 'tri', col='#c4ccb6', lean=0.4, n=4), dorsal(B, .24, .36, 2.6, 'tri', col='#c4ccb6', lean=0.6, n=5),
-               anal(B, .14, .46, 2.8, 'long', col='#d0d8c4', n=12), pelvic(B, .54, 1.8, col='#dce2d2'), pectoral(B, .78, .44, 3.0, ang=-15, col='#e0e6d8')]
-    F.mouth = (.42, 2.0); return F
+    # Bright silver reflective mid-lateral stripe
+    F.marks += [m_stripe(B, .04, .80, [(0, .48), (.8, .44)], 1.3, '#ffffff')]
+    # Darker blue-green accent line above silver stripe
+    F.marks += [m_stripe(B, .04, .78, [(0, .36), (.78, .32)], 0.8, '#445844')]
+    # Fins: two small dorsals, long sickle anal, deeply forked tail
+    c = caudal(B, 'deepfork', 6.0, col='#9cbca0')
+    d1 = dorsal(B, .46, .54, 2.2, 'tri', col='#9cbca0', lean=0.4, n=4)
+    d2 = dorsal(B, .24, .36, 2.6, 'tri', col='#9cbca0', lean=0.6, n=5)
+    a = anal(B, .14, .46, 2.8, 'long', col='#aec4be', n=12)
+    pel = pelvic(B, .54, 1.8, col='#aec4be')
+    pec = pectoral(B, .78, .44, 3.0, ang=-15, col='#e2f4ee')
+    F.fins += [c, d1, d2, a, pel, pec]
+    F.mouth = (.42, 2.0)
+    return F
+
 def pugnose_minnow():
-    # Opsopoeodus emiliae: small minnow with a tiny, almost vertical upturned mouth (pug nose), silvery-olive with a dusky stripe along
-    # the side, dark-edged back scales, males with a dark band through the dorsal fin
-    F = Fish('pugnose_minnow', 24, 7.6, MIN, bands('#6e7050', '#c4c8b0', '#e6e8dc'), tilt=22, eye=(0.84, 0.4, 2, '#d0d0b8'))
+    # 12. Pugnose Minnow: Opsopoeodus emiliae - small minnow with vertical upturned pug-nose mouth, silvery-olive, dark dorsal band
+    P = [
+        (0.00, .30, -.30),
+        (0.12, .40, -.40),
+        (0.30, .72, -.72),
+        (0.50, .94, -.92),
+        (0.66, .98, -.96),
+        (0.80, .88, -.84),
+        (0.88, .66, -.60),
+        (0.94, .40, -.34),
+        (1.00, .14, -.10)
+    ]
+    back  = ['#22241a', '#383a2c', '#545842', '#767c5e', '#a0a682', '#d0d8ae']
+    flank = ['#282c20', '#424634', '#626850', '#8a9272', '#b6c098', '#e4eec4']
+    belly = ['#2c3026', '#464c3e', '#68705e', '#909a84', '#bec6b0', '#f0f6e4']
+    F = Fish('pugnose_minnow', 24, 7.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.84, 0.40, 2, '#d6d8c4'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .9, [(0, .5), (.9, .48)], 1.0, '#3a3c2c')] + [m_dash(B, .1, .7, t, .6, '#4a4c38', 1.6, .7, off=k * .8) for k, t in enumerate((.14, .26))]
-    d = dorsal(B, .42, .58, 3.6, 'tri', col='#b0b49a', lean=0.5, n=6); d['band'] = [(lambda X, Y, B=B: np.abs(Y - B.top(np.clip(X, 0, B.L)) - 1.8) < 0.7, '#1c1e14')]
-    F.fins += [caudal(B, 'fork', 6.0, col='#b8bca4'), d, anal(B, .2, .32, 2.6, 'tri', col='#c4c8b2', n=6), pelvic(B, .5, 2.0, col='#d0d4c0'), pectoral(B, .78, .58, 2.8, col='#d8dcca')]
-    F.mouth = (.26, .8); return F
+    # Dusky mid-lateral stripe
+    F.marks += [m_stripe(B, .04, .90, [(0, .50), (.9, .48)], 1.1, '#2c3022')]
+    # Dark-edged back scale dashes
+    for k, t in enumerate((.14, .26)):
+        F.marks += [m_dash(B, .10, .70, t, 0.6, '#3e4430', 1.6, 0.7, off=k * 0.8)]
+    # Dorsal with dark band across middle
+    d = dorsal(B, .42, .58, 3.6, 'tri', col='#b6c098', lean=0.5, n=6)
+    d['band'] = [(lambda X, Y, B=B: np.abs(Y - B.top(np.clip(X, 0, B.L)) - 1.8) < 0.7, '#141610')]
+    a = anal(B, .20, .32, 2.6, 'tri', col='#b6c098', n=6)
+    c = caudal(B, 'fork', 6.0, col='#b6c098')
+    pel = pelvic(B, .50, 2.0, col='#bec6b0')
+    pec = pectoral(B, .78, .58, 2.8, col='#f0f6e4')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.26, 0.8)
+    return F
+
 def taillight_shiner():
-    # Notropis maculatus: slender shiner with a big round black spot at the tail base (the taillight), a dusky stripe along the side,
-    # breeding males flushed rosy-red on the body and fins
-    F = Fish('taillight_shiner', 26, 7.8, MIN, bands('#6e5e48', '#d0aa96', '#ecdcd0'), tilt=22, eye=(0.84, 0.4, 2, '#d0c4b0'))
+    # 13. Taillight Shiner: Notropis maculatus - slender rosy-red flush, bold round black spot at tail base (taillight), reddish fins
+    P = [
+        (0.00, .28, -.28),
+        (0.12, .40, -.40),
+        (0.30, .72, -.70),
+        (0.50, .94, -.92),
+        (0.66, .98, -.96),
+        (0.80, .88, -.84),
+        (0.88, .66, -.60),
+        (0.94, .40, -.34),
+        (1.00, .14, -.10)
+    ]
+    back  = ['#261a18', '#3e2c28', '#5c423c', '#805e56', '#aa8076', '#d6aaa0']
+    flank = ['#301e1c', '#4e302c', '#744842', '#a2665e', '#cf8a80', '#f4b4aa']
+    belly = ['#342422', '#523a36', '#785652', '#a47872', '#d0a29c', '#f8d2cc']
+    F = Fish('taillight_shiner', 26, 7.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.84, 0.40, 2, '#d8b8a8'))
     B = F.B
-    F.marks += [m_stripe(B, .08, .9, [(0, .48), (.9, .46)], .9, '#4a3a30'), m_spot(B, .05, .48, 1.5, '#100c0a')]
-    F.fins += [caudal(B, 'fork', 6.2, col='#d06a58', sig=True), dorsal(B, .42, .56, 3.4, 'tri', col='#d06a58', lean=0.5, n=6, sig=True), anal(B, .2, .32, 2.6, 'tri', col='#d07a68', n=6, sig=True),
-               pelvic(B, .5, 2.0, col='#d8a090'), pectoral(B, .78, .58, 2.8, col='#e0c0b4')]
-    F.mouth = (.4, 1.0); return F
+    # Dusky lateral stripe
+    F.marks += [m_stripe(B, .08, .90, [(0, .48), (.9, .46)], 0.9, '#3a2420')]
+    # Big round black taillight spot at caudal base
+    F.marks += [m_spot(B, .05, .48, 1.6, '#100a08')]
+    # Rosy-red fins
+    red_fin = '#e64c38'
+    c = caudal(B, 'fork', 6.2, col=red_fin, sig=True)
+    d = dorsal(B, .42, .56, 3.4, 'tri', col=red_fin, lean=0.5, n=6, sig=True)
+    a = anal(B, .20, .32, 2.6, 'tri', col=red_fin, n=6, sig=True)
+    pel = pelvic(B, .50, 2.0, col='#cf8a80')
+    pec = pectoral(B, .78, .58, 2.8, col='#f4b4aa')
+    F.fins += [c, d, a, pel, pec]
+    F.mouth = (.40, 1.0)
+    return F
+
 def cypress_darter():
-    # Etheostoma proeliare: tiny darter, straw-olive with a row of about nine dark dashes along the side, dark saddles, a dark teardrop
-    # under the eye, two dorsals (the first with a row of red-orange spots in males), rounded tail, big fan pectorals
-    P = [(0, .34, -.34), (.1, .44, -.42), (.3, .8, -.74), (.5, .98, -.9), (.66, 1, -.94), (.8, .84, -.8), (.9, .58, -.52), (.96, .32, -.28), (1, .08, -.1)]
-    F = Fish('cypress_darter', 20, 7.4, P, bands('#6e6036', '#c4b486', '#e8e0c4', b1=(0.36, 0.4)), tilt=22, eye=(0.8, 0.36, 2, '#c8b070'))
-    B = F.B; d = '#2e2612'
-    F.marks += [m_spot(B, u, .52, .7, d, aspect=1.4) for u in np_r(.08, .72, 9)] + [m_spot(B, u, .1, .6, d) for u in (.24, .42, .6)]
-    F.marks += [m_bar(B, .85, .9, .55, .95, d, lean=0.8)]
-    d1 = dorsal(B, .48, .66, 2.8, 'spiny', col='#c0b088', lean=0.3, n=8); d1['band'] = [(lambda X, Y, B=B: np.abs(Y - B.top(np.clip(X, 0, B.L)) - 1.3) < 0.6, '#c8502a')]
-    F.fins += [caudal(B, 'round', 4.6, col='#c4b48a'), d1, dorsal(B, .22, .44, 2.6, 'round', col='#c8b88e', lean=0.4, n=8),
-               anal(B, .22, .36, 2.2, 'round', col='#d4c6a0'), pelvic(B, .6, 2.2, col='#d8cca8'), pectoral(B, .74, .5, 3.6, width=0.55, col='#dcd2b0')]
-    F.mouth = (.55, .9); return _tidy(F)
+    # 14. Cypress Darter: Etheostoma proeliare - straw-olive, 9 dark dashes along side, saddles, teardrop, row of red spots on spiny dorsal, big fan pectorals
+    P = [
+        (0.00, .32, -.32),
+        (0.12, .42, -.40),
+        (0.30, .78, -.72),
+        (0.50, .96, -.88),
+        (0.66, 1.0, -.92),
+        (0.80, .84, -.78),
+        (0.90, .58, -.50),
+        (0.96, .32, -.26),
+        (1.00, .08, -.08)
+    ]
+    back  = ['#241e12', '#3a321e', '#564a2e', '#7a6a42', '#a4905c', '#d2be84']
+    flank = ['#2a2416', '#423a24', '#625636', '#8a7a50', '#b8a670', '#e4d29a']
+    belly = ['#2e281a', '#46402c', '#686044', '#908662', '#c0b490', '#eee4c2']
+    F = Fish('cypress_darter', 20, 7.4, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=22, eye=(0.80, 0.36, 2, '#d0ba78'))
+    B = F.B
+    d_col = '#221a0e'
+    # 9 dark dashes along side
+    for u in np_r(.08, .72, 9):
+        F.marks += [m_spot(B, u, .52, 0.70, d_col, aspect=1.4)]
+    # Dark saddles along back
+    for u in (.24, .42, .60):
+        F.marks += [m_spot(B, u, .10, 0.60, d_col)]
+    # Teardrop under eye
+    F.marks += [m_bar(B, .85, .90, .55, .95, d_col, lean=0.8)]
+    # First dorsal with row of bright red-orange spots
+    d1 = dorsal(B, .48, .66, 2.8, 'spiny', col='#b8a670', lean=0.3, n=8)
+    d1['band'] = [(lambda X, Y, B=B: np.abs(Y - B.top(np.clip(X, 0, B.L)) - 1.3) < 0.6, '#e64c24')]
+    d2 = dorsal(B, .22, .44, 2.6, 'round', col='#b8a670', lean=0.4, n=8)
+    a = anal(B, .22, .36, 2.2, 'round', col='#c0b490')
+    c = caudal(B, 'round', 4.6, col='#b8a670')
+    pel = pelvic(B, .60, 2.2, col='#c0b490')
+    pec = pectoral(B, .74, .50, 3.6, width=0.55, col='#c4b896')
+    F.fins += [c, d1, d2, a, pel, pec]
+    F.mouth = (.55, 0.9)
+    return F
+
 SCENE = {
     'bantam_sunfish': dict(band=(100, 230), speed=14, fps=8, crowd=55),
     'flier': dict(band=(60, 220), speed=16, fps=8, crowd=65),

@@ -45,9 +45,9 @@ with a 1 px side margin added so no frame touches the sheet edge.
 
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | bantam sunfish 32x26, flier 40x32, pirate perch 38x24, central mudminnow 34x24, blackstripe topminnow 36x22, golden topminnow 34x22, bluefin killifish 30x20, rainwater killifish 30x22, least killifish 22x16, western mosquitofish 28x20, brook silverside 40x24, pugnose minnow 36x22, taillight shiner 38x24, cypress darter 28x20 |
-| Medium and large swimmers | bluegill 44x32, redear sunfish 46x32, warmouth 42x28, white crappie 46x34, largemouth bass 70x34, freshwater drum 62x34, bigmouth buffalo 74x38, threadfin shad 44x24, channel catfish 72x28, flathead catfish 76x30, bowfin 72x30, spotted gar 74x28, longnose gar 88x28, alligator gar 112x36, paddlefish 110x32 |
-| Floor crawlers | american alligator 98x14, alligator snapping turtle 48x16, common musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, lesser siren 50x14, three toed amphiuma 58x12, rainbow snake 66x8, tadpole madtom 34x14, hogchoker 32x26 |
+| Small swimmers | bantam sunfish 32x26, flier 40x32, pirate perch 40x26, central mudminnow 34x24, blackstripe topminnow 36x24, golden topminnow 34x24, bluefin killifish 30x22, rainwater killifish 32x24, least killifish 24x18, western mosquitofish 30x22, brook silverside 40x24, pugnose minnow 36x24, taillight shiner 38x26, cypress darter 30x22 |
+| Medium and large swimmers | bluegill 44x32, redear sunfish 46x32, warmouth 42x28, white crappie 46x34, largemouth bass 70x34, freshwater drum 62x36, bigmouth buffalo 74x40, threadfin shad 44x26, channel catfish 74x30, flathead catfish 76x30, bowfin 72x32, spotted gar 74x28, longnose gar 88x28, alligator gar 112x36, paddlefish 110x34 |
+| Floor crawlers | american alligator 98x16, alligator snapping turtle 48x16, common musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, lesser siren 50x14, three toed amphiuma 58x12, rainbow snake 66x8, tadpole madtom 36x12, hogchoker 34x22 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining features |

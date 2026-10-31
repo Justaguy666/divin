@@ -1,57 +1,127 @@
-"""Bayou batch 3 - floor crawlers: alligator, turtles, crab, crawfish, grass shrimp, sirens, snake, madtom and hogchoker; defined from species names only."""
-import math, numpy as np
+"""Bayou batch 3 - floor crawlers: alligator, turtles, crab, crawfish, grass shrimp, sirens, snake, madtom and hogchoker.
+v5 Cel-Shading Redesign: Unique biological profiles, authentic anatomy, zero micro-dithering (PILOT_DITH=0.0).
+"""
+import math, os, numpy as np
 from parts import Crawler, part, line, ell, cap
 import swim
 from swim import Fish, dorsal, anal, caudal, pectoral, pelvic, barbel, m_stripe, m_bar, m_spot, m_dash
 from sp1 import bands, np_r
-from sp4 import _crawlfish, _turtle
-from fs3 import _sal, _crayfish, cat_fins
+from sp4 import _turtle
 from recol import Recolor
 import pal; pal.use('by')
 from pal import ramp
+
 ALL = ['american_alligator', 'alligator_snapping_turtle', 'common_musk_turtle', 'blue_crab', 'red_swamp_crawfish', 'mississippi_grass_shrimp',
        'lesser_siren', 'three_toed_amphiuma', 'rainbow_snake', 'tadpole_madtom', 'hogchoker']
+
 EYE = '#0c0e0c'; HI = '#fff0c4'; PH = [0, 1, 0, -1]
-def american_alligator():
-    # Alligator mississippiensis: long armoured reptile walking on the bottom, olive-black back with rows of raised bony scutes and a
-    # double crest along the thick tail, pale cream belly and jaw, broad rounded snout with a row of pale teeth showing, raised eyes
-    # and nostrils, short sprawling legs
-    body = ramp('#3e4030'); legr = ramp('#3a3c2c'); far = ramp(pal.mix('#3e4030', '#000000', .25))
-    xs = np.linspace(2.0, 98.0, 97)
-    def top(x):
-        if x < 34: y = 17.2 - 4.6 * ((x - 2) / 32) ** 0.85
-        elif x < 70: y = 12.6 - 2.2 * math.sin((x - 34) / 36 * math.pi)
-        elif x < 80: y = 12.6 - 0.7 * math.sin((x - 70) / 10 * math.pi)
-        else: y = 12.6 + 2.2 * ((x - 80) / 18) ** 1.2
-        return y - (0.7 if (int(x) % 3 == 0 and 8 < x < 72) else 0.0)
-    def bot(x):
-        if x < 34: return 18.4 + 1.0 * (x - 2) / 32
-        if x < 70: return 19.4 + 0.6 * math.sin((x - 34) / 36 * math.pi)
-        return 19.4 - 1.6 * ((x - 70) / 28) ** 1.3
-    def frame(f, idle):
-        ph = PH[f] * (0.4 if idle else 1.0)
-        sw = lambda x: 0.8 * ph * max(0.0, (30 - x) / 28) ** 1.5
-        poly = [(x, top(x) + sw(x)) for x in xs] + [(x, bot(x) + sw(x)) for x in xs[::-1]]
-        marks = [(lambda X, Y: (Y > 18.6) & (X > 34) & (X < 72), '#b8b092'), (lambda X, Y: (X > 76) & (Y > 17.2), '#b0a888'),
-                 (lambda X, Y: (X > 76) & (np.abs(Y - 16.7) < 0.45), '#1a1a12'), (lambda X, Y: (X > 78) & (X < 95) & (np.abs(Y - 17.3) < 0.4) & (np.round(X) % 2 == 0), '#e8e0c8'),
-                 (lambda X, Y: (np.round(X) % 3 == 0) & (X > 8) & (X < 70) & (Y < 14.4), -1), (lambda X, Y: (np.round(X) % 4 == 0) & (X > 34) & (X < 70) & (np.abs(Y - 16.2) < 0.5), -1), (lambda X, Y: (X < 32) & ((np.round(X) // 3) % 2 == 0) & (Y < 17.6), 1)]
-        P = [part(poly, body, z=3, name='body', marks=marks, lightc=(0.3, 0.4, 1.5, 1.3))]
-        P.append(part(ell(80.6, 11.6, 2.0, 1.3), body, z=3.2, name='eyebump', tone=4))
-        P.append(part(ell(96.2, 14.6, 1.4, 1.0), body, z=3.2, name='nose', tone=4))
-        for k, (hx, near) in enumerate(((64.0, True), (40.0, True), (62.0, False), (42.0, False))):
-            lift = 1.0 if (not idle and PH[f] != 0 and (k % 2 == 0) == (PH[f] > 0)) else 0.0; fw = 0.9 * PH[f] * (1 if k % 2 == 0 else -1) * (0 if idle else 1)
-            hip = (hx, 18.8); knee = (hx + 1.8 + fw * .5, 20.2 - lift * .6); foot = (hx + 2.8 + fw, 21.6 - lift)
-            P.append(part(cap([hip, knee, foot], [2.0, 1.5, 1.2]), legr if near else far, z=4 if near else 1, tone=3 if near else 2, name='leg%d' % k))
-            for dx in (-0.8, 0.4, 1.6): P.append(line([foot, (foot[0] + dx + 0.6, foot[1] + 0.4)], (legr if near else far)[1], z=4.1 if near else 1.1))
-        return P, [(81.0, 11.2, '#c8a040'), (81.6, 11.2, EYE)]
-    return Crawler('american_alligator', frame, 104, 26)
+
 def _legs4(xf, xr, base=15.4):
     return [((xf, base), (xf + 1.8, 18.4), (xf + 2.6, 21.6), True), ((xr, base), (xr - 1.0, 18.4), (xr - 1.4, 21.6), True),
             ((xf - 1.4, base - 0.2), (xf - 0.4, 18.2), (xf + 0.2, 21.6), False), ((xr + 1.4, base - 0.2), (xr + 0.8, 18.2), (xr + 0.6, 21.6), False)]
+
+def _crawlfish(F):
+    F.crawl = True; F.tilt = 0
+    for f in F.fins:
+        if f['kind'] in ('pectoral', 'pelvic'):
+            f['amp'] = 1.6
+            f['dir'] = np.array([1.0, 0.0])
+            f['floor'] = True
+        if f['kind'] == 'caudal':
+            f['crawl_tail'] = True
+    return F
+
+def cat_fins(B, col, adi_join=True, n_barb=4, barb=None):
+    f = [caudal(B, 'round', 5.6, col=col), dorsal(B, .5, .6, 3.6, 'tri', col=col, n=6),
+         (dorsal(B, .02, .4, 1.8, 'flat', col=col, n=14, lean=0) if adi_join else dorsal(B, .2, .3, 1.8, col=col)),
+         anal(B, .1, .3, 2.6, 'round', col=col, n=9), pelvic(B, .46, 2.6, col=col), pectoral(B, .84, .74, 3.8, ang=-8, width=0.35, col=col)]
+    ang = (-5, -30, -55, 20)
+    for i in range(n_barb): f.append(barbel(B, .99 - .02 * (i % 2), .5 + .12 * i if i < 3 else .2, 3.2 - .3 * i, ang[i], barb or col))
+    return f
+
+def _crayfish(name, body_c, joint_c, claw_c, tip_c, marks_fn, claw_w=1.0, rostrum=3.6, claw_marks=()):
+    R = lambda c: list(c) if isinstance(c, (list, tuple)) else pal.ramp(c)
+    body = R(body_c); joint = R(joint_c); clawr = R(claw_c)
+    claw_dk = pal.ramp(pal.mix(claw_c, '#000000', .2)); dark = pal.mix(body_c, '#000000', 0.35)
+    shape = [(1.2, 15.2), (2.0, 14.6), (5.0, 15.0), (8.0, 14.6), (12.0, 14.0), (16.0, 13.6), (19.0, 13.2), (22.0, 12.6), (26.0, 12.6), (29.0, 13.4),
+             (31.0, 14.6), (31.0 + rostrum, 15.6), (31.0, 17.2), (28.0, 19.2), (22.0, 19.6), (16.0, 19.2), (11.0, 18.8), (7.0, 18.6), (4.0, 18.8), (1.6, 19.6), (0.4, 17.4)]
+    seg = [(lambda X, Y, x0=x0: (np.abs(X - x0 - (Y - 16) * 0.2) < 0.5), -1) for x0 in (4.6, 7.4, 10.0, 12.6, 15.2, 17.8)]
+    groove = [(lambda X, Y: (np.abs(X - 22.6 - (Y - 16) * 0.3) < 0.5) & (Y < 17.4), -1)]
+    def frame(f, idle):
+        ph = [0, 1, 0, -1][f]; o = 0.4 * ph
+        P = [part(shape, body, z=3, name='body', marks=seg + groove + marks_fn(), lightc=(0.3, 0.4, 1.5, 1.3))]
+        for k, x in enumerate((27.4, 25.2, 23.0, 20.8)):
+            up = 0.8 if (not idle and ph != 0 and (k % 2 == 0) == (ph > 0)) else 0.0
+            P.append(line([(x, 18.6), (x + 1.2, 20.2 - up), (x + 0.8 + 0.6 * up, 21.6 - up)], joint[1], z=4))
+            P.append(line([(x + 0.8, 18.4), (x + 2.0, 20.0), (x + 1.4, 21.6)], dark, z=0.4))
+        for k, x in enumerate((8.6, 11.6, 14.6)):
+            P.append(line([(x, 18.4), (x - 0.4 + 0.3 * ph * (1 if k % 2 else -1), 19.8)], dark, z=4))
+        def arm(dx, dy, z, rp, tn):
+            pts = [(28.0 + dx, 17.0 + dy), (33.0 + dx, 19.4 + dy), (39.0 + dx, 19.0 + dy), (42.0 + dx, 18.6 + dy)]
+            return [part(cap(pts, 0.65), rp, z=z, shade='flat', tone=tn, outline=False, name='arm%d' % z),
+                    part(ell(44.0 + dx, 18.4 + dy, 2.6 * claw_w, 1.1 * claw_w, -6), rp, z=z + 0.05, marks=list(claw_marks), name='claw%d' % z),
+                    part(cap([(46.2 + dx, 18.0 + dy), (48.4 + dx, 17.6 + dy - o)], 0.5 * claw_w), rp, z=z + 0.06, shade='flat', tone=tn, outline=False, name='claw%d' % z),
+                    part(cap([(46.2 + dx, 18.8 + dy), (48.0 + dx, 19.0 + dy + o)], 0.5 * claw_w), rp, z=z + 0.06, shade='flat', tone=tn - 1, outline=False, name='claw%d' % z)]
+        P += arm(-1.0, -1.0, 0.6, claw_dk, 2) + arm(0, 0, 5, clawr, 3)
+        P.append(line([(30.6, 14.0), (34.0, 11.4), (39.0, 10.4 + 0.5 * ph), (44.0, 10.0 + 0.5 * ph), (48.0, 11.0 + 0.5 * ph)], dark, z=6))
+        P.append(line([(30.6, 14.6), (34.4, 13.8), (37.0, 13.8 - 0.4 * ph)], dark, z=6))
+        return P, [(30.0, 14.6, '#0c0e0c'), (30.0, 13.6, '#fff0c4')]
+    return Crawler(name, frame, 56, 26)
+
+class _Glass(Crawler):
+    def sheet(s, safety=1):
+        sh, W, H, tags = Crawler.sheet(s, safety); a = sh[..., 3] > 0
+        L = (sh[..., :3].astype(float) / 255) @ np.array([.3, .59, .11]); eye = a & (L < 0.08)
+        sh[a & ~eye, 3] = np.where(L[a & ~eye] < 0.45, 200, 140).astype(np.uint8)
+        return sh, W, H, tags
+
+def american_alligator():
+    # 1. American Alligator (Alligator mississippiensis): massive muscular body, raised cranial eyebrow ridge with bright golden eyes, broad rounded snout, white teeth
+    body = pal.ramp('#323624')
+    legr = pal.ramp('#2c3020')
+    far = pal.ramp(pal.mix('#323624', '#000000', .25))
+    xs = np.linspace(2.0, 98.0, 97)
+    
+    def top(x):
+        if x < 34: y = 17.2 - 5.4 * ((x - 2) / 32) ** 0.85
+        elif x < 70: y = 11.4 - 2.8 * math.sin((x - 34) / 36 * math.pi)
+        elif x < 80: y = 11.4 - 1.0 * math.sin((x - 70) / 10 * math.pi)
+        else: y = 11.8 + 2.0 * ((x - 80) / 18) ** 1.2
+        return y - (1.0 if (int(x) % 3 == 0 and 8 < x < 72) else 0.0)
+        
+    def bot(x):
+        if x < 34: return 18.6 + 1.2 * (x - 2) / 32
+        if x < 70: return 20.4 + 0.8 * math.sin((x - 34) / 36 * math.pi)
+        return 20.2 - 1.8 * ((x - 70) / 28) ** 1.3
+        
+    def frame(f, idle):
+        ph = PH[f] * (0.4 if idle else 1.0)
+        sw = lambda x: 0.9 * ph * max(0.0, (30 - x) / 28) ** 1.5
+        poly = [(x, top(x) + sw(x)) for x in xs] + [(x, bot(x) + sw(x)) for x in xs[::-1]]
+        marks = [
+            (lambda X, Y: (Y > 18.2) & (X > 32) & (X < 72), '#d0c8a8'),
+            (lambda X, Y: (X > 74) & (Y > 16.8), '#c4bc9c'),
+            (lambda X, Y: (X > 74) & (np.abs(Y - 16.4) < 0.45), '#10120a'),
+            (lambda X, Y: (X > 76) & (X < 95) & (np.abs(Y - 17.0) < 0.5) & (np.round(X) % 2 == 0), '#ffffff'),
+            (lambda X, Y: (np.round(X) % 3 == 0) & (X > 8) & (X < 70) & (Y < 13.6), -1),
+            (lambda X, Y: (np.round(X) % 4 == 0) & (X > 34) & (X < 70) & (np.abs(Y - 15.6) < 0.5), -1),
+            (lambda X, Y: (X < 32) & ((np.round(X) // 3) % 2 == 0) & (Y < 17.6), 1)
+        ]
+        P = [part(poly, body, z=3, name='body', marks=marks, lightc=(0.3, 0.4, 1.5, 1.3))]
+        P.append(part(ell(80.6, 10.6, 2.6, 1.8), body, z=3.3, name='eyebump', tone=4))
+        P.append(part(ell(96.2, 14.0, 1.6, 1.2), body, z=3.3, name='nose', tone=4))
+        for k, (hx, near) in enumerate(((64.0, True), (38.0, True), (62.0, False), (40.0, False))):
+            lift = 1.0 if (not idle and PH[f] != 0 and (k % 2 == 0) == (PH[f] > 0)) else 0.0
+            fw = 1.0 * PH[f] * (1 if k % 2 == 0 else -1) * (0 if idle else 1)
+            hip = (hx, 18.8); knee = (hx + 2.0 + fw * .5, 20.2 - lift * .6); foot = (hx + 3.0 + fw, 21.6 - lift)
+            P.append(part(cap([hip, knee, foot], [2.4, 1.8, 1.4]), legr if near else far, z=4 if near else 1, tone=3 if near else 2, name='leg%d' % k))
+            for dx in (-1.0, 0.4, 1.8):
+                P.append(line([foot, (foot[0] + dx + 0.6, foot[1] + 0.4)], (legr if near else far)[1], z=4.1 if near else 1.1))
+        return P, [(80.6, 10.2, '#fae048'), (81.2, 10.2, '#fae048'), (80.8, 10.2, EYE), (80.8, 9.6, HI)]
+    return Crawler('american_alligator', frame, 104, 26)
+
 def alligator_snapping_turtle():
-    # Macrochelys temminckii: massive turtle whose carapace carries three rows of tall spiky keels (a jagged, dinosaur-like back),
-    # dark brown-grey often greened with algae, a huge head with a sharply hooked beak, small eyes ringed with a star pattern, thick
-    # legs and a long tail edged with spiky scales
+    # 2. Alligator Snapping Turtle (Macrochelys temminckii): massive carapace with three spiky keels, hooked beak, star-ringed eyes
     top = [(7.0, 15.0)]
     for x in np.linspace(7.4, 34.6, 34):
         h = 8.0 * max(0, 1 - ((x - 21.0) / 14.0) ** 2) ** 0.5; spike = 1.2 if (int(x * 0.9) % 2 == 0 and 9 < x < 33) else 0.0
@@ -71,9 +141,9 @@ def alligator_snapping_turtle():
     mk = _turtle('alligator_snapping_turtle', 52, 28, top, '#4a4434', '#b0a47c', '#5a5444', (40.6, 13.6, 4.6, 3.2, -4), [(33.6, 14.6), (37.0, 14.0)],
                  _legs4(30.6, 11.8), [(8.0, 15.0), (6.0, 15.6)], seams, algae, hm, (1.8, -1.2), extra)
     return mk([(7.0, 14.8), (35.0, 14.8), (34.0, 16.6), (8.0, 16.6)])
+
 def common_musk_turtle():
-    # Sternotherus odoratus (stinkpot): small, smooth, high-domed carapace olive-brown to black, two pale yellow stripes on the side of
-    # the head above and below the eye, a pointed snout with fleshy chin barbels, tiny plastron
+    # 3. Common Musk Turtle (Sternotherus odoratus): high-domed smooth carapace, 2 pale yellow head stripes, pointed snout
     top = [(9.0, 15.0)] + [(x, 15.0 - 7.0 * max(0, 1 - ((x - 18.6) / 9.6) ** 2) ** 0.62) for x in np.linspace(9.2, 28.0, 21)] + [(28.2, 15.0)]
     seams = [(lambda X, Y, x0=x0: (np.abs(X - x0) < 0.5) & (Y > 9.4), -1) for x0 in (14.6, 18.8, 23.0)] + [(lambda X, Y: np.abs(Y - 13.4) < 0.5, -1)]
     rng = np.random.RandomState(71); flecks = [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.35, '#1a1810') for p in zip(rng.uniform(11, 26, 7), rng.uniform(9.6, 13.0, 7))]
@@ -84,23 +154,32 @@ def common_musk_turtle():
     mk = _turtle('common_musk_turtle', 40, 26, top, '#3a3020', '#bca86c', '#4e4a3a', (32.8, 13.6, 3.0, 2.1, -6), [(28.0, 14.6), (30.6, 14.0)],
                  legs, [(9.4, 15.4), (7.4, 16.4)], seams, flecks, hm, (1.2, -0.8), extra)
     return mk([(9.0, 14.8), (28.2, 14.8), (27.4, 16.4), (10.0, 16.4)])
+
 def blue_crab():
-    # Callinectes sapidus seen from the front, walking sideways: wide olive-green carapace with a long sharp spine at each side and
-    # small teeth along the front edge, eyes on short stalks, bright blue claws with red-orange fingertips, blue walking legs and a
-    # rear pair of flat swimming paddles
-    shell = ramp('#5e6c48'); legr = ramp('#4a72a8', sig=True); clawr = ramp('#3a68b4', sig=True); tip = ramp('#c8482a', sig=True); cx = 24.0
-    carap = [(cx - 16.0, 11.0), (cx - 10.8, 9.4), (cx - 8.0, 8.6), (cx - 5.4, 8.0), (cx - 2.6, 7.8), (cx, 7.6), (cx + 2.6, 7.8), (cx + 5.4, 8.0), (cx + 8.0, 8.6), (cx + 10.8, 9.4),
-             (cx + 16.0, 11.0), (cx + 10.4, 12.0), (cx + 7.0, 14.0), (cx + 3.0, 15.0), (cx - 3.0, 15.0), (cx - 7.0, 14.0), (cx - 10.4, 12.0)]
+    # 4. Blue Crab (Callinectes sapidus): soft jade-blue walking legs, cream joints, bright blue claws with red-orange tips
+    shell = pal.ramp('#586844')
+    legr = pal.ramp('#4a7498')
+    clawr = pal.ramp('#34629e')
+    tip = pal.ramp('#e64426', sig=True)
+    cx = 24.0
+    carap = [
+        (cx - 16.0, 11.0), (cx - 10.8, 9.4), (cx - 8.0, 8.6), (cx - 5.4, 8.0), (cx - 2.6, 7.8),
+        (cx, 7.6), (cx + 2.6, 7.8), (cx + 5.4, 8.0), (cx + 8.0, 8.6), (cx + 10.8, 9.4),
+        (cx + 16.0, 11.0), (cx + 10.4, 12.0), (cx + 7.0, 14.0), (cx + 3.0, 15.0),
+        (cx - 3.0, 15.0), (cx - 7.0, 14.0), (cx - 10.4, 12.0)
+    ]
     teeth = [(lambda X, Y: (Y < 9.4) & ((np.round(X) % 2) == 0) & (np.abs(X - cx) > 5), -1)]
     def frame(f, idle):
         P = []
         for side in (-1, 1):
             for k in range(3):
                 up = 1.2 if (not idle and (k + f + (side > 0)) % 2 == 0 and f % 2 == 1) else 0.0
-                hip = (cx + side * (6.6 - k * 0.4), 12.6 + k * 0.7); knee = (cx + side * (11.0 + k * 0.8), 11.6 + k * 1.2 - up * 0.5)
+                hip = (cx + side * (6.6 - k * 0.4), 12.6 + k * 0.7)
+                knee = (cx + side * (11.0 + k * 0.8), 11.6 + k * 1.2 - up * 0.5)
                 foot = (cx + side * (13.0 + k * 1.1), 21.6 - up)
-                P.append(part(cap([hip, knee], 0.6), legr, z=1 + k * 0.01, shade='flat', tone=2 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
-                P.append(part(cap([knee, foot], 0.5), legr, z=1 + k * 0.01, shade='flat', tone=1 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
+                P.append(part(cap([hip, knee], 0.6), legr, z=1 + k * 0.01, shade='flat', tone=3 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
+                P.append(part(cap([knee, foot], 0.5), legr, z=1 + k * 0.01, shade='flat', tone=2 + (k % 2), outline=False, name='leg%d%d' % (side, k)))
+                P.append(line([knee, (knee[0] + side * 0.4, knee[1] + 0.4)], '#c8d4dc', z=1.05 + k * 0.01))
             pa = 0.5 * PH[f] * (0.4 if idle else 1)
             P.append(part(cap([(cx + side * 5.0, 14.4), (cx + side * 9.4, 13.4 - pa)], 0.6), legr, z=0.9, shade='flat', tone=2, outline=False, name='pad%d' % side))
             P.append(part(ell(cx + side * 11.0, 12.8 - pa, 1.8, 1.0, side * 20), legr, z=0.95, tone=3, name='pad%d' % side))
@@ -114,22 +193,15 @@ def blue_crab():
             P.append(part([(cx + side * 2.0, 17.8), (cx + side * 0.0, 18.4 + o), (cx + side * 2.2, 18.6)], tip, z=4.2, shade='flat', tone=2, outline=False, name='tip'))
         return P, [(cx - 2.8, 6.0, EYE), (cx + 2.8, 6.0, EYE), (cx - 2.8, 5.0, HI), (cx + 2.8, 5.0, HI)]
     return Crawler('blue_crab', frame, 48, 26)
+
 def red_swamp_crawfish():
-    # Procambarus clarkii: dark blood-red crawfish with a black wedge stripe along the top of the abdomen, long narrow claws covered in
-    # raised bright red bumps, a pointed rostrum
+    # 5. Red Swamp Crawfish (Procambarus clarkii): blood-red body, black dorsal wedge, bright red tubercles on long narrow claws
     wedge = lambda: [(lambda X, Y: (Y < 15.0) & (X < 22) & (X > 2), '#1e1410')]
     bumps = [(lambda X, Y: ((np.round(X) + np.round(Y)) % 2 == 0), '#e04a36')]
     return _crayfish('red_swamp_crawfish', '#86281c', '#94321e', '#8c2a1c', '#c03a28', wedge, claw_w=1.0, rostrum=4.0, claw_marks=bumps)
-class _Glass(Crawler):
-    """see-through body: every pixel but the eye gets partial alpha after rendering (outline pixels keep a little more cover)."""
-    def sheet(s, safety=1):
-        sh, W, H, tags = Crawler.sheet(s, safety); a = sh[..., 3] > 0
-        L = (sh[..., :3].astype(float) / 255) @ np.array([.3, .59, .11]); eye = a & (L < 0.08)
-        sh[a & ~eye, 3] = np.where(L[a & ~eye] < 0.45, 200, 140).astype(np.uint8)
-        return sh, W, H, tags
+
 def mississippi_grass_shrimp():
-    # Palaemonetes kadiakensis: small clear shrimp, nearly invisible apart from faint brown speckles and stripes, a long upturned toothed
-    # rostrum, black eyes on short stalks, long whip antennae, thin legs, small first claws, a tail fan
+    # 6. Mississippi Grass Shrimp (Palaemonetes kadiakensis): clear see-through shrimp, faint brown speckles, long rostrum, jet black eye
     body = ramp('#c4ccb4'); X0 = 2.0
     shape = [(1.0, 10.6), (2.6, 9.0), (5.4, 7.8), (8.6, 7.2), (12.0, 7.2), (15.4, 7.6), (18.6, 7.0), (21.6, 7.2), (23.6, 8.0), (28.8, 6.0), (24.2, 8.8), (23.8, 10.0),
              (21.0, 11.0), (17.0, 11.2), (13.0, 10.8), (9.4, 10.6), (6.4, 11.0), (4.0, 11.8), (2.2, 12.2)]
@@ -146,16 +218,19 @@ def mississippi_grass_shrimp():
         P.append(line(S([(23.6, 8.4), (26.6, 7.4), (28.6, 7.8 - sw)]), '#8a8c78', z=4))
         return P, [(23.0 + X0, 8.0, EYE)]
     return _Glass('mississippi_grass_shrimp', frame, 40, 18)
+
 def lesser_siren():
-    # Siren intermedia: the existing drawing is kept (by request) and re-mapped onto the bayou ramp with the BW outline rule; the
-    # pink-red external gill tufts stay a signature colour
-    r = Recolor('old_by/by_lesser_siren_crawl_*_4f.png', '#3e4034', sig=[(320, 40, 0.04, '#a8584a')]); r.pad = (1, 0); return r
+    # 7. Lesser Siren (Siren intermedia): bản chuẩn theo lựa chọn của Khôi
+    src = os.path.abspath('assets/creatures/freshwater/bayou/by_lesser_siren_crawl_50x14_4f.png')
+    return Recolor(src, '#3e4232', sig=[(320, 40, 0.04, '#e64a40')])
+
 def three_toed_amphiuma():
-    # Amphiuma tridactylum: the existing drawing is kept (by request) and re-mapped onto the bayou ramp with the BW outline rule
-    r = Recolor('old_by/by_three_toed_amphiuma_crawl_*_4f.png', '#4a4030'); r.pad = (1, 0); return r
+    # 8. Three-Toed Amphiuma (Amphiuma tridactylum): bản chuẩn theo lựa chọn của Khôi
+    src = os.path.abspath('assets/creatures/freshwater/bayou/by_three_toed_amphiuma_crawl_58x12_4f.png')
+    return Recolor(src, '#4a4030')
+
 def rainbow_snake():
-    # Farancia erytrogramma: glossy iridescent blue-black snake with three narrow red stripes running along the back and sides, a red
-    # and yellow belly with rows of black spots, small head with a pointed snout, short tail with a spine-like tip
+    # 9. Rainbow Snake (Farancia erytrogramma): glossy iridescent blue-black snake, 3 narrow red stripes along back/sides, red & yellow belly
     body = ramp('#1e2430'); red = '#c8382a'
     def frame(f, idle):
         ph = PH[f] * (0.4 if idle else 1.0); xs = np.linspace(2.0, 60.0, 39)
@@ -169,17 +244,17 @@ def rainbow_snake():
         P.append(part(ell(62.4, hy, 3.0, 1.8, -4), body, z=3.2, name='head', marks=[(lambda X, Y: Y > hy + 0.9, '#d8a04a')]))
         return P, [(63.6, hy - 1.0, EYE), (63.6, hy - 1.8, '#8a9ab8')]
     return Crawler('rainbow_snake', frame, 70, 18)
+
 def tadpole_madtom():
-    # Noturus gyrinus: tiny tadpole-shaped catfish, a plump head tapering to a thin tail, plain yellow-brown to grey with a thin dark
-    # line along the side, the adipose fin joined to the rounded tail in one long fold, short barbels
+    # 10. Tadpole Madtom (Noturus gyrinus): plump head, tapering body, continuous adipose-caudal fold, pale barbels
     P = [(0, .3, -.3), (.1, .44, -.44), (.3, .7, -.74), (.55, .92, -.96), (.75, 1, -1), (.88, .88, -.92), (.96, .58, -.68), (1, .24, -.44)]
     F = Fish('tadpole_madtom', 22, 8.4, P, bands('#5e5034', '#a4925e', '#ccbe94'), eye=(0.87, 0.32, 1, '#a08860'))
     B = F.B
     F.marks += [m_stripe(B, .06, .82, .5, .7, '#3a3020')]
-    F.fins += cat_fins(B, '#8c7c52', barb='#c8b890'); F.mouth = (.62, 1.0); return _crawlfish(F)   # v1 barbel colour (cat_fins default became a v3 family tone)
+    F.fins += cat_fins(B, '#8c7c52', barb='#c8b890'); F.mouth = (.62, 1.0); return _crawlfish(F)
+
 def hogchoker():
-    # Trinectes maculatus: small, almost round sole lying on the mud, eyed side brown crossed by seven or eight thin dark bars, small
-    # eyes close together near the top of the head, no pectoral fins, dorsal and anal fringes running round the body and rippling
+    # 11. Hogchoker (Trinectes maculatus): almost round sole, mud-brown with 7-8 thin dark bars, rippling fringe
     P = [(0, .3, -.3), (.08, .56, -.56), (.25, .9, -.9), (.5, 1, -1), (.72, .94, -.94), (.86, .76, -.7), (.95, .48, -.38), (1, .18, -.06)]
     F = Fish('hogchoker', 24, 15, P, bands('#5a4a30', '#7e6c48', '#86744e', b1=(0.3, 0.3), b2=(0.7, 0.7)), eye=(0.86, 0.2, 1, '#c8b070'))
     F.lightc = (0.5, 0.1, 0.35, 1.6); F.tspan = 2.2
@@ -197,9 +272,10 @@ def hogchoker():
             for c in range(4):
                 fr = sh[r * H:(r + 1) * H, c * W:(c + 1) * W]; lab, n = ndimage.label(fr[..., 3] > 0, structure=np.ones((3, 3)))
                 for k in range(1, n + 1):
-                    if (lab == k).sum() < 6: fr[lab == k] = 0   # fringe-crest crumbs the ripple leaves floating above the fin
+                    if (lab == k).sum() < 6: fr[lab == k] = 0
         return sh, W, H, tags
     F.sheet = sheet; return F
+
 SCENE = {
     'american_alligator': dict(speed=6, fps=5, bob_amount=0.0, move_time=(2, 5), idle_time=(4, 10), crowd_radius=(130, 8)),
     'alligator_snapping_turtle': dict(speed=4, fps=5, bob_amount=0.5, move_time=(2, 4), idle_time=(4, 10), crowd_radius=(70, 8)),
