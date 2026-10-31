@@ -19,7 +19,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 | Biome | Prefix | Modules | Water L (avg) | Stage 1 (v3) | Stage 2 (v4) |
 |---|---|---|---|---|---|
 | clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | done (`b85c8ec`) | all 40 installed 31 Oct 2026 (`v4/params/cs.json`): 30 swimmers + 5 bottom fish by the reference fit (`fit_light.py`), 5 part-built crawlers with `PILOT_PARTFLOOR` |
-| forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | tools smoke-tested on 2 species |
+| forest stream | `fs` | `fs1-3` | 0.68 (green) | done (`52f5f5b`) | all 40 installed 31 Oct 2026 (`v4/params/fs.json`): 31 swimmers + 3 bottom fish by the reference fit straight from stage 1 (no tune stages), 6 part-built / kept-drawing crawlers with `PILOT_PARTFLOOR` |
 | marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | - |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
 | bayou | `by` | `by1-3` | 0.36 | v1 | - |
@@ -217,8 +217,9 @@ Clear spring went through it in October 2026 (about 15 review rounds; result in 
   modules with `# set:` comments. v1 biomes (bb, by, cw, uc in Oct 2026) get v3 first.
 - The tune stages (`tune.py`) cover **swimmers**. The reference fit (`fit_light.py`) also covers **bottom fish** (a `Fish` with
   `crawl=True`, `--kind crawl`, compared with the refs' crawling fish; snails / shrimps / crabs are left out of the match).
-  **Part-built crawlers** (`parts.Crawler`: crayfish, crabs, turtles, snails) keep their drawing; their params entry only sets
-  `PILOT_PARTFLOOR` (outlines and near-black marks become dark shades, refs L >= ~0.15). Clear spring did all 40 this way.
+  **Part-built crawlers** (`parts.Crawler`: crayfish, crabs, turtles, snails) and **kept drawings** (`recol.Recolor`: fs
+  hellbender, mudpuppy) keep their drawing; their params entry only sets `PILOT_PARTFLOOR` (outlines and near-black marks become
+  dark shades, refs L >= ~0.15). Clear spring and forest stream did all 40 this way.
 - v4 never changes anatomy, sets, markings or families. It changes how bodies are lit and textured and how fins are drawn and
   move. Swimmer frame sizes stay fixed so file names, `.import` files and scenes stay valid; a bottom fish entering v4 can change
   height by a pixel or two through the fin model (cs cascudo 48x22 -> 48x20) - `install.py` rewrites its scene, and the old sheet
@@ -308,7 +309,10 @@ Clear spring went through it in October 2026 (about 15 review rounds; result in 
    `FINCLEAN` / `MARKJIT` / `ENDK 0.15` by hand, noted in its `fit.note`). Merge the entries into `params/<pre>.json`, add
    `{"module": "<mod>", "stage": "parts", "env": {"PILOT_PARTFLOOR": "0.16"}}` for each part-built crawler, build all species
    into a fresh folder, compare with the review renders, install per module. A species missing from `params/<pre>.json` starts
-   from the tune defaults (the cs bottom fish did); a new biome's swimmers have not been tried that way yet.
+   from the tune defaults (`tune.START` / `FSTART`): the cs bottom fish and the whole of fs (31 Oct 2026, 34 fish, no tune
+   stages) went that way, so a biome can go straight from stage 1 to this pass. Order that worked: a 6-species pilot (varied
+   shapes, the worst offenders), then the rest, then the bottom fish (`--kind crawl`), with the part-built crawlers rendered with
+   `PILOT_PARTFLOOR=0.16` alongside.
 
 ### Knobs (per species; `v4/tune.py`, read by `swim.py` / `v4/render.py` as `PILOT_<KEY>_<name>`)
 | Knob | Env | What it does | Typical |
@@ -332,7 +336,7 @@ Fixed switches (all off by default in `swim.py`, so other biomes and `build.py` 
 outline at fin junctions, `FINLOOP` dorsal / anal loop motion, `STEER` outline hue out of the discord band, pupil / catchlight
 tinted by the water (`v4env.eye_colours`). Reference-fit switches: `FIT=ref` (no water-band gap / hue steer), `DARKMAP` (+ `DARKL`),
 `REGDL_<name>` (back / flank / belly value offsets), `ENDK_<name>` (end darkening), `MARKJIT_<name>` (mark wobble),
-`FINCLEAN_<name>` (fin spikes removed) in `swim.py` / `v4/render.py` / `v4/build_v4.py`; `PARTFLOOR` in `parts.py`.
+`FINCLEAN_<name>` (fin spikes removed) in `swim.py` / `v4/render.py` / `v4/build_v4.py`; `PARTFLOOR` in `parts.py` and `recol.py`.
 
 ### Acceptance (targets from ac / bw / pf; `v4/lib/rulecheck4.py`, `v4/lib/fincheck3.py`)
 - Body: largest one-colour area <= 26% of the body; top-3 colours <= 59%; brightest 5% at L 0.72-0.91 (matte species excepted);
@@ -395,3 +399,5 @@ tinted by the water (`v4env.eye_colours`). Reference-fit switches: `FIT=ref` (no
 - Deleting old-size sheets in the project folder can need a permission grant; `install.py` stops half way without it.
 - `git` in the project folder: a stale `.git/index.lock` blocks commits; remove it only when no git process runs.
 - `pgrep -f <pattern>` in a wait loop matches the loop's own shell command and never ends -> wait on a PID or an output file.
+- Constructing a species object outside `render.py` needs `swim.use_v3(pre)` first (the species code reads the v3 colour families;
+  without it `ramp('R1')` fails) - `fit_light.py` does this before sorting fish from part-built crawlers.
