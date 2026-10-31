@@ -1,176 +1,311 @@
 """Marsh Swamp batch 1 - small swimmers (bitterlings, sticklebacks, killifish, pygmy sunfish...), defined from species names only.
-v3 (Oct 2026): one memorable set per species, coloured from the ms colour families (pal.FAM_MS: brass / reed green / gold analogous
-to the olive swamp water, pearl and peat neutrals, slate and mahogany muted complements, crimson / rose / indigo accents)."""
+v5 Cel-Shading Redesign: Unique silhouettes per species (no MIN/DEEPS/SUNF templates), zero dithering,
+clean palettes with distinct swamp accents, high contrast against dark peat water."""
 import numpy as np
 import pal; pal.use('ms')
 from swim import Fish, dorsal, anal, adipose, caudal, pectoral, pelvic, barbel, m_stripe, m_bar, m_spot, m_region, m_poly, m_dash
 from pal import ramp, FAM, fc
-from v3h import m_hline, scatter, fin_spots
-from sp1 import bands, np_r
+from v3h import m_hline, scatter, fin_spots, trail
+
 ALL = ['european_bitterling', 'rosy_bitterling', 'sunbleak', 'medaka', 'topmouth_gudgeon', 'three_spined_stickleback', 'ninespine_stickleback',
        'okefenokee_pygmy_sunfish', 'blackbanded_sunfish', 'bluespotted_sunfish', 'banded_killifish', 'northern_redbelly_dace', 'golden_shiner',
        'paradise_fish', 'frog_tadpole']
-MIN = [(0, .32, -.32), (.1, .42, -.42), (.28, .74, -.72), (.45, .94, -.92), (.6, 1, -.98), (.74, .92, -.9), (.86, .7, -.66), (.94, .42, -.38), (1, .08, -.1)]
-DEEPS = [(0, .32, -.32), (.1, .5, -.48), (.26, .86, -.84), (.44, 1, -.98), (.6, 1, -.96), (.74, .9, -.84), (.86, .68, -.6), (.94, .4, -.34), (1, .08, -.1)]
-SUNF = [(0, .34, -.34), (.1, .52, -.5), (.26, .86, -.84), (.44, 1, -.98), (.6, 1, -.96), (.74, .92, -.82), (.84, .74, -.6), (.92, .46, -.38), (.97, .22, -.24), (1, .04, -.14)]
-def sfins(B, col, d=(.38, .58, 4.0), a=(.2, .34, 2.8), cau=('fork', 6.4), pcol=None):
-    return [caudal(B, cau[0], cau[1], col=col), dorsal(B, d[0], d[1], d[2], 'tri', col=col, lean=0.6), anal(B, a[0], a[1], a[2], 'tri', col=col),
-            pelvic(B, .5, 2.4, col=pcol or col), pectoral(B, .76, .66, 3.0, col=pcol or col)]
-def low(F, k=0.3): F.tone0 += k; return F   # fish of the dark low water lean on the light tones
+
+def make_bands(back, flank, belly, b1=(0.34, 0.38), b2=(0.84, 0.84)):
+    return [(b1[0], b1[1], back), (b2[0], b2[1], flank), (1.01, 1.01, belly)]
+
+def np_r(a, b, n):
+    return np.linspace(a, b, n)
+
 def european_bitterling():
-    # set: small DEEP pearl-silver bitterling / a short indigo-blue SHEEN STRIPE on the rear half only /
-    # a ROSE THROAT and belly (breeding) / red upper iris / clear fins
-    F = Fish('european_bitterling', 22, 10.4, DEEPS, bands('N1', 'N1', 'N1', b1=(0.34, 0.38), b2=(0.84, 0.84)), tilt=20, eye=(0.82, 0.38, 2, '#c8402a'))
+    # 1. European Bitterling: deep compressed pearl-silver disc, iridescent indigo caudal streak, breeding rose throat/breast, red eye
+    P = [(0, .30, -.30), (.10, .46, -.44), (.26, .84, -.80), (.45, 1.0, -.96), (.62, 1.0, -.96), (.76, .90, -.86), (.88, .66, -.62), (.96, .38, -.34), (1, .08, -.10)]
+    back  = ['#1e242c', '#323c46', '#4e5a66', '#72808c', '#acc0cc', '#e2eef4']
+    flank = ['#22262a', '#383e44', '#565e66', '#7c8690', '#b6c2cc', '#e8f0f6']
+    belly = ['#2a2622', '#443c36', '#665c54', '#8e8278', '#c8c0b8', '#f0ece6']
+    F = Fish('european_bitterling', 22, 10.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=20, eye=(0.82, 0.36, 2, '#d43424'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .48, [(.04, .5), (.48, .48)], 1.6, FAM['B1'][3])]
-    F.patches.append((lambda X, Y, U, T: (T > .62) & (U > .5), FAM['R2']))
-    F.fins += sfins(B, fc('N1'), d=(.36, .6, 4.2), pcol=FAM['R2'][4]); return F
+    # Signature electric indigo streak on caudal peduncle
+    F.marks += [m_stripe(B, .04, .48, [(.04, .50), (.48, .48)], 1.6, '#3e6cc4')]
+    # Delicate breeding rose blush on breast and throat
+    rose = ['#441220', '#6c1e34', '#9e2c4c', '#cc4468', '#f08aa6', '#fcdce6']
+    F.patches.append((lambda X, Y, U, T: (T > .60) & (U > .48), rose))
+    F.fins += [caudal(B, 'fork', 6.4, col='#72808c'), dorsal(B, .36, .60, 4.4, 'tri', col='#72808c', lean=0.6),
+               anal(B, .20, .34, 3.0, 'tri', col='#c8c0b8'), pelvic(B, .5, 2.4, col='#f08aa6', sig=True),
+               pectoral(B, .76, .66, 3.0, col='#c8c0b8')]
+    return F
+
 def rosy_bitterling():
-    # set: deep bitterling whose breeding male glows ROSE-VIOLET all over / a pale indigo sheen stripe toward the tail / CRIMSON
-    # dorsal and anal fins with a dark edge / crimson eye
-    F = Fish('rosy_bitterling', 22, 10.8, DEEPS, bands('R2', 'R2', 'N1', sig=('flank',), b1=(0.34, 0.38), b2=(0.82, 0.82)), tilt=20, eye=(0.82, 0.38, 2, '#d04030'))
+    # 2. Rosy Bitterling: breeding male glowing rose-violet all over, pale indigo caudal streak, crimson fins with black margins
+    P = [(0, .30, -.30), (.10, .48, -.46), (.26, .86, -.82), (.45, 1.02, -.98), (.62, 1.0, -.96), (.76, .90, -.86), (.88, .66, -.62), (.96, .38, -.34), (1, .08, -.10)]
+    back  = ['#321226', '#4e1e3c', '#722c58', '#9e427c', '#cc78aa', '#f4c0de']
+    flank = ['#38162c', '#562444', '#7a3462', '#a64a86', '#d480b2', '#f8c8e4']
+    belly = ['#2c1a24', '#462c3c', '#664258', '#8e627c', '#c49eb4', '#f0dce8']
+    F = Fish('rosy_bitterling', 22, 10.8, P, make_bands(back, flank, belly, (0.34, 0.38), (0.82, 0.82)), tilt=20, eye=(0.82, 0.36, 2, '#e02830'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .44, [(.04, .5), (.44, .48)], 1.4, FAM['B1'][4])]
-    red = FAM['R1'][3]; edge = FAM['R1'][0]
-    d = dorsal(B, .36, .6, 4.4, 'tri', col=red, lean=0.6, sig=True); d['band'] = [(lambda X, Y, B=B: Y > B.top(X) + 3.2, edge)]
-    a = anal(B, .2, .34, 3.0, 'tri', col=red, sig=True); a['band'] = [(lambda X, Y, B=B: Y < B.bot(X) - 2.2, edge)]
-    F.fins += [caudal(B, 'fork', 6.4, col=FAM['R2'][4]), d, a, pelvic(B, .5, 2.4, col=red, sig=True), pectoral(B, .76, .66, 3.0, col=fc('N1'))]
+    # Pale indigo sheen line on peduncle
+    F.marks += [m_stripe(B, .04, .44, [(.04, .50), (.44, .48)], 1.4, '#6488d8')]
+    # Fiery crimson dorsal & anal with jet-black margins
+    crimson = '#c82834'; edge = '#140c10'
+    d = dorsal(B, .36, .60, 4.6, 'tri', col=crimson, lean=0.6, sig=True)
+    d['band'] = [(lambda X, Y, B=B: Y > B.top(X) + 3.2, edge)]
+    a = anal(B, .20, .34, 3.2, 'tri', col=crimson, sig=True)
+    a['band'] = [(lambda X, Y, B=B: Y < B.bot(X) - 2.2, edge)]
+    F.fins += [caudal(B, 'fork', 6.6, col='#cc78aa'), d, a,
+               pelvic(B, .5, 2.4, col=crimson, sig=True), pectoral(B, .76, .66, 3.0, col='#c49eb4')]
     return F
+
 def sunbleak():
-    # set: slender little SILVERFISH of the surface / slate back / one BRIGHT SILVER BAND along the whole side with a dark upper edge /
-    # upturned mouth / clear fins
-    F = Fish('sunbleak', 24, 7.4, MIN, bands('S1', 'N1', 'N1', b1=(0.34, 0.38), b2=(0.86, 0.86)), tilt=25, eye=(0.82, 0.4, 2, '#d0d0c0'))
+    # 3. Sunbleak: slender luminous surface silverfish, sharp upturned mouth, brilliant reflective silver band with dark border
+    P = [(0, .28, -.28), (.10, .38, -.38), (.28, .68, -.66), (.46, .92, -.88), (.62, 1.0, -.94), (.76, .90, -.86), (.88, .66, -.58), (.96, .34, -.28), (1, .06, -.06)]
+    back  = ['#1a242c', '#2c3c48', '#445a6c', '#648098', '#9eb6cc', '#d8e8f4']
+    flank = ['#202c34', '#344450', '#506676', '#7492a4', '#b0cada', '#e6f2f8']
+    belly = ['#262e36', '#3c4852', '#586874', '#7c909e', '#bcd0dc', '#ecf4f8']
+    F = Fish('sunbleak', 24, 7.4, P, make_bands(back, flank, belly, (0.34, 0.38), (0.86, 0.86)), tilt=25, eye=(0.82, 0.38, 2, '#d4d8c8'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .86, [(.04, .5), (.86, .48)], 1.6, FAM['N1'][5]), m_stripe(B, .06, .84, [(.06, .38), (.84, .36)], 1.0, FAM['S1'][1])]
-    F.fins += sfins(B, fc('S1')); return F
+    # Brilliant mirror-silver lateral stripe topped with narrow dark borderline
+    F.marks += [m_stripe(B, .04, .86, [(.04, .50), (.86, .48)], 1.6, '#f2f8fc'),
+                m_stripe(B, .06, .84, [(.06, .40), (.84, .38)], 1.0, '#1c2832')]
+    F.fins += [caudal(B, 'fork', 6.4, col='#648098'), dorsal(B, .38, .58, 4.0, 'tri', col='#648098', lean=0.6),
+               anal(B, .20, .34, 2.8, 'tri', col='#bcd0dc'), pelvic(B, .5, 2.4, col='#bcd0dc'),
+               pectoral(B, .76, .66, 3.0, col='#bcd0dc')]
+    return F
+
 def medaka():
-    # set: TINY rice fish with a flat back, upturned mouth and a BIG EYE / translucent brass with one pale line along the side /
-    # a LONG ANAL FIN under a small dorsal set far back / square tail
-    P = [(0, .36, -.36), (.1, .46, -.46), (.3, .76, -.82), (.5, .9, -1.0), (.66, .94, -.96), (.8, .9, -.82), (.9, .78, -.6), (.96, .6, -.3), (1, .38, -.06)]
-    F = Fish('medaka', 21, 7.0, P, bands('O1', 'O1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=25, eye=(0.8, 0.36, 3, '#d8d8c0'))
+    # 4. Medaka: miniature flat-backed rice fish, upturned mouth, large glass eye, very long anal fin, square tail
+    P = [(0, .34, -.34), (.10, .44, -.44), (.30, .74, -.78), (.50, .90, -.96), (.66, .94, -.94), (.80, .90, -.80), (.90, .76, -.58), (.96, .56, -.28), (1, .34, -.06)]
+    back  = ['#221e10', '#3a341e', '#5a5232', '#82764a', '#baa874', '#ede2b8']
+    flank = ['#262214', '#403a24', '#625a3a', '#8c8056', '#c4b684', '#f0e6c4']
+    belly = ['#282618', '#423e28', '#645e40', '#8e8660', '#c8c094', '#f2eed0']
+    F = Fish('medaka', 21, 7.0, P, make_bands(back, flank, belly, (0.36, 0.40), (0.86, 0.86)), tilt=25, eye=(0.80, 0.34, 3, '#e2e2cc'))
     B = F.B
-    F.marks += [m_stripe(B, .08, .74, [(.08, .5), (.74, .48)], 1.0, FAM['O1'][5]), m_hline(B, .1, .7, 0.0, 1.0, FAM['O1'][1])]
-    F.fins += [caudal(B, 'truncate', 5.0, col=fc('O1')), dorsal(B, .16, .26, 2.4, 'round', col=fc('O1'), n=6), anal(B, .1, .52, 2.6, 'flat', col=fc('O1'), n=14),
-               pelvic(B, .54, 2.0, col=fc('N1')), pectoral(B, .78, .4, 2.8, col=fc('N1'))]
+    # Translucent brass mid-body sheen line
+    F.marks += [m_stripe(B, .08, .74, [(.08, .50), (.74, .48)], 1.0, '#f2eed0'),
+                m_hline(B, .10, .70, 0.0, 1.0, '#3a341e')]
+    F.fins += [caudal(B, 'truncate', 5.0, col='#8c8056'),
+               dorsal(B, .16, .26, 2.4, 'round', col='#8c8056', n=6),
+               anal(B, .10, .52, 2.6, 'flat', col='#8c8056', n=14),
+               pelvic(B, .54, 2.0, col='#c8c094'), pectoral(B, .78, .40, 2.8, col='#c8c094')]
     return F
+
 def topmouth_gudgeon():
-    # set: small minnow with a tiny UPTURNED mouth / brass back, pearl flank with one bold dark STRIPE from the snout to the tail / a loose row of
-    # dark scale CRESCENTS above it / clear grey fins
-    F = Fish('topmouth_gudgeon', 23, 8.2, MIN, bands('O1', 'N1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=25, eye=(0.82, 0.38, 2, '#c8c098'))
-    B = F.B; F.lightc = (0.32, 0.45, 0.9, 1.3); F.tone0 = 1.2   # silver: the belly stays light
-    F.marks += [m_stripe(B, .02, .96, [(0, .5), (1, .46)], 1.4, FAM['N1'][0])]
-    F.marks += [m_spot(B, u, .24, .6, FAM['O1'][1], aspect=1.5) for u in (.22, .38, .54)]
-    F.fins += sfins(B, fc('O1'), pcol=fc('N1')); return F
+    # 5. Topmouth Gudgeon: small minnow with tiny upturned mouth, bold black lateral stripe, scale crescents, brass back
+    P = [(0, .30, -.30), (.10, .42, -.40), (.28, .72, -.70), (.46, .94, -.92), (.62, 1.0, -.96), (.76, .90, -.86), (.88, .68, -.60), (.96, .38, -.30), (1, .10, -.10)]
+    back  = ['#222010', '#3c3820', '#5e5834', '#867e4e', '#c0b67c', '#ece4b8']
+    flank = ['#242416', '#3e3e26', '#606040', '#88885e', '#c2c294', '#eeeed0']
+    belly = ['#262620', '#3e3e36', '#5e5e54', '#848478', '#c0c0b6', '#ecece4']
+    F = Fish('topmouth_gudgeon', 23, 8.2, P, make_bands(back, flank, belly, (0.36, 0.40), (0.86, 0.86)), tilt=25, eye=(0.82, 0.36, 2, '#d4cc98'))
+    B = F.B
+    # Bold black lateral stripe from snout through eye to caudal base
+    F.marks += [m_stripe(B, .04, .90, [(.04, .50), (.90, .46)], 1.8, '#18160c')]
+    # Scale crescents along upper body
+    for k, y in enumerate((1.8,)):
+        def f(x, yy, uu, tt, y=y, k=k): return (uu > .14) & (uu < .78) & (np.abs(yy - y) <= 0.5) & (((x + 2.0 * k) % 3.6) < 1.6)
+        F.marks.append((f, '#3c3820'))
+    F.fins += [caudal(B, 'fork', 6.2, col='#867e4e'), dorsal(B, .38, .58, 3.8, 'tri', col='#867e4e', lean=0.6),
+               anal(B, .20, .34, 2.8, 'tri', col='#c0c0b6'), pelvic(B, .5, 2.4, col='#c0c0b6'),
+               pectoral(B, .76, .66, 3.0, col='#c0c0b6')]
+    return F
+
 def three_spined_stickleback():
-    # set: breeding male stickleback / reed-green back over a slate-silver flank / a blazing CRIMSON THROAT and belly / pale BLUE eye /
-    # THREE free spines in front of the dorsal and a strong pelvic spine / slender keeled tail stalk
-    P = [(0, .2, -.2), (.1, .28, -.28), (.26, .64, -.64), (.44, .92, -.92), (.6, 1, -1), (.74, .94, -.92), (.86, .72, -.66), (.94, .42, -.36), (1, .1, -.1)]
-    F = Fish('three_spined_stickleback', 22, 8.6, P, bands('G1', 'S1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=22, eye=(0.82, 0.4, 2, '#a5bfec'))
+    # 6. Three-Spined Stickleback: breeding male, green back, slate flank, blazing crimson throat/belly, electric blue eye, 3 free dorsal spines
+    P = [(0, .24, -.24), (.10, .38, -.38), (.28, .74, -.72), (.46, 1.0, -.98), (.62, 1.0, -.96), (.76, .90, -.86), (.88, .64, -.56), (.96, .34, -.26), (1, .08, -.08)]
+    back  = ['#162414', '#263e24', '#3c623a', '#5a9056', '#9cd096', '#daf2d6']
+    flank = ['#1a2428', '#2a3a42', '#425864', '#628092', '#a0c0d2', '#dcf0f8']
+    belly = ['#440608', '#721014', '#a41c22', '#dc2c34', '#f6787e', '#fcd2d4']
+    F = Fish('three_spined_stickleback', 24, 8.6, P, make_bands(back, flank, belly, (0.34, 0.38), (0.64, 0.64)), tilt=20, eye=(0.82, 0.34, 2, '#48b8f0'))
     B = F.B
-    F.patches.append((lambda X, Y, U, T: (T > .56) & (U > .48), FAM['R1']))
-    sp = [dorsal(B, u, u + .04, 3.6, 'tri', col=FAM['G1'][2], lean=-0.2, n=3, amp=0.2) for u in (.76, .64, .52)]
-    F.fins += [caudal(B, 'truncate', 5.4, col=fc('G1')), dorsal(B, .18, .4, 3.0, 'round', col=fc('G1'), n=8), anal(B, .16, .36, 2.6, 'round', col=fc('N1'), n=8),
-               pelvic(B, .58, 3.4, ang=-40, col=FAM['G1'][2]), pectoral(B, .76, .5, 3.2, col=fc('N1'))] + sp
+    # 3 distinct isolated dorsal spines
+    d_spines = [m_bar(B, u, 1.4, 0, .40, '#f2f8fc') for u in (.68, .56, .44)]
+    F.marks += d_spines
+    # Soft dorsal, anal and keeled narrow tail stalk
+    d = dorsal(B, .18, .36, 3.6, 'tri', col='#5a9056', lean=0.4)
+    a = anal(B, .16, .32, 3.2, 'tri', col='#dc2c34', sig=True)
+    # Strong pelvic spine
+    pv = pelvic(B, .56, 3.2, col='#f2f8fc', sig=True)
+    F.fins += [caudal(B, 'truncate', 5.4, col='#5a9056'), d, a, pv, pectoral(B, .78, .66, 3.4, width=0.6, col='#a0c0d2')]
     return F
+
 def ninespine_stickleback():
-    # set: slender stickleback with a row of NINE small spines along the back / brass-olive with five soft dark bars / the breeding
-    # male's BLACK THROAT / narrow tail stalk
-    P = [(0, .2, -.2), (.1, .3, -.3), (.26, .64, -.64), (.44, .9, -.9), (.6, 1, -.98), (.76, .94, -.9), (.88, .7, -.62), (.95, .4, -.34), (1, .1, -.1)]
-    F = Fish('ninespine_stickleback', 23, 7.0, P, bands('O1', 'O1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=22, eye=(0.82, 0.4, 2, '#c8b070'))
+    # 7. Ninespine Stickleback: slender elongate stickleback, row of 9 small spines along back, jet-black nuptial throat, brass-olive bars
+    P = [(0, .22, -.22), (.10, .36, -.36), (.28, .70, -.68), (.48, .94, -.92), (.66, .98, -.94), (.80, .88, -.84), (.90, .64, -.54), (.97, .32, -.24), (1, .06, -.06)]
+    back  = ['#1e2010', '#34381e', '#525a32', '#78844c', '#b4c284', '#e6f0c8']
+    flank = ['#222416', '#3a3e26', '#5c623e', '#848e5c', '#c0cca0', '#ecf4d8']
+    belly = ['#101210', '#1c201c', '#2c322c', '#444c44', '#7c867c', '#c6ccc6'] # Nuptial black throat/belly
+    F = Fish('ninespine_stickleback', 26, 7.4, P, make_bands(back, flank, belly, (0.36, 0.40), (0.76, 0.76)), tilt=20, eye=(0.84, 0.36, 2, '#d4c888'))
     B = F.B
-    F.marks += [m_bar(B, u, 1.8, .04, .7, FAM['O1'][1]) for u in (.14, .28, .42, .56, .7)]
-    F.marks += [(lambda x, y, uu, tt: (uu > .7) & (tt > .6), '#16160e')]
-    sp = [dorsal(B, u, u + .025, 2.0, 'tri', col=FAM['O1'][2], lean=-0.1, n=3, amp=0.2) for u in np_r(.42, .74, 9)]
-    F.fins += [caudal(B, 'truncate', 5.0, col=fc('O1')), dorsal(B, .18, .36, 2.6, 'round', col=fc('O1'), n=8), anal(B, .16, .34, 2.4, 'round', col=fc('O1'), n=8),
-               pelvic(B, .58, 2.4, ang=-40, col=FAM['O1'][2]), pectoral(B, .76, .5, 3.0, col=fc('N1'))] + sp
+    # Soft dark vertical tiger bars
+    F.marks += [m_bar(B, u, 1.8, .10, .70, '#242816') for u in np_r(.12, .64, 5)]
+    # Row of 9 small spines
+    spines = [m_bar(B, u, 1.0, 0, .25, '#d4cca0') for u in np_r(.38, .72, 7)]
+    F.marks += spines
+    F.fins += [caudal(B, 'round', 4.8, col='#78844c'), dorsal(B, .18, .34, 3.0, 'round', col='#78844c'),
+               anal(B, .16, .30, 2.6, 'round', col='#848e5c'), pelvic(B, .56, 2.0, col='#c6ccc6'),
+               pectoral(B, .80, .66, 3.2, col='#c0cca0')]
     return F
+
 def okefenokee_pygmy_sunfish():
-    # set: TINY near-black sunfish / charcoal body sprinkled with bright INDIGO-BLUE flecks / two faint bars / every fin edged in blue /
-    # rounded tail
-    F = Fish('okefenokee_pygmy_sunfish', 19, 8.6, SUNF, bands('N1', 'N1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=18, eye=(0.8, 0.38, 2, '#a5bfec'))
-    B = F.B; F.tone0 = -0.2; blue = FAM['B1'][4]
-    F.marks += [m_spot(B, u, t, .6, blue) for u, t in scatter(8, .2, .74, .2, .7, seed=0.17, gap=0.1)]
-    F.marks += [m_bar(B, u, 1.6, .1, .9, FAM['N1'][0]) for u in (.32, .52)]
-    dk = FAM['N1'][2]
-    fins = [caudal(B, 'round', 5.2, col=dk), dorsal(B, .2, .62, 3.6, 'round', col=dk, n=12), anal(B, .16, .38, 3.0, 'round', col=dk, n=8),
-            pelvic(B, .6, 2.6, col=dk), pectoral(B, .72, .56, 3.0, col=fc('N1', 3))]
-    fins[0]['band'] = [(lambda X, Y: X < -4.0, FAM['B1'][3])]
-    fins[1]['band'] = [(lambda X, Y, B=B: Y > B.top(np.clip(X, 0, B.L)) + 2.8, FAM['B1'][3])]
-    fins[2]['band'] = [(lambda X, Y, B=B: Y < B.bot(np.clip(X, 0, B.L)) - 2.2, FAM['B1'][3])]
-    for f in fins[:3]: f['sig'] = True
-    F.fins += fins; return F
+    # 8. Okefenokee Pygmy Sunfish: miniature near-black swamp gem, charcoal body dusted with glowing electric indigo flecks, rounded blue-edged fins
+    P = [(0, .32, -.32), (.10, .50, -.48), (.26, .86, -.82), (.45, 1.0, -.98), (.62, 1.0, -.96), (.76, .90, -.86), (.86, .72, -.66), (.94, .46, -.42), (1, .12, -.18)]
+    back  = ['#10141a', '#182028', '#24303c', '#344656', '#5c748c', '#a8c2dc']
+    flank = ['#12161c', '#1c242c', '#283642', '#3a4e5e', '#66829c', '#b0cce4']
+    belly = ['#14181e', '#202630', '#2e3844', '#425060', '#6e8296', '#b8cce0']
+    F = Fish('okefenokee_pygmy_sunfish', 20, 10.4, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=15, eye=(0.82, 0.36, 2, '#4488d8'))
+    B = F.B
+    # Glowing electric indigo flecks sprinkled over flank
+    turq_blue = '#3cb8f4'
+    F.marks += [m_spot(B, u, t, 0.8, turq_blue) for u, t in scatter(12, .14, .80, .20, .76, seed=0.44, gap=0.08)]
+    # Big rounded dorsal and anal edged in cyan
+    d = dorsal(B, .20, .66, 4.6, 'round', col='#283642', lean=0.2, n=12, sig=True)
+    d['band'] = [(lambda X, Y, B=B: Y > B.top(X) + 2.8, turq_blue)]
+    a = anal(B, .16, .44, 4.2, 'round', col='#283642', sig=True)
+    a['band'] = [(lambda X, Y, B=B: Y < B.bot(X) - 2.4, turq_blue)]
+    c_fin = caudal(B, 'round', 6.0, col='#283642', sig=True)
+    c_fin['band'] = [(lambda X, Y: X < -3.6, turq_blue)]
+    F.fins += [c_fin, d, a, pelvic(B, .62, 3.2, col=turq_blue, sig=True), pectoral(B, .74, .60, 3.6, col='#5c748c')]
+    return F
+
 def blackbanded_sunfish():
-    # set: deep pearl DISC with five bold BLACK BANDS (the first through the eye) / black front of the dorsal / a CRIMSON front edge on
-    # the pelvic fins / rounded tail
-    F = Fish('blackbanded_sunfish', 22, 13.2, SUNF, bands('N1', 'N1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=16, eye=(0.8, 0.38, 2, '#c8b080'))
-    B = F.B; F.tone0 = 1.3; k = '#121410'
-    F.marks += [m_bar(B, u, 2.2, 0, 1.0, k) for u in (.08, .3, .5, .66, .82)]
-    d = dorsal(B, .18, .66, 4.6, 'round', col=fc('N1', 3), n=14); d['band'] = [(lambda X, Y, B=B: X > .5 * B.L, k)]
-    F.fins += [caudal(B, 'round', 6.0, col=fc('N1')), d, anal(B, .14, .4, 4.0, 'round', col=fc('N1', 3), n=10),
-               pelvic(B, .6, 3.4, col=FAM['R1'][3], sig=True), pectoral(B, .72, .58, 3.6, col=fc('N1'))]
+    # 9. Blackbanded Sunfish: deep pearl disc, 5 bold vertical jet-black bands (band 1 through eye), scarlet front edge on pelvic & dorsal
+    P = [(0, .32, -.32), (.10, .52, -.50), (.26, .88, -.84), (.44, 1.04, -.98), (.60, 1.02, -.96), (.74, .92, -.86), (.84, .74, -.64), (.92, .46, -.40), (.97, .22, -.24), (1, .04, -.14)]
+    back  = ['#222426', '#383c40', '#565c62', '#7a828a', '#b4bcc4', '#e6ecf0']
+    flank = ['#26282a', '#3e4246', '#5e646a', '#848c94', '#bec6ce', '#edf2f6']
+    belly = ['#2a2c2e', '#42464a', '#62686e', '#889098', '#c4cacf', '#f0f4f6']
+    F = Fish('blackbanded_sunfish', 24, 15.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=15, eye=(0.82, 0.34, 2, '#d43024'))
+    B = F.B
+    # 5 bold jet-black vertical bands
+    blk = '#101214'
+    F.marks += [m_bar(B, u, 2.2, 0, .96, blk) for u in (.16, .34, .52, .70, .86)]
+    # Scarlet front edge on pelvic and dorsal
+    scarlet = '#e02830'
+    d = dorsal(B, .18, .70, 5.2, 'round', col='#5e646a', lean=0.2, n=14)
+    d['band'] = [(lambda X, Y, B=B: (X > .62 * B.L) & (Y > B.top(X) + 1.8), scarlet)]
+    a = anal(B, .14, .42, 4.4, 'round', col='#5e646a')
+    pv = pelvic(B, .62, 3.6, col='#5e646a', sig=True)
+    pv['band'] = [(lambda X, Y, B=B: X > .60 * B.L, scarlet)]
+    F.fins += [caudal(B, 'round', 6.4, col='#7a828a'), d, a, pv, pectoral(B, .74, .58, 4.2, col='#b4bcc4')]
     return F
+
 def bluespotted_sunfish():
-    # set: deep DARK reed-green sunfish sprinkled with shining BLUE SPOTS / a black EAR SPOT / red eye / dusky rounded fins with a few
-    # blue spots
-    F = Fish('bluespotted_sunfish', 22, 12.6, SUNF, bands('G1', 'G1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=16, eye=(0.8, 0.38, 2, '#c03a24'))
-    B = F.B; F.tone0 = -0.2; blue = FAM['B1'][4]
-    F.marks += [m_spot(B, u, t, .65, blue) for u, t in scatter(11, .14, .68, .2, .76, seed=0.41, gap=0.09)] + [m_spot(B, .74, .36, 1.2, '#10140c')]
-    d = dorsal(B, .18, .66, 4.4, 'round', col=FAM['G1'][2], n=14); d['band'] = [fin_spots([(.3 * B.L, B.top(.3 * B.L) + 2.6), (.48 * B.L, B.top(.48 * B.L) + 2.0)], 0.6, blue)]
-    F.fins += [caudal(B, 'round', 6.0, col=FAM['G1'][2]), d, anal(B, .14, .4, 3.8, 'round', col=FAM['G1'][2], n=10),
-               pelvic(B, .6, 3.2, col=FAM['G1'][3]), pectoral(B, .72, .58, 3.4, col=fc('G1'))]
+    # 10. Bluespotted Sunfish: deep dark olive-green disc sprinkled with brilliant turquoise jewel spots, black ear flap, red eye
+    P = [(0, .32, -.32), (.10, .52, -.50), (.26, .88, -.84), (.44, 1.04, -.98), (.60, 1.02, -.96), (.74, .92, -.86), (.84, .74, -.64), (.92, .46, -.40), (.97, .22, -.24), (1, .04, -.14)]
+    back  = ['#142014', '#223422', '#365236', '#527a52', '#8ec08e', '#d2eed2']
+    flank = ['#182618', '#283c28', '#3e5e3e', '#5c8a5c', '#98cc98', '#dcf4dc']
+    belly = ['#202820', '#343e34', '#4e5a4e', '#707e70', '#adc0ad', '#e4eee4']
+    F = Fish('bluespotted_sunfish', 24, 15.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=15, eye=(0.82, 0.34, 2, '#d42820'))
+    B = F.B
+    # Brilliant turquoise jewel spots across flank
+    turq = '#2cd8d0'
+    F.marks += [m_spot(B, u, t, 0.85, turq) for u, t in scatter(14, .12, .76, .18, .78, seed=0.52, gap=0.07)]
+    # Black ear spot
+    F.marks += [m_spot(B, .76, .38, 1.4, '#0e140e')]
+    F.fins += [caudal(B, 'round', 6.4, col='#527a52'), dorsal(B, .18, .70, 5.0, 'round', col='#527a52', lean=0.2, n=14),
+               anal(B, .14, .42, 4.4, 'round', col='#527a52'), pelvic(B, .62, 3.6, col='#707e70'),
+               pectoral(B, .74, .58, 4.2, col='#707e70')]
     return F
+
 def banded_killifish():
-    # set: slender flat-headed killifish of the surface / brass-olive with EIGHT thin dark vertical BARS on the rear two thirds / pearl
-    # belly / dorsal set far back over the anal / square tail
-    P = [(0, .34, -.34), (.1, .44, -.44), (.3, .76, -.8), (.5, .92, -1.0), (.66, .96, -.96), (.8, .86, -.8), (.9, .66, -.56), (.96, .44, -.3), (1, .22, -.06)]
-    F = Fish('banded_killifish', 25, 8.0, P, bands('O1', 'O1', 'N1', b1=(0.36, 0.4), b2=(0.84, 0.84)), tilt=22, eye=(0.82, 0.36, 2, '#c8c090'))
+    # 11. Banded Killifish: slender surface killifish, flat back, 8-12 thin dark vertical bars on rear body, pearl belly, rear dorsal
+    P = [(0, .32, -.32), (.10, .44, -.44), (.28, .72, -.72), (.48, .92, -.92), (.66, .98, -.96), (.80, .92, -.86), (.90, .74, -.60), (.96, .48, -.34), (1, .18, -.10)]
+    back  = ['#1e2012', '#343820', '#545a34', '#7c844e', '#b8c084', '#eaf0c8']
+    flank = ['#222416', '#3a3e26', '#5c623e', '#868e5c', '#c2cca0', '#ecf4d8']
+    belly = ['#242620', '#3c4036', '#5c6254', '#828c78', '#becab4', '#eceee4']
+    F = Fish('banded_killifish', 26, 7.8, P, make_bands(back, flank, belly, (0.36, 0.40), (0.86, 0.86)), tilt=22, eye=(0.84, 0.34, 2, '#d4c888'))
     B = F.B
-    F.marks += [m_bar(B, u, 1.0, .16, .84, FAM['O1'][0]) for u in np_r(.08, .66, 8)]
-    F.fins += [caudal(B, 'truncate', 5.6, col=fc('O1')), dorsal(B, .24, .42, 3.4, 'round', col=fc('O1'), n=8), anal(B, .2, .4, 3.0, 'round', col=fc('O1'), n=8),
-               pelvic(B, .5, 2.2, col=fc('N1')), pectoral(B, .76, .58, 3.0, col=fc('N1'))]
+    # 8-10 thin dark vertical bars on rear two thirds
+    F.marks += [m_bar(B, u, 1.4, .06, .84, '#202414') for u in np_r(.12, .68, 8)]
+    F.fins += [caudal(B, 'truncate', 5.6, col='#7c844e'),
+               dorsal(B, .18, .34, 3.4, 'round', col='#7c844e', n=8),
+               anal(B, .14, .36, 3.0, 'round', col='#becab4', n=9),
+               pelvic(B, .52, 2.2, col='#becab4'), pectoral(B, .78, .60, 3.4, col='#becab4')]
     return F
+
 def northern_redbelly_dace():
-    # set: small dace / brass back / TWO DARK STRIPES - the upper one breaking into dashes toward the head - over a CRIMSON belly /
-    # pale gold fins
-    F = Fish('northern_redbelly_dace', 22, 7.8, MIN, bands('O1', 'O1', 'R1', sig=('belly',), b1=(0.36, 0.4), b2=(0.7, 0.7)), tilt=25, eye=(0.82, 0.4, 2, '#c8a050'))
-    B = F.B; k = '#16180a'
-    F.marks += [m_stripe(B, .06, .52, .32, 1.2, k), m_spot(B, .62, .32, .8, k, aspect=1.5), m_spot(B, .74, .32, .8, k, aspect=1.5),
-                m_stripe(B, 0, 1.0, [(0, .54), (1, .52)], 1.8, k)]
-    F.fins += sfins(B, FAM['Y1'][4], pcol=FAM['Y1'][4]); return F
-def golden_shiner():
-    # set: deep compressed shiner / a GOLD flank under a brass-olive back / one thin lateral line that DIPS low under the belly curve /
-    # small upturned mouth / crimson-tinted pelvic and anal fins
-    P = [(0, .32, -.32), (.1, .46, -.46), (.28, .82, -.86), (.46, 1, -1.0), (.62, 1, -.98), (.76, .88, -.82), (.88, .62, -.52), (.95, .38, -.24), (1, .14, -.04)]
-    F = Fish('golden_shiner', 30, 12.4, P, bands('O1', 'Y1', 'N1', sig=('flank',), b1=(0.34, 0.38), b2=(0.86, 0.86)), tilt=16, eye=(0.84, 0.4, 2, '#d8c070'))
+    # 12. Northern Redbelly Dace: small minnow, brass back, 2 dark longitudinal stripes (upper broken), glowing scarlet belly
+    P = [(0, .30, -.30), (.10, .42, -.40), (.28, .74, -.70), (.46, .94, -.92), (.62, 1.0, -.94), (.76, .90, -.86), (.88, .68, -.60), (.96, .38, -.32), (1, .10, -.10)]
+    back  = ['#221e10', '#3a341e', '#5a5232', '#82764a', '#baa874', '#ede2b8']
+    flank = ['#262214', '#403a24', '#625a3a', '#8c8056', '#c4b684', '#f0e6c4']
+    belly = ['#460808', '#741416', '#a62024', '#dc3238', '#f88288', '#fcd6d8'] # Glowing scarlet belly
+    F = Fish('northern_redbelly_dace', 24, 8.4, P, make_bands(back, flank, belly, (0.36, 0.40), (0.74, 0.74)), tilt=24, eye=(0.82, 0.36, 2, '#d4c068'))
     B = F.B
-    F.marks += [m_stripe(B, .04, .82, [(0, .5), (.4, .64), (.82, .46)], 1.0, FAM['Y1'][1])]
-    F.fins += [caudal(B, 'fork', 8.0, col=fc('O1')), dorsal(B, .38, .54, 5.2, 'tri', col=fc('O1'), lean=0.6), anal(B, .12, .36, 3.4, 'tri', col=FAM['R1'][4]),
-               pelvic(B, .5, 2.8, col=FAM['R1'][4]), pectoral(B, .76, .66, 3.4, col=fc('N1'))]
+    # Two dark stripes: lower continuous, upper broken into dashes toward head
+    blk = '#14120a'
+    F.marks += [m_stripe(B, .04, .90, [(.04, .50), (.90, .46)], 1.6, blk),
+                m_stripe(B, .08, .54, [(.08, .36), (.54, .34)], 1.2, blk),
+                m_dash(B, .56, .82, .34, 1.2, blk, period=2.4, on=1.4)]
+    F.fins += [caudal(B, 'fork', 6.2, col='#82764a'), dorsal(B, .38, .58, 3.8, 'tri', col='#82764a', lean=0.6),
+               anal(B, .20, .34, 2.8, 'tri', col='#baa874'), pelvic(B, .5, 2.4, col='#dc3238', sig=True),
+               pectoral(B, .76, .66, 3.0, col='#baa874')]
     return F
+
+def golden_shiner():
+    # 13. Golden Shiner: deep compressed shiner, golden flank, sharply decurved lateral line, small upturned mouth, reddish anal
+    P = [(0, .30, -.30), (.10, .46, -.44), (.28, .80, -.78), (.48, 1.0, -.98), (.65, 1.0, -.98), (.78, .88, -.86), (.90, .64, -.58), (.97, .34, -.28), (1, .08, -.10)]
+    back  = ['#222010', '#3c381e', '#5e5832', '#867e48', '#baaeb0', '#eee6c4']
+    flank = ['#281e04', '#463608', '#6e5610', '#9c7c1c', '#d2b040', '#f4e08c'] # Glowing gold flank
+    belly = ['#26241a', '#3e3a2e', '#5e5a48', '#86826c', '#bebaa4', '#edeae0']
+    F = Fish('golden_shiner', 32, 11.4, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=18, eye=(0.84, 0.38, 2, '#d8bc50'))
+    B = F.B
+    # Distinct decurved lateral line dipping low along lower flank
+    F.marks += [m_stripe(B, .06, .90, [(.06, .48), (.40, .64), (.70, .58), (.90, .46)], 1.2, '#3c3210')]
+    r_fin = '#c84432'
+    F.fins += [caudal(B, 'deepfork', 8.2, col='#9c7c1c'), dorsal(B, .36, .56, 4.8, 'tri', col='#9c7c1c', lean=0.5),
+               anal(B, .16, .34, 3.8, 'tri', col=r_fin, sig=True), pelvic(B, .5, 3.0, col=r_fin, sig=True),
+               pectoral(B, .78, .66, 3.8, col='#bebaa4')]
+    return F
+
 def paradise_fish():
-    # set: the BANDED labyrinth fish - alternating INDIGO and CRIMSON vertical bands over a charcoal body / a blue-black GILL SPOT
-    # ringed crimson / long flowing indigo dorsal and anal / deeply forked crimson tail with trailing filaments / thread pelvics
-    P = [(0, .36, -.36), (.1, .5, -.5), (.3, .82, -.84), (.5, .98, -1.0), (.66, 1, -.98), (.8, .88, -.84), (.9, .64, -.6), (.96, .36, -.32), (1, .1, -.1)]
-    F = Fish('paradise_fish', 26, 10.4, P, bands('N1', 'N1', 'N1', b1=(0.36, 0.4), b2=(0.86, 0.86)), tilt=18, eye=(0.82, 0.38, 2, '#d0503a'))
-    B = F.B; F.tone0 = 0.8; red = FAM['R1'][3]; blue = FAM['B1'][3]
-    F.marks += [m_bar(B, u, 1.8, .08, .94, red) for u in (.12, .3, .48)] + [m_bar(B, u, 1.8, .08, .94, blue) for u in (.21, .39, .57)]
-    F.marks += [m_spot(B, .76, .4, 1.4, red), m_spot(B, .76, .4, .9, '#121c2c')]
-    F.fins += [caudal(B, 'deepfork', 10.0, col=red, sig=True), dorsal(B, .06, .56, 6.0, 'trib', col=blue, sig=True, lean=0.6, n=14, ray_every=3),
-               anal(B, .04, .6, 6.0, 'trib', col=blue, sig=True, lean=0.6, n=14, ray_every=3), pelvic(B, .62, 6.0, ang=-75, col=red, sig=True), pectoral(B, .76, .56, 3.2, col=fc('N1'))]
+    # 14. Paradise Fish: legendary labyrinth fish, alternating indigo and crimson bars, dark gill spot ringed crimson, trailing tail filaments
+    P = [(0, .32, -.32), (.10, .48, -.46), (.28, .82, -.80), (.48, 1.0, -.98), (.65, 1.0, -.96), (.78, .90, -.86), (.90, .68, -.62), (.97, .38, -.34), (1, .10, -.12)]
+    back  = ['#141a24', '#202c3c', '#304258', '#44607e', '#7294b8', '#bad2ea']
+    flank = ['#18202c', '#263446', '#384c64', '#4e6a8c', '#7ea2ca', '#c6dcf2']
+    belly = ['#1c222a', '#2c3642', '#3e4c5c', '#54667a', '#8498ac', '#ccd8e4']
+    F = Fish('paradise_fish', 30, 11.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=16, eye=(0.84, 0.36, 2, '#d43034'))
+    B = F.B
+    # Alternating vibrant indigo and crimson vertical bars
+    crimson = '#c82838'; indigo = '#2c5898'
+    for k, u in enumerate(np_r(.14, .76, 7)):
+        col = crimson if k % 2 == 0 else indigo
+        F.marks.append(m_bar(B, u, 2.2, .06, .90, col))
+    # Dark opercular gill spot ringed with crimson
+    F.marks += [m_spot(B, .78, .40, 1.6, crimson), m_spot(B, .78, .40, 1.0, '#101420')]
+    # Long flowing dorsal and anal fins, forked caudal with trailing filament tips
+    d = dorsal(B, .18, .64, 5.8, 'round', col=indigo, lean=0.3, n=16, sig=True)
+    a = anal(B, .12, .48, 5.4, 'round', col=crimson, n=16, sig=True)
+    tail = caudal(B, 'fork', 9.6, col=crimson, upper=1.4, lower=1.4, sig=True)
+    F.fins += [tail, d, a, pelvic(B, .62, 5.0, col=crimson, sig=True), pectoral(B, .76, .60, 4.0, col='#7294b8')]
     return F
+
 def frog_tadpole():
-    # set: round BODY flowing into a long muscular TAIL with clear fin folds above and below / peat-brown with a few dark speckles and
-    # pale gold flecks / eyes on the sides of the head / no paired fins
-    P = [(0, .06, -.06), (.08, .18, -.18), (.3, .36, -.34), (.5, .56, -.56), (.6, .86, -.88), (.72, 1, -1), (.84, .98, -.98), (.93, .78, -.76), (.98, .44, -.42), (1, .1, -.14)]
-    F = Fish('frog_tadpole', 24, 10.4, P, bands('N2', 'N2', 'N2', b1=(0.4, 0.4), b2=(0.75, 0.75)), tilt=18, eye=(0.88, 0.38, 2, '#c8b070'))
-    B = F.B; low(F, 0.2)
-    F.marks += [m_spot(B, u, t, .6, FAM['N2'][0]) for u, t in scatter(7, .36, .92, .16, .7, seed=0.29, gap=0.08)]
-    F.marks += [m_spot(B, u, t, .5, FAM['Y1'][4]) for u, t in scatter(4, .62, .9, .2, .6, seed=0.71, gap=0.1)]
-    fin = FAM['N2'][3]
-    tf1 = dorsal(B, .0, .56, 3.0, 'round', col=fin, lean=0.2, n=16, amp=1.0); tf1['wave'] = 1.2
-    tf2 = anal(B, .0, .5, 2.6, 'round', col=fin, lean=0.2, n=16, amp=1.0); tf2['wave'] = 1.2
-    F.fins += [caudal(B, 'lance', 3.0, col=fin), tf1, tf2]
+    # 15. Frog Tadpole: compact globular egg-shaped head/body with blunt rounded dome snout, flowing into slender muscular tail with translucent paddle fin fold
+    P = [
+        (0.00, .14, -.14),
+        (0.14, .18, -.18),
+        (0.32, .24, -.24),
+        (0.46, .32, -.32),
+        (0.54, .68, -.70),
+        (0.66, 1.0, -.98),
+        (0.78, 1.0, -.98),
+        (0.90, .88, -.84),
+        (0.97, .65, -.60),
+        (1.00, .38, -.35)   # blunt dome cap (no pointy snout)
+    ]
+    back  = ['#1e160e', '#34261b', '#523e2d', '#765c44', '#ac9074', '#e2d0ba']
+    flank = ['#221a12', '#3a2b1e', '#5a4634', '#806850', '#b8a288', '#e8dccf']
+    belly = ['#282018', '#423428', '#645343', '#8c7a68', '#c4b6a4', '#eee6dc']
+    bands = [(0.35, 0.40, back), (0.78, 0.82, flank), (1.01, 1.01, belly)]
+    F = Fish('frog_tadpole', 19, 9.2, P, bands, tilt=4, eye=(0.78, 0.28, 2, '#d0bc6c'))
+    B = F.B
+    # Soft speckling on round head-body
+    F.marks += [m_spot(B, u, t, 0.65, '#16100a') for u, t in scatter(7, .58, .92, .24, .76, seed=0.45, gap=0.08)]
+    F.marks += [m_spot(B, u, t, 0.55, '#e2d0ba') for u, t in scatter(5, .62, .90, .30, .70, seed=0.82, gap=0.09)]
+    # Continuous paddle tail fin fold (rounded paddle, no rayed spikes)
+    df = dorsal(B, .0, .52, 2.4, 'flat', col='#b8a288', lean=0.0, n=20)
+    af = anal(B, .0, .50, 2.0, 'flat', col='#b8a288', lean=0.0, n=16)
+    cf = caudal(B, 'round', 2.8, spread=5.6, col='#b8a288')
+    F.fins += [cf, df, af]
     return F
+
 SCENE = {
     'european_bitterling': dict(band=(60, 220), speed=20, fps=10, crowd=45),
     'rosy_bitterling': dict(band=(60, 220), speed=20, fps=10, crowd=45),

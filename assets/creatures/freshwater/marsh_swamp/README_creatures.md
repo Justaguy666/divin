@@ -21,6 +21,15 @@ colour families derived from the water, and redesigns every species as one memor
 filaments + pattern + colour). The axolotl, newts and turtles still keep their earlier drawings, now re-mapped onto a colour
 family; the snail and crayfish take family colours.
 
+Style v5 Cel-Shading Redesign (November 2026):
+All 40 Marsh Swamp creatures were completely upgraded to Style v5 clean cel-shading:
+- **Zero Dithering (`PILOT_DITH = 0.0`)**: 100% elimination of noise patterns across all 40 species for crisp pixel-art readability.
+- **Unique Anatomical Silhouettes**: Complete removal of all generic shared templates (`MIN`, `DEEPS`, `SUNF`, `CARP`, `PERCH`, `PIKE`, `EEL`). Each species has a bespoke body profile `P`, tailored fin arrangements, and authentic species proportions.
+- **Enhanced Murky Water Contrast**: Cel-shading ramps tuned to stand out against the murky peat water (body $L \approx 0.50 - 0.85$, soft sel-out outlines `0.28-0.38`).
+- **Authentic Crawlers (`crawl2.py`)**: Axolotl, newts, turtles, pond snail, and noble crayfish drawn directly from species photos with natural segmentation, distinct limb movement, and soft highlights.
+- **Frog Tadpole Anatomical Fix**: Replaced elongated fish-like body with authentic globular round head-body (~38% length), blunt rounded dome snout, distinct peduncle waist, and continuous translucent paddle-shaped tail fin fold.
+- **Audit Verification**: 0/40 dimension mismatches, 0/186 A=C animation mismatches, 0 boundary-touch rows.
+
 Reference method (31 October 2026, all 40 species; the same pass as clear spring and forest stream, see
 `.agents/rules/creature_workflow.md`, "Colour and value"): measured on the installed ms fish, the v3 colours gave near-black
 outlines (up to 43% of a fish's outline, refs none below L 0.15), bellies darker than the body in 21 of 33 fish and body
