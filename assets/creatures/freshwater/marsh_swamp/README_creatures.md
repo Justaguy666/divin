@@ -21,6 +21,18 @@ colour families derived from the water, and redesigns every species as one memor
 filaments + pattern + colour). The axolotl, newts and turtles still keep their earlier drawings, now re-mapped onto a colour
 family; the snail and crayfish take family colours.
 
+Reference method (31 October 2026, all 40 species; the same pass as clear spring and forest stream, see
+`.agents/rules/creature_workflow.md`, "Colour and value"): measured on the installed ms fish, the v3 colours gave near-black
+outlines (up to 43% of a fish's outline, refs none below L 0.15), bellies darker than the body in 21 of 33 fish and body
+lightness from 0.19 to 0.80. Each swimmer and bottom fish was fitted to its 3 nearest-shape reference fish (`v4/fit_light.py`,
+straight from stage 1; settings in `v4/params/ms.json`, fit record `ms_ref.json`): profile at the refs' own contrast, darker back,
+belly not darker than the body, darker head and tail ends, fins as light as the refs' fins with clean edges, large marks slightly
+irregular, near-black marks as dark shades, and no outline pixel below L 0.16 even next to black marks (`PILOT_OLFLOOR`). After:
+no near-black outline, bellies below the body in 5 (worst european bitterling -0.07), body L 0.24-0.64 - the northern redbelly
+dace and snakehead (0.24) and blackbanded sunfish (0.36) stay dark because their black bands are the species, as dark ref
+species do (black molly 0.24). The axolotl, newts, turtles, snail and crayfish keep their drawings; their outlines and near-black
+marks became dark shades (`PILOT_PARTFLOOR`). Sets and colour families are unchanged; the stone loach frame is 40x12 (was 40x14).
+
 ## Water and colour families (v3)
 - The background is one murky olive-green hue (OKLab hue 130) at chroma 0.05-0.08, dark like bw (0.46) and ac (0.49): L 0.67 at
   the surface, 0.57 in the upper water, 0.52 mid, 0.35 low and 0.29 at the floor (0.42 on average). A dark brown cypress trunk and
