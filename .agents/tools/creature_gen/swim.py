@@ -618,6 +618,12 @@ def render(F, facing, tdir, phase, cx, cy, W, H, idle=False):
             if _c[0] < _fl: _c[0] = _fl; out[j, i, :3] = rgba(pal.hexl(_c))[:3]
         if dn[j, i] and not up[j, i] and j - 1 >= 0 and kind[j - 1, i] == 2 and not edge[j - 1, i] and T[j - 1, i] > 0.55:
             out[j - 1, i] = rgba(pal.shade(pal.r2h(img[j - 1, i, :3] / 255), k=orow))
+        _olf = float(_os.environ.get('PILOT_OLFLOOR', '0'))
+        if _olf:   # reference outlines (Oct 2026): a dark shade of the body, never near-black, even next to black marks (refs: none below L 0.15)
+            for (yy, xx) in ((j, i), (j - 1, i)):
+                if 0 <= yy < H and (yy == j or (dn[j, i] and not up[j, i])):
+                    _c = pal.lab(pal.r2h(out[yy, xx, :3] / 255))
+                    if _c[0] < _olf: _c[0] = _olf; out[yy, xx, :3] = rgba(pal.hexl(_c))[:3]
     # fin rims: fin pixels touching transparency
     _pp = np.pad(op, 1, constant_values=False); fe = op & ((kind == 1) | (kind == 3)) & (~_pp[:-2, 1:-1] | ~_pp[2:, 1:-1] | ~_pp[1:-1, :-2] | ~_pp[1:-1, 2:])
     for j, i in zip(*np.where(fe)):

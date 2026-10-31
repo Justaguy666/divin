@@ -74,7 +74,7 @@ def one(pre, name):
         if 'PILOT_TONE0_' + name in os.environ and hasattr(F, 'tone0'): F.tone0 += float(os.environ['PILOT_TONE0_' + name])
         for k in ('TAILK', 'HEAD', 'RAMP0', 'FINLOOP', 'LOOPK', 'FINBASEW', 'FINMOT', 'FINMOTL', 'RAYA', 'FAMID', 'FAK', 'FINGRAD', 'FINGS', 'RAYMIX', 'RIMDA',
                   'AMPV', 'AMPD', 'FINDL_CAUD', 'TOPSTEP', 'DITH', 'BANDW', 'BANDC', 'BANDU', 'MOT', 'MOTP', 'FINSTEP', 'RAYDL', 'FLOORREL', 'CATCH', 'FINJ',
-                  'DKC', 'TMAX', 'CAP', 'FINK', 'VIVC', 'VIVL', 'ENDK', 'MARKJIT', 'FINCLEAN'):
+                  'DKC', 'TMAX', 'CAP', 'FINK', 'VIVC', 'VIVL', 'ENDK', 'MARKJIT', 'FINCLEAN', 'OLFLOOR'):
             if f'PILOT_{k}_' + name in os.environ: os.environ['PILOT_' + k] = os.environ[f'PILOT_{k}_' + name]
         if 'PILOT_SHOULDER_' + name in os.environ: swim.PILOT['shoulder'] = float(os.environ['PILOT_SHOULDER_' + name])
         if 'PILOT_PUPIL_' + name in os.environ: swim.PILOT['pupil'] = os.environ['PILOT_PUPIL_' + name]

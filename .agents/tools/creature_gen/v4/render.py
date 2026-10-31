@@ -47,7 +47,7 @@ def build(bodyL=None):
     if 'PILOT_HEAD_'+name in os.environ: os.environ['PILOT_HEAD']=os.environ['PILOT_HEAD_'+name]
     if 'PILOT_RAMP0_'+name in os.environ: os.environ['PILOT_RAMP0']=os.environ['PILOT_RAMP0_'+name]
     if 'PILOT_SHOULDER_'+name in os.environ: swim.PILOT['shoulder']=float(os.environ['PILOT_SHOULDER_'+name])
-    for _k in ('FINLOOP','LOOPK','FINBASEW','FINMOT','FINMOTL','RAYA','FAMID','FAK','FINGRAD','FINGS','RAYMIX','RIMDA','AMPV','AMPD','FINDL_CAUD','TOPSTEP','DITH','BANDW','BANDC','BANDU','MOT','MOTP','FINSTEP','RAYDL','FLOORREL','CATCH','FINJ','ENDK','MARKJIT','FINCLEAN'):
+    for _k in ('FINLOOP','LOOPK','FINBASEW','FINMOT','FINMOTL','RAYA','FAMID','FAK','FINGRAD','FINGS','RAYMIX','RIMDA','AMPV','AMPD','FINDL_CAUD','TOPSTEP','DITH','BANDW','BANDC','BANDU','MOT','MOTP','FINSTEP','RAYDL','FLOORREL','CATCH','FINJ','ENDK','MARKJIT','FINCLEAN','OLFLOOR'):
         if f'PILOT_{_k}_'+name in os.environ: os.environ['PILOT_'+_k]=os.environ[f'PILOT_{_k}_'+name]
     if 'PILOT_DKC_'+name in os.environ: os.environ['PILOT_DKC']=os.environ['PILOT_DKC_'+name]
     if 'PILOT_TMAX_'+name in os.environ: os.environ['PILOT_TMAX']=os.environ['PILOT_TMAX_'+name]

@@ -10,6 +10,7 @@ Starts from the species' settings in params/<pre>.json (or the v4 defaults) and 
   PILOT_DARKMAP=1     near-black marks become a dark shade of their hue
   PILOT_FINCLEAN=1    no one-pixel spikes on fin edges and tips
   PILOT_MARKJIT=0.7   mark edges and rhythm wobble a little (organic, like the refs' hand-placed marks)
+  PILOT_OLFLOOR=0.16  no outline pixel below L 0.16, even next to black marks (refs: none; added for ms, Oct 2026)
 Then it searches tone offset, contrast (TSPANK), light centre / fall-off up / down, back / flank / belly region offsets (REGDL),
 end darkening (ENDK) and tone mixing so that, against the 3 nearest-shape ac / bw / pf fish (lib/refprofile.py):
   - the body's top->bottom value profile matches their mean profile, rescaled to their own average contrast (averaging three
@@ -37,7 +38,7 @@ def start_env(pre, name):
     return tune.env_for(pre, name, dict(tune.START, **tune.FSTART), '-', fins=True)
 def apply(e, name, q, findl=None):
     e = dict(e); e.update(PILOT_FIT='ref', PILOT_DARKMAP='1', PILOT_STEER='0')
-    e[f'PILOT_FINCLEAN_{name}'] = '1'; e[f'PILOT_MARKJIT_{name}'] = f'{MARKJIT:.2f}'
+    e[f'PILOT_FINCLEAN_{name}'] = '1'; e[f'PILOT_OLFLOOR_{name}'] = '0.16'; e[f'PILOT_MARKJIT_{name}'] = f'{MARKJIT:.2f}'
     e[f'PILOT_TONE0_{name}'] = f"{q['t0']:.3f}"; e[f'PILOT_TSPANK_{name}'] = f"{q['spk']:.3f}"
     e[f'PILOT_LIGHTC_{name}'] = f"{q['lc']:.3f},{q['kt']:.3f},{q['kb']:.3f},1.6"
     e[f'PILOT_REGDL_{name}'] = f"{q['rb']:.3f},{q['rf']:.3f},{q['rl']:.3f}"; e[f'PILOT_DITH_{name}'] = f"{q['dith']:.3f}"; e[f'PILOT_ENDK_{name}'] = f"{q['ek']:.3f}"
