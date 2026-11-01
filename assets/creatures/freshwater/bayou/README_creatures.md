@@ -2,7 +2,7 @@
 
 Biome look: a slow southern bayou - tea-dark olive water among cypress knees and roots, duckweed light, soft black mud. The roster
 gathers the Gulf Coast and lower-Mississippi fauna: topminnows, killifish, mosquitofish, silverside and small minnows, a darter,
-pirate perch and mudminnow; sunfishes, crappie, largemouth bass, drum and buffalo, threadfin shad, channel and flathead catfish,
+pirate perch and sailfin shiner; sunfishes, crappie, largemouth bass, drum and buffalo, threadfin shad, channel and flathead catfish,
 the bowfin, three gars and the paddlefish; on the floor the American alligator, alligator snapping and musk turtles, blue crab,
 red swamp crawfish, grass shrimp, two eel-like salamanders, the rainbow snake, the tadpole madtom and the hogchoker.
 
@@ -45,9 +45,9 @@ with a 1 px side margin added so no frame touches the sheet edge.
 
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | bantam sunfish 32x26, flier 40x32, pirate perch 40x26, central mudminnow 34x24, blackstripe topminnow 36x24, golden topminnow 34x24, bluefin killifish 30x22, rainwater killifish 32x24, least killifish 24x18, western mosquitofish 30x22, brook silverside 40x24, pugnose minnow 36x24, taillight shiner 38x26, cypress darter 30x22 |
+| Small swimmers | bantam sunfish 32x26, flier 40x32, pirate perch 40x26, sailfin shiner 40x26, blackstripe topminnow 36x24, golden topminnow 34x24, bluefin killifish 30x22, rainwater killifish 32x24, least killifish 24x18, western mosquitofish 30x22, brook silverside 40x24, pugnose minnow 36x24, taillight shiner 38x26, cypress darter 30x22 |
 | Medium and large swimmers | bluegill 44x32, redear sunfish 46x32, warmouth 42x28, white crappie 46x34, largemouth bass 70x34, freshwater drum 62x36, bigmouth buffalo 74x40, threadfin shad 44x26, channel catfish 74x30, flathead catfish 76x30, bowfin 72x32, spotted gar 74x28, longnose gar 88x28, alligator gar 112x36, paddlefish 110x34 |
-| Floor crawlers | american alligator 98x16, alligator snapping turtle 48x16, common musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, lesser siren 50x14, three toed amphiuma 58x12, rainbow snake 66x8, tadpole madtom 36x12, hogchoker 34x22 |
+| Floor crawlers | american alligator 98x16, alligator snapping turtle 48x16, razorback musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, lesser siren 50x14, three toed amphiuma 58x12, rainbow snake 66x8, tadpole madtom 36x12, hogchoker 34x22 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining features |
@@ -55,7 +55,7 @@ with a 1 px side margin added so no frame touches the sheet edge.
 | bantam sunfish | swim 32x26 | y 100-230, speed 14 | Lepomis symmetricus: small, deep, rounded sunfish, olive-green flecked with dark spots and faint bars, a plain black ear spot, a dark blotch at the rear base of the soft dorsal, rounded tail |
 | flier | swim 40x32 | y 60-220, speed 16 | Centrarchus macropterus: round, compressed sunfish with huge dorsal and anal fins of equal size, olive-silver with rows of dark spots forming lines along the sides, a dark teardrop under the eye, an orange-ringed black eyespot on the soft dorsal |
 | pirate perch | swim 38x24 | y 170-256, speed 10 | Aphredoderus sayanus: stout, big-headed little perch, dark purplish-brown peppered with darker specks, a dark bar at the tail base and a dark teardrop under the eye, one dorsal with a few short spines in front, slightly notched tail |
-| central mudminnow | swim 34x24 | y 170-256, speed 12 | Umbra limi: chunky little cylinder with a blunt head, dark olive-brown with about a dozen faint narrow pale bars, a black bar across the tail base, rounded tail and fins, dorsal set well back over the anal |
+| sailfin shiner | swim 40x26 | y 170-256, speed 24 | Pteronotropis hypselopterus: golden-amber dorsal with a dark vertebral stripe, broad metallic steel-blue lateral band bordered in cream/gold, strikingly tall sail-like dorsal fin, amber-orange tail and pelvic fins |
 | blackstripe topminnow | swim 36x22 | y 0-70, speed 22 | Fundulus notatus: slender surface killifish with a flat head and upturned mouth, a broad black stripe from the snout to the tail, pale olive back dotted dark, white belly, a shiny gold spot on top of the head, dorsal set far back |
 | golden topminnow | swim 34x22 | y 0-80, speed 20 | Fundulus chrysotus: stocky topminnow, olive-gold sprinkled with shining brassy flecks, males with rows of small red-brown spots, rounded fins with a few red dots, gold spot on the head, dorsal far back |
 | bluefin killifish | swim 30x20 | y 40-180, speed 20 | Lucania goodei: small slender killifish with a dark zigzag stripe from the snout to the tail, straw-olive back, males with brilliant blue dorsal and anal fins edged black and a red-orange tail base |
@@ -83,7 +83,7 @@ with a 1 px side margin added so no frame touches the sheet edge.
 | paddlefish | swim 110x32 | y 60-230, speed 14 | Polyodon spathula: shark-like grey fish with a long flat paddle-shaped snout (a third of its length), a tiny eye, a huge pointed gill flap reaching back along the side, smooth scaleless skin, small dorsal set far back, forked tail with a longer upper lobe |
 | american alligator | crawl 98x16 | floor, speed 6 | Alligator mississippiensis: massive 98px apex crocodilian, olive-black armored back with double row of raised serrated scutes, razor-sharp white teeth along closed jawline, raised golden eye, thick sprawling limbs (Style v5: 18 colors) |
 | alligator snapping turtle | crawl 48x16 | floor, speed 4 | Macrochelys temminckii: massive turtle whose carapace carries three rows of tall spiky keels (a jagged, dinosaur-like back), dark brown-grey often greened with algae, a huge head with a sharply hooked beak, small eyes ringed with a star pattern, thick legs and a long tail edged with spiky scales (Style v5: 18 colors) |
-| common musk turtle | crawl 32x14 | floor, speed 6 | Sternotherus odoratus (stinkpot): small, smooth, high-domed carapace olive-brown to black, two vivid yellow stripes on the side of the head above and below the eye, a pointed snout with fleshy chin barbels, tiny plastron (Style v5: 22 colors) |
+| razorback musk turtle | crawl 32x14 | floor, speed 6 | Sternotherus carinatus: razor-sharp tent-like triangular vertebral keel, horn to light tan scutes with radiating dark seams and flecks, pale speckled skin, sharply pointed snout and hooked beak, small plastron |
 | blue crab | crawl 34x18 | floor, speed 12 | Callinectes sapidus seen from the front, walking sideways: wide olive-green carapace with a long sharp spine at each side and small teeth along the front edge, eyes on short stalks, bright blue claws with red-orange fingertips, blue walking legs and a rear pair of flat swimming paddles |
 | red swamp crawfish | crawl 52x14 | floor, speed 10 | Procambarus clarkii: dark blood-red crawfish with a black wedge stripe along the top of the abdomen, long narrow claws covered in raised bright red bumps, a pointed rostrum |
 | mississippi grass shrimp | crawl 38x14 | floor, speed 8 | Palaemonetes kadiakensis: small clear shrimp, nearly invisible apart from faint brown speckles and stripes, a long upturned toothed rostrum, black eyes on short stalks, long whip antennae, thin legs, small first claws, a tail fan |

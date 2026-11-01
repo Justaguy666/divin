@@ -15,6 +15,7 @@ BIOMES = {
     'by': dict(SHADOW='#1e1e10', CAST='#a8844a', HIGH='#f2e8c4', OUT_TINT='#14140a', FIN_TINT='#ccc6a0'),
     'cw': dict(SHADOW='#101c26', CAST='#4a7690', HIGH='#eaf0ee', OUT_TINT='#0a141c', FIN_TINT='#b4c8d0'),
     'uc': dict(SHADOW='#0e121a', CAST='#4e5c86', HIGH='#e8ecf2', OUT_TINT='#080a12', FIN_TINT='#b0b8c8'),
+    'sp': dict(SHADOW='#0c1a1a', CAST='#2a4444', HIGH='#e6f0f2', OUT_TINT='#081414', FIN_TINT='#1a383a'),
 }
 def use(b):
     g = globals()
@@ -38,10 +39,11 @@ def mix(a, b, k):
 # animals (CAST: sunlight, not the water colour - the water colour stays in the shadows). In v3 no body tone may sit within
 # +-gap of the water lightness, so every fish brackets the water: darks below it, lit parts above it.
 BG_L = {p: b['water'][1] for p, b in biomes.GEN.items()}   # water lightness from the biome registry (biomes.py)
-BIOMES_V3 = {'cs': dict(CAST='#7cc0b4', HIGH='#eef8f2'), 'fs': dict(CAST='#88b890', HIGH='#eef6ec'), 'ms': dict(CAST='#92a67f', HIGH='#f0f4e4')}   # cs: water light (cool white highlights), not warm sun - the scene has no warm colour
+BIOMES_V3 = {'cs': dict(CAST='#7cc0b4', HIGH='#eef8f2'), 'fs': dict(CAST='#88b890', HIGH='#eef6ec'), 'ms': dict(CAST='#92a67f', HIGH='#f0f4e4'), 'sp': dict(CAST='#2a4444', HIGH='#e6f0f2')}   # cs: water light (cool white highlights), not warm sun - the scene has no warm colour
 FIT_V3 = {'cs': dict(gap=0.12, chroma=1.0, cast=0.08, tone_shift=0.0, hi_mix=0.1, steer=(-176, 45, 110)),
           'fs': dict(gap=0.1, chroma=1.0, cast=0.08, tone_shift=0.0, hi_mix=0.1, steer=(150, 45, 110)),
-          'ms': dict(gap=0.06, chroma=1.0, cast=0.08, tone_shift=0.0, hi_mix=0.1, steer=(130, 45, 110), outline=(0.70, 0.64, 0.52, 0.40, 0.36, 0.72))}   # dark water (L 0.42, 0.67 -> 0.29 with depth): as bw / ac, bodies a little above the water, lit well above   # bright water (L 0.73): lighter fish (fit C)
+          'ms': dict(gap=0.06, chroma=1.0, cast=0.08, tone_shift=0.0, hi_mix=0.1, steer=(130, 45, 110), outline=(0.70, 0.64, 0.52, 0.40, 0.36, 0.72)),
+          'sp': dict(gap=0.06, chroma=1.0, cast=0.08, tone_shift=0.0, hi_mix=0.1, steer=(-134, 45, 110), outline=(0.60, 0.54, 0.44, 0.32, 0.28, 0.64))}   # dark water (L 0.42, 0.67 -> 0.29 with depth): as bw / ac, bodies a little above the water, lit well above   # bright water (L 0.73): lighter fish (fit C)
 # cs colour families (Oct 2026, from the background analysis): 6 tones dark->light at L 0.28 0.40 0.52 0.63 | 0.86 0.95 - no
 # tone inside the water band the fish swim in (L 0.70-0.82). A = analogous to the water, N = neutral, C = complement (muted for
 # bodies, saturated only as accents). Hues 45-110 deg from the water (yellow-olive, lime, violet) are avoided for bodies.

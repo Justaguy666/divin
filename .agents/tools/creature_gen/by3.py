@@ -11,7 +11,7 @@ from recol import Recolor
 import pal; pal.use('by')
 from pal import ramp
 
-ALL = ['american_alligator', 'alligator_snapping_turtle', 'common_musk_turtle', 'blue_crab', 'red_swamp_crawfish', 'mississippi_grass_shrimp',
+ALL = ['american_alligator', 'alligator_snapping_turtle', 'razorback_musk_turtle', 'blue_crab', 'red_swamp_crawfish', 'mississippi_grass_shrimp',
        'lesser_siren', 'three_toed_amphiuma', 'rainbow_snake', 'tadpole_madtom', 'hogchoker']
 
 EYE = '#0c0e0c'; HI = '#fff0c4'; PH = [0, 1, 0, -1]
@@ -142,18 +142,42 @@ def alligator_snapping_turtle():
                  _legs4(30.6, 11.8), [(8.0, 15.0), (6.0, 15.6)], seams, algae, hm, (1.8, -1.2), extra)
     return mk([(7.0, 14.8), (35.0, 14.8), (34.0, 16.6), (8.0, 16.6)])
 
-def common_musk_turtle():
-    # 3. Common Musk Turtle (Sternotherus odoratus): high-domed smooth carapace, 2 pale yellow head stripes, pointed snout
-    top = [(9.0, 15.0)] + [(x, 15.0 - 7.0 * max(0, 1 - ((x - 18.6) / 9.6) ** 2) ** 0.62) for x in np.linspace(9.2, 28.0, 21)] + [(28.2, 15.0)]
-    seams = [(lambda X, Y, x0=x0: (np.abs(X - x0) < 0.5) & (Y > 9.4), -1) for x0 in (14.6, 18.8, 23.0)] + [(lambda X, Y: np.abs(Y - 13.4) < 0.5, -1)]
-    rng = np.random.RandomState(71); flecks = [(lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.35, '#1a1810') for p in zip(rng.uniform(11, 26, 7), rng.uniform(9.6, 13.0, 7))]
-    hm = [(lambda X, Y: np.abs(Y - 12.6) < 0.45, '#e0d070'), (lambda X, Y: (np.abs(Y - 14.4) < 0.45) & (X > 31.4), '#e0d070')]
-    legs = [((25.6, 15.4), (27.0, 18.4), (27.8, 21.6), True), ((12.0, 15.4), (11.0, 18.4), (10.6, 21.6), True),
-            ((24.2, 15.2), (25.2, 18.2), (25.8, 21.6), False), ((13.4, 15.2), (12.8, 18.2), (12.6, 21.6), False)]
-    extra = lambda f, idle: [line([(34.2, 17.0), (34.4, 18.2)], '#c8c090', z=2.8), line([(33.2, 17.0), (33.3, 18.0)], '#c8c090', z=2.8)]
-    mk = _turtle('common_musk_turtle', 40, 26, top, '#3a3020', '#bca86c', '#4e4a3a', (32.8, 13.6, 3.0, 2.1, -6), [(28.0, 14.6), (30.6, 14.0)],
-                 legs, [(9.4, 15.4), (7.4, 16.4)], seams, flecks, hm, (1.2, -0.8), extra)
-    return mk([(9.0, 14.8), (28.2, 14.8), (27.4, 16.4), (10.0, 16.4)])
+def razorback_musk_turtle():
+    # 3. Razorback Musk Turtle (Sternotherus carinatus): steeply sloped, high-keeled triangular roof-like carapace, dark seams, pale tan spotted skin, hooked beak
+    top = [(8.0, 13.5)] + [
+        (x, 13.5 - 8.2 * (1.0 - abs((x - 17.5) / 9.5) ** 1.35) ** 0.85)
+        for x in np.linspace(8.2, 27.0, 25)
+    ] + [(27.2, 13.5)]
+    seams = [
+        (lambda X, Y, x0=x0: (np.abs(X - x0) < 0.5) & (Y > 7.0), '#221a10')
+        for x0 in (12.8, 17.2, 21.6)
+    ] + [(lambda X, Y: np.abs(Y - 11.2) < 0.5, '#221a10')]
+    rng = np.random.RandomState(88)
+    flecks = [
+        (lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.45, '#261c12')
+        for p in zip(rng.uniform(10, 25, 14), rng.uniform(7.5, 11.5, 14))
+    ]
+    hm = [
+        (lambda X, Y, p=p: (X - p[0]) ** 2 + (Y - p[1]) ** 2 < 0.35, '#262016')
+        for p in zip(rng.uniform(27, 33, 10), rng.uniform(10.5, 14.5, 10))
+    ]
+    legs = [
+        ((24.6, 13.8), (26.0, 16.6), (26.8, 19.4), True),
+        ((11.0, 13.8), (10.0, 16.6), (9.6, 19.4), True),
+        ((23.2, 13.6), (24.2, 16.4), (24.8, 19.4), False),
+        ((12.4, 13.6), (11.8, 16.4), (11.6, 19.4), False)
+    ]
+    extra = lambda f, idle: [
+        line([(33.0, 14.6), (33.6, 15.6)], '#4a3e2a', z=2.8)
+    ]
+    mk = _turtle('razorback_musk_turtle', 38, 20, top,
+                 '#5c4a30', '#c8ae7c', '#7c6644',
+                 (31.8, 12.2, 3.2, 2.2, -4),
+                 [(27.0, 13.2), (29.6, 12.6)],
+                 legs,
+                 [(8.4, 13.8), (6.6, 14.6)],
+                 seams, flecks, hm, (1.2, -0.6), extra)
+    return mk([(8.0, 13.4), (27.2, 13.4), (26.4, 15.0), (9.0, 15.0)])
 
 def blue_crab():
     # 4. Blue Crab (Callinectes sapidus): broad rhomboid carapace with long sharp lateral spines,
@@ -367,7 +391,7 @@ def hogchoker():
 SCENE = {
     'american_alligator': dict(speed=6, fps=5, bob_amount=0.0, move_time=(2, 5), idle_time=(4, 10), crowd_radius=(130, 8)),
     'alligator_snapping_turtle': dict(speed=4, fps=5, bob_amount=0.5, move_time=(2, 4), idle_time=(4, 10), crowd_radius=(70, 8)),
-    'common_musk_turtle': dict(speed=6, fps=6, bob_amount=0.5, move_time=(2, 5), idle_time=(2, 5), crowd_radius=(45, 8)),
+    'razorback_musk_turtle': dict(speed=6, fps=6, bob_amount=0.5, move_time=(2, 5), idle_time=(2, 5), crowd_radius=(45, 8)),
     'blue_crab': dict(speed=12, fps=9, bob_amount=0.5, move_time=(1, 3), idle_time=(1, 4), crowd_radius=(50, 8)),
     'red_swamp_crawfish': dict(speed=10, fps=8, bob_amount=0.5, move_time=(1, 4), idle_time=(1, 3), crowd_radius=(50, 8)),
     'mississippi_grass_shrimp': dict(speed=8, fps=9, bob_amount=0.5, move_time=(1, 3), idle_time=(1, 3), crowd_radius=(30, 8)),

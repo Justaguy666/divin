@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsxvtkujg5jfl"
-path="res://.godot/imported/by_common_musk_turtle_crawl_32x14_4f.png-a382d1c5a14f287dbb7b93a694dc8f80.ctex"
+uid="uid://mswgihdpwamy"
+path="res://.godot/imported/by_sailfin_shiner_swim_40x26_4f.png-54978eee32492cbaa43124e2744d1bf2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/bayou/by_common_musk_turtle_crawl_32x14_4f.png"
-dest_files=["res://.godot/imported/by_common_musk_turtle_crawl_32x14_4f.png-a382d1c5a14f287dbb7b93a694dc8f80.ctex"]
+source_file="res://assets/creatures/freshwater/bayou/by_sailfin_shiner_swim_40x26_4f.png"
+dest_files=["res://.godot/imported/by_sailfin_shiner_swim_40x26_4f.png-54978eee32492cbaa43124e2744d1bf2.ctex"]
 
 [params]
 

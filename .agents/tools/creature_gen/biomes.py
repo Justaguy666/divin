@@ -21,6 +21,7 @@ GEN = {
     'by': dict(cat='freshwater', folder='bayou', modules=['by1', 'by2', 'by3'], water=(121, 0.36), preview=(48, 60, 34)),
     'cw': dict(cat='marine', folder='cold_water', modules=['cw1', 'cw2', 'cw3', 'cw4'], water=(-123, 0.36), preview=(20, 62, 88)),
     'uc': dict(cat='special', folder='underwater_cave', modules=['uc1', 'uc2', 'uc3'], water=(-109, 0.21), preview=(20, 26, 32)),
+    'sp': dict(cat='special', folder='cold_seep', modules=['seep1', 'seep2', 'seep3'], water=(-134, 0.19), preview=(12, 26, 26), review=(12, 26, 26)),
 }
 ALL = {**REFS, **GEN}   # report order: references first, then the generator biomes
 def rel(pre): return ALL[pre]['cat'] + '/' + ALL[pre]['folder']        # e.g. 'freshwater/clear_spring'

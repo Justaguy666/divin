@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_white_crappie.tscn" id="19_white_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_largemouth_bass.tscn" id="20_largem"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_pirate_perch.tscn" id="21_pirate"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_central_mudminnow.tscn" id="22_centra"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_sailfin_shiner.tscn" id="22_sailfin"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_channel_catfish.tscn" id="23_channe"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_freshwater_drum.tscn" id="24_freshw"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_spotted_gar.tscn" id="25_spotte"]
@@ -34,7 +34,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_american_alligator.tscn" id="32_americ"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_red_swamp_crawfish.tscn" id="33_red_sw"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_alligator_snapping_turtle.tscn" id="34_alliga"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_common_musk_turtle.tscn" id="35_common"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_razorback_musk_turtle.tscn" id="35_razorback"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_three_toed_amphiuma.tscn" id="36_three_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_lesser_siren.tscn" id="37_lesser"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/bayou/by_mississippi_grass_shrimp.tscn" id="38_missis"]
@@ -197,7 +197,7 @@ position = Vector2(346.1, 176.8)
 [node name="ByPiratePerch" parent="Creatures" unique_id=1343747693 instance=ExtResource("21_pirate")]
 position = Vector2(484.5, 193.4)
 
-[node name="ByCentralMudminnow" parent="Creatures" unique_id=586677607 instance=ExtResource("22_centra")]
+[node name="BySailfinShiner" parent="Creatures" unique_id=586677607 instance=ExtResource("22_sailfin")]
 position = Vector2(65.0, 222.0)
 
 [node name="ByChannelCatfish" parent="Creatures" unique_id=342346521 instance=ExtResource("23_channe")]
@@ -239,7 +239,7 @@ position = Vector2(544.9, 267.1)
 [node name="ByAlligatorSnappingTurtle" parent="Creatures" unique_id=1397859509 instance=ExtResource("34_alliga")]
 position = Vector2(513.6, 267.1)
 
-[node name="ByCommonMuskTurtle" parent="Creatures" unique_id=1662561109 instance=ExtResource("35_common")]
+[node name="ByRazorbackMuskTurtle" parent="Creatures" unique_id=1662561109 instance=ExtResource("35_razorback")]
 position = Vector2(235.0, 267.1)
 
 [node name="ByThreeToedAmphiuma" parent="Creatures" unique_id=64937544 instance=ExtResource("36_three_")]

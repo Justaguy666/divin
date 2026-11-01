@@ -7,7 +7,7 @@ from swim import Fish, dorsal, anal, adipose, caudal, pectoral, pelvic, barbel, 
 from pal import ramp
 from v3h import scatter, fin_spots
 
-ALL = ['bantam_sunfish', 'flier', 'pirate_perch', 'central_mudminnow', 'blackstripe_topminnow', 'golden_topminnow', 'bluefin_killifish',
+ALL = ['bantam_sunfish', 'flier', 'pirate_perch', 'sailfin_shiner', 'blackstripe_topminnow', 'golden_topminnow', 'bluefin_killifish',
        'rainwater_killifish', 'least_killifish', 'western_mosquitofish', 'brook_silverside', 'pugnose_minnow', 'taillight_shiner', 'cypress_darter']
 
 def make_bands(back, flank, belly, b1=(0.34, 0.38), b2=(0.84, 0.84)):
@@ -131,38 +131,38 @@ def pirate_perch():
     F.mouth = (.56, 1.6)
     return F
 
-def central_mudminnow():
-    # 4. Central Mudminnow: Umbra limi - chunky cylinder with blunt head, dark olive-brown, ~11 narrow pale bars, black bar across tail base
+def sailfin_shiner():
+    # 4. Sailfin Shiner: Pteronotropis hypselopterus - deep-bodied minnow, arched back, brilliant golden-amber dorsal stripe, metallic steel-blue lateral band, high triangular dorsal sail
     P = [
-        (0.00, .44, -.44),
-        (0.12, .56, -.56),
-        (0.30, .86, -.86),
-        (0.50, .98, -1.0),
-        (0.68, 1.0, -.98),
-        (0.82, .90, -.86),
-        (0.90, .70, -.64),
-        (0.96, .46, -.40),
-        (1.00, .20, -.18)
+        (0.00, .26, -.24),
+        (0.12, .44, -.38),
+        (0.28, .80, -.74),
+        (0.48, 1.0, -.92),
+        (0.66, .94, -.88),
+        (0.80, .74, -.68),
+        (0.88, .50, -.42),
+        (0.96, .26, -.20),
+        (1.00, .08, -.08)
     ]
-    back  = ['#201c10', '#362e1c', '#52462a', '#76643c', '#a28a54', '#d2ba84']
-    flank = ['#282214', '#423820', '#645432', '#8c7648', '#b8a066', '#e4ce96']
-    belly = ['#2c281a', '#463e28', '#6a603e', '#948658', '#c2b484', '#eee2b6']
-    F = Fish('central_mudminnow', 24, 9.2, P, make_bands(back, flank, belly, (0.34, 0.38), (0.84, 0.84)), tilt=20, eye=(0.83, 0.38, 2, '#c6a454'))
+    back  = ['#221608', '#3e280e', '#664216', '#a06a24', '#d89434', '#f8c668']
+    flank = ['#10161e', '#1a2432', '#28384c', '#3e546c', '#607c96', '#94b4cc']
+    belly = ['#28221e', '#423832', '#685a52', '#968478', '#c49a90', '#f4ded6']
+    F = Fish('sailfin_shiner', 26, 8.8, P, make_bands(back, flank, belly, (0.30, 0.35), (0.76, 0.80)), tilt=16, eye=(0.84, 0.40, 2, '#e8aa34'))
     B = F.B
-    # ~11 faint narrow pale vertical bars
-    for u in np_r(.10, .74, 11):
-        F.marks += [m_bar(B, u, 0.8, .12, .86, 1)]
-    # Bold black bar at tail base
-    F.marks += [m_bar(B, .03, 1.8, .02, .98, '#100e08')]
-    # Rounded fins set well back
-    c = caudal(B, 'round', 5.4, col='#8c7648')
-    d = dorsal(B, .22, .42, 3.4, 'round', col='#8c7648', n=8)
-    a = anal(B, .20, .34, 2.8, 'round', col='#8c7648', n=8)
-    pel = pelvic(B, .50, 2.0, col='#b8a066')
-    pec = pectoral(B, .76, .58, 2.8, col='#c2b484')
+    # Brilliant golden-yellow stripe along dorsum just above dark lateral band
+    F.marks += [m_stripe(B, .24, .32, .08, .90, '#f4b83c')]
+    F.marks += [m_stripe(B, .34, .74, .08, .92, '#141c28')]
+    # Dusky spot at caudal base
+    F.marks += [m_spot(B, .03, .50, 1.2, '#0e141c')]
+    # High sail dorsal fin with amber base and dark dusky edge
+    d = dorsal(B, .34, .64, 7.8, shape='sail', col='#dc8c28', lean=0.65, alpha=(235, 170), rim='#241c14', n=11)
+    c = caudal(B, shape='fork', ln=6.6, spread=10.2, col='#d48428', rim='#38281a')
+    a = anal(B, .18, .40, 3.6, shape='tri', col='#d8a864', lean=0.55, n=8)
+    pel = pelvic(B, .50, 3.0, col='#e0b884')
+    pec = pectoral(B, .76, .58, 3.4, col='#ebd0b0')
     F.fins += [c, d, a, pel, pec]
     F.gill = (.76, .26, .85, 1.2)
-    F.mouth = (.50, 1.2)
+    F.mouth = (.48, 0.8)
     return F
 
 def blackstripe_topminnow():
@@ -523,7 +523,7 @@ SCENE = {
     'bantam_sunfish': dict(band=(100, 230), speed=14, fps=8, crowd=55),
     'flier': dict(band=(60, 220), speed=16, fps=8, crowd=65),
     'pirate_perch': dict(band=(170, 256), speed=10, fps=7, crowd=55, rest=(2.0, 5.0)),
-    'central_mudminnow': dict(band=(170, 256), speed=12, fps=8, crowd=50, rest=(1.0, 3.0)),
+    'sailfin_shiner': dict(band=(40, 200), speed=24, fps=10, crowd=50),
     'blackstripe_topminnow': dict(band=(0, 70), speed=22, fps=9, crowd=50),
     'golden_topminnow': dict(band=(0, 80), speed=20, fps=9, crowd=50),
     'bluefin_killifish': dict(band=(40, 180), speed=20, fps=9, crowd=45),

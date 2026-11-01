@@ -31,7 +31,7 @@ brightest pixels stood out as a patch, the light sat mid-body (bw: upper third) 
 the body. Fins drew their rays as alpha stripes, used 6-7 colours (refs 10-13), sat 0.17-0.32 lighter than the body (refs
 0.03-0.14) and moved mostly at the tips. v4 keeps every species' anatomy, set, colours and frame size and changes how they are
 rendered (generator `v4/build_v4.py cs`, settings per species in `v4/params/cs.json`; process in
-`.agents/rules/creature_workflow.md`, stage 2). Pacu and banded cichlid are kept matte on purpose.
+`.agents/rules/creature_workflow.md`, stage 2). Pacu is kept matte on purpose.
 
 Reference method (31 October 2026, all 40 species): a study of all 90 ac / bw / pf swimmers showed that their light is a band
 across the upper-middle flank, the back row sits about 0.1 under the body median, bellies stay at or above the body median, head
@@ -76,7 +76,7 @@ rendering described here; the families, hue rule, chroma and tones 0-3 still app
 |---|---|---|
 | A1 aqua silver | #112e2e #314e4d #556f6e #788e8e #c3d5d5 #e6f1f1 | silver tetras, shiners, mullet, silverside, piau, curimbata |
 | A2 slate teal | #052f35 #284e55 #4e7076 #718f95 #bfd6da #e4f1f4 | dark backs, pacu, spotted sunfish, pintado |
-| A3 sea green | #0a3123 #285140 #4a7361 #6d9382 #bdd9cb #e3f3eb | moenkhausia, flagfish, banded cichlid, chubsucker, piracanjuba, gar |
+| A3 sea green | #0a3123 #285140 #4a7361 #6d9382 #bdd9cb #e3f3eb | moenkhausia, flagfish, pearl cichlid, chubsucker, piracanjuba, gar |
 | A4 azure steel | #0f2c3c #2b4c5f #4f6d7f #728e9e #bfd5e2 #e5f0f7 | seminole killifish, sailfin molly |
 | N1 pearl / charcoal | #2c2822 #4b4741 #6d6861 #8d8881 #d4d0ca #f1eee9 | pike cichlid, sturgeon back, cascarudo, fat sleeper, bellies |
 | C1 sand bronze | #372513 #5b422a #7f6347 #a18366 #e4ccb6 #f8ece1 | coastal shiner, pyrrhulina, darter, chanchito, bass, knifefish, snook back, bottom fish |
@@ -118,7 +118,7 @@ Swimmers: texture, bottom outline, fin junctions and eyes as changed by v4 (next
 - Light tones climb in even steps of about 0.11 (bw 0.11, pf 0.085); the brightest tenth of the body is one small step above its
   neighbours (median 0.13, bw deep-bodied fish 0.13). The light sits in the upper third (0.35 from the back edge; bw 0.33, pf
   0.35) and the band under the back stays about +0.06 above the body's median instead of darkening. No highlight spot, no
-  near-white: the lightest tone a body may use is set per species (pacu and banded cichlid stop one step lower: matte).
+  near-white: the lightest tone a body may use is set per species (pacu stops one step lower: matte).
 - Neighbouring tones mix in small clusters where the form turns (2 px cells, anchored to the body so frames do not flicker); no
   single pixel sits alone in another colour. The largest flat one-colour area is about 18% of the body (refs at most 26%).
 - Colour: lights drift a few degrees toward yellow and darks away from it (bw +8 / +7, ours +4 / +5); dark tones are desaturated
@@ -156,7 +156,7 @@ therefore has a gait (a table in the sprite generator) that sets which fins move
 | hover | sculls with the pectorals, small tail beat, dorsal ripples | 8 | spotted pyrrhulina |
 | sail | the sail dorsal ripples along its whole length | 8 | sailfin molly |
 | darter | big pectoral fans flap, short tail beat | 8 | swamp darter |
-| cichlid | soft dorsal and anal margins ripple, pectorals scull | 7 | banded cichlid, chanchito |
+| cichlid | soft dorsal and anal margins ripple, pectorals scull | 7 | pearl cichlid, chanchito |
 | sunfish | as cichlid with stronger pectoral sculling | 7 | redbreast sunfish, spotted sunfish, suwannee bass (wider tail, less pectoral) |
 | stalker | long dorsal ripples, tail barely moves | 7 | pike cichlid |
 | gar | dorsal and anal (set far back) move with the tail as one unit, pectorals scull | 5 | florida gar |
@@ -172,7 +172,7 @@ the beat.
 | Group | Species (frame) |
 |---|---|
 | Small swimmers | buenos aires tetra 40x28, coastal shiner 38x26, ironcolor shiner 36x26, moenkhausia bonita 38x28, yellowtail lambari 42x30, spotted pyrrhulina 38x26, seminole killifish 40x26, swamp darter 32x20, tidewater silverside 38x24, florida flagfish 36x28, sailfin molly 40x32 |
-| Medium swimmers | banded cichlid 44x36, chanchito 42x32, pike cichlid 48x22, lake chubsucker 44x30, redbreast sunfish 44x32, spotted sunfish 40x30, suwannee bass 48x28, three spot piau 50x24, striped mullet 50x24, banded knifefish 50x20 |
+| Medium swimmers | pearl cichlid 40x28, chanchito 42x32, pike cichlid 48x22, lake chubsucker 44x30, redbreast sunfish 44x32, spotted sunfish 40x30, suwannee bass 48x28, three spot piau 50x24, striped mullet 50x24, banded knifefish 50x20 |
 | Large swimmers | curimbata 58x34, piraputanga 56x28, piracanjuba 62x30, golden dorado 64x30, common snook 64x30, florida gar 62x26, pacu 58x42, pintado 86x28, gulf sturgeon 78x26 |
 | Bottom dwellers and crawlers | cambeva 42x12, cascarudo 46x16, cascudo 48x22, fat sleeper 42x22, southern flounder 42x22, florida cave crayfish 52x18, pantanal crab 38x20, loggerhead musk turtle 36x16, toad headed turtle 42x14, rasp elimia 30x16 |
 
@@ -190,7 +190,7 @@ the beat.
 | tidewater silverside | swim 38x24 | y 0-80, speed 32 | slender glassy pencil / sea-green back, aqua-silver body / bright SILVER RACING STRIPE with a dark upper edge / big eye / two tiny dorsals, long anal, DEEPLY FORKED tail |
 | florida flagfish | swim 36x28 | y 120-240, speed 16 | deep square killifish / sea-green body / two continuous red FLAG LINES across the lower flank / one black BLOTCH mid-side under a long rounded dorsal that carries a black spot / tangerine anal / rounded tail |
 | sailfin molly | swim 40x32 | y 0-120, speed 18 | male molly / azure-steel with a pearly flank and a few soft dark dots / the HUGE SAIL dorsal from the nape - amber rim and three dark spots / rounded tail with an amber edge / small upturned head |
-| banded cichlid | swim 44x36 | y 90-230, speed 16 | tall sea-green disc / three broad soft bars fading out on the lower flank + one bold black bar on the peduncle / red-brown worm marks on the cheek / long POINTED dorsal and anal lobes trailing past the tail / red eye |
+| pearl cichlid | swim 40x28 | y 90-230, speed 15 | Geophagus brasiliensis: deep compressed oval body with steep forehead profile, golden olive-brown base covered in shimmering pearl-blue / iridescent turquoise spangles, bold dark mid-lateral blotch, crimson-washed dorsal and caudal fins with blue spangle rows |
 | chanchito | swim 42x32 | y 110-240, speed 16 | chunky sand-bronze chameleon cichlid / five dark bars and one big black BLOTCH mid-side / turquoise cheek spots / red eye / long soft dorsal and anal with dark-spotted rear lobes |
 | pike cichlid | swim 48x22 | y 150-250, speed 22 | long pike-shaped predator with a PROJECTING lower jaw / pearl-grey / dark STRIPE from snout through the eye along the body / amber-ringed black OCELLUS behind the pectoral / black spot on the tail base / long low dorsal along the whole back |
 | lake chubsucker | swim 44x30 | y 150-250, speed 16 | stout oval sucker / sea-green back over a pearl flank / one broad dusky LATERAL BAND (the young fish's mark) / tiny mouth under the snout / HIGH rounded dorsal / tangerine-tinted lower fins |

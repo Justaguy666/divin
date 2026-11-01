@@ -7,25 +7,47 @@ from pal import ramp, FAM, fc
 from v3h import m_hline, scatter, fin_spots, trail
 from sp1 import bands, np_r
 
-ALL = ['banded_cichlid', 'chanchito', 'pike_cichlid', 'lake_chubsucker', 'redbreast_sunfish',
+ALL = ['pearl_cichlid', 'chanchito', 'pike_cichlid', 'lake_chubsucker', 'redbreast_sunfish',
        'spotted_sunfish', 'suwannee_bass', 'three_spot_piau', 'striped_mullet', 'banded_knifefish']
 
-def banded_cichlid():
-    # 1. Banded Cichlid: tall sea-green disc, pointed trailing dorsal & anal lobes past tail, ruby eye, cheek worm lines
-    P = [(0, .32, -.32), (.10, .50, -.48), (.26, .86, -.84), (.44, 1.0, -.98), (.60, 1.0, -.96), (.74, .90, -.82), (.84, .72, -.60), (.92, .44, -.36), (.97, .20, -.20), (1, .04, -.12)]
-    back  = ['#143426', '#28563e', '#448060', '#6caa84', '#a6dac0', '#e2f6ec']
-    flank = ['#183c2e', '#2e624a', '#4c9070', '#78c09a', '#b6e6ce', '#ecf8f2']
-    belly = ['#2e4438', '#466856', '#6a947c', '#9ac4ac', '#d2eee0', '#f6faf8']
-    F = Fish('banded_cichlid', 32, 20.0, P, [(0.34, 0.38, back), (0.84, 0.84, flank), (1.01, 1.01, belly)], tilt=15, eye=(0.80, 0.36, 2, '#c4281c'))
+def pearl_cichlid():
+    # 1. Pearl Cichlid: Geophagus brasiliensis - deep oval body, sloping forehead, rich crimson/wine-red fins, glowing turquoise-cyan pearl spangles, bold dark flank blotch
+    P = [
+        (0.00, .32, -.30),
+        (0.12, .54, -.48),
+        (0.28, .90, -.86),
+        (0.48, 1.0, -.98),
+        (0.66, 1.0, -.96),
+        (0.80, .86, -.78),
+        (0.90, .64, -.54),
+        (0.96, .38, -.28),
+        (1.00, .10, -.10)
+    ]
+    back  = ['#1c2822', '#2c4036', '#426052', '#5e8674', '#84b29c', '#b4ded0']
+    flank = ['#222a24', '#38463c', '#54685a', '#769280', '#9ebcb0', '#d0e8e0']
+    belly = ['#262420', '#403a34', '#605850', '#887c72', '#b6a89c', '#e4d8cc']
+    F = Fish('pearl_cichlid', 28, 14.8, P, [(0.34, 0.38, back), (0.82, 0.86, flank), (1.01, 1.01, belly)], tilt=16, eye=(0.81, 0.38, 2, '#d44a2c'))
     B = F.B
-    F.marks += [m_bar(B, u, 2.4, .06, .66, '#10281e') for u in (.30, .45, .60)] + [m_bar(B, .08, 2.6, .02, .98, '#0c1814')]
-    F.marks += [m_stripe(B, .82, .92, [(.82, .62), (.92, .58)], 1.0, '#c8442a'),
-                m_stripe(B, .84, .94, [(.84, .74), (.94, .70)], 1.0, '#c8442a')]
-    dfin = dorsal(B, .16, .78, 5.0, 'long', col='#6caa84', lean=-0.3, n=14, amp=0.6)
-    afin = anal(B, .14, .42, 4.6, 'long', col='#6caa84', lean=-0.3, n=8, amp=0.6)
-    F.fins += [caudal(B, 'round', 7.4, col='#78c09a'), dfin, afin,
-               trail(B, 1, .04, .20, 4.6, 4.8, '#a6dac0'), trail(B, -1, .04, .18, 4.2, 4.2, '#a6dac0'),
-               pelvic(B, .60, 6.4, ang=-72, col='#b6e6ce'), pectoral(B, .72, .60, 4.4, col='#b6e6ce')]
+    # Bold black mid-flank blotch
+    F.marks += [m_spot(B, .44, .48, 2.0, '#141814')]
+    # Dark vertical bars (subtle)
+    for u in (.22, .34, .56, .68):
+        F.marks += [m_bar(B, u, 1.2, .06, .84, '#24342a')]
+    # Glittering turquoise-cyan pearl spangles
+    rng = np.random.RandomState(42)
+    for u, t in zip(rng.uniform(.18, .76, 28), rng.uniform(.18, .80, 28)):
+        F.marks += [m_spot(B, u, t, 0.55, '#76f0e4')]
+    for u, t in zip(rng.uniform(.72, .92, 10), rng.uniform(.30, .68, 10)):
+        F.marks += [m_spot(B, u, t, 0.45, '#5ce0d4')]
+    # Rich wine-red / crimson fins with bright turquoise rim/spangles
+    d = dorsal(B, .20, .78, 5.8, shape='spiny', col='#b82818', lean=0.6, alpha=(240, 175), rim='#78e8dc', n=14)
+    c = caudal(B, shape='round', ln=7.6, spread=12.4, col='#be2c1c', rim='#80ecde')
+    a = anal(B, .18, .46, 4.4, shape='tri', col='#b42416', lean=0.5, rim='#78e8dc', n=9)
+    pel = pelvic(B, .56, 4.0, col='#d03824')
+    pec = pectoral(B, .78, .60, 3.6, col='#84b8a8')
+    F.fins += [c, d, a, pel, pec]
+    F.gill = (.74, .28, .85, 1.2)
+    F.mouth = (.46, 0.8)
     return F
 
 def chanchito():

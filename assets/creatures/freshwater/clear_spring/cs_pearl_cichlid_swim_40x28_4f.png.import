@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cibnws127bsua"
-path="res://.godot/imported/cs_banded_cichlid_swim_44x36_4f.png-4b8f3ab9e93930af3d27758acc1feadc.ctex"
+uid="uid://cto5jun4ioewj"
+path="res://.godot/imported/cs_pearl_cichlid_swim_40x28_4f.png-2830c1cfb0faa515073827fb81fb6638.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/clear_spring/cs_banded_cichlid_swim_44x36_4f.png"
-dest_files=["res://.godot/imported/cs_banded_cichlid_swim_44x36_4f.png-4b8f3ab9e93930af3d27758acc1feadc.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_pearl_cichlid_swim_40x28_4f.png"
+dest_files=["res://.godot/imported/cs_pearl_cichlid_swim_40x28_4f.png-2830c1cfb0faa515073827fb81fb6638.ctex"]
 
 [params]
 
