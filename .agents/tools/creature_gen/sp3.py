@@ -143,15 +143,21 @@ def pacu():
     return F
 
 def pintado():
-    # 8. Pintado: giant shovel-nosed catfish, very long barbels, vertical dark zebra bars & leopard spots, spotted tail
+    # 8. Pintado (Pseudoplatystoma corruscans): giant shovel-nosed spotted sorubim,
+    # very long barbels, gleaming silver-grey flank with dense dark circular spots (no vertical bars), spotted fins
     P = [(0, .34, -.34), (.10, .46, -.42), (.30, .84, -.80), (.50, 1.0, -.96), (.66, .98, -.96), (.80, .80, -.86), (.90, .52, -.66), (.97, .26, -.42), (1, .12, -.30)]
     back  = ['#1c2830', '#2e404c', '#486274', '#6e8ea4', '#a8c4d8', '#deecf6']
     flank = ['#22323c', '#384c5a', '#567284', '#80a2b8', '#bed6e8', '#edf4fa']
     belly = ['#2c3c46', '#445a66', '#688492', '#96b2c0', '#d2e4ee', '#f6fafc']
     F = Fish('pintado', 56, 13.0, P, [(0.36, 0.40, back), (0.84, 0.84, flank), (1.01, 1.01, belly)], tilt=8, eye=(0.88, 0.30, 2, '#c8c0a0'))
     B = F.B; d = '#10161a'
-    F.marks += [m_bar(B, u, 2.0, .04, .46, d, lean=0.3) for u in np_r(.14, .74, 7)]
-    F.marks += [m_spot(B, u, t, 1.0, d) for u, t in ((.20, .62), (.36, .60), (.52, .62), (.66, .58))]
+    # Dense staggered circular spotted pattern of Pseudoplatystoma corruscans
+    for u in np.linspace(0.12, 0.78, 11):
+        F.marks.append(m_spot(B, u, 0.18 + 0.08 * np.sin(u * 15), 1.0, d))
+    for u in np.linspace(0.16, 0.82, 10):
+        F.marks.append(m_spot(B, u, 0.40 + 0.06 * np.cos(u * 12), 1.15, d))
+    for u in np.linspace(0.22, 0.76, 8):
+        F.marks.append(m_spot(B, u, 0.60 + 0.05 * np.sin(u * 9), 0.9, d))
     tail = caudal(B, 'fork', 10.4, col='#80a2b8')
     tail['band'] = [fin_spots([(-3.0, 2.0), (-5.6, 3.8), (-3.2, -2.2), (-6.0, -3.6), (-7.6, .6)], 0.85, '#10161a')]
     F.fins += [tail, dorsal(B, .52, .64, 6.2, 'tri', col='#486274', lean=0.4),
