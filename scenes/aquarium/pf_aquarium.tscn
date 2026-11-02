@@ -43,6 +43,10 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/planted_freshwater/pf_threadfin_rainbow.tscn" id="41_thread"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/planted_freshwater/pf_pea_puffer.tscn" id="42_pea_pu"]
 
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/planted_freshwater/pf_caridina_cantonensis.tscn" id="25_crs"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/planted_freshwater/pf_crossocheilus_siamensis.tscn" id="26_sae"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/planted_freshwater/pf_yasuhikotakia_sidthimunki.tscn" id="27_loach"]
+
 [node name="PfAquarium" type="Node2D" unique_id=770412284]
 
 [node name="PlantedFreshwater" parent="." unique_id=90168738 instance=ExtResource("1_kxf20")]
@@ -272,6 +276,24 @@ position = Vector2(228.9, 39.3)
 
 [node name="PfPeaPuffer" parent="Creatures" unique_id=501876988 instance=ExtResource("42_pea_pu")]
 position = Vector2(511.1, 81.7)
+
+[node name="PfCaridinaCantonensis" parent="Creatures" unique_id=1602958987 instance=ExtResource("25_crs")]
+position = Vector2(140.0, 267.1)
+
+[node name="PfCaridinaCantonensis2" parent="Creatures" unique_id=1602958988 instance=ExtResource("25_crs")]
+position = Vector2(280.0, 267.1)
+
+[node name="PfCrossocheilusSiamensis" parent="Creatures" unique_id=1702958987 instance=ExtResource("26_sae")]
+position = Vector2(210.0, 267.1)
+
+[node name="PfCrossocheilusSiamensis2" parent="Creatures" unique_id=1702958988 instance=ExtResource("26_sae")]
+position = Vector2(450.0, 267.1)
+
+[node name="PfYasuhikotakiaSidthimunki" parent="Creatures" unique_id=1802958987 instance=ExtResource("27_loach")]
+position = Vector2(320.0, 267.1)
+
+[node name="PfYasuhikotakiaSidthimunki2" parent="Creatures" unique_id=1802958988 instance=ExtResource("27_loach")]
+position = Vector2(510.0, 267.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
