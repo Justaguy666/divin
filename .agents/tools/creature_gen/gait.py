@@ -71,7 +71,18 @@ MS = {
     'grass_pickerel': 'gar', 'northern_pike': 'gar', 'asian_swamp_eel': 'eel', 'european_eel': 'eel',
     'northern_snakehead': ('stalker', dict(caudal=1.1, ripple_k=2.2, fps=6)), 'wels_catfish': ('catfish', dict(fps=5)),
 }
-TABLE = {'cs': CS, 'fs': FS, 'ms': MS}
+SP = {
+    'sablefish': 'power',
+    'northern_cutthroat_eel': 'eel',
+    'giant_cusk_eel': ('stalker', dict(ripple_k=1.6, fps=6)),
+    'blacktail_snailfish': ('hover', dict(fps=7)),
+    'giant_grenadier': ('ribbon', dict(fps=6)),
+    'ghost_catshark': ('cruise', dict(fps=6)),
+    'pointy_nosed_blue_chimaera': ('hover', dict(pectoral=1.6, fps=7)),
+    'black_swallower': 'cruise',
+    'stoplight_loosejaw': ('stalker', dict(fps=7)),
+}
+TABLE = {'cs': CS, 'fs': FS, 'ms': MS, 'sp': SP}
 def lookup(pre, name):
     e = TABLE.get(pre, {}).get(name)
     if e is None: return None
