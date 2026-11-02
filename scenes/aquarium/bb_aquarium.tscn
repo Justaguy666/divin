@@ -37,12 +37,13 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_glass_shrimp.tscn" id="35_glass_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_notopala_river_snail.tscn" id="36_notopa"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_mary_river_turtle.tscn" id="37_velesu"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_tadpole_shrimp.tscn" id="38_water_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_cherax_destructor.tscn" id="38_water_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_northern_snake_necked_turtle.tscn" id="39_northe"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_pig_nosed_turtle.tscn" id="40_pig_no"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_northern_snapping_turtle.tscn" id="41_northe"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_arafura_file_snake.tscn" id="42_arafur"]
 
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_tadpole_shrimp.tscn" id="42_triops"]
 [node name="BbAquarium" type="Node2D" unique_id=770412284]
 
 [node name="Billabong" parent="." unique_id=90168738 instance=ExtResource("1_env")]
@@ -260,7 +261,7 @@ position = Vector2(361.5, 267.1)
 [node name="BbMaryRiverTurtle" parent="Creatures" unique_id=1279725117 instance=ExtResource("37_velesu")]
 position = Vector2(129.0, 267.1)
 
-[node name="BbTadpoleShrimp" parent="Creatures" unique_id=941165154 instance=ExtResource("38_water_")]
+[node name="BbCheraxDestructor" parent="Creatures" unique_id=941165154 instance=ExtResource("38_water_")]
 position = Vector2(331.4, 267.1)
 
 [node name="BbNorthernSnakeNeckedTurtle" parent="Creatures" unique_id=995302549 instance=ExtResource("39_northe")]
@@ -274,6 +275,9 @@ position = Vector2(442.3, 267.1)
 
 [node name="BbArafuraFileSnake" parent="Creatures" unique_id=429820028 instance=ExtResource("42_arafur")]
 position = Vector2(261.5, 267.1)
+
+[node name="BbTadpoleShrimp" parent="Creatures" unique_id=941165154 instance=ExtResource("42_triops")]
+position = Vector2(331.4, 267.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 

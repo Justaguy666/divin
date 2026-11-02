@@ -20,14 +20,14 @@ Biome look: very old, deep, crystal-clear cold lakes (Baikal, Biwa, Ohrid, Khöv
 - Crawlers: 4 rows walk_R, walk_L, idle_R, idle_L × 4 frames (snails also use walk_).
 - File names: `ac_<name>_<swim|crawl>_<W>x<H>_4f.png`; every sheet has a matching `ac_<name>.aseprite` with one tag per row and 0.12 s frames.
 
-## Roster (40 species: 30 swimmers, 10 crawlers)
+## Roster (40 species: 31 swimmers, 9 crawlers)
 | Group | Species (frame) |
 |---|---|
 | Small schooling | Siberian dace, Ohrid spirlin, Ohrid roach, honmoroko, isaza goby, koayu, small golomyanka, Biwa higai (all 32x28) |
-| Salmonids / whitefish | omul 40x28, Baikal whitefish 40x28, black grayling 42x32, white grayling 42x32, Khövsgöl grayling 42x32, lenok 44x28, Frolikha char 42x28, Ohrid belvica 36x28 |
+| Salmonids / whitefish | omul 40x28, Baikal whitefish 40x28, Baikal humpback whitefish (Coregonus pidschian) 56x22, black grayling 42x32, white grayling 42x32, Khövsgöl grayling 42x32, lenok 44x28, Frolikha char 42x28, Ohrid belvica 36x28 |
 | Sculpins / carp / bottom fish | yellowfin sculpin 36x28, longfin sculpin 36x28, nigorobuna 40x34, gengoro-buna 40x34, Ohrid trout 44x28, Biwa rock catfish 44x24, burbot 48x22, Sevan khramulya 40x28 |
 | Showpiece | big golomyanka 44x24, Baikal sturgeon 72x24, taimen 64x24, Biwa trout 52x24, Biwa giant catfish 64x24, Sevan trout 52x24 |
-| Crawlers | giant spiny amphipod 40x22, blue Baikal amphipod 24x14, stone sculpin 32x16, fat sculpin 34x18, deep-water sculpin 32x16, Benedictia snail 26x20, Baicalia snail 22x22, Baikal giant flatworm 40x10, Ohrid spined loach 34x12, Biwa yoshinobori 28x14 |
+| Crawlers | giant spiny amphipod 40x22, blue Baikal amphipod 24x14, stone sculpin 32x16, fat sculpin 34x18, deep-water sculpin 32x16, Benedictia snail 26x20, Baicalia snail 22x22, Ohrid spined loach 34x12, Biwa yoshinobori 28x14 |
 
 ## Swim layers (scene `area`, world y: surface 0, ground 264)
 - Upper: koayu (10–130), graylings (10–160), Biwa trout (20–170), dace, spirlin, honmoroko, belvica.

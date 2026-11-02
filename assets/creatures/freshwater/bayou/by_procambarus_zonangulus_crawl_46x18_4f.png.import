@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c70kqg04yj11m"
-path="res://.godot/imported/ac_baikal_giant_flatworm_crawl_40x10_4f.png-44f1562e0752f03577d2c61b5869e4b2.ctex"
+uid="uid://cvf58ryxqtk4k"
+path="res://.godot/imported/by_procambarus_zonangulus_crawl_46x18_4f.png-512a6d8d8325f8cb964194f1fe51e02a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/ancient_cold_lake/ac_baikal_giant_flatworm_crawl_40x10_4f.png"
-dest_files=["res://.godot/imported/ac_baikal_giant_flatworm_crawl_40x10_4f.png-44f1562e0752f03577d2c61b5869e4b2.ctex"]
+source_file="res://assets/creatures/freshwater/bayou/by_procambarus_zonangulus_crawl_46x18_4f.png"
+dest_files=["res://.godot/imported/by_procambarus_zonangulus_crawl_46x18_4f.png-512a6d8d8325f8cb964194f1fe51e02a.ctex"]
 
 [params]
 

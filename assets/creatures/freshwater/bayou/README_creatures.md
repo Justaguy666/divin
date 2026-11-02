@@ -41,13 +41,13 @@ with a 1 px side margin added so no frame touches the sheet edge.
 - Frame sizes come from each animal's anatomy plus its tilt; see `by_<name>_<swim|crawl>_<W>x<H>_4f.png`. Every sheet has a
   matching `by_<name>.aseprite` (one layer, one tag per row, 0.12 s frames) and its Godot `.import` file.
 
-## Roster (40 species: 29 swimmers, 11 crawlers)
+## Roster (41 species: 29 swimmers, 12 crawlers)
 
 | Group | Species (frame) |
 |---|---|
 | Small swimmers | bantam sunfish 32x26, flier 40x32, pirate perch 40x26, sailfin shiner 40x26, blackstripe topminnow 36x24, golden topminnow 34x24, bluefin killifish 30x22, rainwater killifish 32x24, least killifish 24x18, western mosquitofish 30x22, brook silverside 40x24, pugnose minnow 36x24, taillight shiner 38x26, cypress darter 30x22 |
 | Medium and large swimmers | bluegill 44x32, redear sunfish 46x32, warmouth 42x28, white crappie 46x34, largemouth bass 70x34, freshwater drum 62x36, bigmouth buffalo 74x40, threadfin shad 44x26, channel catfish 74x30, flathead catfish 76x30, bowfin 72x32, spotted gar 74x28, longnose gar 88x28, alligator gar 112x36, paddlefish 110x34 |
-| Floor crawlers | american alligator 98x16, alligator snapping turtle 48x16, razorback musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, lesser siren 50x14, three toed amphiuma 58x12, rainbow snake 66x8, tadpole madtom 36x12, hogchoker 34x22 |
+| Floor crawlers | american alligator 98x16, alligator snapping turtle 48x16, razorback musk turtle 32x14, blue crab 34x18, red swamp crawfish 52x14, mississippi grass shrimp 38x14, Ohio river shrimp (Macrobrachium ohione) 42x16, white river crawfish (Procambarus zonangulus) 46x18, rainbow snake 66x8, tadpole madtom 36x12, hogchoker 34x22 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining features |
@@ -81,14 +81,15 @@ with a 1 px side margin added so no frame touches the sheet edge.
 | longnose gar | swim 88x28 | y 0-130, speed 16 | Lepisosteus osseus: slender gar with a very long, narrow beak (about twice the head length), olive-brown back, silvery-white belly, a few dark spots on the rear body and the dorsal, anal and tail fins |
 | alligator gar | swim 112x36 | y 20-200, speed 12 | Atractosteus spatula: giant gar with a short, broad alligator-like snout lined with a double row of teeth, heavy body, olive-brown back mottled darker, pale yellowish belly, dark blotches on the rear fins, rounded tail |
 | paddlefish | swim 110x32 | y 60-230, speed 14 | Polyodon spathula: shark-like grey fish with a long flat paddle-shaped snout (a third of its length), a tiny eye, a huge pointed gill flap reaching back along the side, smooth scaleless skin, small dorsal set far back, forked tail with a longer upper lobe |
+| lesser siren | crawl 50x14 | floor, speed 7 | Siren intermedia: slender eel-like body with dark olive-charcoal sheen, vibrant bushy crimson external gills, only 2 miniature front forelimbs (no hind limbs) |
 | american alligator | crawl 98x16 | floor, speed 6 | Alligator mississippiensis: massive 98px apex crocodilian, olive-black armored back with double row of raised serrated scutes, razor-sharp white teeth along closed jawline, raised golden eye, thick sprawling limbs (Style v5: 18 colors) |
 | alligator snapping turtle | crawl 48x16 | floor, speed 4 | Macrochelys temminckii: massive turtle whose carapace carries three rows of tall spiky keels (a jagged, dinosaur-like back), dark brown-grey often greened with algae, a huge head with a sharply hooked beak, small eyes ringed with a star pattern, thick legs and a long tail edged with spiky scales (Style v5: 18 colors) |
 | razorback musk turtle | crawl 32x14 | floor, speed 6 | Sternotherus carinatus: razor-sharp tent-like triangular vertebral keel, horn to light tan scutes with radiating dark seams and flecks, pale speckled skin, sharply pointed snout and hooked beak, small plastron |
 | blue crab | crawl 34x18 | floor, speed 12 | Callinectes sapidus seen from the front, walking sideways: wide olive-green carapace with a long sharp spine at each side and small teeth along the front edge, eyes on short stalks, bright blue claws with red-orange fingertips, blue walking legs and a rear pair of flat swimming paddles |
 | red swamp crawfish | crawl 52x14 | floor, speed 10 | Procambarus clarkii: dark blood-red crawfish with a black wedge stripe along the top of the abdomen, long narrow claws covered in raised bright red bumps, a pointed rostrum |
 | mississippi grass shrimp | crawl 38x14 | floor, speed 8 | Palaemonetes kadiakensis: small clear shrimp, nearly invisible apart from faint brown speckles and stripes, a long upturned toothed rostrum, black eyes on short stalks, long whip antennae, thin legs, small first claws, a tail fan |
-| lesser siren | crawl 50x14 | floor, speed 6 | Siren intermedia: elongated eel-like salamander, slate-grey body with bushy coral-red external gill tufts, tiny four-toed front limbs only, keeled paddle tail (Style v5: 16 colors) |
-| three toed amphiuma | crawl 58x12 | floor, speed 6 | Amphiuma tridactylum: smooth cylindrical serpentine amphibian in dark chocolate-slate, tiny vestigial 3-toed limbs, spade-like snout, tapering paddle tail (Style v5: 15 colors) |
+| Ohio river shrimp | crawl 42x16 | floor, speed 8 | Macrobrachium ohione: largest native freshwater shrimp of North America, translucent amber body with subtle segment bands, slender bluish chelipeds, long antennae sweeping backward, 100% static body |
+| white river crawfish | crawl 46x18 | floor, speed 8 | Procambarus zonangulus: robust river crawfish, tan-olive carapace, distinctive white/pale tubercles on inner margin of heavy orange-tipped claws, 100% static body |
 | rainbow snake | crawl 66x8 | floor, speed 7 | Farancia erytrogramma: glossy iridescent blue-black aquatic snake with 3 vivid scarlet red longitudinal stripes, golden head accents, smooth ribbon sinuous crawl (Style v5: 12 colors) |
 | tadpole madtom | crawl 34x14 | floor, speed 8 | Noturus gyrinus: tiny tadpole-shaped catfish, a plump head tapering to a thin tail, plain yellow-brown to grey with a thin dark line along the side, the adipose fin joined to the rounded tail in one long fold, short barbels |
 | hogchoker | crawl 32x26 | floor, speed 6 | Trinectes maculatus: small, almost round sole lying on the mud, eyed side brown crossed by seven or eight thin dark bars, small eyes close together near the top of the head, no pectoral fins, dorsal and anal fringes running round the body and rippling |

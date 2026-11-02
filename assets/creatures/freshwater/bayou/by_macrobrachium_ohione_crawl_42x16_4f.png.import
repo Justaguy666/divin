@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df5au5s1bav3h"
-path="res://.godot/imported/by_three_toed_amphiuma_crawl_58x12_4f.png-9d59b81bb70052f984bff621e8bab4c7.ctex"
+uid="uid://cxna4cfnuwqnp"
+path="res://.godot/imported/by_macrobrachium_ohione_crawl_42x16_4f.png-6fa9a4a111d4f49400c1f161339c686f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/bayou/by_three_toed_amphiuma_crawl_58x12_4f.png"
-dest_files=["res://.godot/imported/by_three_toed_amphiuma_crawl_58x12_4f.png-9d59b81bb70052f984bff621e8bab4c7.ctex"]
+source_file="res://assets/creatures/freshwater/bayou/by_macrobrachium_ohione_crawl_42x16_4f.png"
+dest_files=["res://.godot/imported/by_macrobrachium_ohione_crawl_42x16_4f.png-6fa9a4a111d4f49400c1f161339c686f.ctex"]
 
 [params]
 

@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_deepwater_sculpin.tscn" id="37_deepwa"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_benedictia_snail.tscn" id="38_benedi"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_baicalia_snail.tscn" id="39_baical"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_baikal_giant_flatworm.tscn" id="40_baikal"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_coregonus_pidschian.tscn" id="40_baikal"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_ohrid_spined_loach.tscn" id="41_ohrid_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/ancient_cold_lake/ac_biwa_yoshinobori.tscn" id="42_biwa_y"]
 
@@ -254,7 +254,7 @@ position = Vector2(578.1, 267.1)
 [node name="AcBaicaliaSnail2" parent="Creatures" unique_id=713859355 instance=ExtResource("39_baical")]
 position = Vector2(326.0, 267.1)
 
-[node name="AcBaikalGiantFlatworm" parent="Creatures" unique_id=976669115 instance=ExtResource("40_baikal")]
+[node name="AcCoregonusPidschian" parent="Creatures" unique_id=976669115 instance=ExtResource("40_baikal")]
 position = Vector2(426.0, 267.1)
 
 [node name="AcOhridSpinedLoach" parent="Creatures" unique_id=270646204 instance=ExtResource("41_ohrid_")]
