@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkmpbxr3cn7uc"
-path="res://.godot/imported/fs_silty_hornsnail_crawl_30x18_4f.png-44f3cb1138891c25cbaa666d97d2752b.ctex"
+uid="uid://8lhqawgahov2"
+path="res://.godot/imported/fs_cambarus_robustus_crawl_44x18_4f.png-854834a88e995927cd702bd346f1a2fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/forest_stream/fs_silty_hornsnail_crawl_30x18_4f.png"
-dest_files=["res://.godot/imported/fs_silty_hornsnail_crawl_30x18_4f.png-44f3cb1138891c25cbaa666d97d2752b.ctex"]
+source_file="res://assets/creatures/freshwater/forest_stream/fs_cambarus_robustus_crawl_44x18_4f.png"
+dest_files=["res://.godot/imported/fs_cambarus_robustus_crawl_44x18_4f.png-854834a88e995927cd702bd346f1a2fc.ctex"]
 
 [params]
 

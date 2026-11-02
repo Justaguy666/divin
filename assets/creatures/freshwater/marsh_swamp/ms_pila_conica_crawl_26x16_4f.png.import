@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnrt53i8b4od6"
-path="res://.godot/imported/ms_great_pond_snail_crawl_32x24_4f.png-38217885893675de9f1dcc1a05c9157f.ctex"
+uid="uid://cg6eo2vngodm1"
+path="res://.godot/imported/ms_pila_conica_crawl_26x16_4f.png-b202c4ab2d30ba3fb3cc36cfaab6cb2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/marsh_swamp/ms_great_pond_snail_crawl_32x24_4f.png"
-dest_files=["res://.godot/imported/ms_great_pond_snail_crawl_32x24_4f.png-38217885893675de9f1dcc1a05c9157f.ctex"]
+source_file="res://assets/creatures/freshwater/marsh_swamp/ms_pila_conica_crawl_26x16_4f.png"
+dest_files=["res://.godot/imported/ms_pila_conica_crawl_26x16_4f.png-b202c4ab2d30ba3fb3cc36cfaab6cb2c.ctex"]
 
 [params]
 

@@ -133,15 +133,15 @@ Each swimmer moves the way its kind swims (as in the ac / bw / pf references): w
 | gar | lurks: rear-set dorsal and anal move with the tail, pectorals scull | 5 | grass pickerel, northern pike |
 | eel | the fin folds and tail ripple as one strip (the body itself does not bend) | 8-10 | frog tadpole (10), asian swamp eel, european eel |
 
-## Roster (40 species: 31 swimmers, 9 crawlers)
+## Roster (42 species: 30 swimmers, 12 crawlers)
 The frog tadpole and the softshell turtle (kept swimming drawing) are swimmers; loaches, bullhead, axolotl, newts, the pond
 turtle, the pond snail and the crayfish walk on the floor.
 
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | european bitterling 36x24, rosy bitterling 36x24, sunbleak 36x24, medaka 32x22, topmouth gudgeon 36x26, three spined stickleback 32x22, ninespine stickleback 32x22, okefenokee pygmy sunfish 28x20, blackbanded sunfish 32x26, bluespotted sunfish 32x26, banded killifish 36x24, northern redbelly dace 34x24, golden shiner 44x28, paradise fish 42x28, frog tadpole 30x22 |
+| Small swimmers | european bitterling 36x24, rosy bitterling 36x24, sunbleak 36x24, medaka 32x22, topmouth gudgeon 36x26, three spined stickleback 32x22, ninespine stickleback 32x22, okefenokee pygmy sunfish 28x20, blackbanded sunfish 32x26, bluespotted sunfish 32x26, banded killifish 36x24, northern redbelly dace 34x24, golden shiner 44x28, paradise fish 42x28, East Asian bullfrog (Hoplobatrachus rugulosus) 38x22 |
 | Medium and large swimmers | crucian carp 48x30, rudd 46x28, tench 54x30, european perch 48x28, ruffe 38x24, pumpkinseed 42x30, amur sleeper 40x26, mandarin fish 56x34, black bullhead 52x26, grass pickerel 52x22, asian swamp eel 58x18, european eel 64x20, northern snakehead 64x26, northern pike 80x28, wels catfish 96x30 |
-| Bottom fish, amphibians, turtles, snail, crayfish | stone loach 40x14, european weatherfish 52x12, european bullhead 38x16, axolotl 38x16, chinese fire bellied newt 32x12, great crested newt 36x14, chinese softshell turtle 50x22, european pond turtle 36x14, great pond snail 32x24, noble crayfish 52x18 |
+| Bottom fish, amphibians, turtles, snail, crabs, crayfish | stone loach 40x14, european weatherfish 52x12, european bullhead 38x16, axolotl 38x16, great crested newt (Triturus cristatus) 36x14, chinese fire-bellied newt (Cynops orientalis) 32x12, freshwater field crab (Somanniathelphusa sinensis) 36x14, Chinese mitten crab (Eriocheir sinensis) 42x16, chinese softshell turtle 50x22, european pond turtle 36x14, black apple snail (Pila conica) 26x16, noble crayfish 52x18 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining set (v3: shape / fins / barbels / pattern / colour) |
@@ -160,7 +160,7 @@ turtle, the pond snail and the crayfish walk on the floor.
 | northern redbelly dace | swim 34x24 | y 40-200, speed 26 | small dace / brass back / TWO DARK STRIPES - the upper one breaking into dashes toward the head - over a CRIMSON belly / pale gold fins |
 | golden shiner | swim 44x28 | y 30-190, speed 26 | deep compressed shiner / a GOLD flank under a brass-olive back / one thin lateral line that DIPS low under the belly curve / small upturned mouth / crimson-tinted pelvic and anal fins |
 | paradise fish | swim 42x28 | y 0-150, speed 16 | the BANDED labyrinth fish - alternating INDIGO and CRIMSON vertical bands over a charcoal body / a blue-black GILL SPOT ringed crimson / long flowing indigo dorsal and anal / deeply forked crimson tail with trailing filaments / thread pelvics |
-| frog tadpole | swim 30x22 | y 120-256, speed 12 | round BODY flowing into a long muscular TAIL with clear fin folds above and below / peat-brown with a few dark speckles and pale gold flecks / eyes on the sides of the head / no paired fins |
+| East Asian bullfrog | swim 38x22 | y 60-250, speed 14 | Hoplobatrachus rugulosus (Ech dong): robust green-olive body with dark moss markings, distinct glandular skin ridges along back, pale cream belly, powerful hind legs kicking in swimming cycle, webbed toes |
 | crucian carp | swim 48x30 | y 120-250, speed 14 | deep carp with a HIGH-ARCHED back and no barbels / plain brass-bronze body / a long convex dorsal / a dark SPOT on the tail base / rounded brass fins, slightly notched tail |
 | rudd | swim 46x28 | y 20-180, speed 22 | deep compressed cyprinid with an upturned mouth / reed-green back over a brass flank / blazing CRIMSON pelvic, anal and tail fins / red-orange eye / dorsal set behind the pelvics |
 | tench | swim 54x30 | y 170-256, speed 12 | THICK smooth-skinned fish with a thick tail stalk / dark reed-green with a brass sheen on the flank, no pattern / a tiny RED EYE / big rounded dark fins / one short barbel at the mouth corner |
@@ -179,12 +179,13 @@ turtle, the pond snail and the crayfish walk on the floor.
 | stone loach | crawl 40x14 | floor, speed 8 | slender round-bodied LOACH / brass-olive with big soft brown BLOTCHES along the side / SIX short barbels round the mouth / small eyes high on the head / a dark bar at the tail base |
 | european weatherfish | crawl 52x12 | floor, speed 8 | long EEL-LIKE loach / peat-brown with a pale GOLD STRIPE along the upper side over a broad dark midline stripe / TEN barbels round the small mouth / rounded tail |
 | european bullhead | crawl 38x16 | floor, speed 6 | FLAT broad head with eyes on top, body tapering to the tail / mahogany-brown with three dark BANDS and soft mottling / huge FAN pectorals crossed by dark bars / two dorsal fins |
+| great crested newt | crawl 36x14 | floor, speed 6 | Triturus cristatus (Sa giong mao chau Au): velvety black-brown body speckled with stardust pearl specks, wavy serrated breeding dorsal crest, silver-blue tail flash, flaming orange-yellow belly with black blotches |
 | axolotl | crawl 38x16 | floor, speed 5 | Ambystoma mexicanum (leucistic): soft translucent porcelain-pink body, 3 pairs of vibrant hot-pink feathery external gills, smiling mouth, paddle tail with delicate fin fold (Style v5: 31 colors) |
-| chinese fire bellied newt | crawl 32x12 | floor, speed 6 | Cynops orientalis: dark slate-charcoal warty dorsal skin, fiery orange-red belly with bold black blotches, orange toe tips, paddle tail (Style v5: 21 colors) |
-| great crested newt | crawl 36x14 | floor, speed 6 | Triturus cristatus: dark warty body with fine white stippling on flanks, prominent jagged dorsal crest interrupted at hips, bright orange-yellow belly with dark spots, silvery tail stripe (Style v5: 24 colors) |
+| freshwater field crab | crawl 36x14 | floor, speed 8 | Somanniathelphusa sinensis (Cua dong): rounded subquadrate peat-brown carapace with H-groove, strong chelipeds with pale tips, 3 pairs of nimble walking legs, 100% static body |
+| Chinese mitten crab | crawl 42x16 | floor, speed 9 | Eriocheir sinensis (Cua long): olive-green carapace with lateral teeth, distinctive thick velvety fur-covered mittens on chelipeds, long slender walking legs, 100% static body |
 | chinese softshell turtle | swim 50x22 | y 150-256, speed 12 | Pelodiscus sinensis (six direction rows): flat leathery disc shell without scutes, khaki-olive with pale margin, long tubular snorkel snout, broad 3-clawed paddle flippers (Style v5: 24 colors) |
 | european pond turtle | crawl 36x14 | floor, speed 6 | Emys orbicularis: obsidian-brown shell and dark skin sprinkled with radiant gold dots and streaks, slender long tail, yellowish plastron edge (Style v5: 26 colors) |
-| great pond snail | crawl 32x24 | floor, speed 2 | thin amber-horn translucent shell with a massive bulbous body whorl and acute tall spire (-42°) / broad triangular cephalic tentacles (flaps - Lymnaeidae hallmark) / large ear-shaped aperture with recurved lip (no operculum) / pale grey foot gliding smoothly |
+| black apple snail | crawl 26x16 | floor, speed 3 | Pila conica (Oc nhoi / Oc buou den): globose glossy dark brown shell with fine growth lines, acute spire, calcified operculum, muscular creeping foot with slender sensory tentacles |
 | noble crayfish | crawl 52x18 | floor, speed 10 | BIG dark peat-brown crayfish / rough heavy claws whose undersides and joints are CRIMSON / toothed rostrum with carina / lateral spinelets |
 
 ## Scenes

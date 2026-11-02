@@ -32,8 +32,8 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_muskellunge.tscn" id="30_muskel"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_river_redhorse.tscn" id="31_river_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_american_shad.tscn" id="32_americ"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_hellbender.tscn" id="33_hellbe"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_mudpuppy.tscn" id="34_mudpup"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_salvelinus_fontinalis.tscn" id="33_hellbe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_elliptio_complanata.tscn" id="34_mudpup"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_appalachian_brook_crayfish.tscn" id="35_appala"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_mottled_sculpin.tscn" id="36_mottle"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_northern_madtom.tscn" id="37_hellgr"]
@@ -41,8 +41,10 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_central_mudminnow.tscn" id="39_flathe"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_rusty_crayfish.tscn" id="40_water_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_eastern_musk_turtle.tscn" id="41_easter"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_silty_hornsnail.tscn" id="42_silty_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_cambarus_robustus.tscn" id="42_silty_"]
 
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_mudpuppy.tscn" id="43_mudpuppy"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/forest_stream/fs_hellbender.tscn" id="44_hellbender"]
 [node name="FsAquarium" type="Node2D" unique_id=770412284]
 
 [node name="ForestStream" parent="." unique_id=90168738 instance=ExtResource("1_env")]
@@ -218,10 +220,10 @@ position = Vector2(164.8, 106.8)
 [node name="FsAmericanShad2" parent="Creatures" unique_id=191318940 instance=ExtResource("32_americ")]
 position = Vector2(530.6, 95.6)
 
-[node name="FsHellbender" parent="Creatures" unique_id=353858326 instance=ExtResource("33_hellbe")]
+[node name="FsSalvelinusFontinalis" parent="Creatures" unique_id=353858326 instance=ExtResource("33_hellbe")]
 position = Vector2(272.3, 267.1)
 
-[node name="FsMudpuppy" parent="Creatures" unique_id=1692420203 instance=ExtResource("34_mudpup")]
+[node name="FsElliptioComplanata" parent="Creatures" unique_id=1692420203 instance=ExtResource("34_mudpup")]
 position = Vector2(572.3, 267.1)
 
 [node name="FsAppalachianBrookCrayfish" parent="Creatures" unique_id=1268488104 instance=ExtResource("35_appala")]
@@ -260,11 +262,17 @@ position = Vector2(426.0, 267.1)
 [node name="FsEasternMuskTurtle" parent="Creatures" unique_id=270646204 instance=ExtResource("41_easter")]
 position = Vector2(219.1, 267.1)
 
-[node name="FsSiltyHornsnail" parent="Creatures" unique_id=1011978954 instance=ExtResource("42_silty_")]
+[node name="FsCambarusRobustus" parent="Creatures" unique_id=1011978954 instance=ExtResource("42_silty_")]
 position = Vector2(318.6, 267.1)
 
-[node name="FsSiltyHornsnail2" parent="Creatures" unique_id=1738592513 instance=ExtResource("42_silty_")]
+[node name="FsCambarusRobustus2" parent="Creatures" unique_id=1738592513 instance=ExtResource("42_silty_")]
 position = Vector2(361.5, 267.1)
+
+[node name="FsMudpuppy" parent="Creatures" unique_id=1692420203 instance=ExtResource("43_mudpuppy")]
+position = Vector2(572.3, 267.1)
+
+[node name="FsHellbender" parent="Creatures" unique_id=353858326 instance=ExtResource("44_hellbender")]
+position = Vector2(272.3, 267.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 

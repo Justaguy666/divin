@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbvssrakjy11c"
-path="res://.godot/imported/ms_frog_tadpole_swim_26x14_4f.png-19d678e0627de4cb09d69c8d74a06307.ctex"
+uid="uid://bku28geodqbkp"
+path="res://.godot/imported/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png-1d7a7b33ab3bf7cf914430f897d6e7dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/marsh_swamp/ms_frog_tadpole_swim_26x14_4f.png"
-dest_files=["res://.godot/imported/ms_frog_tadpole_swim_26x14_4f.png-19d678e0627de4cb09d69c8d74a06307.ctex"]
+source_file="res://assets/creatures/freshwater/marsh_swamp/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png"
+dest_files=["res://.godot/imported/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png-1d7a7b33ab3bf7cf914430f897d6e7dc.ctex"]
 
 [params]
 

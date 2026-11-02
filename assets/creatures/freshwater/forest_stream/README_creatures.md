@@ -134,15 +134,15 @@ Each swimmer moves the way its kind swims (as in the ac / bw / pf references): w
 | gar | lurks: rear-set dorsal and anal move with the tail, pectorals scull | 5 | muskellunge |
 | eel | the low dorsal fins and tail ripple as one strip (the body itself does not bend) | 8 | american brook lamprey |
 
-## Roster (40 species: 31 swimmers, 9 crawlers)
+## Roster (42 species: 31 swimmers, 11 crawlers)
 Darters live on the bottom but are swimmers in the lowest band; the madtom, stonecat, sculpin, salamanders, crayfish, turtle and
 snail walk on the floor.
 
 | Group | Species (frame) |
 |---|---|
 | Small minnows, topminnow and darters | blacknose dace 36x24, longnose dace 38x24, southern redbelly dace 36x24, rosyside dace 38x26, warpaint shiner 40x28, saffron shiner 36x26, rosyface shiner 36x24, northern studfish 40x26, central mudminnow 34x24, rainbow darter 32x22, greenside darter 36x24, redline darter 32x20, tangerine darter 42x26, fantail darter 34x22, tessellated darter 32x20 |
-| Medium and large swimmers | central stoneroller 44x28, bluehead chub 46x28, creek chub 48x28, fallfish 56x30, northern hog sucker 48x26, white sucker 54x26, river redhorse 62x32, longear sunfish 40x30, rock bass 44x32, smallmouth bass 60x32, logperch 46x24, walleye 66x28, sauger 62x26, muskellunge 80x28, american shad 60x32, american brook lamprey 48x16 |
-| Bottom dwellers and crawlers | northern madtom 38x12, stonecat 46x16, mottled sculpin 38x16, hellbender 48x12, mudpuppy 40x16, appalachian brook crayfish 52x18, rusty crayfish 52x18, eastern musk turtle 32x16, silty hornsnail 30x18 |
+| Medium and large swimmers | central stoneroller 44x28, bluehead chub 46x28, creek chub 48x28, fallfish 56x30, northern hog sucker 48x26, white sucker 54x26, river redhorse 62x32, longear sunfish 40x30, rock bass 44x32, smallmouth bass 60x32, logperch 46x24, walleye 66x28, sauger 62x26, muskellunge 80x28, american shad 60x32, american brook lamprey 48x16, Brook trout (Salvelinus fontinalis) 58x26 |
+| Bottom dwellers and crawlers | northern madtom 38x12, stonecat 46x16, mottled sculpin 38x16, appalachian brook crayfish 52x18, rusty crayfish 52x18, eastern musk turtle 32x16, mudpuppy (Necturus maculosus) 40x16, hellbender (Cryptobranchus alleganiensis) 48x12, eastern elliptio (Elliptio complanata) 24x12, big water crayfish (Cambarus robustus) 44x18 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining set (v3: shape / fins / barbels / pattern / colour) |
@@ -178,15 +178,17 @@ snail walk on the floor.
 | muskellunge | swim 80x28 | y 20-200, speed 16 | very long DUCKBILL pike, dorsal and anal set far back / river-green with seven dark vertical BARS / pale belly / rust-bronze fins with dark SPOTS / forked tail |
 | american shad | swim 60x32 | y 20-180, speed 30 | deep silver HERRING / pool-teal back over a pearl flank / a black SHOULDER SPOT followed by a row of four smaller spots / saw-edged belly / DEEPLY forked tail |
 | american brook lamprey | swim 48x16 | y 220-258, speed 10 | EEL-like lamprey with no paired fins / charcoal-grey back, pale belly / a short row of GILL PORES behind the eye / oval sucking-disc mouth / two low dorsal fins running into the tail fin |
+| mudpuppy | crawl 40x16 | floor, speed 6 | Necturus maculosus: mottled granite-grey aquatic salamander, 3 pairs of fluffy bright crimson external gills fanning out like crowns, paddle tail with dark spots |
+| hellbender | crawl 48x12 | floor, speed 5 | Cryptobranchus alleganiensis: giant prehistoric river salamander, broad flat head, dramatic undulating frilled lateral skin folds (lasagna folds) along flanks |
 | northern madtom | crawl 38x12 | floor, speed 8 | small madtom catfish / sand-copper with THREE bold black SADDLES (under the dorsal, over the adipose, at the tail base) / dark-mottled head / a dark crescent across the rounded tail / pale barbels |
 | stonecat | crawl 46x16 | floor, speed 8 | plain grey catfish with a flat head / a PALE NAPE SADDLE in front of the dorsal and a small pale blotch behind it / long low adipose KEEL running into a square tail with a PALE MARGIN / pale barbels |
 | mottled sculpin | crawl 38x16 | floor, speed 6 | big FLAT head with high eyes, body tapering to the tail / olive with three dark SADDLES and soft mottling / huge FAN pectorals crossed by dark BARS / spiny first dorsal with a black spot and an ORANGE EDGE |
-| hellbender | crawl 48x12 | floor, speed 5 | Cryptobranchus alleganiensis: flat giant salamander, broad flattened head with tiny eyes, prominent wrinkled skin folds along lower flank, olive-brown mottled slate body, tall keeled paddle tail (Style v5: 19 colors) |
-| mudpuppy | crawl 40x16 | floor, speed 6 | Necturus maculosus: slate-grey river salamander with scattered dark spots, broad flat head, 3 pairs of prominent bushy maroon feathery external gills, four-toed walking legs (Style v5: 21 colors) |
+| Brook trout | swim 58x26 | y 50-230, speed 20 | Salvelinus fontinalis: dark olive back with yellowish vermiculation marble, flaming orange-red belly, flank with red spots ringed in blue halos, white leading edge with black stripe on lower fins |
+| eastern elliptio | crawl 24x12 | floor, speed 2 | Elliptio complanata: elongated trapezoidal freshwater mussel shell in dark brown to blackish periostracum with concentric growth rings, pale muscular creeping foot |
 | appalachian brook crayfish | crawl 52x18 | floor, speed 10 | stream crayfish with arched deep body / olive-brown with dark mottling / broad heavy claws with reddish fingertips / pale walking legs |
 | rusty crayfish | crawl 52x18 | floor, speed 10 | brown crayfish / rusty-red spot on each side of the carapace / big claws with black band before orange fingertips / long translucent antennae |
 | eastern musk turtle | crawl 32x16 | floor, speed 6 | Sternotherus odoratus (stinkpot): small high-domed smooth olive-brown shell, dark head with two distinct bright yellow stripes (above/below eye), pointed snout with chin barbels, small yellowish plastron (Style v5: 27 colors) |
-| silty hornsnail | crawl 30x18 | floor, speed 2 | Pleurocera: solid horn-shaped conical shell in warm copper-brown with 2 prominent chocolate spiral bands, tear-drop horny operculum on rear foot, slender tentacles |
+| big water crayfish | crawl 44x18 | floor, speed 8 | Cambarus robustus: heavy mountain stone crayfish, robust olive-brown carapace, exceptionally wide powerful claws with large gap between curved fingers and orange-red tips, 100% static body |
 
 ## Scenes
 `scenes/creatures/freshwater/forest_stream/fs_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
