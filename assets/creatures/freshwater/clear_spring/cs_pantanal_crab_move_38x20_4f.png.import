@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw6kqbyuxxnci"
-path="res://.godot/imported/ms_eriocheir_sinensis_crawl_42x16_4f.png-6df1c0f362c2423b62920c1041899710.ctex"
+uid="uid://dow6sw0oaw6c8"
+path="res://.godot/imported/cs_pantanal_crab_move_38x20_4f.png-2bf3a42e899519f15a18bc927b03cf99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/marsh_swamp/ms_eriocheir_sinensis_crawl_42x16_4f.png"
-dest_files=["res://.godot/imported/ms_eriocheir_sinensis_crawl_42x16_4f.png-6df1c0f362c2423b62920c1041899710.ctex"]
+source_file="res://assets/creatures/freshwater/clear_spring/cs_pantanal_crab_move_38x20_4f.png"
+dest_files=["res://.godot/imported/cs_pantanal_crab_move_38x20_4f.png-2bf3a42e899519f15a18bc927b03cf99.ctex"]
 
 [params]
 

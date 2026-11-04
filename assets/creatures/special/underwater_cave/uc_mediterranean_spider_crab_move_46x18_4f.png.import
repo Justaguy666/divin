@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1427ko87rm0y"
-path="res://.godot/imported/by_blue_crab_crawl_34x18_4f.png-8f50643deba14bfcb13157a26dd206e3.ctex"
+uid="uid://by5yhkw5ndj7b"
+path="res://.godot/imported/uc_mediterranean_spider_crab_move_46x18_4f.png-0cb07a8473edf4b6e3cef6112d20525f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/bayou/by_blue_crab_crawl_34x18_4f.png"
-dest_files=["res://.godot/imported/by_blue_crab_crawl_34x18_4f.png-8f50643deba14bfcb13157a26dd206e3.ctex"]
+source_file="res://assets/creatures/special/underwater_cave/uc_mediterranean_spider_crab_move_46x18_4f.png"
+dest_files=["res://.godot/imported/uc_mediterranean_spider_crab_move_46x18_4f.png-0cb07a8473edf4b6e3cef6112d20525f.ctex"]
 
 [params]
 

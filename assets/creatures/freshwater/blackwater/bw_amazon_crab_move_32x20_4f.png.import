@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bku28geodqbkp"
-path="res://.godot/imported/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png-1d7a7b33ab3bf7cf914430f897d6e7dc.ctex"
+uid="uid://dxmnpmx8mjhjs"
+path="res://.godot/imported/bw_amazon_crab_move_32x20_4f.png-1dd686665b5a5ab0aa50b030805a7d02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/marsh_swamp/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png"
-dest_files=["res://.godot/imported/ms_somanniathelphusa_sinensis_crawl_36x14_4f.png-1d7a7b33ab3bf7cf914430f897d6e7dc.ctex"]
+source_file="res://assets/creatures/freshwater/blackwater/bw_amazon_crab_move_32x20_4f.png"
+dest_files=["res://.godot/imported/bw_amazon_crab_move_32x20_4f.png-1dd686665b5a5ab0aa50b030805a7d02.ctex"]
 
 [params]
 

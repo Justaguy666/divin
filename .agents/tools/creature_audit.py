@@ -43,7 +43,7 @@ def sprites(d, rev=None):
         m = re.search(r'_(\d+)x(\d+)_4f', p)
         if m:
             w, h = int(m[1]), int(m[2])
-            out.append((os.path.basename(p), load(p).convert('RGBA').crop((0, 0, w, h)), 'crawl' in p))
+            out.append((os.path.basename(p), load(p).convert('RGBA').crop((0, 0, w, h)), ('crawl' in p or 'move' in p)))
     return out
 
 
@@ -61,9 +61,10 @@ def sheet_checks(d, rev=None):
         if not m:
             continue
         w, h = int(m[1]), int(m[2])
-        crawl = 'crawl' in p
-        row_count = 4 if crawl else 6
+        crawl = ('crawl' in p or 'move' in p)
         sheet = load(p).convert('RGBA')
+        actual_rows = sheet.size[1] // h if (h > 0 and sheet.size[1] % h == 0) else 0
+        row_count = actual_rows if actual_rows in (3, 4, 6) else (4 if crawl else 6)
         dim_ok = sheet.size == (w * 4, h * row_count)
         ac_bad = edge_rows = 0
         if dim_ok:
