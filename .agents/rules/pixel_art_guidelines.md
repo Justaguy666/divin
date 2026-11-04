@@ -70,23 +70,47 @@ The user identifies `pf_`, `bw_` and `ac_` as the satisfying reference families.
   - Draw only the E-facing frames; SE/NE are the E frames rotated (RotSprite), W/SW/NW are mirrors.
   - Tilt: 25° for small fish, 12-20° for deep-bodied/larger fish, 8-10° for very long fish (needlefish, arowana, sturgeon).
   - **E/W rows must swim level.** Never bake a head-up/head-down posture into the base frames (players read it as "always diving" — e.g. headstander, pencilfish were rejected for this).
-- **Crawlers (Bottom-dwellers, snails, shrimp, crabs)**:
-  - Layout: 4 rows (walk_R, walk_L, idle_R, idle_L). For snails, use crawl_R/L.
+- **Crawlers (Bottom-dwellers, snails, shrimp, crayfish)**:
+  - Layout: 4 rows (move_R, move_L, idle_R, idle_L). Unified across all benthic creatures (no separate walk_/crawl_ tags).
   - Animation: 4 frames per row. Body does not bob; legs, claws, antennae, foot or fins carry the motion.
   - The lowest pixel of every frame sits exactly on the last row (y = H-1). Bottom fish clip fin pixels below the belly at the floor.
   - Crustacean legs and antennae are separate crisp 1-px lines (each walking leg distinct, spaced ≥2 px); never a blob of legs.
   - Shelled species (whelk, hermit crab, triton, elimia): shell compact and low, angled back over the body.
-  - Crabs are drawn from the front (they walk sideways).
-  - Non-fish animals (crayfish, crabs, snails, turtles, salamanders, newts): one rounded body mass lit from the upper front, natural
+  - Non-fish animals (crayfish, snails, turtles, salamanders, newts): one rounded body mass lit from the upper front, natural
     colour (not muted toward the water), segments / seams as soft grooves (no light / dark barcode), pale soft parts (snail foot and
     head, thin translucent legs and antennae). Salamanders and newts keep the body still; legs bend at elbow and knee with three
     toes on the floor. Draw them from photos of the species (proportions, eye position, colour, pattern).
-- **Canvas Sizes**: Match the creature's form factor and keep the size in the file name: `<prefix>_<name>_<swim|crawl>_<W>x<H>_4f.png` (e.g. small fish `32x28`, discus `44x44`, altum `44x52`, stingray `56x16`, arowana `64x24`). Tiny species (chili rasbora, ruby tetra) keep the 32x28 frame and simply draw a smaller body.
+- **CrabScurriers (True Crabs & frontal crustaceans)**:
+  - **Layout & Structure**: Compact 3 rows (`move`, `idle`, `wave`), 4 frames per row. Drawn in frontal view facing the camera. Left/Right locomotion is dynamically flipped in-engine (`sprite.flip_h = (_dir < 0)`), cutting sheet redundancy by 40% compared to 5-row or lateral crawlers.
+  - **Animation Rows**:
+    - Row 0 (`move`): Lateral leg crawl cycle (scuttles sideways across the substrate).
+    - Row 1 (`idle`): Neutral alert stance, firmly resting on the tank floor.
+    - Row 2 (`wave`): Signature chela waving display (múa càng). In-engine resets `sprite.flip_h = false` to keep bilateral symmetry.
+  - **Mandatory Rules for Chela Waving Animation (`wave`)**:
+    - **100% Cheliped Isolation**: The animation strictly moves ONLY the chelipeds (claws: dactyl, propodus, carpus, merus joints). ZERO pixels of the carapace, eyestalks, mouthparts, sternum, or walking legs may move. The body and walking legs must remain 100% stationary, rigid, and anchored to the substrate (`y = H-1`).
+    - **100% Cheliped Completeness**: Every pixel belonging to the claw structure must move as a cohesive unit. This includes dense setae/velvety mitten hair (e.g. Chinese mitten crab `ms_eriocheir_sinensis`) and proximal merus joints. Never leave orphaned or disconnected claw pixels on the carapace.
+    - **Morphological Differentiation (2 distinct waving styles)**:
+      1. *Broad/Robust Crabs* (Blue crab, Edible crab, Amazon crab, Pantanal crab, Rice paddy crab, Mitten crab): Rhythmic lateral flare and upward reach (Frame 0: neutral -> Frame 1: initial lift -> Frame 2: peak upward & outward flare -> Frame 3: smooth return to neutral).
+      2. *Slender/Spindly Crabs* (Spider crabs, *Inachidae*, *Majidae*, e.g. `uc_mediterranean_spider_crab`): **Compact vertical lift** (subtle 1-2 px upward lift, $dx \approx 0$, no wide lateral flare). Do NOT splay slender claws outward, which clashes with delicate spindly walking legs.
+  - **In-Engine Behavior Parameters (`crab_scurrier.gd`)**:
+    - `bob_amount = 0.0` (crabs move flat on the floor; vertical bobbing is forbidden).
+    - `speed`: 7.0 - 13.0 px/s (tuned by body mass: heavy/deepsea 7-9, nimble 11-13).
+    - `move_time`: `Vector2(0.6..1.5, 1.8..3.5)`
+    - `idle_time`: `Vector2(0.8..2.0, 2.2..5.0)`
+    - `wave_chance`: 0.30 - 0.50 (chance to trigger waving display when entering idle).
+    - `wave_time`: `Vector2(1.2..2.0, 2.2..4.0)`
+- **Canvas Sizes**: Match the creature's form factor and keep the size in the file name: `<prefix>_<name>_<swim|move>_<W>x<H>_4f.png` (e.g. small fish `32x28`, discus `44x44`, altum `44x52`, stingray `56x16`, arowana `64x24`). Tiny species (chili rasbora, ruby tetra) keep the 32x28 frame and simply draw a smaller body.
 - **Size hierarchy** (deep, full bodies but compact): small fish frame 32-36 x 28 (body 27-32 px); medium frame 34-44 (body 30-40); showpieces frame 46-62 (body 44-60, never wider than 62); small crawlers 24-38 px, large crawlers 34-48 px (long eels up to 58x16).
 - Prefer ≥1 px of safety margin where the species and frame allow it. Some accepted PF/BW/AC swimmer rows touch the cell boundary; inspect those tips in the real viewport and confirm they do not clip before treating contact as an error.
 - Every sheet has a matching `<prefix>_<name>.aseprite` with one tag per row.
 
 ## 2. Rendering & Shapes (Core Style)
+- **Species Selection & Roster Curation (4-Condition Filter)**: Every species in a roster must be validated against:
+  1. *Aquarium value* (kept in home aquaria or exhibited in major public oceanariums / deep-sea aquaria), OR
+  2. *Commercial value* (prized commercial fishery, culinary, or aquaculture species), OR
+  3. *Natural aesthetic wonder* (striking, charismatic natural morphology even if strictly wild/protected),
+  AND
+  4. *Endemic & Non-overlapping* (authentic to the biome's ecological habitat; zero silhouette or functional overlap with other species in the biome or project, "anti-na ná nhau").
 - **Silhouette first & Anti-homogenization**: every species has its own unique body profile (depth, head slope, mouth posture, fin insertions, caudal peduncle depth, tail fork). Never reuse generic body archetypes (e.g. `MINNOW`, `TETRA`, `DEEP`) across multiple species in a biome—shared templates create a monotonous, repetitive roster ("na ná nhau"). In generator biomes, define a custom profile `P` per species grounded in biological references.
 - **Photos first**: look at real photographs of a species (side views) before drawing or fixing it, and check its shape, eye position, colours and signature parts against them. The photos give the species' traits, not its size: sprite size follows the size hierarchy in section 1, so giant species still fit a game frame.
 - **Clean Cel-Shading over Dithering**: Shading must use clean, solid color clusters (banded cel-shading, 4-15px chunks) with smooth tonal transitions. Prohibit high-frequency 1-2px checkerboard dithering across the body (`PILOT_DITH = 0.0`): at native 1:1 scale, micro-dithering turns into noisy, dirty salt-and-pepper grain that destroys form clarity and cel-shaded volume.

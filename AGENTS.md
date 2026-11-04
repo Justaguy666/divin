@@ -5,7 +5,7 @@ talk to him in Vietnamese, write repo docs and code comments in English.
 
 ## Where to look first
 - `.agents/rules/pixel_art_guidelines.md` - creature sheet layout, base rendering style, per-biome art direction.
-- `.agents/rules/creature_workflow.md` - the single creature process: new biome, new or replacement species, fixing wrong sheets,
+- `.agents/rules/creature_workflow.md` - the single creature process: new biome, new or replacement species, species selection criteria (aquarium, commercial, or aesthetic wonder + endemic & non-overlapping), fixing wrong sheets,
   restyling a biome; stage 1 design (v3 colours, sets, gaits) and stage 2 reference match (v4 shading, fins and fin motion vs
   ac / bw / pf), with Khoi's approval at each step, plus status per biome. Other docs hold facts and point here.
 - `.agents/tools/creature_gen/README.md` - the creature sprite generator (species are code) and its analysis / preview scripts.

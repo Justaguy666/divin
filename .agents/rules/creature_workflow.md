@@ -25,6 +25,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 | bayou | `by` | `by1-3` | 0.36 | v1 | - |
 | cold water | `cw` | `cw1-4` | 0.36 | v1 | - |
 | underwater cave | `uc` | `uc1-3` | 0.21 | v1 | - |
+| cold seep | `sp` | `seep1-3` | 0.19 (dark teal) | in progress (25 species in `_gen/out_sp/`, 15 candidate species surveyed) | - |
 
 `pf`, `bw`, `ac` are the accepted references, drawn by hand - never restyle them (their hand process is in
 `blackwater/README_creatures.md`). Every other biome has no creatures yet and is made with path A.
@@ -67,8 +68,16 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 ### A. New biome
 1. **Roster first, approved by Khoi.** Research the real fauna of the habitat (region, water type, depth range) and propose
    about 40 species: 25-30 swimmers and 10-15 crawlers / bottom animals; small, medium and large frames (`pixel_art_guidelines.md`
-   1); every water band used (surface, mid, low, floor); varied body shapes. One row per species: name, swim / crawl, band, one
-   line of real anatomy and markings. Wait for "ok" (he may swap species) before writing code.
+   1); every water band used (surface, mid, low, floor); varied body shapes.
+   
+   **Species Selection Criteria (Mandatory 4-Condition Filter):**
+   Every proposed species for a new biome, roster expansion, or replacement MUST pass the 3 value pillars and the uniqueness condition:
+   - **Aquarium value**: Kept in home aquaria or exhibited in major public oceanariums / deep-sea aquaria (e.g. Monterey Bay Aquarium, Okinawa Churaumi, Toba).
+   - **OR Commercial value**: High-value commercial fishery, culinary, or aquaculture species (prized table fish, commercial prawns, crabs, molluscs).
+   - **OR Natural aesthetic wonder**: Iconic, striking, or fascinating natural morphology and visual charisma (even if strictly non-commercial or protected).
+   - **AND (Mandatory) Endemic & Non-overlapping**: Authentic to the biome's ecological habitat; zero silhouette or functional overlap with other species in the biome or project ("anti-na ná nhau").
+
+   One row per species in proposal: name, swim / crawl, band, which selection criteria it meets, and one line of real anatomy and markings. Wait for "ok" (he may swap species) before writing code.
 2. **Register the biome** in `creature_gen/biomes.py` (one `GEN` entry: category, folder, modules, water hue and lightness,
    preview colour) - every script (build, install, README, study, v4) reads it. The prefix and folder are fixed by
    `scenes/aquarium/<pre>_aquarium.tscn` and `assets/environments/<cat>/<biome>/`; enter a rough water value first (the study
@@ -89,8 +98,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 The commit also takes `scenes/aquarium/<pre>_aquarium.tscn`.
 
 ### B. New or replacement species in a biome that has creatures
-1. Real anatomy and markings first; check the species notes table so it does not repeat another species' set. For a replacement
-   Khoi names the species that goes.
+1. **Selection & validation against the 4 criteria first**: Ensure the candidate satisfies aquarium value, commercial worth, or natural aesthetic wonder, AND is authentic/endemic to the habitat without repeating another species' profile ("anti-na ná nhau"). Check real anatomy and markings against existing species notes table. For a replacement Khoi names the species that goes or approves the cull.
 2. Write it in the module of its size / band (`# set:`, family keys, `ALL`, `SCENE`) and add its gait to `gait.py`.
 3. Pilot only that species (`PRE=<pre> python3 v3pilot.py <mod> <folder> <name>`), run `check.py`, look at it with
    `sceneband.py` / `pxview.py` next to its same-shape neighbours, send it, wait for "ok".
@@ -202,6 +210,20 @@ Measured on the 12 ref crawlers (ac / bw / pf snails, shrimps, crab, amphipods) 
   Bodies stay still (no tail wave); legs, claws, antennae, gills and the snail foot carry the motion.
 - Review: now | new for all of them on a grey ground, plus a 7x page per group; Khoi judged the salamanders on looks ("đỡ kỳ
   cục", "dễ thương hơn") and on truth to photos - check both.
+
+### CrabScurriers vs Crawlers (Nov 2026; true crabs & frontal crustaceans)
+True crabs (Brachyura) and frontally viewed crustaceans use the specialized `CrabScurrier` architecture (`game/creatures/crab_scurrier.gd` and `scenes/creatures/_shared/crab_scurrier_base.tscn`) rather than generic `Crawler`:
+- **Spritesheet layout (3 rows vs 4 rows)**: True crabs face forward and move sideways. Left and Right movements are exact horizontal reflections. We compact the sheet to 3 rows (`move`, `idle`, `wave`), 4 frames per row, and flip dynamically in Godot (`sprite.flip_h = (_dir < 0)`). Crawlers with asymmetrical side profiles (hermit crabs in shells, squat lobsters, shrimp, snails, salamanders) remain 4 rows (`move_R`, `move_L`, `idle_R`, `idle_L`).
+- **Chela Waving Animation Design (`wave` row)**:
+  - *Strict cheliped isolation*: Only chelipeds (claws: dactyl, propodus, carpus, merus) move during wave. Carapace, eyes, mouth, sternum, and walking legs must remain 100% stationary and anchored to the substrate floor (`y = H-1`).
+  - *Complete claw pixel coverage*: Never leave orphaned claw pixels on the body. Include dense setae/velvety mitten hair (e.g. `ms_eriocheir_sinensis`) and basal merus joints.
+  - *Morphology-based motion styles*:
+    - Broad/heavy crabs: Rhythmic lateral flare and upward reach (A-B-C-B or neutral -> lift -> peak flare -> return).
+    - Slender/spindly crabs (spider crabs like `uc_mediterranean_spider_crab` / *Inachidae*): **Compact vertical lift** (subtle 1-2 px upward reach, $dx \approx 0$). Never flare slender claws sideways into the walking legs.
+- **Godot configuration**:
+  - `bob_amount = 0.0` (crabs move flat on the substrate; zero vertical oscillation).
+  - Scene instances `scenes/creatures/_shared/crab_scurrier_base.tscn`.
+  - Configurable exports: `wave_chance` (0.30 - 0.50), `wave_time` (Vector2), `speed` (7 - 13 px/s).
 
 ### Designing a species (rules that came out of the reviews)
 - **Unique biological profiles (`P`) per species**: Banning shared generic archetypes (`MINNOW`, `TETRA`, `DEEP`). Each species must define its own anatomical profile tuple `P = [...]` reflecting its snout shape, dorsal crest, belly curvature, peduncle thickness, and fin insertions. Two species of one biome may share a family, never the whole set. Look at the batch as a group: if three fish in the same band read the same colour or silhouette, differentiate them.
