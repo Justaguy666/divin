@@ -17,8 +17,8 @@ def install(mod, names=None):
     m = importlib.import_module(mod); names = names or m.ALL
     for n in names:
         f = glob.glob(OUT + f'{PRE}_{n}_*_4f.png'); assert len(f) == 1, (n, f); f = f[0]; b = os.path.basename(f)
-        kind, W, H = re.search(r'_(swim|crawl)_(\d+)x(\d+)_4f', b).groups()
-        for o in glob.glob(A + f'{PRE}_{n}_swim_*_4f.png*') + glob.glob(A + f'{PRE}_{n}_crawl_*_4f.png*'):
+        kind, W, H = re.search(r'_(swim|crawl|move)_(\d+)x(\d+)_4f', b).groups()
+        for o in glob.glob(A + f'{PRE}_{n}_swim_*_4f.png*') + glob.glob(A + f'{PRE}_{n}_crawl_*_4f.png*') + glob.glob(A + f'{PRE}_{n}_move_*_4f.png*'):
             if os.path.basename(o) not in (b, b + '.import'): os.remove(o)
         shutil.copyfile(f, A + b); shutil.copyfile(OUT + f'{PRE}_{n}.aseprite', A + f'{PRE}_{n}.aseprite')
         c = dict(m.SCENE[n]); g = gait.lookup(PRE, n) if os.environ.get('STYLE') in ('v2', 'v3') else None

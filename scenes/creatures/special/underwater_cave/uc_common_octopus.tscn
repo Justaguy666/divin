@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/creatures/special/underwater_cave/uc_common_octopus_crawl_38x26_4f.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/creatures/special/underwater_cave/uc_common_octopus_move_38x26_4f.png" id="2_sheet"]
 
 [node name="UcCommonOctopus" unique_id=1905958987 instance=ExtResource("1_base")]
 floor_height = 22.0

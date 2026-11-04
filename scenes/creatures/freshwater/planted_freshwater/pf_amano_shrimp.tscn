@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnn74xscp5rva"]
 
 [ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" uid="uid://crhgvp2ilo13" path="res://assets/creatures/freshwater/planted_freshwater/pf_amano_shrimp_crawl_40x18_4f.png" id="2_sheet"]
+[ext_resource type="Texture2D" uid="uid://crhgvp2ilo13" path="res://assets/creatures/freshwater/planted_freshwater/pf_amano_shrimp_move_40x18_4f.png" id="2_sheet"]
 
 [node name="PfAmanoShrimp" unique_id=1905958987 instance=ExtResource("1_base")]
 floor_height = 14.0

@@ -125,7 +125,7 @@ def render(parts, W, H, eyes=(), ox=0.0, oy=0.0, rot=0.0, rc=None):
 class Crawler:
     """species supplies frame(f, idle) -> (parts, eyes) for a right-facing animal in a generous canvas (CW x CH)."""
     crawl = True
-    def __init__(s, name, frame, CW, CH, prefix='walk_'):
+    def __init__(s, name, frame, CW, CH, prefix='move_'):
         s.name, s.frame, s.CW, s.CH, s.prefix = name, frame, CW, CH, prefix
     def sheet(s, safety=1):
         raw = []

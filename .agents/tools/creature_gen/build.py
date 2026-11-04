@@ -40,7 +40,7 @@ def run(mod, names=None, prev=None):
             if g: F.gait = g
         if hasattr(F, 'sheet'): sh, W, H, tags = F.sheet()
         else: sh, W, H, tags = swim.sheet(F)
-        kind = 'crawl' if getattr(F, 'crawl', False) else 'swim'
+        kind = 'move' if getattr(F, 'crawl', False) else 'swim'
         export(PRE + '_' + n, sh, W, H, tags, kind); items.append((sh, W, H)); print(n, W, H, len({tuple(p) for p in sh.reshape(-1, 4) if p[3]}))
     if prev: preview(items, prev); preview(items, prev.replace('.png', '_rows.png'), frames=True)
     return items

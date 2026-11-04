@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/forest_stream/fs_elliptio_complanata_crawl_24x12_4f.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/forest_stream/fs_elliptio_complanata_move_24x12_4f.png" id="2_sheet"]
 
 [node name="FsElliptioComplanata" instance=ExtResource("1_base")]
-move_prefix = "crawl_"
+move_prefix = "move_"
 bob_amount = 0.0
 move_time = Vector2(6, 10)
 idle_time = Vector2(3, 7)
