@@ -225,16 +225,26 @@ func _pick_target() -> void:
 	_target = best
 	
 
-## Chọn điểm ứng viên để đánh giá
+## Chọn điểm ứng viên để đánh giá: giới hạn góc nghiêng luôn nằm trong phạm vi max_pitch_deg
 func _generate_target_candidate() -> Vector2:
-	return Vector2(
-		randf_range(area.position.x, area.end.x),
-		clampf(
-			position.y + randf_range(-vertical_wander, vertical_wander), 
-			area.position.y,
-			area.end.y
-		)
-	)
+	var cand_x: float = randf_range(area.position.x, area.end.x)
+	var dx: float = cand_x - position.x
+	
+	# Giới hạn độ lệch Y tối đa để góc nghiêng tới target không vượt quá max_pitch_deg
+	var max_dy: float = absf(dx) * tan(deg_to_rad(max_pitch_deg))
+	if vertical_wander > 0.0:
+		max_dy = minf(max_dy, vertical_wander)
+		
+	var y_min: float = maxf(position.y - max_dy, area.position.y)
+	var y_max: float = minf(position.y + max_dy, area.end.y)
+	
+	var cand_y: float = position.y
+	if y_min <= y_max:
+		cand_y = randf_range(y_min, y_max)
+	else:
+		cand_y = clampf(position.y, area.position.y, area.end.y)
+		
+	return Vector2(cand_x, cand_y)
 	
 
 ## Đo lường mức độ đông đúc xung quanh 1 điểm
