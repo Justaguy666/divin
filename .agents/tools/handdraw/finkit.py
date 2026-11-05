@@ -22,7 +22,7 @@ def _lighten(c, dl):
 
 
 def ray_fin(base, tips, col, tip_col=None, ray_every=2, ray_dl=10, mem_dl=7, a_base=238, a_tip=196, ray_a=240,
-            rim=None, rim_v=0.55, band=None, spots=None, tip=None, spiny=False, bars=None, body=None, ray_col=None, ray_k=0.7):
+            rim=None, rim_v=0.55, band=None, spots=None, tip=None, spiny=False, bars=None, body=None, ray_col=None, ray_k=0.7, lead=None):
     """base / tips: lists of (x, y), same length; ray i runs base[i] -> tips[i].
     col / tip_col: colour at the base / at the tip. rim: colour of the outer edge (None = no rim at all).
     band: (v0, v1, colour, k) a sub-marginal band. spots: (colour, step_x, step_y). tip: (v0, colour) tips coloured.
@@ -63,6 +63,10 @@ def ray_fin(base, tips, col, tip_col=None, ray_every=2, ray_dl=10, mem_dl=7, a_b
         if bars and int(v * 100) // bars[1] % 2 == 1 and v > 0.15: c = mix(c, bars[0], 0.75)
         if spots and not isray and v > 0.2 and (x // spots[1] + y // spots[2]) % 2 == 0 and x % spots[1] == 0 and y % spots[2] == 0:
             c = spots[0]
+        if lead:
+            tgt = len(base) - 1 if lead[2] == 'last' else 0
+            if u == tgt: c = lead[0]
+            elif abs(u - tgt) == 1 and v > 0.1: c = lead[1]
         if isray:
             c = mix(c, ray_col, ray_k) if ray_col else darken_lab(c, ray_dl, 1.0); a = ray_a - int(16 * v)
         else:
