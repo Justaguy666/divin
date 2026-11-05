@@ -88,7 +88,8 @@ def caudal(xb, yc, length, h0, h1, kind='forked', bend=0.0, **kw):
     for j in range(n):
         s = -1 + 2 * j / max(1, n - 1)                                   # -1 top .. +1 bottom
         a = abs(s)
-        L = {'forked': 0.5 + 0.5 * a ** 1.3, 'emarginate': 0.82 + 0.18 * a, 'truncate': 1.0,
+        L = {'lunate': 0.38 + 0.62 * a ** 0.9, 'diamond': 1 - 0.55 * a ** 1.6, 'double': 1 - 0.35 * a ** 2,
+             'forked': 0.5 + 0.5 * a ** 1.3, 'emarginate': 0.82 + 0.18 * a, 'truncate': 1.0,
              'rounded': 1 - 0.3 * s * s, 'fan': 1 - 0.22 * s * s, 'lyre': 0.45 + 0.55 * a ** 1.1,
              'pointed': 1 - 0.75 * a, 'sword': 1.0 if s < 0.6 else 1.0}[kind] * length
         if kind == 'lyre' and a > 0.9: L += 3
@@ -141,3 +142,16 @@ def pectoral_over(cr, x, y, length, spread, col, rim=None, a=190, flap=0):
         if rim and v > 0.8: c = rim
         k = a / 255 * (0.8 + 0.2 * (1 - v))
         cr.extra.append((xx, yy, mix(bc, c, k)))
+
+
+def profile(kind, n, hmax):
+    """Height list for edge_fin: rounded, sail (tall middle), falcate (tallest at the front = high x), triangle (tallest at the
+    rear), square, long_low (ribbon), scallop (rounded fin with a notch)."""
+    out = []
+    for i in range(n):
+        t = i / max(1, n - 1)                       # 0 = rear (low x) .. 1 = front (high x)
+        h = {'rounded': math.sin(math.pi * (0.1 + 0.8 * t)), 'sail': math.sin(math.pi * t) ** 0.7,
+             'falcate': t ** 1.4, 'triangle': (1 - t) ** 1.2, 'square': 1.0, 'long_low': 0.55 + 0.25 * math.sin(math.pi * t),
+             'scallop': math.sin(math.pi * (0.1 + 0.8 * t)) * (0.7 if i == n // 2 else 1.0)}[kind]
+        out.append(max(1, int(round(h * hmax))))
+    return out

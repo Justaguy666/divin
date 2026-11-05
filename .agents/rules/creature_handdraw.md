@@ -33,6 +33,13 @@ rebuild, never hand-edit a PNG).
    (`generator=search`, `filetype:bitmap`); show them as one grid in the built-in browser and look at it. Note body colour,
    value from back to belly, markings, head shape, fin positions and colours. Say so when no photo of the exact species exists.
 2. Read the species row in the biome README and look at the old sheet (size and rows are kept).
+2b. **Capability check before drawing.** Read the photos for every feature the species has (fin shapes and positions, fin
+   count, barbels, spines, crests, pectoral shape, tail type, body patterns). For each one check that `pfdraw.py` / `finkit.py`
+   / the species helpers can already draw it; if a feature has never been drawn before, build a new module or helper first
+   (and add it to the table above) instead of forcing it with the closest existing tool. Fin positions follow the anatomy:
+   head is high x; pelvics sit under the dorsal origin or ahead of it, the anal fin behind them toward the tail; pike-like
+   fish (muskellunge, gar) have dorsal and anal far back and opposite each other; perch / sunfish / bass have the spiny dorsal
+   toward the head and the soft dorsal behind it; killifish dorsal and anal sit far back.
 3. Draw: `shape()` points, `shade()` zones, `texture()`, marks, `eye`, fins, extras (barbels, legs, claws). Batch module = 10
    functions + `SPECIES`.
 4. `build.py`, `checks.py` (0 problems), `gifs.py`, `compare_refs.py`; send the photo grid, the reference board, the old-vs-new GIF
