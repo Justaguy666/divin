@@ -32,7 +32,7 @@ SPEC = {
     'bluehead_chub': dict(tail='F'), 'central_mudminnow': dict(tail='R', spt=1), 'central_stoneroller': dict(tail='E'),
     'creek_chub': dict(tail='F'), 'fallfish': dict(tail='F'), 'fantail_darter': dict(tail='A', S=1, bar=1),
     'greenside_darter': dict(tail='A', S=1, bar=1), 'logperch': dict(tail='T', S=1, spt=1), 'longear_sunfish': dict(tail='E', S=1),
-    'longnose_dace': dict(tail='F'),
+    'longnose_dace': dict(tail='F'), 'southern_flounder': dict(tail='R', spt=1),
 }
 
 
