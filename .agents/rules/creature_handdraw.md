@@ -1,0 +1,81 @@
+---
+description: Hand-drawing creature sheets in the pf / bw / ac style with the code in .agents/tools/handdraw (used for all 40 clear spring creatures, Nov 2026) - photos first, the measured style recipe, per-biome colour strategy, non-fish animals, previews, checks, install and commit, plus the review lessons from Khoi.
+trigger: "When redrawing or adding creatures by hand in the reference style (pf / bw / ac look) - e.g. clear spring species, or another biome restyled the same way; when Khoi says creatures look unlike pf / bw / ac; when continuing that work."
+---
+
+# Hand-drawn creatures (pf / bw / ac style)
+
+The pf / bw / ac creatures are the accepted references and are never restyled. This process reproduces their look by drawing
+every species in code, pixel by pixel, from photos of the real animal. It replaced the generator look in clear spring
+(commits `03bf90c3`, `d04962ae`, `5b7fb0e7`, `fffef65a`, `677d70d7`). Sheet layout and the base rules stay in
+`pixel_art_guidelines.md`; the generator process stays in `creature_workflow.md`.
+
+## Tools (`.agents/tools/handdraw/`)
+| File | What it does |
+|---|---|
+| `hd_paths.py` | paths: project root (`DIVIN_ROOT`, default the repo), `_out/` for built sheets, `_preview/` for review images |
+| `pfdraw.py` | the drawing library: `Creature` (column profile, zone shading, marks, outline, eye), fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet` |
+| `sp_a.py` .. `sp_e.py` | the 40 clear spring species, one function each (`f` = frame 0-3; crawlers also `mode` = move / idle / wave) and a `SPECIES` table `{file name: (fn, w, h, rows)}` |
+| `build.py <biome> <modules..>` | builds the sheets into `_out/` and an old-vs-new board |
+| `checks.py <biome> <module>` | size = installed sheet, rows, floor contact, static body, motion in every row |
+| `gifs.py <biome> <prefix> <module>` | old-vs-new GIF, tank GIF (runtime flip and pitch simulated), one close-up GIF per species |
+| `compare_refs.py <biome> <prefix> <module>` | the module's species under pf / bw / ac exemplars, each on its own water |
+| `water_band.py`, `props_tone.py` | environment fit: darken the water's fish band, re-tone props and ground to it |
+| `install_aseprite.lua` | rebuild `.aseprite` files (one tag per row) and verify 0 pixel mismatches; run through the Aseprite MCP |
+
+Rebuilding the installed clear spring sheets with `build.py` reproduces them exactly; keep it that way (fix species code, then
+rebuild, never hand-edit a PNG).
+
+## Steps for a batch (10 species)
+1. **Photos first.** Get each species' Wikipedia image (`action=query&prop=pageimages`) and, if missing, a Commons search
+   (`generator=search`, `filetype:bitmap`); show them as one grid in the built-in browser and look at it. Note body colour,
+   value from back to belly, markings, head shape, fin positions and colours. Say so when no photo of the exact species exists.
+2. Read the species row in the biome README and look at the old sheet (size and rows are kept).
+3. Draw: `shape()` points, `shade()` zones, `texture()`, marks, `eye`, fins, extras (barbels, legs, claws). Batch module = 10
+   functions + `SPECIES`.
+4. `build.py`, `checks.py` (0 problems), `gifs.py`, `compare_refs.py`; send the photo grid, the reference board, the old-vs-new GIF
+   and the tank GIF. Wait for "ok"; fix what Khoi names and resend only what changed.
+5. Install: copy the PNGs over the old ones (same names and sizes, so scenes are untouched), run `install_aseprite.lua`, commit
+   (conventional commit, no Co-Authored-By / Claude-Session lines; VM identity `git -c user.name=KoinGame -c user.email=obezet12@gmail.com`),
+   then remind: Project -> Reload Current Project -> Don't Save.
+
+## Style recipe (measured on the pf / bw / ac pixels, Nov 2026)
+- **Volume is a dome, not countershading**: outline row dark (L ~30), upper-middle flank brightest (52-55), then darker toward
+  the belly (~41) and the bottom outline darkest (~20). A white belly is still darker than the upper flank in the sprite.
+  `shade()` default light curve does this.
+- **Outline = the adjacent body colour, darker**: same hue, about 32 L darker, chroma kept on the top edge and x0.6-0.9 below;
+  only 5-14 % of outline pixels are near-black. `darken_lab` on the pixel 1-2 px inside. Never one outline colour for the fish.
+- **Thin marks are never black**: 1-px lines and dots are the body colour 12-26 L darker (`mark_rel`). Only big blotches (2x2 and
+  up: eye bars, caudal spots, ocelli) go 34-58 darker, still tinted.
+- **Fins** almost opaque (alpha ~200-240), body-tinted, a 1-px light margin; a species' signature colour goes on the rim or tip.
+- **Fine texture** like ac: 1-2 px value specks, fixed in every frame (`texture`, dens 8-14 on big bodies). No 1-px checkerboards,
+  no evenly spaced dot grids (stagger rows, step 3).
+- **One colour family per body** when the photo shows one (pacu): build the zones as a smooth ramp, not three bands.
+- Targets per sprite: 50-130 colours in frame 0, fin share 15-35 %, outline about -28 vs body.
+- **Motion**: body identical in all 4 frames (A-B-A-C); tail bend + fin flutter only. Every row must move (an idle row of
+  identical frames was rejected): eyes, antennae, claws, fins.
+
+## Colour strategy per biome
+Pick one strategy from the water and keep it for the whole roster.
+- pf: complementary - saturated reds / oranges / blues on green water, a contrasting pair inside each fish, coloured fin rims.
+- bw: analogous - browns / ambers like the tea water, separated by value (+17 L) and bold graphic patterns, one cool accent.
+- ac: muted warm-neutral bodies on cool blue water, one saturated warm signature per species, dense texture.
+- cs (chosen): "warm ac" - natural photo colours, one warm signature each (red fins, gold, orange breast, yellow tail), showy
+  species pf-like. The water fish band was lowered from L 65 to 52 so bodies sit at or above the water value (refs: 70-85 % of
+  creatures brighter than their water; cs had 2 %).
+
+## Non-fish animals
+- **Crabs** (front view, 3 rows `move` / `idle` / `wave`): 4 legs per side, 2 px thick upper segments, tips 1 px, feet 2-3 px apart,
+  front / back legs in two alternating tones so they never merge; claws in front of the lower carapace with a dark ring and dark
+  fingertips; `wave` moves only the claws; `idle` lifts the eye stalks and opens the fingers.
+- **Snails**: the shell rests on the foot and the neck / head come out of the aperture; operculum on the rear foot; the foot front
+  creeps 1 px in `move`, tentacles move in `idle`.
+- **Turtles**: shell and head are two `Creature`s composited; legs are 2-px lines stepping in `move`; the head nods in `idle`.
+- **Crayfish**: carapace + segmented abdomen in one profile, 4 walking legs drawn one by one, slender claws forward, long antennae.
+- **Flatfish**: lying on the floor, eyed side up, both eyes close together with the same 2-px core, fringe fins ripple.
+
+## Review lessons (Khoi)
+- Written rules drifted from the real pixels; measure the references instead of trusting a summary.
+- Too-black strokes and outlines read harsh; follow the adjacent colour.
+- A body split into 3 colour bands when the animal is one colour is wrong (pacu).
+- Thin crab legs and a shell floating on a snail foot were rejected; the 3 crab rows and 2 snail rows must all be present and moving.

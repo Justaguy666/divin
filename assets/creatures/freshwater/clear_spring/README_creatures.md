@@ -1,5 +1,10 @@
 # Clear Spring - creature style (prefix `cs_`)
 
+**Current style (Nov 2026): hand-drawn.** All 40 sheets were redrawn by hand in the pf / bw / ac style from photos of each species
+(commits `d04962ae`, `5b7fb0e7`, `fffef65a`, `677d70d7`); the water fish band was darkened to L ~52 (`03bf90c3`) and the props and
+ground re-toned to it (`f2d55788`). Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/` (`sp_a.py` .. `sp_e.py`).
+The species table below still lists each species' set and band; the generator notes (v1-v4) are history.
+
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in
 Brazil (characins, cichlids, catfish, pacu, dorado, crab). Every animal is fully aquatic.

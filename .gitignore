@@ -25,3 +25,8 @@ __pycache__/
 # sprite generator build output (.agents/tools/creature_gen)
 _gen/
 scratch/
+
+# hand-draw tool scratch
+.agents/tools/handdraw/_out/
+.agents/tools/handdraw/_preview/
+.agents/tools/handdraw/__pycache__/

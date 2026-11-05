@@ -18,7 +18,7 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 ## Status
 | Biome | Prefix | Modules | Water L (avg) | Stage 1 (v3) | Stage 2 (v4) |
 |---|---|---|---|---|---|
-| clear spring | `cs` | `sp1-4` | 0.73 (bright cyan) | redesigned Nov 2026 | all 40 redesigned & installed Nov 2026: unique custom silhouettes (`P`) per species (no shared templates), clean cel-shading (`PILOT_DITH=0.0`), natural body lightness ($L \approx 0.55-0.80$), sel-out ($0.28-0.38$), warm golden catchlights and deep aqua shadows (`v4/params/cs.json`) |
+| clear spring | `cs` | (`sp1-4` retired) | 0.52 after the Nov 2026 water change | - | **hand-drawn since Nov 2026** - not made by the generator any more; see `.agents/rules/creature_handdraw.md` |
 | forest stream | `fs` | `fs1-3` | 0.68 (green) | redesigned Nov 2026 | all 40 redesigned & installed Nov 2026: unique custom silhouettes (`P`) per species (no shared templates MIN/DART/CHUB/SUCK/DEEP/PERC/CAT), clean cel-shading (`PILOT_DITH=0.0`), natural body lightness ($L \approx 0.50-0.85$), sel-out ($0.28-0.38$), warm leaf-sun catchlights and crawl2 biological crawlers (`v4/params/fs.json`) |
 | marsh swamp | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
 | billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |

@@ -162,14 +162,18 @@ Baikal-style ultra-clear, very cold, deep lake (species mix: Baikal core + Ohrid
 - **EXCEPTION (warm signatures)**: saturated reds/oranges/yellows (hue ≤55° or ≥330°) are **NOT graded** — char/taimen bellies, roach eye ring, ayu gill spot, amphipod shells, yellowfin sculpin fins — so they pop against the blue water.
 - Silvery species use the shared silver ramp `#3a4650 → #eef2f4`; golomyankas are translucent pinkish with visible gut.
 
-### 3.4 Generator-made biomes (`cs`, `fs`, `ms`, `bb`, `by`, `cw`, `uc`)
+### 3.4a Hand-drawn biome: clear spring (`cs_`)
+All 40 clear spring creatures were redrawn by hand in the pf / bw / ac style (Nov 2026): photos first, dome shading, outlines and
+thin marks as darker shades of the adjacent body colour, "warm ac" colour strategy, water fish band at L ~52. Process, recipe and
+code: `.agents/rules/creature_handdraw.md` and `.agents/tools/handdraw/`. Do not regenerate cs with `creature_gen`.
+
+### 3.4 Generator-made biomes (`fs`, `ms`, `bb`, `by`, `cw`, `uc`)
 Their look is code (`.agents/tools/creature_gen/pal.py`) and is documented once, in each biome's README: water measurements,
 colour families or palette, shadow / highlight / fin tints, gaits and the species sets. The process and each biome's stage
 (v1, v3 restyle, v4 reference match) are in `.agents/rules/creature_workflow.md`. Do not copy those numbers here.
 
 | Biome (prefix) | Water | README |
 |---|---|---|
-| clear spring (`cs_`) | very light cyan-teal | `assets/creatures/freshwater/clear_spring/README_creatures.md` |
 | forest stream (`fs_`) | leaf green | `assets/creatures/freshwater/forest_stream/README_creatures.md` |
 | marsh swamp (`ms_`) | dark murky olive | `assets/creatures/freshwater/marsh_swamp/README_creatures.md` |
 | billabong (`bb_`) | tea-teal over red-ochre clay | `assets/creatures/freshwater/billabong/README_creatures.md` |
