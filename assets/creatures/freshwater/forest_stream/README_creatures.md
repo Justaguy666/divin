@@ -1,5 +1,12 @@
 # Forest Stream - creature style (prefix `fs_`)
 
+**Current style (Nov 2026): hand-drawn.** All 42 sheets were redrawn by hand in the pf / bw / ac style from photos of each species
+(commits `b149acda`, `3c2d7d0d`, `83d14579`, `73f3ef49`), with ray-built fins (`finkit.py`: varied tails, spiny front dorsals,
+adipose fins, spots / bars, barbels via `marks.py`; `26f82dc3`, `02b17ef8`). The water fish band was darkened to L ~40.6 (about
+60% of the creatures are brighter than the water, as in the refs) and the props, ground and bank tiles re-toned to it (`803f85fa`).
+Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/` (`fs_a.py` .. `fs_d.py`, `fx_extra.py` for the
+lamprey and sculpin fins). The notes below (v1-v4) are history.
+
 Biome look: a shaded Appalachian forest stream - clear water under a leaf canopy, riffles over cobble, sun flecks breaking
 through. The roster is the eastern North American stream fauna: daces, shiners and chubs, suckers, darters, sunfish and bass,
 percids, pike, shad, lamprey, madtoms, sculpin, giant salamanders, crayfish, a musk turtle and a hornsnail.

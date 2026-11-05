@@ -1,5 +1,5 @@
 ---
-description: Hand-drawing creature sheets in the pf / bw / ac style with the code in .agents/tools/handdraw (used for all 40 clear spring creatures, Nov 2026) - photos first, the measured style recipe, per-biome colour strategy, non-fish animals, previews, checks, install and commit, plus the review lessons from Khoi.
+description: Hand-drawing creature sheets in the pf / bw / ac style with the code in .agents/tools/handdraw (used for all 40 clear spring and 42 forest stream creatures, Nov 2026) - photos first, the measured style recipe, per-biome colour strategy, non-fish animals, previews, checks, install and commit, plus the review lessons from Khoi.
 trigger: "When redrawing or adding creatures by hand in the reference style (pf / bw / ac look) - e.g. clear spring species, or another biome restyled the same way; when Khoi says creatures look unlike pf / bw / ac; when continuing that work."
 ---
 
@@ -17,6 +17,8 @@ every species in code, pixel by pixel, from photos of the real animal. It replac
 | `pfdraw.py` | the drawing library: `Creature` (column profile, zone shading, marks, outline, eye), old plain fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet`; `render` also takes per-pixel (`pxc`) fins |
 | `finkit.py` | ray-built fins (Nov 2026): `caudal` (forked / emarginate / truncate / rounded / fan / lyre / pointed / sword tails), `edge_fin` (dorsal / anal / pelvic, `spiny=True` for gap-between-spines fins), `adipose`, `pectoral_over`, `ray_fin` (rays, translucent membrane, `band` / `spots` / `bars` / `tip` / `rim`) |
 | `refin.py`, `rf_cs.py`, `rf_fs.py` | re-fin pass: runs a species function unchanged, captures its body and old fin geometry, rebuilds the fins as ray fins from a per-species `SPEC` (tail shape, spiny front dorsal, adipose, spots / bars, midline); body pixels stay identical |
+| `marks.py` | feature helpers: `ringed_spots`, `vermiculate`, `barbels` (fan out from a root on the body), `crosshatch`, `pale_spots` |
+| `fs_a.py` .. `fs_d.py`, `fx_extra.py` | the 42 forest stream species (same function / `SPECIES` layout); `fx_extra` holds the hand-built lamprey and sculpin fins |
 | `sp_a.py` .. `sp_e.py` | the 40 clear spring species, one function each (`f` = frame 0-3; crawlers also `mode` = move / idle / wave) and a `SPECIES` table `{file name: (fn, w, h, rows)}` |
 | `build.py <biome> <modules..>` | builds the sheets into `_out/` and an old-vs-new board |
 | `checks.py <biome> <module>` | size = installed sheet, rows, floor contact, static body, motion in every row |
@@ -79,6 +81,7 @@ Pick one strategy from the water and keep it for the whole roster.
 - cs (chosen): "warm ac" - natural photo colours, one warm signature each (red fins, gold, orange breast, yellow tail), showy
   species pf-like. The water fish band was lowered from L 65 to 52 so bodies sit at or above the water value (refs: 70-85 % of
   creatures brighter than their water; cs had 2 %).
+- fs (chosen): same natural-colour approach with ray-fin variety; fish band lowered from L 52.6 to 40.6 (`water_band.py forest_stream fs 0.98 0.68 0.61 1.15`, 14 % -> 60 % of creatures brighter than the water), props x0.82 / tiles x0.84 lightness via `props_tone.py forest_stream` (`803f85fa`). Rules kept from fs review: no straight mouth-line marks at the right edge, eyes must read clearly, fins follow anatomy (head = high x).
 
 ## Non-fish animals
 - **Crabs** (front view, 3 rows `move` / `idle` / `wave`): 4 legs per side, 2 px thick upper segments, tips 1 px, feet 2-3 px apart,
