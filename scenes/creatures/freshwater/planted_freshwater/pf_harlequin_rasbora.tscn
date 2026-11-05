@@ -5,7 +5,6 @@
 
 [node name="PfHarlequinRasbora" unique_id=1782019148 instance=ExtResource("1_base")]
 sheet = ExtResource("2_sheet")
-animation_names = ["E", "SE", "SW", "W", "NW", "NE"]
 animation_fps = 10.0
 speed = 30.0
 area = Rect2(0, 22, 640, 232)

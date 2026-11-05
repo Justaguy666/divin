@@ -5,6 +5,5 @@
 
 [node name="PfNeonTetra" unique_id=1782019148 instance=ExtResource("1_73dny")]
 sheet = ExtResource("2_sheet")
-animation_names = ["E", "SE", "SW", "W", "NW", "NE"]
 speed = 25.0
 area = Rect2(0, 0, 640, 267)

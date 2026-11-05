@@ -213,7 +213,10 @@ Measured on the 12 ref crawlers (ac / bw / pf snails, shrimps, crab, amphipods) 
 
 ### CrabScurriers vs Crawlers (Nov 2026; true crabs & frontal crustaceans)
 True crabs (Brachyura) and frontally viewed crustaceans use the specialized `CrabScurrier` architecture (`game/creatures/crab_scurrier.gd` and `scenes/creatures/_shared/crab_scurrier_base.tscn`) rather than generic `Crawler`:
-- **Spritesheet layout (3 rows vs 4 rows)**: True crabs face forward and move sideways. Left and Right movements are exact horizontal reflections. We compact the sheet to 3 rows (`move`, `idle`, `wave`), 4 frames per row, and flip dynamically in Godot (`sprite.flip_h = (_dir < 0)`). Crawlers with asymmetrical side profiles (hermit crabs in shells, squat lobsters, shrimp, snails, salamanders) remain 4 rows (`move_R`, `move_L`, `idle_R`, `idle_L`).
+- **Spritesheet layout (1 row for swimmers vs 2 rows for crawlers vs 3 rows for crabs)**:
+  - **Swimmers**: 1 row (`move`), 4 frames per row. Pitch tilt towards destination target is computed dynamically in Godot at runtime via `sprite.rotation`, and left-facing directions are mirrored via `sprite.flip_h = not _facing_right`.
+  - **Standard Crawlers**: 2 rows (`move`, `idle`), 4 frames per row. Left and Right locomotion are exact horizontal reflections, flipped dynamically in Godot via `sprite.flip_h = (_dir < 0)`.
+  - **CrabScurriers**: 3 rows (`move`, `idle`, `wave`), 4 frames per row. True crabs face forward and scuttle sideways; movement is flipped via `sprite.flip_h = (_dir < 0)`, while `wave` resets `flip_h = false`.
 - **Chela Waving Animation Design (`wave` row)**:
   - *Strict cheliped isolation*: Only chelipeds (claws: dactyl, propodus, carpus, merus) move during wave. Carapace, eyes, mouth, sternum, and walking legs must remain 100% stationary and anchored to the substrate floor (`y = H-1`).
   - *Complete claw pixel coverage*: Never leave orphaned claw pixels on the body. Include dense setae/velvety mitten hair (e.g. `ms_eriocheir_sinensis`) and basal merus joints.

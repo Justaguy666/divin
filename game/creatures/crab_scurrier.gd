@@ -48,21 +48,6 @@ func _ready() -> void:
 	super()
 
 
-## Ghi đè thực hiện hoạt ảnh: hỗ trợ sheet 3 hàng dùng chung và lật gương flip_h
-func play_animation(animation: String) -> void:
-	# Cua nhìn trực diện: tự động lật gương theo hướng bò trái / phải
-	if _moving:
-		sprite.flip_h = (_dir < 0)
-	
-	# Nếu BenthicBase gọi move_R/move_L hoặc idle_R/idle_L mà sheet dùng chung
-	if not sprite.sprite_frames.has_animation(animation):
-		var base_anim: String = animation.trim_suffix("_R").trim_suffix("_L")
-		if sprite.sprite_frames.has_animation(base_anim):
-			animation = base_anim
-	
-	super(animation)
-
-
 ## Ghi đè chuyển đổi trạng thái: bổ sung hành vi múa càng
 func _switch_state() -> void:
 	# Nếu vừa múa xong, chuyển sang đi hoặc đứng bình thường
@@ -82,23 +67,10 @@ func _process(delta: float) -> void:
 		_timer -= delta
 		if _timer <= 0.0:
 			_switch_state()
-		
-		var side: String = "R" if _dir > 0 else "L"
-		_play_display_animation(side)
+		play_animation("wave")
 		return
 	
 	# Nếu không múa, chạy logic di chuyển của BenthicBase
 	super(delta)
-
-
-## Phát hoạt ảnh múa càng (nếu spritesheet có vẽ hàng wave)
-## Nếu sheet chỉ có 4 hàng chuẩn thì tự động lùi về idle an toàn
-func _play_display_animation(side: String) -> void:
-	# Hoạt ảnh múa càng nhìn trực diện đối xứng qua trục thân
-	sprite.flip_h = false
-	if sprite.sprite_frames.has_animation("wave"):
-		play_animation("wave")
-	else:
-		play_animation("idle")
 		
 #endregion

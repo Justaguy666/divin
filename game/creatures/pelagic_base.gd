@@ -16,6 +16,13 @@ const ARRIVAL_THRESHOLD_SQUARED: float = 9.0
 const FACING_DIRECTION_THRESHOLD: float = 2.0
 ## Ngưỡng độ dài để cập nhật hướng lên xuống (Oy)
 const MIN_VELOCITY_LENGTH_SQUARED: float = 1.0
+## Khoảng cách tiếp cận đích (px^2 = 25^2) để bắt đầu duỗi thẳng người nằm ngang
+const APPROACH_DISTANCE_SQUARED: float = 625.0
+## Vùng trễ Ox (px) để đổi hướng nhìn trái/phải, chống giật lật mặt
+const TURN_DEADZONE: float = 8.0
+
+## Shader khử răng cưa viền pixel art khi xoay
+const AA_SHADER: Shader = preload("res://shaders/effects/pixel_art_aa.gdshader")
 
 # -- Hằng số liên quan đến thuật toán evaluate crowding --
 ## Yếu tố ngẫu nhiên trong thuật toán để trông tự nhiên hơn
@@ -38,10 +45,14 @@ const REF_SIZE: Vector2 = Vector2(30, 14)
 #region Export Parameters
 
 @export_group("Locomotion Dynamics")
-## Ngưỡng góc nghiêng để đổi animation thành bơi nghiêng
-@export var tilt_threshold: float = 0.2
+## Góc nghiêng tối đa khi bơi chúc/ngửa tới đích (độ)
+@export var max_pitch_deg: float = 14.0
+## Tốc độ uốn mình xoay theo hướng di chuyển (rad/s)
+@export var pitch_lerp_speed: float = 4.0
 ## Thời gian nghỉ giữa các lần di chuyển (giây: min, max)
-@export var rest_time: Vector2 = Vector2(0.3, 1.5)
+@export var rest_time: Vector2 = Vector2(0.4, 1.6)
+## Bật bộ lọc khử răng cưa Pixel Art AA (giữ sắc nét thân, làm mượt viền xoay)
+@export var enable_pixel_aa: bool = true
 
 @export_group("AI Navigation & Crowding")
 ## Số điểm đích tiềm năng được đánh giá mỗi lần chọn đường
@@ -79,15 +90,24 @@ var _facing_right: bool = true
 
 func _ready() -> void:
 	if animation_names.is_empty():
-		animation_names = [
-			"E", "SE", "SW", 
-			"W", "NW", "NE"
-		]
+		animation_names = ["move"]
 	super()
+	
+	if enable_pixel_aa:
+		_apply_pixel_aa_shader()
 	
 	build_shape_query(swim_obstacle_mask)
 	position = _rand_position()
 	_pick_target()
+
+
+## Áp dụng Shader Pixel-Art Anti-Aliasing lên sprite của cá
+func _apply_pixel_aa_shader() -> void:
+	if sprite:
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var mat: ShaderMaterial = ShaderMaterial.new()
+		mat.shader = AA_SHADER
+		sprite.material = mat
 
 
 ## Khởi đầu với vị trí ngẫu nhiên
@@ -109,7 +129,7 @@ func _process(delta: float) -> void:
 	position += _velocity * delta
 	position.x = clampf(position.x, area.position.x, area.end.x)
 	position.y = clampf(position.y, area.position.y, area.end.y)
-	_update_animation()
+	_update_animation(delta)
 	
 #endregion
 
@@ -126,11 +146,14 @@ func _tick_locomotion(delta) -> void:
 			Vector2.ZERO, 
 			speed * ACCELERATION["stop"] * delta
 		)
+		# Chỉ chọn điểm đến mới khi thời gian nghỉ đã kết thúc
+		if _rest_time <= 0.0:
+			_pick_target()
 	else:
 		var to_target: Vector2 = _target - position
 		if to_target.length_squared() < ARRIVAL_THRESHOLD_SQUARED:
+			# Đến đích: bắt đầu nghỉ thong thả (chưa đổi target vội để cá dừng lại tự nhiên)
 			_rest_time = randf_range(rest_time.x, rest_time.y)
-			_pick_target()
 		else:
 			_velocity = _velocity.move_toward(
 				to_target.normalized() * speed,
@@ -138,30 +161,50 @@ func _tick_locomotion(delta) -> void:
 			)
 
 
-func _update_animation() -> void:
+func _update_animation(delta: float) -> void:
 	sprite.speed_scale = clampf(
 		_velocity.length() / speed, 
 		speed_scale.x, speed_scale.y
 	)
 	
-	if absf(_velocity.x) > FACING_DIRECTION_THRESHOLD:
-		_facing_right = _velocity.x > 0.0
+	var to_target: Vector2 = _target - position
+	var dist_sq: float = to_target.length_squared()
 	
-	# Tính góc nghiêng
-	var dir_y: float = ( 
-		_velocity.normalized().y 
-		if _velocity.length_squared() > MIN_VELOCITY_LENGTH_SQUARED
-		else 0.0
-	)
+	# Chỉ đổi hướng nhìn trái/phải khi đang di chuyển và vượt qua vùng trễ deadzone
+	if _rest_time <= 0.0:
+		var new_facing: bool = _facing_right
+		if _facing_right and to_target.x < -TURN_DEADZONE:
+			new_facing = false
+		elif not _facing_right and to_target.x > TURN_DEADZONE:
+			new_facing = true
+			
+		if new_facing != _facing_right:
+			_facing_right = new_facing
+			sprite.rotation = -sprite.rotation
 	
-	var anim: String
-	if dir_y > tilt_threshold:
-		anim = "SE" if _facing_right else "SW"
-	elif dir_y < -tilt_threshold:
-		anim = "NE" if _facing_right else "NW"
-	else:
-		anim = "E" if _facing_right else "W"
-	play_animation(anim)
+	sprite.flip_h = not _facing_right
+	
+	# Tính góc uốn mình theo hướng target:
+	# - Khi nghỉ hoặc khi đã tiến sát đích (< 25px): từ từ duỗi thẳng người về 0.0 để dừng êm
+	# - Khi đang bơi ở xa: chúc/ngửa theo toạ độ target (lọc góc dốc quá nhỏ < 2.0 độ)
+	var target_rot: float = 0.0
+	if _rest_time <= 0.0 and dist_sq > APPROACH_DISTANCE_SQUARED:
+		var pitch: float = atan2(to_target.y, absf(to_target.x))
+		if absf(pitch) < deg_to_rad(2.0):
+			pitch = 0.0
+		else:
+			pitch = clampf(pitch, -deg_to_rad(max_pitch_deg), deg_to_rad(max_pitch_deg))
+		target_rot = pitch if _facing_right else -pitch
+	
+	sprite.rotation = lerp_angle(sprite.rotation, target_rot, pitch_lerp_speed * delta)
+	
+	play_animation("move")
+
+
+## Thực hiện animation: tự động lật gương flip_h theo hướng quay mặt
+func play_animation(animation: String) -> void:
+	sprite.flip_h = not _facing_right
+	super(animation)
 
 
 ## Chọn vị trí sẽ di chuyển tới tiếp theo

@@ -88,10 +88,7 @@ func _ready() -> void:
 	sprite.offset.y = _offset
 	
 	if animation_names.is_empty():
-		animation_names = [
-			"move_R", "move_L", 
-			"idle_R", "idle_L"	
-		]
+		animation_names = ["move", "idle"]
 	super()
 	build_shape_query(crawl_obstacle_mask)
 	
@@ -132,9 +129,8 @@ func _process(delta: float) -> void:
 	if _timer <= 0.0:
 		_switch_state()
 		
-	var side: String = "R" if _dir > 0 else "L"
 	if not _moving:
-		play_animation("idle_" + side)
+		play_animation("idle")
 		return
 		
 	var step_x: float = _dir * speed * delta
@@ -166,8 +162,16 @@ func _process(delta: float) -> void:
 		_dir = -_dir
 		position.x = clampf(position.x, area.position.x, area.end.x)
 	
-	side = "R" if _dir > 0 else "L"
-	play_animation("move_" + side)
+	play_animation("move")
+
+
+## Thực hiện animation: tự động lật gương flip_h theo hướng Ox (trừ hoạt ảnh wave)
+func play_animation(animation: String) -> void:
+	if animation == "wave":
+		sprite.flip_h = false
+	else:
+		sprite.flip_h = (_dir < 0)
+	super(animation)
 	
 #endregion
 

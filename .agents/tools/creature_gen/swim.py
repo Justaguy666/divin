@@ -5,9 +5,9 @@ import math, numpy as np
 from scipy.interpolate import PchipInterpolator
 from matplotlib.path import Path
 import pal
-ROWS = [('E', 1, 0), ('SE', 1, -1), ('SW', -1, -1), ('W', -1, 0), ('NW', -1, 1), ('NE', 1, 1)]
-BACKWARD_ROWS = [('E', -1, 0), ('SE', -1, 1), ('SW', 1, 1), ('W', 1, 0), ('NW', 1, -1), ('NE', -1, -1)]
-CRAWL_ROWS = [('walk_R', 1, 0), ('walk_L', -1, 0), ('idle_R', 1, 0), ('idle_L', -1, 0)]
+ROWS = [('move', 1, 0)]
+BACKWARD_ROWS = [('move', -1, 0)]
+CRAWL_ROWS = [('move', 1, 0), ('idle', 1, 0)]
 class Body:
     def __init__(s, L, depth, prof):
         s.L, s.D = L, depth; u = np.array([p[0] for p in prof])

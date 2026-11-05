@@ -64,7 +64,7 @@ def sheet_checks(d, rev=None):
         crawl = ('crawl' in p or 'move' in p)
         sheet = load(p).convert('RGBA')
         actual_rows = sheet.size[1] // h if (h > 0 and sheet.size[1] % h == 0) else 0
-        row_count = actual_rows if actual_rows in (3, 4, 6) else (4 if crawl else 6)
+        row_count = actual_rows if actual_rows in (1, 2, 3) else (2 if crawl else 1)
         dim_ok = sheet.size == (w * 4, h * row_count)
         ac_bad = edge_rows = 0
         if dim_ok:
@@ -83,7 +83,7 @@ def sheet_checks(d, rev=None):
                     if np.any(a[0, :] > 0) or np.any(a[-1, :] > 0) or np.any(a[:, 0] > 0) or np.any(a[:, -1] > 0):
                         touched = True
                 edge_rows += int(touched)
-        checks.append((os.path.basename(p), crawl, dim_ok, ac_bad, edge_rows))
+        checks.append((os.path.basename(p), crawl, dim_ok, ac_bad, edge_rows, row_count))
     return checks
 
 
@@ -311,7 +311,7 @@ if __name__ == '__main__':
     bad_dims = sum(not c[2] for c in checks)
     bad_ac = sum(c[3] for c in swims)
     edge_rows = sum(c[4] for c in swims)
-    swim_rows = 6 * len(swims)
+    swim_rows = sum(c[5] for c in swims) if swims else 0
     print('\nSheet/animation checks:')
     print(f'  dimension mismatches: {bad_dims}/{len(checks)} sheets')
     print(f'  A=C mismatched rows: {bad_ac}/{swim_rows} swimmer rows')

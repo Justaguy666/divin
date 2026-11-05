@@ -62,16 +62,14 @@ The user identifies `pf_`, `bw_` and `ac_` as the satisfying reference families.
 - The `hard_step` and background-distance hints can also fire on accepted reference sprites. Inspect the artwork side by side; do not treat those flags as failures.
 
 ## 1. Spritesheet Layouts and Animation
-- **Swimmers (Fish)**:
-  - Layout: 6 rows corresponding to directions (E, SE, SW, W, NW, NE). No straight N/S rows.
+- **Swimmers (Fish & pelagic organisms)**:
+  - Layout: Strict 1 row (`move`). Vertical pitch tilting (SE, NE, SW, NW) is handled dynamically at runtime via Godot engine rotation (`sprite.rotation`) towards the movement target, and left-facing directions are mirrored via `sprite.flip_h = not _facing_right`. This reduces sheet size and VRAM by 83% compared to legacy 6-row sheets.
   - Animation: 4 frames per row, 0.12 s per frame in the `.aseprite`, pattern A-B-A-C (frame 3 = frame 1).
   - **The body is static** (body bend = 0 px — bending makes the shading/markings flicker). Only fins move, each fin kind in its own way (never one motion copied to every fin): the caudal swings up and down as one piece, about 1-2 px at the trailing edge (in pf / bw / ac 83-93% of the tail pixels change every frame); dorsal/anal/pelvic/pectoral flutter ±1-1.5 px at the outer edge with the base anchored and do not mirror the tail; the anal fin follows the tail's vertical direction. Generator biomes set this per species with a gait (`gait.py`).
   - Eels and long-finned species (conger, ling, pipefish, cusk-eels, knifefish): tail fixed, a travelling sine wave runs along the long dorsal/anal fin (4 phases) plus pectoral fanning.
-  - Draw only the E-facing frames; SE/NE are the E frames rotated (RotSprite), W/SW/NW are mirrors.
-  - Tilt: 25° for small fish, 12-20° for deep-bodied/larger fish, 8-10° for very long fish (needlefish, arowana, sturgeon).
-  - **E/W rows must swim level.** Never bake a head-up/head-down posture into the base frames (players read it as "always diving" — e.g. headstander, pencilfish were rejected for this).
+  - **The row must swim level.** Never bake a head-up/head-down posture into the base frames (players read it as "always diving" — e.g. headstander, pencilfish were rejected for this). Pitch tilting towards destination is handled entirely at runtime by `PelagicBase`.
 - **Crawlers (Bottom-dwellers, snails, shrimp, crayfish)**:
-  - Layout: 4 rows (move_R, move_L, idle_R, idle_L). Unified across all benthic creatures (no separate walk_/crawl_ tags).
+  - Layout: Strict 2 rows (`move`, `idle`). Left/Right locomotion is dynamically mirrored at runtime via `sprite.flip_h = (_dir < 0)`. No separate left/right rows exist in the spritesheets.
   - Animation: 4 frames per row. Body does not bob; legs, claws, antennae, foot or fins carry the motion.
   - The lowest pixel of every frame sits exactly on the last row (y = H-1). Bottom fish clip fin pixels below the belly at the floor.
   - Crustacean legs and antennae are separate crisp 1-px lines (each walking leg distinct, spaced ≥2 px); never a blob of legs.

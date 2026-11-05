@@ -1,6 +1,6 @@
 """Invertebrate swimmer generator (medusae, squids, pelagic octopods, swimming decapods).
 Provides biological archetypes that do NOT use fish anatomy (no caudal fins, no dorsal fin rays,
-no teleost peduncles). Each class produces a valid 6-direction spritesheet (E, SE, SW, W, NW, NE)
+no teleost peduncles). Each class produces a valid 3-direction spritesheet (E, SE, NE)
 with 4-frame animation (A-B-A-C) and native .sheet() method compatible with build.py and creature_audit.py.
 """
 import math, numpy as np
@@ -8,7 +8,7 @@ from PIL import Image
 from scipy.ndimage import rotate
 import pal
 
-ROWS = [('E', 1, 0), ('SE', 1, -1), ('SW', -1, -1), ('W', -1, 0), ('NW', 1, -1), ('NE', 1, 1)]
+ROWS = [('move', 1, 0)]
 
 def rot_sprite(img_rgba, angle_deg):
     """Rotate image by angle using nearest-neighbor / clean interpolation."""
@@ -153,7 +153,7 @@ class Jellyfish:
             sheet_rows.append(np.concatenate(row_frames, axis=1))
 
         full_sheet = np.concatenate(sheet_rows, axis=0)
-        tags = [(r[0], idx * 4, idx * 4 + 3) for idx, r in enumerate(ROWS)]
+        tags = [r[0] for r in ROWS]
         return full_sheet, W, H, tags
 
 # =============================================================================
@@ -286,7 +286,7 @@ class Squid:
             sheet_rows.append(np.concatenate(row_frames, axis=1))
 
         full_sheet = np.concatenate(sheet_rows, axis=0)
-        tags = [(r[0], idx * 4, idx * 4 + 3) for idx, r in enumerate(ROWS)]
+        tags = [r[0] for r in ROWS]
         return full_sheet, W, H, tags
 
 # =============================================================================
@@ -438,5 +438,5 @@ class SwimmingPrawn:
             sheet_rows.append(np.concatenate(row_frames, axis=1))
 
         full_sheet = np.concatenate(sheet_rows, axis=0)
-        tags = [(r[0], idx * 4, idx * 4 + 3) for idx, r in enumerate(ROWS)]
+        tags = [r[0] for r in ROWS]
         return full_sheet, W, H, tags

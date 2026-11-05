@@ -139,19 +139,19 @@ class Crawler:
         def crop(f):
             c = np.zeros((H, W, 4), np.uint8); sub = f[y0:y1 + 1, x0:x1 + 1]
             c[H - sub.shape[0]:, safety:safety + sub.shape[1]] = sub; return c
-        R = [[crop(f) for f in raw[0]], [crop(f)[:, ::-1] for f in raw[0]], [crop(f) for f in raw[1]], [crop(f)[:, ::-1] for f in raw[1]]]
+        R = [[crop(f) for f in raw[0]], [crop(f) for f in raw[1]]]
         if os.environ.get('PILOT_PARTV2') == '1':   # round shading + half-step grooves make near-twins: merge them (refs ~28 colours)
             import swim; swim._merge_colours(R, float(os.environ.get('PILOT_PARTMERGE', '0.018')))
         sheet = np.concatenate([np.concatenate(r, 1) for r in R], 0)
-        tags = [s.prefix + 'R', s.prefix + 'L', 'idle_R', 'idle_L']
+        tags = ['move', 'idle']
         return sheet, W, H, tags
 
 class PartSwimmer:
     """a part-built swimmer (Oct 2026, e.g. a softshell turtle): frame(f, idle) -> (parts, eyes) for a right-facing animal; rows
-    E SE SW W NW NE like the fish sheets, the body pitched by `tilt` degrees for the up / down rows (the analytic parts are sampled
-    on a rotated grid, so no pixel rotation), left rows mirrored."""
+    E SE NE like the fish sheets, the body pitched by `tilt` degrees for the up / down rows (the analytic parts are sampled
+    on a rotated grid, so no pixel rotation). Left directions mirrored at runtime."""
     crawl = False
-    ROWS = [('E', 1, 0), ('SE', 1, -1), ('SW', -1, -1), ('W', -1, 0), ('NW', -1, 1), ('NE', 1, 1)]
+    ROWS = [('E', 1, 0), ('SE', 1, -1), ('NE', 1, 1)]
     def __init__(s, name, frame, CW, CH, tilt=12.0):
         s.name, s.frame, s.CW, s.CH, s.tilt = name, frame, CW, CH, tilt
     def sheet(s, safety=1):
