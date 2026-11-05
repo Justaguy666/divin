@@ -151,6 +151,10 @@ class Creature:
                     finpix[(x, y)] = (f, s)
         # fins first
         for (x, y), (f, s) in finpix.items():
+            if 'pxc' in f:                                         # finkit fin: colour + alpha per pixel
+                c, a = f['pxc'][(x, y)]
+                px[x, y] = c + (a,)
+                continue
             col = f['col']
             if f.get('rim') and s <= f.get('rim_s', 0.25): col = f['rim']
             if f.get('rays') and ((y if f.get('ray_axis') == 'row' else x) % f['rays'] == 0) and s > 0.2: col = mul(col, 0.9)
@@ -160,7 +164,7 @@ class Creature:
         # light rim on the outer fin edge (pf: pale margin around every fin)
         for (x, y), (f, s_) in finpix.items():
             nb = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-            if any(q not in finpix and q not in self.body for q in nb) and not f.get('rim'):
+            if any(q not in finpix and q not in self.body for q in nb) and not f.get('rim') and not f.get('norim'):
                 c = px[x, y]
                 rc = mix(c[:3], (246, 248, 240), f.get('rimw', 0.5))
                 px[x, y] = rc + (min(255, c[3] + 10),)

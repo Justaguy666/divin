@@ -14,7 +14,9 @@ every species in code, pixel by pixel, from photos of the real animal. It replac
 | File | What it does |
 |---|---|
 | `hd_paths.py` | paths: project root (`DIVIN_ROOT`, default the repo), `_out/` for built sheets, `_preview/` for review images |
-| `pfdraw.py` | the drawing library: `Creature` (column profile, zone shading, marks, outline, eye), fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet` |
+| `pfdraw.py` | the drawing library: `Creature` (column profile, zone shading, marks, outline, eye), old plain fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet`; `render` also takes per-pixel (`pxc`) fins |
+| `finkit.py` | ray-built fins (Nov 2026): `caudal` (forked / emarginate / truncate / rounded / fan / lyre / pointed / sword tails), `edge_fin` (dorsal / anal / pelvic, `spiny=True` for gap-between-spines fins), `adipose`, `pectoral_over`, `ray_fin` (rays, translucent membrane, `band` / `spots` / `bars` / `tip` / `rim`) |
+| `refin.py`, `rf_cs.py`, `rf_fs.py` | re-fin pass: runs a species function unchanged, captures its body and old fin geometry, rebuilds the fins as ray fins from a per-species `SPEC` (tail shape, spiny front dorsal, adipose, spots / bars, midline); body pixels stay identical |
 | `sp_a.py` .. `sp_e.py` | the 40 clear spring species, one function each (`f` = frame 0-3; crawlers also `mode` = move / idle / wave) and a `SPECIES` table `{file name: (fn, w, h, rows)}` |
 | `build.py <biome> <modules..>` | builds the sheets into `_out/` and an old-vs-new board |
 | `checks.py <biome> <module>` | size = installed sheet, rows, floor contact, static body, motion in every row |
@@ -47,7 +49,14 @@ rebuild, never hand-edit a PNG).
   only 5-14 % of outline pixels are near-black. `darken_lab` on the pixel 1-2 px inside. Never one outline colour for the fish.
 - **Thin marks are never black**: 1-px lines and dots are the body colour 12-26 L darker (`mark_rel`). Only big blotches (2x2 and
   up: eye bars, caudal spots, ocelli) go 34-58 darker, still tinted.
-- **Fins** almost opaque (alpha ~200-240), body-tinted, a 1-px light margin; a species' signature colour goes on the rim or tip.
+- **Fins** (measured on all pf / bw / ac swimmers vs the first cs / fs fins): edge only +3..+6 L lighter than the inside (a third of
+  species have a darker edge), alpha 165-205 average with ~30 levels, fins 27-31 % of the sprite, visible rays, spots, bands and
+  coloured tips inside. A uniform pale 1-px rim (+38 L) and flat alpha ~223 made the first cs / fs fins look alike and plain: do not
+  use the old `tail_fin` / `dfin` for new species. Build every fin with `finkit` (rays darker, membrane lighter and more translucent;
+  a rim only as a signature colour on the tip band). Vary the shape per species: tail kind from the photo (forked shiners and
+  characins, emarginate sunfish and bass, fan darters, rounded killifish / mudminnow / gar, truncate perch), spiny front dorsal
+  separated from the soft dorsal on perch / sunfish / bass / darters, adipose on characins and catfish, tall sail on molly,
+  coloured pelvic lead on sunfish, midline stripe on dorado, spots / bars crossing tail and dorsal where the photo has them.
 - **Fine texture** like ac: 1-2 px value specks, fixed in every frame (`texture`, dens 8-14 on big bodies). No 1-px checkerboards,
   no evenly spaced dot grids (stagger rows, step 3).
 - **One colour family per body** when the photo shows one (pacu): build the zones as a smooth ramp, not three bands.
@@ -78,4 +87,5 @@ Pick one strategy from the water and keep it for the whole roster.
 - Written rules drifted from the real pixels; measure the references instead of trusting a summary.
 - Too-black strokes and outlines read harsh; follow the adjacent colour.
 - A body split into 3 colour bands when the animal is one colour is wrong (pacu).
+- Fins looked alike and plain next to pf / bw / ac (pale rim, same V tail, small triangle dorsal): fixed with the finkit ray fins (Nov 2026, `refin.py` re-fins the cs / fs fish).
 - Thin crab legs and a shell floating on a snail foot were rejected; the 3 crab rows and 2 snail rows must all be present and moving.
