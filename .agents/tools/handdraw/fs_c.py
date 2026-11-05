@@ -25,7 +25,6 @@ def muskellunge(f):
     texture(cr, dens=8, seed=81)
     bars(cr, [17, 22, 27, 32, 37, 42, 47, 52, 57, 62], 20, top=0.12, bot=0.7)             # dark bars / blotches on the flank
     dots(cr, [0.78], 4, 14, x0=20, x1=60)
-    cr.mark_rel([(73, 11), (74, 11), (75, 12)], 36, 0.8)                                  # mouth line
     cr.eye = (71, 11, hx('c8a050'))
     fc, rd = hx('8a8658'), hx('a8603a')
     fl = FL[f]
@@ -48,7 +47,6 @@ def northern_hog_sucker(f):
     bars(cr, [14, 20, 26, 32], 26, top=0.0, bot=0.6)                                      # four dark saddles
     for x in range(12, 40, 3):                                                            # pale-edged scale rows
         t, b = cr.prof[x]; cr.mark_rel([(x, t + (b - t) // 2 + 1), (x + 1, t + (b - t) // 2 + 1)], 10, 1.0)
-    cr.mark_rel([(44, 15), (45, 15)], 34, 0.8)                                            # underslung mouth
     cr.eye = (41, 12, hx('c8a050'))
     fc, orange = hx('8a7a46'), hx('d87a38')
     fl = FL[f]
@@ -171,7 +169,6 @@ def river_redhorse(f):
     for k, frac in enumerate((0.26, 0.42, 0.58)):                                          # big scales: pale-edged dark crescents
         for x in range(15 + k % 2 * 2, 52, 4):
             t, b = cr.prof[x]; y = int(round(t + (b - t) * frac)); cr.mark_rel([(x, y), (x + 1, y + 1)], 15, 1.0)
-    cr.mark_rel([(58, 17), (59, 17)], 34, 0.8)                                             # mouth
     cr.eye = (55, 14, hx('d89a30'))
     fl = FL[f]
     red, cop = hx('c0442c'), hx('c07a3c')
@@ -195,7 +192,6 @@ def rock_bass(f):
         for frac in (0.46, 0.62, 0.78):
             t, b = cr.prof[x]; y = int(round(t + (b - t) * frac)); cr.mark_rel([(x + (1 if frac > 0.5 else 0), y)], 28, 0.9)
     cr.mark_rel([(33, 13), (34, 13), (33, 14), (34, 14), (33, 15)], 40, 0.8)                # opercle spot
-    cr.mark_rel([(37, 17), (38, 17)], 30, 0.8)
     cr.eye = (35, 13, hx('c42828'))
     fl = FL[f]
     fc = hx('7a7440'); sp = darken_lab(fc, 26, 1.0)
@@ -238,7 +234,6 @@ def rosyside_dace(f):
     cr.mark_rel([(x, 12) for x in range(11, 33)], 26, 0.8)                                   # dark lateral band
     cr.mark([(x, 15) for x in range(12, 31)], hx('e8884a'), keep_shade=True)                  # rosy / orange flank under it
     cr.mark([(33, 14), (34, 14), (34, 15)], hx('e0643c'), keep_shade=False)                    # red-orange at the head
-    cr.mark_rel([(35, 15), (36, 14)], 32, 0.8)                                                 # oblique mouth
     cr.eye = (33, 12, hx('c8a050'))
     fl = FL[f]
     fins = [caudal(9, 14, 7, 2, 6, 'forked', bend=BEND[f] * 0.8, col=hx('b09a7a'), tip_col=hx('d8c8a8')),
