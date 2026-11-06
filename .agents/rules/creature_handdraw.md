@@ -91,6 +91,7 @@ Not averages - each point names the fish it was read on; pick per species.
 | `remake_cs2.py` | clear spring b2: ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina, seminole killifish, tidewater silverside; `peduncle_wedge()`, `tail_streak()` (dark streak into the tail), `long_upper_lobe()` |
 | `remake_cs3.py` | clear spring b3: swamp darter, florida flagfish, sailfin molly, pearl cichlid, pike cichlid, lake chubsucker; `dashed()` rows, `blob()` squares. Deep fish need a_tail / a_head >= 1.6 (lower values give pointed, shallow-looking bodies) |
 | `remake_cs4.py` | clear spring b4: redbreast sunfish, spotted sunfish, suwannee bass, three spot piau, striped mullet, piraputanga; `ear_flap()` (sunfish opercular tab, optional pale rim) |
+| `remake_cs5.py` | clear spring b5: piracanjuba, golden dorado, florida gar (beak = prof extended 10 px, 3 -> 2 px tall), pintado, gulf sturgeon (barbel pair copied from the earlier sheet); `spots()` |
 | `crab_front.py` | true crabs front-on, generalised from `sp_d.pantanal_crab`: shaded oval carapace + texture + grooves, eye stalks, 4 mirrored legs (2 px upper segment up-out to a knee, then down to the floor, alternating light / dark pairs), 5x3 claw palms ringed dark (optional mitten hair), rows move / idle / wave |
 | `shapes.narrow_mouth()` | caps the snout columns: tip <= 3 px, +2 px per column back |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
@@ -146,6 +147,10 @@ Never hand-edit an installed PNG: fix the species code and rebuild.
 - Crabs: Khoi likes the cs pantanal crab (sp_d) - reuse its recipe (`crab_front.py`) rather than inventing a new one.  On dark water
   (ms L33) legs must be lighter than the water with a dark under-row or they vanish.
 - Noble crayfish and european pond turtle: the remakes were worse than the earlier sheets, reverted.
+- Piracanjuba and golden dorado first came out with the same body / fin layout and only different colours - a template, which the
+  rules forbid.  Related species still differ in shape: Brycon deep, arched, small blunt head, long-based anal, moderate fork;
+  Salminus torpedo, long pointed head, thick peduncle, tall mid dorsal, short anal, deep fork.  Compare proportions before colours.
+- Barbels drawn with `barbel_lines` can break into dots (the sway offsets rows); for short barbels place the pixels by hand.
 
 ## v1 (the earlier pass, still behind most installed cs / fs / ms sheets)
 Photos first; capability check before drawing; `shape()` points, `shade()` / `shade_smooth()` zones, `texture()`, marks, finkit
