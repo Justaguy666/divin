@@ -20,6 +20,7 @@ every species in code, pixel by pixel, from photos of the real animal. It replac
 | `refin.py`, `rf_cs.py`, `rf_fs.py` | re-fin pass: runs a species function unchanged, captures its body and old fin geometry, rebuilds the fins as ray fins from a per-species `SPEC` (tail shape, spiny front dorsal, adipose, spots / bars, midline); body pixels stay identical |
 | `marks.py` | feature helpers: `ringed_spots`, `vermiculate`, `barbels` (fan out from a root on the body), `crosshatch`, `pale_spots` |
 | `fs_a.py` .. `fs_d.py`, `fx_extra.py` | the 42 forest stream species (same function / `SPECIES` layout); `fx_extra` holds the hand-built lamprey and sculpin fins |
+| `ms_a.py` .. `ms_c.py` | the marsh swamp fish (batches 1-3; crawlers / bottom fish to follow), same layout; they call `shade_smooth` directly |
 | `sp_a.py` .. `sp_e.py` | the 40 clear spring species, one function each (`f` = frame 0-3; crawlers also `mode` = move / idle / wave) and a `SPECIES` table `{file name: (fn, w, h, rows)}` |
 | `cs_fix.py` | the 14 clear spring fish re-shaded with `shade_smooth` and reshaped heads (`refin.SMOOTH` lists them; `refin` switches `pfdraw.SMOOTH_ALL` per species) |
 | `bandscore.py` | rough count of big vertical tone steps per column; noisy (textures add steps), so always judge banding by eye |
@@ -106,3 +107,4 @@ Pick one strategy from the water and keep it for the whole roster.
 - A fully continuous gradient (no steps) looks airbrushed next to bw: keep the 9-step quantised ramp so tone changes read as pixel steps, but not so few steps (5) that bands return.
 - Heads need a rounded snout and a lower jaw: end the profile with a stepped curve, not a vertical wall, or the mouth looks deep (crucian carp, pacu, lambari, sunfishes).
 - Pale silver fish (pacu, mullet, piraputanga, lambari, silverside) stay a little low in contrast next to bw; keep the back clearly darker than the flank.
+- Do not use many different colours on one body to fake light and shadow: shade as in ac / bw / pf (one body hue, value ramp in pixel steps, colour changes only where the animal really has them) (Khoi, Nov 2026).
