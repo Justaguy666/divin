@@ -9,6 +9,8 @@ import finpoly as fp
 from remake_b1 import scale_pts, line_fit, gill_arc, fin_px
 from remake_b2 import blotches
 from remake_b3 import eye_at
+from benthic import flat_body, floor_pectoral
+from finkit import pectoral_over
 
 
 # ---------------------------------------------------------------- european bullhead 38x16
@@ -17,12 +19,13 @@ from remake_b3 import eye_at
 # tail; mottled brown with 3-4 dark saddles over a paler marbling, pale belly, eyes on top of the head.
 # refs: ac stone / deepwater sculpin (head-heavy flat body, fan pectoral), bw banjo catfish (mottled flat body).
 # colour: brown L46 C18 h66 (+13), saddles near-black, pectoral fan lighter with dark rays.
-def european_bullhead(f):
+def european_bullhead(f, md='move'):
+    if md != 'move': f = (0, 1, 0, 3)[f]            # idle: resting on the floor, fins / barbels only breathe (A-B-A-C)
     W, H = 38, 16
     cr = Creature(W, H)
-    body(cr, W, H, L=31, depth=9, m=0.72, ped=0.3, snout=0.4, top_k=0.66, a_tail=1.2, a_head=2.4, bot_tail=1.5, bot_head=3.0,
-         x_head=W - 3, yc=12)
-    R = {'body': ramp(48, 18, 66, hue_drift=-6), 'dark': ramp(24, 10, 60, Ls=[24, 19, 15, 11, 8, 6]), 'pale': ramp(66, 18, 70)}
+    flat_body(cr, W, H, L=31, depth=9, m=0.74, ped=0.3, snout=0.74, a_tail=1.3, a_head=3.0, chin=0.1, tail_lift=0.34, hump=0.6,
+              x_head=W - 3)
+    R = {'body': ramp(48, 18, 66, hue_drift=-6, Ls=[50, 42, 34, 26, 17, 8]), 'dark': ramp(24, 10, 60, Ls=[24, 19, 15, 11, 8, 6]), 'pale': ramp(66, 18, 70)}
     P = Paint(cr, R)
     P.region('pale', lambda x, y, v: v > 0.78 and x > at(cr, 0.12))
     for u, w in ((0.3, 3), (0.5, 3), (0.68, 3)):                                  # dark saddles over the back, fading down the flank
@@ -34,16 +37,15 @@ def european_bullhead(f):
     P.top_rim(1); P.belly((2, 1), frac=0.2)
     P.apply(); cr.ol_cols = outlines(R)
     x = at(cr, 0.9); cr.eye = (x, cr.prof[x][0] + 1, hx('c8a850'))
-    mem, tip, dk = lch(54, 18, 68), lch(60, 16, 70), lch(26, 10, 60)
+    mem, tip, dk = lch(64, 20, 70), lch(70, 18, 72), lch(28, 10, 60)
     fins = [fp.tail(cr, 5, 4, 'rounded', bend=BEND[f] * 0.6),
-            fp.spiny(cr, 0.5, 0.68, 3, every=2, valley=0.6, lean=0.3),
-            fp.edge(cr, 0.14, 0.46, 3.5, 'rounded', lean=0.5, flut=FL[f]),
-            fp.edge(cr, 0.2, 0.4, 2, 'low', up=False, lean=0.4),
-            fp.blade(cr, 0.64, 6, width=4, angle=64, flut=FL[f])]
+            fp.spiny(cr, 0.52, 0.7, 4, every=2, valley=0.55, lean=0.3),
+            fp.edge(cr, 0.14, 0.48, 4.5, 'rounded', lean=0.5, flut=FL[f]),
+            fp.edge(cr, 0.2, 0.4, 2, 'low', up=False, lean=0.4)]
+    xp = at(cr, 0.74); pectoral_over(cr, xp, cr.prof[xp][1] - 3, 10, 7, lch(70, 20, 72), rim=lch(36, 12, 62), a=235, flap=FL[f])     # big fan lying over the flank (sculpin ref)
     fins[0]['fx'] = dict(col=mem, tip=tip, rays='lines', every=2, ray_dl=9, rim='none', alpha=(214, 190), bands=(dk, 3))
-    for i in (1, 2): fins[i]['fx'] = dict(col=mem, tip=tip, rays='lines', every=2, ray_dl=9, rim='none', alpha=(214, 190), spots=(dk, 3, 2, 1))
+    for i in (1, 2): fins[i]['fx'] = dict(col=mem, tip=tip, rays='lines', every=2, ray_dl=12, rim='none', alpha=(224, 204), spots=(dk, 3, 2, 1))
     fins[3]['fx'] = dict(col=mem, tip=tip, rays='none', rim='none', alpha=(200, 180))
-    fins[4]['fx'] = dict(col=lch(58, 18, 68), tip=lch(64, 16, 70), rays='lines', every=2, ray_dl=12, rim='none', alpha=(224, 204))
     return cr.render(fins)
 
 
@@ -53,13 +55,14 @@ def european_bullhead(f):
 # stripes between pale yellow-ochre bands, orange-yellow belly, back olive-brown.
 # refs: bw farlowella (long thin body, clean stripe), ac ohrid spined loach (stripes + pale belly).  colour: ochre L58 C26 h80,
 # stripes dark brown, belly orange L66 C32 h68.
-def european_weatherfish(f):
+def european_weatherfish(f, md='move'):
+    if md != 'move': f = (0, 1, 0, 3)[f]            # idle: resting on the floor, fins / barbels only breathe (A-B-A-C)
     W, H = 52, 12
     cr = Creature(W, H)
-    body(cr, W, H, L=43, depth=6, m=0.64, ped=0.5, snout=0.42, top_k=0.55, a_tail=1.3, a_head=1.7, bot_tail=1.3, bot_head=1.8,
-         x_head=W - 5, yc=8.4)
+    flat_body(cr, W, H, L=43, depth=6, m=0.6, ped=0.5, snout=0.55, a_tail=1.3, a_head=1.8, chin=0.12, tail_lift=0.3,
+              x_head=W - 5)
     R = {'body': ramp(60, 28, 84, hue_drift=-6), 'dark': ramp(30, 14, 62, Ls=[30, 24, 18, 13, 9, 6]), 'belly': ramp(70, 38, 70, hue_drift=-4),
-         'back': ramp(44, 20, 80, hue_drift=-6)}
+         'back': ramp(44, 20, 80, hue_drift=-6, Ls=[44, 36, 29, 22, 15, 8])}
     P = Paint(cr, R)
     P.region('belly', lambda x, y, v: v > 0.7 and x > at(cr, 0.04))
     P.region('back', lambda x, y, v: v < 0.2 and x > at(cr, 0.02))
@@ -95,11 +98,12 @@ def european_weatherfish(f):
 # dark vermiculate blotches (saddles) over a paler ground, pale belly, dorsal and tail with dark dotted rows.
 # refs: ac ohrid spined loach (blotch row + pale belly), bw farlowella (long thin bottom fish), bw banjo catfish (spots).
 # colour: olive-tan L52 C20 h86, blotches dark brown ramp, belly pale cream.
-def stone_loach(f):
+def stone_loach(f, md='move'):
+    if md != 'move': f = (0, 1, 0, 3)[f]            # idle: resting on the floor, fins / barbels only breathe (A-B-A-C)
     W, H = 40, 14
     cr = Creature(W, H)
-    body(cr, W, H, L=32, depth=8, m=0.62, ped=0.42, snout=0.38, top_k=0.6, a_tail=1.3, a_head=2.0, bot_tail=1.4, bot_head=2.4,
-         x_head=W - 4, yc=9.6)
+    flat_body(cr, W, H, L=32, depth=7, m=0.58, ped=0.42, snout=0.55, a_tail=1.3, a_head=2.2, chin=0.14, tail_lift=0.3,
+              x_head=W - 4)
     R = {'body': ramp(52, 20, 86, hue_drift=-6), 'dark': ramp(26, 10, 70, Ls=[26, 20, 16, 12, 9, 6]), 'pale': ramp(72, 16, 90)}
     P = Paint(cr, R)
     P.region('pale', lambda x, y, v: v > 0.72 and x > at(cr, 0.08))
@@ -111,12 +115,11 @@ def stone_loach(f):
     mem, tip, dk = lch(56, 18, 86), lch(62, 16, 88), lch(26, 10, 70)
     fins = [fp.tail(cr, 5, 4, 'rounded', bend=BEND[f] * 0.6),
             fp.edge(cr, 0.4, 0.54, 4.5, 'rounded', lean=0.5, flut=FL[f]),
-            fp.edge(cr, 0.2, 0.3, 2, 'low', up=False, lean=0.4),
-            fp.blade(cr, 0.62, 4, width=3, angle=60, flut=FL[f])]
+            fp.edge(cr, 0.2, 0.3, 2, 'low', up=False, lean=0.4)]
+    xp = at(cr, 0.74); pectoral_over(cr, xp, cr.prof[xp][1] - 2, 6, 4, lch(62, 18, 86), rim=None, a=200, flap=FL[f])
     fins[0]['fx'] = dict(col=mem, tip=tip, rays='lines', every=2, ray_dl=9, rim='none', alpha=(214, 190), spots=(dk, 3, 2, 1))
     fins[1]['fx'] = dict(col=mem, tip=tip, rays='lines', every=2, ray_dl=9, rim='none', alpha=(214, 190), spots=(dk, 3, 2, 1))
     fins[2]['fx'] = dict(col=mem, tip=tip, rays='none', rim='none', alpha=(204, 184))
-    fins[3]['fx'] = dict(col=lch(58, 18, 86), tip=lch(64, 16, 88), rays='lines', every=2, ray_dl=11, rim='none', alpha=(222, 202))
     im = cr.render(fins)
     from marks import barbel_lines
     xm = cr.x1; tb, bb = cr.prof[xm]
@@ -127,7 +130,7 @@ def stone_loach(f):
 
 
 SPECIES = {
-    'ms_european_bullhead_move_38x16_4f.png': (european_bullhead, 38, 16, 1),
-    'ms_european_weatherfish_move_52x12_4f.png': (european_weatherfish, 52, 12, 1),
-    'ms_stone_loach_move_40x14_4f.png': (stone_loach, 40, 14, 1),
+    'ms_european_bullhead_move_38x16_4f.png': (european_bullhead, 38, 16, 2),
+    'ms_european_weatherfish_move_52x12_4f.png': (european_weatherfish, 52, 12, 2),
+    'ms_stone_loach_move_40x14_4f.png': (stone_loach, 40, 14, 2),
 }

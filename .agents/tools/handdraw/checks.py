@@ -12,8 +12,12 @@ for n in sorted(importlib.import_module(mod).SPECIES):
     w, h = map(int, re.search(r'_(\d+)x(\d+)_4f', n).groups())
     p = os.path.join(OUT, n); a = np.array(Image.open(p).convert('RGBA')).astype(float)
     inst = os.path.join(CRE, biome, n)
-    size_ok = (not os.path.exists(inst)) or Image.open(p).size == Image.open(inst).size
+    # a missing installed sheet is NOT a pass (a 1-row move sheet once replaced 2-3 row ones unnoticed): new species must be
+    # listed in NEW_OK below; move sheets need >= 2 rows (move, idle; crabs + wave) as benthic_base.gd / crab_scurrier.gd play them
+    NEW_OK = getattr(importlib.import_module(mod), 'NEW_SPECIES', ())
+    size_ok = Image.open(p).size == Image.open(inst).size if os.path.exists(inst) else n in NEW_OK
     rows = a.shape[0] // h; low = []; info = []
+    if '_move_' in n and rows < 2: size_ok = False
     for r in range(rows):
         fr = [a[r * h:(r + 1) * h, c * w:(c + 1) * w] for c in range(4)]
         if '_move_' in n: low += [np.where(f[..., 3].max(1) > 0)[0].max() == h - 1 for f in fr]

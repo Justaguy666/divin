@@ -11,12 +11,17 @@ spines) (`remake_b3.py`); northern pike, northern redbelly dace (two stripes wit
 northern snakehead, okefenokee pygmy sunfish, paradise fish (dorsal / anal low in front, rising to pointed tips over the tail),
 rosy bitterling (`remake_b4.py`); rudd (red paired fins), ruffe (spotted spiny dorsal), sunbleak, three-spined stickleback (3 free spines,
 red throat), topmouth gudgeon, wels catfish (long anal fin, 6 barbels) (`remake_b5.py`). Bottom fish (move sheets, belly on the floor row): european bullhead, european weatherfish (10-barbel head, stripes, bright fins; a curved body
-created 1 px dents, so it stays straight), stone loach (`remake_b6.py`). The bottom fish, tadpole and non-fish animals are still the generator sheets described below.
+created 1 px dents, so it stays straight), stone loach (`remake_b6.py`, redone with `benthic.flat_body`: belly flat on the floor, sculpin head, pectoral fan over the flank).
+Non-fish, all with `benthic.py` + `crit.py`: axolotl (side-view gill crown of three feathered rami, one continuous fin fold round
+the tail), chinese fire-bellied and great crested newts (`remake_b7.py`); chinese mitten and rice-field crabs (front-on, move /
+idle / wave rows), noble crayfish, pila conica, european pond turtle, chinese softshell turtle (`remake_b9.py`). The tiger frog
+(hoplobatrachus rugulosus) was replaced by the CLOWN FEATHERBACK (Chitala ornata, swim 60x26, `remake_b8.py`): native to SE Asian
+swamps, commercial and aquarium value, not in any other biome. Every move sheet keeps its rows (2: move, idle; crabs 3: + wave).
 Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/`. The notes below (v1-v5 generator) are history.
 
 Biome look: a still, weedy marsh and swamp - peat-stained water, reeds and lily pads, soft mud. The roster gathers European,
 East Asian and North American wetland animals: bitterlings, sticklebacks, small sunfishes, killifish, carp-family fish, perch and
-ruffe, pike and pickerel, eels, snakehead and catfish, loaches and bullhead, newts and the axolotl, a frog tadpole, pond turtles,
+ruffe, pike and pickerel, eels, snakehead and catfish, loaches and bullhead, newts and the axolotl, the clown featherback, pond turtles,
 a pond snail and the noble crayfish.
 
 In October 2026 the creatures were redrawn from scratch following the BW workflow
@@ -148,12 +153,12 @@ Each swimmer moves the way its kind swims (as in the ac / bw / pf references): w
 | eel | the fin folds and tail ripple as one strip (the body itself does not bend) | 8-10 | frog tadpole (10), asian swamp eel, european eel |
 
 ## Roster (42 species: 30 swimmers, 12 crawlers)
-The frog tadpole and the softshell turtle (kept swimming drawing) are swimmers; loaches, bullhead, axolotl, newts, the pond
+The clown featherback and the softshell turtle are swimmers; loaches, bullhead, axolotl, newts, the pond
 turtle, the pond snail and the crayfish walk on the floor.
 
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | european bitterling 36x24, rosy bitterling 36x24, sunbleak 36x24, medaka 32x22, topmouth gudgeon 36x26, three spined stickleback 32x22, ninespine stickleback 32x22, okefenokee pygmy sunfish 28x20, blackbanded sunfish 32x26, bluespotted sunfish 32x26, banded killifish 36x24, northern redbelly dace 34x24, golden shiner 44x28, paradise fish 42x28, East Asian bullfrog (Hoplobatrachus rugulosus) 38x22 |
+| Small swimmers | european bitterling 36x24, rosy bitterling 36x24, sunbleak 36x24, medaka 32x22, topmouth gudgeon 36x26, three spined stickleback 32x22, ninespine stickleback 32x22, okefenokee pygmy sunfish 28x20, blackbanded sunfish 32x26, bluespotted sunfish 32x26, banded killifish 36x24, northern redbelly dace 34x24, golden shiner 44x28, paradise fish 42x28 |
 | Medium and large swimmers | crucian carp 48x30, rudd 46x28, tench 54x30, european perch 48x28, ruffe 38x24, pumpkinseed 42x30, amur sleeper 40x26, mandarin fish 56x34, black bullhead 52x26, grass pickerel 52x22, asian swamp eel 58x18, european eel 64x20, northern snakehead 64x26, northern pike 80x28, wels catfish 96x30 |
 | Bottom fish, amphibians, turtles, snail, crabs, crayfish | stone loach 40x14, european weatherfish 52x12, european bullhead 38x16, axolotl 38x16, great crested newt (Triturus cristatus) 36x14, chinese fire-bellied newt (Cynops orientalis) 32x12, freshwater field crab (Somanniathelphusa sinensis) 36x14, Chinese mitten crab (Eriocheir sinensis) 42x16, chinese softshell turtle 50x22, european pond turtle 36x14, black apple snail (Pila conica) 26x16, noble crayfish 52x18 |
 
@@ -174,7 +179,7 @@ turtle, the pond snail and the crayfish walk on the floor.
 | northern redbelly dace | swim 34x24 | y 40-200, speed 26 | small dace / brass back / TWO DARK STRIPES - the upper one breaking into dashes toward the head - over a CRIMSON belly / pale gold fins |
 | golden shiner | swim 44x28 | y 30-190, speed 26 | deep compressed shiner / a GOLD flank under a brass-olive back / one thin lateral line that DIPS low under the belly curve / small upturned mouth / crimson-tinted pelvic and anal fins |
 | paradise fish | swim 42x28 | y 0-150, speed 16 | the BANDED labyrinth fish - alternating INDIGO and CRIMSON vertical bands over a charcoal body / a blue-black GILL SPOT ringed crimson / long flowing indigo dorsal and anal / deeply forked crimson tail with trailing filaments / thread pelvics |
-| East Asian bullfrog | swim 38x22 | y 60-250, speed 14 | Hoplobatrachus rugulosus (Ech dong): robust green-olive body with dark moss markings, distinct glandular skin ridges along back, pale cream belly, powerful hind legs kicking in swimming cycle, webbed toes |
+| clown featherback | swim 60x26 | y 60-250, speed 12 | Chitala ornata: knife-shaped, concave forehead rising to a hump with a tiny feather dorsal, ONE long anal fin running into a small tail, silver-grey, a row of black OCELLI ringed cream on the lower rear flank |
 | crucian carp | swim 48x30 | y 120-250, speed 14 | deep carp with a HIGH-ARCHED back and no barbels / plain brass-bronze body / a long convex dorsal / a dark SPOT on the tail base / rounded brass fins, slightly notched tail |
 | rudd | swim 46x28 | y 20-180, speed 22 | deep compressed cyprinid with an upturned mouth / reed-green back over a brass flank / blazing CRIMSON pelvic, anal and tail fins / red-orange eye / dorsal set behind the pelvics |
 | tench | swim 54x30 | y 170-256, speed 12 | THICK smooth-skinned fish with a thick tail stalk / dark reed-green with a brass sheen on the flank, no pattern / a tiny RED EYE / big rounded dark fins / one short barbel at the mouth corner |
