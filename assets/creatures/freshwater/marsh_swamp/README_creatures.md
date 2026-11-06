@@ -7,7 +7,9 @@ real body proportions, fins decided per species): done - crucian carp, golden sh
 fins, per FishBase), banded killifish, black bullhead (8 barbels), blackbanded and bluespotted sunfish (`remake_b2.py`); european bitterling,
 european eel (pectorals, no pelvics, one dorsal-caudal-anal fin starting a third behind the head), grass pickerel, mandarin fish
 (redrawn from Commons photos: pale ivory-olive, brown spots, eye stripe, dotted fins), medaka, ninespine stickleback (9 free
-spines) (`remake_b3.py`). The bottom fish, tadpole and non-fish animals are still the generator sheets described below.
+spines) (`remake_b3.py`); northern pike, northern redbelly dace (two stripes with a gold band between, red belly),
+northern snakehead, okefenokee pygmy sunfish, paradise fish (dorsal / anal low in front, rising to pointed tips over the tail),
+rosy bitterling (`remake_b4.py`). The bottom fish, tadpole and non-fish animals are still the generator sheets described below.
 Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/`. The notes below (v1-v5 generator) are history.
 
 Biome look: a still, weedy marsh and swamp - peat-stained water, reeds and lily pads, soft mud. The roster gathers European,
