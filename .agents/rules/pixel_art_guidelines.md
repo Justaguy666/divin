@@ -162,7 +162,10 @@ Baikal-style ultra-clear, very cold, deep lake (species mix: Baikal core + Ohrid
 - **EXCEPTION (warm signatures)**: saturated reds/oranges/yellows (hue ≤55° or ≥330°) are **NOT graded** — char/taimen bellies, roach eye ring, ayu gill spot, amphipod shells, yellowfin sculpin fins — so they pop against the blue water.
 - Silvery species use the shared silver ramp `#3a4650 → #eef2f4`; golomyankas are translucent pinkish with visible gut.
 
-### 3.4a Hand-drawn biome: clear spring (`cs_`)
+### 3.4a Hand-drawn biomes: clear spring (`cs_`), forest stream (`fs_`), marsh swamp fish (`ms_`)
+Remake v2 (Nov 2026) is replacing the first hand-drawn pass species by species: bw-style palette discipline, real body
+proportions, fins decided per species from many refs - all in `.agents/rules/creature_handdraw.md`.
+
 All 40 clear spring creatures were redrawn by hand in the pf / bw / ac style (Nov 2026): photos first, dome shading, outlines and
 thin marks as darker shades of the adjacent body colour, "warm ac" colour strategy, water fish band at L ~52. Process, recipe and
 code: `.agents/rules/creature_handdraw.md` and `.agents/tools/handdraw/`. Do not regenerate cs with `creature_gen`.

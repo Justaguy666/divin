@@ -4,6 +4,8 @@
 (commits `d04962ae`, `5b7fb0e7`, `fffef65a`, `677d70d7`); the water fish band was darkened to L ~52 (`03bf90c3`) and the props and
 ground re-toned to it (`f2d55788`). Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/` (`sp_a.py` .. `sp_e.py`).
 The species table below still lists each species' set and band; the generator notes (v1-v4) are history.
+**Remake v2 (Nov 2026):** the hand-drawn sheets are being redone species by species in the v2 way (bw-style palette, real
+body proportions, fins decided per species; `.agents/rules/creature_handdraw.md`). Done: pacu (`remake_b1.py`, `4a3ab03f`).
 
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in
