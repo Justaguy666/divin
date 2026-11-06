@@ -156,7 +156,7 @@ def piraputanga(f):
 def redbreast_sunfish(f):
     W, H = 44, 32
     cr = Creature(W, H)
-    cr.shape([(9, 13, 19), (11, 11, 21), (15, 9, 23), (22, 8, 24), (28, 8, 23), (32, 10, 21), (35, 13, 19), (36, 15, 17)])
+    cr.shape([(9, 13, 19), (11, 11, 21), (15, 9, 23), (22, 8, 24), (28, 8, 23), (32, 10, 22), (35, 12, 21), (37, 14, 19), (38, 15, 17)])
     back, flank, belly = hx('5a6038'), hx('a69452'), hx('e07a3a')
     cr.shade([(0, back), (0.3, flank), (0.62, belly)])
     texture(cr, dens=9, seed=36)

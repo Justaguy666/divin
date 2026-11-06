@@ -42,7 +42,7 @@ def spotted_pyrrhulina(f):
 def spotted_sunfish(f):
     W, H = 40, 30
     cr = Creature(W, H)
-    cr.shape([(9, 12, 18), (11, 10, 20), (15, 8, 22), (21, 7, 23), (26, 8, 22), (30, 10, 20), (32, 12, 18), (33, 14, 16)])
+    cr.shape([(9, 12, 18), (11, 10, 20), (15, 8, 22), (21, 7, 23), (26, 8, 22), (30, 10, 21), (32, 11, 20), (34, 13, 18), (35, 14, 16)])
     back, flank, belly = hx('3e4432'), hx('6e7454'), hx('9a8a62')
     cr.shade([(0, back), (0.32, flank), (0.76, belly)])
     texture(cr, dens=4, dark=0.78, light=1.1, seed=42)                    # peppered with black specks
@@ -179,14 +179,14 @@ def tidewater_silverside(f):
 def yellowtail_lambari(f):
     W, H = 42, 30
     cr = Creature(W, H)
-    cr.shape([(10, 13, 17), (13, 12, 18), (17, 9, 21), (23, 8, 22), (28, 9, 21), (32, 11, 19), (34, 13, 17), (35, 14, 16)])
+    cr.shape([(10, 13, 17), (13, 12, 18), (17, 9, 21), (23, 8, 22), (28, 9, 21), (32, 11, 20), (34, 12, 19), (36, 14, 17), (37, 15, 16)])
     back, flank, belly = hx('5e6a70'), hx('c8d0d0'), hx('eef2f0')
     cr.shade([(0, back), (0.3, flank), (0.7, belly)])
     texture(cr, region=(0.15, 0.75), dens=5, dark=0.92, light=1.07, seed=47)        # fine silver scales
     cr.mark_rel([(27, 12), (28, 12), (29, 12), (27, 13), (28, 13)], 34, 0.8)        # oval humeral blotch
     cr.mark_rel([(11, 15), (12, 14), (12, 15), (12, 16), (13, 15)], 40, 0.8)        # diamond on the tail base
     cr.mark_rel([(x, 15) for x in range(14, 27)], 10, 1.0)                           # faint dusky midline
-    cr.eye = (32, 13, hx('d8a040'))
+    cr.eye = (33, 13, hx('d8a040'))
     yel, yelE = hx('e8c02e'), hx('f2d860')
     fc = fin_col(flank, 0.3)
     fins = [tail_fin(9, 15, 8, 1.6, 7, yel, edge=yelE, fork=2.6, bend=BEND[f]),

@@ -101,9 +101,15 @@ def convert(cr, fins, name, f):
     return res
 
 
+SMOOTH = {'common_snook', 'piraputanga', 'striped_mullet', 'piracanjuba', 'pacu', 'golden_dorado', 'tidewater_silverside', 'yellowtail_lambari',
+          'buenos_aires_tetra', 'moenkhausia_bonita', 'curimbata', 'spotted_sunfish', 'redbreast_sunfish', 'lake_chubsucker'}
+
+
 def refin(fn, name):
     @functools.wraps(fn)
     def g(f, *a):
+        import pfdraw
+        pfdraw.SMOOTH_ALL = name in SMOOTH
         orig = Creature.render
 
         def hook(self, fins, **kw):
@@ -116,6 +122,8 @@ def refin(fn, name):
             cr, fins, kw = c.args
         finally:
             Creature.render = orig
+            pfdraw.SMOOTH_ALL = False
+        pfdraw.SMOOTH_ALL = False
         return cr.render(convert(cr, fins, name, f), **kw)
     return g
 

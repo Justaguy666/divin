@@ -26,7 +26,7 @@ def fin_col(body, k=0.35):
 def buenos_aires_tetra(f):
     W, H = 40, 28
     cr = Creature(W, H)
-    cr.shape([(9, 12, 16), (11, 11, 17), (15, 9, 19), (21, 8, 20), (27, 8, 19), (31, 10, 17), (33, 11, 16), (34, 13, 15)])
+    cr.shape([(9, 12, 16), (11, 11, 17), (15, 9, 19), (21, 8, 20), (27, 8, 19), (31, 10, 18), (33, 11, 17), (35, 13, 16), (36, 14, 15)])
     back, flank, belly = hx('56707c'), hx('bcd2d6'), hx('eef4f2')
     cr.shade([(0, back), (0.28, flank), (0.74, belly)])
     texture(cr, region=(0.15, 0.7), dens=10, dark=0.92, light=1.06, seed=11)
@@ -37,7 +37,7 @@ def buenos_aires_tetra(f):
     # black cross on the peduncle: wedge + upright bar
     cr.mark_rel([(9, 13), (9, 14), (9, 15), (10, 13), (10, 14), (10, 15), (11, 14)], 42, 0.8)
     cr.mark_rel([(12, y) for y in range(12, 17)], 26, 0.9)
-    cr.eye = (31, 13, hx('c83a2e'))
+    cr.eye = (32, 13, hx('c83a2e'))
     red, redE = hx('d8443a'), hx('f08a70')
     clear = fin_col(flank, 0.45)
     fins = [

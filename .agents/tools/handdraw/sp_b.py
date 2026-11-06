@@ -73,7 +73,7 @@ def common_snook(f):
     cr = Creature(W, H)
     cr.shape([(10, 13, 17), (14, 12, 18), (20, 10, 20), (30, 9, 21), (40, 9, 21), (48, 10, 20), (53, 11, 19),
               (56, 13, 19), (58, 14, 18), (60, 15, 18), (61, 16, 18)])
-    back, flank, belly = hx('707a66'), hx('bcc4ba'), hx('eef0ea')
+    back, flank, belly = hx('5a6448'), hx('b4bca4'), hx('e6e8dc')
     cr.shade([(0, back), (0.4, flank), (0.74, belly)])
     texture(cr, region=(0.15, 0.6), dens=11, dark=0.9, light=1.06, seed=4)
     line = []
@@ -103,7 +103,7 @@ def common_snook(f):
 def curimbata(f):
     W, H = 58, 34
     cr = Creature(W, H)
-    cr.shape([(11, 15, 19), (14, 13, 21), (20, 10, 24), (28, 8, 25), (36, 8, 25), (44, 10, 23), (49, 13, 21), (52, 15, 19), (53, 16, 18)])
+    cr.shape([(11, 15, 19), (14, 13, 21), (20, 10, 24), (28, 8, 25), (36, 8, 25), (44, 10, 24), (49, 13, 23), (52, 15, 21), (54, 16, 19)])
     back, flank, belly = hx('4a5040'), hx('9ea48c'), hx('dcdecc')
     cr.shade([(0, back), (0.3, flank), (0.72, belly)])
     texture(cr, dens=10, dark=0.9, seed=5)
@@ -113,7 +113,7 @@ def curimbata(f):
         if x % 3 != 1 and x < 46: cr.mark([(x, t + (b - t) * 48 // 100)], hx('6e7460'), halo=False)
         if x % 3 != 2 and 14 < x < 44: cr.mark([(x, t + (b - t) * 66 // 100)], hx('8a8e78'), halo=False)
     cr.eye = (49, 15, None)
-    cr.extra += [(54, 16, hx('e6bcae')), (54, 17, hx('d6a294')), (54, 18, hx('e6bcae'))]
+    cr.extra += [(55, 17, hx('e6bcae')), (55, 18, hx('d6a294')), (54, 19, hx('e6bcae'))]
     fc = mix(hx('6c705c'), (236, 246, 244), 0.25); sand = hx('d8904a')
     dorsal = dfin(cr, {26: 3, 27: 6, 28: 6, 29: 5, 30: 4, 31: 3, 32: 2}, fc, up=True, flut=FL[f], rim=hx('3c4650'), rim_s=0.15)
     tail = tail_fin(10, 17, 10, 2, 8, hx('8e927c'), edge=hx('d8a060'), fork=3, bend=BEND[f])

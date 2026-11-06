@@ -72,7 +72,11 @@ def interp(points):
 
 
 import os as _os
+SMOOTH_STEPS = int(_os.environ.get('PFD_STEPS', '9'))
 SMOOTH_ALL = _os.environ.get('PFD_SMOOTH') == '1'
+# retro-fit profile (cs / fs): the back keeps its colour longer and the light curve is a bit stronger than the ms default
+SMOOTH_HOLD = (0.28, 0.12)
+SMOOTH_LIGHT = [(0, 0.86), (0.1, 0.98), (0.32, 1.08), (0.56, 0.97), (0.8, 0.85), (0.94, 0.74)]
 
 
 class Creature:
@@ -96,7 +100,7 @@ class Creature:
         return p is not None and p[0] <= y <= p[1]
 
     def shade(self, zones, light=None, ends=0.9, belly_rim=0.84):
-        if SMOOTH_ALL: return self.shade_smooth(zones)
+        if SMOOTH_ALL: return self.shade_smooth(zones, light=SMOOTH_LIGHT, hold=SMOOTH_HOLD)
         """zones: list of (v_start, rgb) top->bottom; light: list of (v_start, k)."""
         light = light or [(0, 0.9), (0.1, 1.04), (0.22, 1.1), (0.5, 1.0), (0.64, 0.9), (0.78, 0.8), (0.9, 0.7)]
         span = self.x1 - self.x0
@@ -121,12 +125,13 @@ class Creature:
                 self.body[(x, y)] = tuple(max(0, min(255, int(round(g + (v - g) * 1.12)))) for v in c)
 
 
-    def shade_smooth(self, zones, light=None, ends=0.92, belly_rim=0.9, steps=0):
+    def shade_smooth(self, zones, light=None, ends=0.92, belly_rim=0.9, steps=None, hold=(0.18, 0.25)):
+        if steps is None: steps = SMOOTH_STEPS
         """Continuous version of shade(): zones are colour keyframes (v, rgb) blended smoothly in Lab between them (no flat colour bands),
         light is a keyframe list (v, k) blended linearly. steps > 0 quantises v into that many rows of tone so big bodies keep a pixel-art ramp."""
         light = light or [(0, 0.88), (0.1, 1.0), (0.3, 1.1), (0.55, 1.0), (0.78, 0.88), (0.93, 0.78)]
         zones = list(zones)
-        if len(zones) > 1 and zones[0][0] == 0: zones.insert(1, (0.18, mix(zones[0][1], zones[1][1], 0.25)))      # the back keeps its colour for a while
+        if 1 < len(zones) <= 4 and zones[0][0] == 0: zones.insert(1, (hold[0], mix(zones[0][1], zones[1][1], hold[1])))      # the back keeps its colour for a while
         labs = [(vs, to_lab(c)) for vs, c in zones]
         span = self.x1 - self.x0
 

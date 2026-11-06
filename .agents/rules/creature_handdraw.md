@@ -15,11 +15,14 @@ every species in code, pixel by pixel, from photos of the real animal. It replac
 |---|---|
 | `hd_paths.py` | paths: project root (`DIVIN_ROOT`, default the repo), `_out/` for built sheets, `_preview/` for review images |
 | `pfdraw.py` | the drawing library: `Creature` (column profile, zone shading, marks, outline, eye), old plain fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet`; `render` also takes per-pixel (`pxc`) fins |
+| `pfdraw.shade_smooth` | continuous Lab ramp between colour keyframes, quantised to `SMOOTH_STEPS` (9, env `PFD_STEPS`) pixel-art tone steps; `shade()` delegates to it when `SMOOTH_ALL` is set |
 | `finkit.py` | ray-built fins (Nov 2026): `caudal` (forked / emarginate / truncate / rounded / fan / lyre / pointed / sword tails), `edge_fin` (dorsal / anal / pelvic, `spiny=True` for gap-between-spines fins), `adipose`, `pectoral_over`, `ray_fin` (rays, translucent membrane, `band` / `spots` / `bars` / `tip` / `rim`) |
 | `refin.py`, `rf_cs.py`, `rf_fs.py` | re-fin pass: runs a species function unchanged, captures its body and old fin geometry, rebuilds the fins as ray fins from a per-species `SPEC` (tail shape, spiny front dorsal, adipose, spots / bars, midline); body pixels stay identical |
 | `marks.py` | feature helpers: `ringed_spots`, `vermiculate`, `barbels` (fan out from a root on the body), `crosshatch`, `pale_spots` |
 | `fs_a.py` .. `fs_d.py`, `fx_extra.py` | the 42 forest stream species (same function / `SPECIES` layout); `fx_extra` holds the hand-built lamprey and sculpin fins |
 | `sp_a.py` .. `sp_e.py` | the 40 clear spring species, one function each (`f` = frame 0-3; crawlers also `mode` = move / idle / wave) and a `SPECIES` table `{file name: (fn, w, h, rows)}` |
+| `cs_fix.py` | the 14 clear spring fish re-shaded with `shade_smooth` and reshaped heads (`refin.SMOOTH` lists them; `refin` switches `pfdraw.SMOOTH_ALL` per species) |
+| `bandscore.py` | rough count of big vertical tone steps per column; noisy (textures add steps), so always judge banding by eye |
 | `build.py <biome> <modules..>` | builds the sheets into `_out/` and an old-vs-new board |
 | `checks.py <biome> <module>` | size = installed sheet, rows, floor contact, static body, motion in every row |
 | `gifs.py <biome> <prefix> <module>` | old-vs-new GIF, tank GIF (runtime flip and pitch simulated), one close-up GIF per species |
@@ -99,3 +102,7 @@ Pick one strategy from the water and keep it for the whole roster.
 - A body split into 3 colour bands when the animal is one colour is wrong (pacu).
 - Fins looked alike and plain next to pf / bw / ac (pale rim, same V tail, small triangle dorsal): fixed with the finkit ray fins (Nov 2026, `refin.py` re-fins the cs / fs fish).
 - Thin crab legs and a shell floating on a snail foot were rejected; the 3 crab rows and 2 snail rows must all be present and moving.
+- Deep, one-colour bodies (crucian, golden shiner, mandarin, pacu, sunfish) came out as 3 flat horizontal colour bands with hard `shade()` zones: use `shade_smooth` (2-4 keyframes + back hold), never 3 hard zones, and check the result by eye next to bw (Nov 2026).
+- A fully continuous gradient (no steps) looks airbrushed next to bw: keep the 9-step quantised ramp so tone changes read as pixel steps, but not so few steps (5) that bands return.
+- Heads need a rounded snout and a lower jaw: end the profile with a stepped curve, not a vertical wall, or the mouth looks deep (crucian carp, pacu, lambari, sunfishes).
+- Pale silver fish (pacu, mullet, piraputanga, lambari, silverside) stay a little low in contrast next to bw; keep the back clearly darker than the flank.

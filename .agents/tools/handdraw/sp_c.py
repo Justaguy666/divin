@@ -73,7 +73,7 @@ def golden_dorado(f):
     W, H = 64, 30
     cr = Creature(W, H)
     cr.shape([(10, 13, 17), (14, 12, 18), (20, 9, 21), (30, 8, 22), (42, 8, 22), (50, 9, 21), (55, 11, 19), (58, 13, 17), (59, 14, 16)])
-    back, flank, belly = hx('86641c'), hx('dcae3c'), hx('f2dc8a')
+    back, flank, belly = hx('6a4c14'), hx('d4a43c'), hx('e8cf80')
     cr.shade([(0, back), (0.3, flank), (0.74, belly)])
     texture(cr, dens=8, dark=0.9, light=1.08, seed=23)
     for k, frac in enumerate([0.3, 0.46, 0.62]):
@@ -148,7 +148,7 @@ def ironcolor_shiner(f):
 def lake_chubsucker(f):
     W, H = 44, 30
     cr = Creature(W, H)
-    cr.shape([(9, 13, 17), (12, 11, 19), (18, 9, 21), (26, 8, 21), (32, 9, 20), (36, 11, 18), (38, 13, 16), (39, 14, 15)])
+    cr.shape([(9, 13, 17), (12, 11, 19), (18, 9, 21), (26, 8, 21), (32, 9, 20), (36, 11, 19), (38, 12, 18), (40, 14, 16), (41, 14, 15)])
     back, flank, belly = hx('5a5a34'), hx('aaae86'), hx('e6e8da')
     cr.shade([(0, back), (0.32, flank), (0.72, belly)])
     texture(cr, dens=8, seed=26)
@@ -169,14 +169,14 @@ def lake_chubsucker(f):
 def moenkhausia_bonita(f):
     W, H = 38, 28
     cr = Creature(W, H)
-    cr.shape([(9, 12, 16), (11, 11, 17), (15, 8, 19), (21, 7, 20), (26, 8, 19), (29, 10, 17), (31, 12, 15), (32, 13, 14)])
+    cr.shape([(9, 12, 16), (11, 11, 17), (15, 8, 19), (21, 7, 20), (26, 8, 19), (29, 10, 18), (31, 11, 17), (33, 13, 15), (34, 14, 14)])
     back, flank, belly = hx('6a7838'), hx('bcc46c'), hx('9ec4d8')
     cr.shade([(0, back), (0.3, flank), (0.66, belly)])
     texture(cr, dens=8, dark=0.92, light=1.1, seed=27)
     cr.mark([(x, 12) for x in range(14, 27)], hx('e8f0c8'), keep_shade=False)          # pale shine line
     cr.mark_rel([(9, 13), (9, 14), (9, 15), (10, 13), (10, 14), (10, 15), (11, 14), (12, 14)], 40, 0.8)
     cr.mark_rel([(25, 11), (25, 12), (26, 12)], 22)                                       # humeral comma
-    cr.eye = (29, 13, hx('5aa0e0'))
+    cr.eye = (30, 13, hx('5aa0e0'))
     fc = fin_col(flank, 0.3); white = hx('f0f2ea'); red = hx('e0402c')
     tail = tail_fin(8, 14, 8, 1.5, 6, fc, edge=red, fork=2.2, bend=BEND[f])
     fins = [tail,
@@ -196,10 +196,10 @@ def moenkhausia_bonita(f):
 def pacu(f):
     W, H = 58, 42
     cr = Creature(W, H)
-    cr.shape([(10, 17, 24), (13, 14, 27), (18, 9, 32), (26, 6, 34), (34, 6, 34), (40, 8, 32), (45, 12, 28), (48, 16, 24), (49, 18, 22)])
+    cr.shape([(10, 17, 24), (13, 14, 27), (18, 9, 32), (26, 6, 34), (34, 6, 34), (40, 8, 33), (45, 12, 31), (48, 15, 28), (50, 18, 25), (51, 20, 23)])
     # one silver-bronze body (photo): value falls smoothly from back to belly, no separate colour bands
     c0, c1 = hx('585c54'), hx('b4b4a2')
-    cr.shade([(v, mix(c0, c1, min(1.0, v / 0.6))) for v in (0, 0.12, 0.24, 0.36, 0.48, 0.6)])
+    cr.shade_smooth([(0, c0), (0.35, mix(c0, c1, 0.55)), (0.6, c1)], steps=9, hold=(0.2, 0.2))   # stepped ramp like bw
     texture(cr, dens=14, dark=0.94, light=1.05, seed=28)
     # faint golden wash on the throat / chest (lower head)
     for x in range(34, 48):
@@ -207,7 +207,7 @@ def pacu(f):
         for y in range(b - 6, b):
             k = (1 - (b - y) / 7) * (1 - abs(x - 41) / 8) * 0.55
             if k > 0.08: cr.body[(x, y)] = mix(cr.body[(x, y)], hx('c8b06c'), k)
-    cr.eye = (44, 17, hx('c8a050'))
+    cr.eye = (44, 16, hx('c8a050'))
     dark = mix(hx('3c4248'), (236, 246, 244), 0.1); orange = hx('e08a3c')
     fins = [tail_fin(9, 20, 9, 2.5, 9, dark, edge=hx('5a6066'), fork=3, bend=BEND[f] * 0.7),
             dfin(cr, {27: 3, 28: 6, 29: 6, 30: 5, 31: 4, 32: 3}, dark, up=True, flut=FL[f]),
