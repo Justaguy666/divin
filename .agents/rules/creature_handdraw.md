@@ -89,6 +89,7 @@ Not averages - each point names the fish it was read on; pick per species.
 | `turtle_px.py` | chinese softshell turtle drawn with handpix (shell / head / tail grids, 3 front + 3 hind limb poses of ONE limb shape) |
 | `remake_cs1.py` | clear spring b1: banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook, curimbata; `soft_ol()` = one outline colour for the whole body |
 | `remake_cs2.py` | clear spring b2: ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina, seminole killifish, tidewater silverside; `peduncle_wedge()`, `tail_streak()` (dark streak into the tail), `long_upper_lobe()` |
+| `remake_cs3.py` | clear spring b3: swamp darter, florida flagfish, sailfin molly, pearl cichlid, pike cichlid, lake chubsucker; `dashed()` rows, `blob()` squares. Deep fish need a_tail / a_head >= 1.6 (lower values give pointed, shallow-looking bodies) |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
 | `refgrid.py` | a frame as a symbol grid + every colour's L / a / b: the tool for studying the refs pixel by pixel |
 | `shapecheck.py` | body length / depth, deepest point, canvas fill, fin share, height profile - compare with the refs |

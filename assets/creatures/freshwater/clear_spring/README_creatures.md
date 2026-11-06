@@ -8,7 +8,8 @@ The species table below still lists each species' set and band; the generator no
 body proportions, fins decided per species; `.agents/rules/creature_handdraw.md`). Done: pacu (`remake_b1.py`, `4a3ab03f`); banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook,
 curimbata (`remake_cs1.py`; cs outline = one soft colour all round, mean of the warm top dark and ramp tone 5, so mouths stay
 closed and bellies are not near-black); ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina,
-seminole killifish, tidewater silverside (`remake_cs2.py`).
+seminole killifish, tidewater silverside (`remake_cs2.py`); swamp darter, florida flagfish, sailfin molly, pearl cichlid,
+pike cichlid, lake chubsucker (`remake_cs3.py`).
 
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in
