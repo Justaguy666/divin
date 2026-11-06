@@ -108,3 +108,39 @@ Pick one strategy from the water and keep it for the whole roster.
 - Heads need a rounded snout and a lower jaw: end the profile with a stepped curve, not a vertical wall, or the mouth looks deep (crucian carp, pacu, lambari, sunfishes).
 - Pale silver fish (pacu, mullet, piraputanga, lambari, silverside) stay a little low in contrast next to bw; keep the back clearly darker than the flank.
 - Do not use many different colours on one body to fake light and shadow: shade as in ac / bw / pf (one body hue, value ramp in pixel steps, colour changes only where the animal really has them) (Khoi, Nov 2026).
+
+## Remake v2: the bw way, decided per species (Khoi, 7 Nov 2026)
+Rules from Khoi before any species is redone:
+- Custom everything per species (shape, ramps, shading, pattern, fins). No template applied to all; a helper is only a tool.
+- Fins: decide each fin of each species; if no module can draw what the species needs, write custom code for it.
+- Textures / patterns should be varied (scales, bars, spots, sparkle, marbling, stripes...), chosen from the real animal.
+- Colour and texture follow art rules (value structure, hue harmony, saturation against the water, focal points).
+- Study ac / pf / bw (bw first) species by species; never decide from a median or average. Ask Khoi when still unsure.
+
+What the bw / pf / ac pixels actually do (read pixel by pixel, Nov 2026):
+- Palette discipline: one ramp of ~6 tones per material (eartheater 79 66 54 41 24 8 L, festivum 71 60 48 33 20 7), hue held,
+  chroma held to ~L40. Patterns reuse ramp tones (arowana scale separators = first shadow tone; pike cichlid spots = 2 darkest)
+  or a small ramp of their own. Bodies use 16-52 colours, 8 colours cover 80-96 % of the body. No random noise.
+- Outline: lit top / head edge one warm dark (bw #543221), belly edge = darkest tone of the body ramp.
+- Back: one rim row under the outline ~10-15 L darker; a real dorsal band only when the species has one (arowana).
+- Belly: rows above the bottom outline, one tone per row, thick under the deepest belly and thin at head / tail. Each species
+  different (eartheater 3-5 rows to L24, festivum 5-7 rows with 1 px vertical bar lines, discus darkens top AND bottom like a
+  disc, pike cichlid darker toward the tail, arowana / diamond let the scale / sparkle pattern run into the shadow). Keep it moderate.
+- Saturation against the water: bw natural fish ~ the water chroma and +35..45 L lighter; pf ornamentals up to 2x; ac muted.
+  Our water bands: ms L33 C26 h129, cs L49 C21 h-176, fs L53 C37 h146.
+- Fins: one membrane colour (+ lighter tip tone); rays as 1 px lines from base to edge - regular (pf congo) or broken (bw
+  festivum / eartheater) or none (small ac fins); a defined free edge - light rim (congo), coloured rim (eartheater, ram), soft dark
+  rim (festivum) or none; alpha ~165-210, denser at the base and rear, in a few steps. Fin colour follows each species.
+Shape (Khoi: shape is part of the style): bodies come from each species' real proportions. A normal fish is 8-15 px deep
+(only true disc fish deeper), body length 0.65-0.88 of the canvas, deepest point 0.33-0.55 from the tail, a real peduncle,
+a narrowing snout, the back usually arching more than the belly, a clean staircase contour.
+Fins, read across all 25 refs (not one fish): dorsal long-low (pike cichlid, eartheater), tall-narrow (diamond, congo), spiny
+with points (ram), two-part (boesemani), wrapped round a disc (discus), pushed back to the tail (arowana, burbot); pelvics
+narrow 2-3 px blades or 1 px filaments (eartheater, festivum, gourami); tails fan / slim forked lobes / long centre ray (congo) /
+heterocercal (sturgeon); coloured rims, pale leading edges (char), spots on fins. Tails ~0.5-0.65 of the body depth long.
+Fins must read against the water: dull fins +20..+45 L over it, vivid fins may sit near the water's L but dense (alpha 205-225).
+Tools: `pal.py` (ramps, Paint: region / mark / top_rim / belly(below=stripe), palette outlines, `fins_v2` per-fin `fx`: col, tip,
+rays lines|sparse|none, every, ray_dl, rim dark|light|colour, lead colour, filament, alpha), `shapes.py` (body(): length, depth,
+deepest point, peduncle, snout, top share, curvatures, head drop), `finpoly.py` (edge / spiny / blade / tail polygons, filament),
+`remake_b1.py` (batch 1: crucian, golden shiner, tench, perch, pumpkinseed, creek chub, pacu - one design card per species).
+Build defaults: PFD_SNOUT=0 and PFD_MONO=0 (experiments only), so older modules still rebuild their installed sheets exactly.

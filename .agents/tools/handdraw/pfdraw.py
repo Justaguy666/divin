@@ -73,6 +73,8 @@ def interp(points):
 
 import os as _os
 SMOOTH_STEPS = int(_os.environ.get('PFD_STEPS', '9'))
+SNOUT = int(_os.environ.get('PFD_SNOUT', '0'))
+MONO = int(_os.environ.get('PFD_MONO', '0'))
 SMOOTH_ALL = _os.environ.get('PFD_SMOOTH') == '1'
 # retro-fit profile (cs / fs): the back keeps its colour longer and the light curve is a bit stronger than the ms default
 SMOOTH_HOLD = (0.28, 0.12)
@@ -94,12 +96,30 @@ class Creature:
     def shape(self, points):
         self.prof = interp(points)
         xs = sorted(self.prof); self.x0, self.x1 = xs[0], xs[-1]
+        if SNOUT: self._taper_snout()
+
+    def _taper_snout(self):
+        """the head must not end in a vertical wall: the last columns narrow to a small tip (lower-jaw side a little lower) so the mouth reads"""
+        L = self.x1 - self.x0
+        K = max(5, min(9, int(round(0.2 * L))))
+        xs0 = self.x1 - K
+        hmax = max(b - t for x, (t, b) in self.prof.items() if xs0 - 4 <= x <= xs0)
+        for x in range(xs0 + 1, self.x1 + 1):
+            if x not in self.prof: continue
+            t, b = self.prof[x]; h = b - t
+            u = (x - xs0) / K
+            tgt = max(3, int(round(hmax * (1 - 0.82 * u ** 1.3))))
+            if h > tgt:
+                c = (t + b) / 2 + 1.2 * u ** 2
+                nt = int(round(c - tgt / 2)); nb = nt + tgt
+                self.prof[x] = (max(t, nt), min(b, nb))
 
     def inside(self, x, y):
         p = self.prof.get(x)
         return p is not None and p[0] <= y <= p[1]
 
     def shade(self, zones, light=None, ends=0.9, belly_rim=0.84):
+        if MONO: return self.shade_mono(zones, steps=SMOOTH_STEPS, ends=ends, belly_rim=belly_rim)
         if SMOOTH_ALL: return self.shade_smooth(zones, light=SMOOTH_LIGHT, hold=SMOOTH_HOLD)
         """zones: list of (v_start, rgb) top->bottom; light: list of (v_start, k)."""
         light = light or [(0, 0.9), (0.1, 1.04), (0.22, 1.1), (0.5, 1.0), (0.64, 0.9), (0.78, 0.8), (0.9, 0.7)]
@@ -125,8 +145,48 @@ class Creature:
                 self.body[(x, y)] = tuple(max(0, min(255, int(round(g + (v - g) * 1.12)))) for v in c)
 
 
+    def shade_mono(self, zones, steps=9, ends=0.92, belly_rim=0.9, base_v=0.36, belly_tint=None):
+        """bw / ac / pf way (measured): ONE body colour (the flank colour); light only changes the value: bright top, mid, then darker
+        down to the belly, same hue. A strongly coloured belly zone (orange, red, pink) is kept as a tint on the lower third only."""
+        zs = list(zones)
+        def zc(v):
+            c = zs[0][1]
+            for vs, cc in zs:
+                if v >= vs: c = cc
+            return c
+        if len(zs) == 1: bc = zs[0][1]
+        elif len(zs) == 2: bc = mix(zs[0][1], zs[1][1], 0.5)
+        else:
+            bc = zc(0.42)
+            if bc == zs[0][1]: bc = zs[1][1]
+        base = to_lab(bc); base = (min(95, base[0] + 2),) + tuple(base[1:])
+        last = to_lab(zs[-1][1]); ch_last = math.hypot(last[1], last[2]); ch_base = math.hypot(base[1], base[2])
+        dh = abs((math.degrees(math.atan2(last[2], last[1])) - math.degrees(math.atan2(base[2], base[1])) + 180) % 360 - 180)
+        tint = belly_tint if belly_tint is not None else (last if (ch_last > 38 and (ch_last > ch_base + 14 or dh > 40)) else None)
+        ramp = [(0, 0.78), (0.07, 1.05), (0.16, 1.07), (0.58, 1.0), (0.7, 0.86), (0.82, 0.7), (0.94, 0.54)]
+        def k_at(v):
+            if v <= ramp[0][0]: return ramp[0][1]
+            for (v0, k0), (v1, k1) in zip(ramp, ramp[1:]):
+                if v <= v1: return k0 + (k1 - k0) * (v - v0) / (v1 - v0)
+            return ramp[-1][1]
+        span = self.x1 - self.x0
+        for x, (t, b) in self.prof.items():
+            u = (x - self.x0) / max(1, span)
+            for y in range(t, b + 1):
+                v = (y - t) / max(1, b - t)
+                if steps: v = round(v * steps) / steps
+                L, a2, b2 = base
+                if tint is not None and v > 0.5:
+                    w = min(0.85, (v - 0.5) / 0.3); L, a2, b2 = [base[i] + (tint[i] - base[i]) * w for i in range(3)]
+                k = k_at(v)
+                if y == b - 1 and b - t > 3: k *= belly_rim
+                if u < 0.07 or u > 0.94: k *= ends
+                c = from_lab(max(0, min(97, L * k)), a2, b2)
+                self.body[(x, y)] = tuple(int(max(0, min(255, round(q)))) for q in c)
+
     def shade_smooth(self, zones, light=None, ends=0.92, belly_rim=0.9, steps=None, hold=(0.18, 0.25)):
         if steps is None: steps = SMOOTH_STEPS
+        if MONO: return self.shade_mono(zones, steps=steps, ends=ends, belly_rim=belly_rim)
         """Continuous version of shade(): zones are colour keyframes (v, rgb) blended smoothly in Lab between them (no flat colour bands),
         light is a keyframe list (v, k) blended linearly. steps > 0 quantises v into that many rows of tone so big bodies keep a pixel-art ramp."""
         light = light or [(0, 0.88), (0.1, 1.0), (0.3, 1.1), (0.55, 1.0), (0.78, 0.88), (0.93, 0.78)]
@@ -181,6 +241,13 @@ class Creature:
     # fin = dict (x,y)->alpha-strength 0..1 (1 at base), colour, rim colour
     def render(self, fins, outline_k=0.4, top_k=0.48, seam_k=0.48, tint=0.14, halo=0.0, bottom_k=0.32):
         W, H = self.w, self.h
+        if getattr(self, 'soft_fins', None) is not None: fins = soften_fins(self, fins, **self.soft_fins)
+        if any('fx' in f for f in fins):
+            from pal import fins_v2
+            fins = fins_v2(self, fins)
+        if getattr(self, 'step_fins', None) is not None:
+            from pal import stepped_fins
+            fins = stepped_fins(self, fins, **self.step_fins)
         im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         px = im.load()
         finpix = {}
@@ -235,6 +302,12 @@ class Creature:
             elif below_out: dl, ck = self.ol_bottom, 0.72
             else: dl, ck = self.ol_side, 0.9
             out[(x, y)] = darken_lab(src, dl, ck)
+            olc = getattr(self, 'ol_cols', None)
+            if olc:                                   # palette outline (bw: warm dark on the lit top / head edge, darkest ramp tone below)
+                if below_out and not above_out: out[(x, y)] = olc['bottom']
+                elif above_out and not below_out: out[(x, y)] = olc['top']
+                elif fin_touch: out[(x, y)] = olc.get('seam', olc['top'])
+                else: out[(x, y)] = olc['side'](x) if callable(olc['side']) else olc['side']
         col.update(out)
         for (x, y), c in col.items():
             px[x, y] = c + (255,)
@@ -249,6 +322,60 @@ class Creature:
                 for q in ((ex - 1, ey), (ex, ey + 1), (ex - 1, ey + 1)):
                     if q in self.body and q not in out: px[q] = ring + (255,)
         return im
+
+
+def soften_fins(cr, fins, a_base=192, a_tip=170, light=6, keep=None, detail=0.12, patch=5, base_dark=7, rim=None):
+    """bw fins (measured on eartheater / festivum / arowana): translucent, alpha falling smoothly from the body (~210) to the tip
+    (~150), colour flat with a slight lift toward the tip, no ray checker. Each fin keeps its own colour: base colour = median of
+    its pixels next to the body, tip colour = median of its farthest pixels (so red perch fins stay red, orange tips stay)."""
+    out = []
+    body = cr.body
+    for fi, f in enumerate(fins):
+        if keep and f in keep: out.append(f); continue
+        pts = list(f['px'].keys())
+        pts = [p for p in pts if p not in body]
+        if not pts: out.append(f); continue
+        def colour(p):
+            if 'pxc' in f: return f['pxc'][p][0]
+            s_ = f['px'][p]; return mix(f['col'], f.get('edge', f['col']), 1 - s_)
+        # distance from the body through the fin
+        ps = set(pts); dist = {}; frontier = []
+        for (x, y) in pts:
+            if any((x + dx, y + dy) in body for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): dist[(x, y)] = 0; frontier.append((x, y))
+        if not frontier:
+            for p in pts: dist[p] = 0
+        while frontier:
+            nxt = []
+            for (x, y) in frontier:
+                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if q in ps and q not in dist: dist[q] = dist[(x, y)] + 1; nxt.append(q)
+            frontier = nxt
+        for p in pts:
+            if p not in dist: dist[p] = 0
+        dmax = max(dist.values()) or 1
+        def med(sel):
+            cs = sorted(colour(p) for p in sel) or [colour(pts[0])]
+            return tuple(sorted(c[i] for c in cs)[len(cs) // 2] for i in range(3))
+        cb = med([p for p in pts if dist[p] <= max(1, dmax * 0.3)])
+        ct = med([p for p in pts if dist[p] >= dmax * 0.7])
+        pxc = {}
+        for p in pts:
+            t = dist[p] / dmax
+            c = mix(cb, ct, t * t * (3 - 2 * t))
+            L, a, b = to_lab(c); c = from_lab(min(96, L + light * t), a, b)
+            c = mix(c, colour(p), detail)                     # a trace of the original rays / spines, not a checker
+            if patch:                                          # bw: soft 2-3 px patches (+-5 L), not rays, not a checker
+                hsh = ((p[0] // 2) * 73856093 ^ (p[1] // 3) * 19349663 ^ fi * 83492791) % 3
+                L2, a2, b2 = to_lab(c); c = from_lab(L2 + (hsh - 1) * patch, a2, b2)
+            if base_dark and dist[p] == 0:                     # the fin root is a little darker / denser
+                L2, a2, b2 = to_lab(c); c = from_lab(L2 - base_dark, a2, b2)
+            al = a_base + (a_tip - a_base) * t
+            edge = any(q not in ps and q not in body for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)))
+            if rim is not None and edge and dist[p] >= 2: c = rim; al = max(al, 205)
+            pxc[p] = (tuple(int(max(0, min(255, v))) for v in c), int(round(al)))
+        g = dict(f); g['px'] = {p: f['px'][p] for p in pts}; g['pxc'] = pxc; g['norim'] = True
+        out.append(g)
+    return out
 
 
 # ---------- fin builders ----------

@@ -12,7 +12,10 @@ BG = (84, 150, 146, 255)
 def build(mod):
     m = importlib.import_module(mod)
     res = {}
+    import pfdraw
     for name, (fn, w, h, rows) in m.SPECIES.items():
+        pfdraw.SNOUT = int(os.environ.get('PFD_SNOUT', '0')) if '_swim_' in name else 0
+        pfdraw.MONO = int(os.environ.get('PFD_MONO', '0')) if '_swim_' in name else 0
         if rows == 1:
             fr = [[fn(i) for i in range(4)]]
         else:
