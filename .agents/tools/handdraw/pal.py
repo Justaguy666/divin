@@ -15,6 +15,10 @@ def lch(L, C, h):
 def ramp(L0, C0, h0, n=6, hue_drift=0.0, hold_to=40.0, end_c=0.35, last_L=8.0, Ls=None):
     """lightest first, 6 tones like eartheater (79 66 54 41 24 8): 3 even ~12.5 L steps, then two bigger ones to near black.
     hue_drift: degrees added by the darkest tone (bw yellows drift warm)."""
+    if Ls is None and L0 < 52:
+        # dark materials: the fixed steps would cross (tone 3 = L0-38 fell below tone 4 = 14 and printed a near-black belly row);
+        # keep the same shape compressed between L0 and the last tone so the ramp always darkens step by step (Nov 2026)
+        Ls = [L0 - (L0 - last_L) * k for k in (0.0, 0.29, 0.52, 0.72, 0.86)] + [last_L]
     Ls = Ls or [L0, L0 - 13, L0 - 25, L0 - 38, max(14.0, L0 - 55), last_L]
     out = []
     for i in range(n):

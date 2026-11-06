@@ -119,8 +119,9 @@ Never hand-edit an installed PNG: fix the species code and rebuild.
   A batch once shipped 1-row move sheets because `checks.py` passed species without an installed sheet in its root; it now fails
   them (new species go in the module's NEW_SPECIES) and requires >= 2 rows for move sheets.  Idle: feet planted, fins / gills /
   antennae / tentacles still move; wave: claws raised and alternating.
-- `pal.ramp` default tones are not monotonic below L0 52 (tone 3 = L0-38 goes darker than tone 4 = 14): give dark materials an
-  explicit `Ls`.  Installed sheets still using the default with L0 < 52: black bullhead, european eel, wels catfish, tench back.
+- `pal.ramp` default tones were not monotonic below L0 52 (tone 3 = L0-38 went darker than tone 4 = 14, a near-black belly row).
+  Fixed: below L0 52 the default compresses the same shape between L0 and the last tone; a rebuild of every v2 module changed only
+  the four sheets that used it (black bullhead, european eel, wels catfish, tench back), which were reinstalled.
 - Axolotl gills read from the side as a crown of three feathered rami over the head / flank, not as antennae above it; its fin is one
   continuous fold.  Non-fish need their own body module (benthic.py): fish torsos and 1 px sticks made frogs / newts look wrong.
 - The frog (Hoplobatrachus rugulosus) did not fit an aquarium of fish: replaced by the clown featherback.
