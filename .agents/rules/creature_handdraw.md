@@ -88,6 +88,7 @@ Not averages - each point names the fish it was read on; pick per species.
 | `handpix.py` | hand-placed pixel sprites: each part is a character grid (1 char = 1 px) + a palette, pasted back to front; frames swap only the moving parts. Use it when procedural geometry does not read at small size |
 | `turtle_px.py` | chinese softshell turtle drawn with handpix (shell / head / tail grids, 3 front + 3 hind limb poses of ONE limb shape) |
 | `remake_cs1.py` | clear spring b1: banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook, curimbata; `soft_ol()` = one outline colour for the whole body |
+| `remake_cs2.py` | clear spring b2: ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina, seminole killifish, tidewater silverside; `peduncle_wedge()`, `tail_streak()` (dark streak into the tail), `long_upper_lobe()` |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
 | `refgrid.py` | a frame as a symbol grid + every colour's L / a / b: the tool for studying the refs pixel by pixel |
 | `shapecheck.py` | body length / depth, deepest point, canvas fill, fin share, height profile - compare with the refs |

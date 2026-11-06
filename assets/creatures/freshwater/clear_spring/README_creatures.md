@@ -7,7 +7,8 @@ The species table below still lists each species' set and band; the generator no
 **Remake v2 (Nov 2026):** the hand-drawn sheets are being redone species by species in the v2 way (bw-style palette, real
 body proportions, fins decided per species; `.agents/rules/creature_handdraw.md`). Done: pacu (`remake_b1.py`, `4a3ab03f`); banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook,
 curimbata (`remake_cs1.py`; cs outline = one soft colour all round, mean of the warm top dark and ramp tone 5, so mouths stay
-closed and bellies are not near-black).
+closed and bellies are not near-black); ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina,
+seminole killifish, tidewater silverside (`remake_cs2.py`).
 
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in
