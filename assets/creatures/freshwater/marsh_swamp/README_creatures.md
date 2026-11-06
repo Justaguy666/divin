@@ -3,7 +3,8 @@
 **Current style (Nov 2026): hand-drawn.** The 29 swimming fish were redrawn by hand in the pf / bw / ac style (`ms_a.py` ..
 `ms_c.py`, `0d27fe44`, `f470b50c`, `985bb2dd`) and are now being redone species by species in remake v2 (bw-style palette,
 real body proportions, fins decided per species): done - crucian carp, golden shiner, tench, european perch, pumpkinseed
-(`remake_b1.py`, `4a3ab03f`). The bottom fish, tadpole and non-fish animals are still the generator sheets described below.
+(`remake_b1.py`, `4a3ab03f`); amur sleeper, asian swamp eel (one confluent rayless skin fold round a pointed tail, no paired
+fins, per FishBase), banded killifish, black bullhead (8 barbels), blackbanded and bluespotted sunfish (`remake_b2.py`). The bottom fish, tadpole and non-fish animals are still the generator sheets described below.
 Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/`. The notes below (v1-v5 generator) are history.
 
 Biome look: a still, weedy marsh and swamp - peat-stained water, reeds and lily pads, soft mud. The roster gathers European,

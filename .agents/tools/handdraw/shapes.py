@@ -12,7 +12,7 @@ def _ease(u, a):
 
 
 def body(cr, W, H, L, depth, m=0.45, ped=0.32, snout=0.22, top_k=0.56, a_tail=1.6, a_head=1.8, bot_tail=None, bot_head=None,
-         head_drop=0.0, x_head=None, yc=None):
+         head_drop=0.0, x_head=None, yc=None, arch=0.0, arch_waves=1.0):
     """L, depth: body length / max depth in px.  m: deepest point (0 tail .. 1 head).  ped / snout: heights at the ends as a
     fraction of the depth.  top_k: share of the depth above the axis.  a_tail / a_head: curvature toward the ends
     (bigger = fuller, rounder); bot_* override them for the belly.  head_drop: shift the snout down (+) or up (-) in px
@@ -31,9 +31,10 @@ def body(cr, W, H, L, depth, m=0.45, ped=0.32, snout=0.22, top_k=0.56, a_tail=1.
             s = (1 - u) / (1 - m)
             ft = snout + (1 - snout) * _ease(s, a_head); fb = snout + (1 - snout) * _ease(s, bh)
         shift = head_drop * max(0.0, (u - m) / (1 - m)) ** 2
+        bendy = arch * math.sin(math.pi * arch_waves * u)                 # a resting curve (eels): never a straight stick
         top = yc - depth * top_k * ft + shift
         bot = yc + depth * (1 - top_k) * fb + shift
-        prof[x] = [top, bot]
+        prof[x] = [top, bot, bendy]
     # clean staircase: round, then make the back rise to its peak and fall after it (no reversals); same for the belly
     xs = sorted(prof)
     T = [int(math.floor(prof[x][0] + 0.5)) for x in xs]; B = [int(math.floor(prof[x][1] + 0.5)) for x in xs]
@@ -43,6 +44,13 @@ def body(cr, W, H, L, depth, m=0.45, ped=0.32, snout=0.22, top_k=0.56, a_tail=1.
     pb = max(range(len(B)), key=lambda i: B[i])
     for i in range(1, pb + 1): B[i] = max(B[i], B[i - 1])
     for i in range(len(B) - 2, pb - 1, -1): B[i] = max(B[i], B[i + 1])
+    if arch:
+        # arched body: round the curved edges directly, then remove 1-column bumps / dents (no clean single peak exists)
+        T = [int(math.floor(prof[x][0] + prof[x][2] + 0.5)) for x in xs]; B = [int(math.floor(prof[x][1] + prof[x][2] + 0.5)) for x in xs]
+        for E in (T, B):
+            for _ in range(2):
+                for i in range(1, len(E) - 1):
+                    if E[i - 1] == E[i + 1] != E[i]: E[i] = E[i - 1]
     cr.prof = {x: (t, max(t + 1, b)) for x, t, b in zip(xs, T, B)}
     cr.x0, cr.x1 = xs[0], xs[-1]
     return dict(x0=xs[0], x1=xs[-1], L=L, depth=depth, yc=yc)

@@ -218,6 +218,12 @@ def fins_v2(cr, fins):
             lead = fx.get('lead')                          # coloured leading edge (ac char's white fin fronts, ram's black spine)
             if lead is not None and (p[0] + 1, p[1]) not in ps and (p[0] + 1, p[1]) not in body:
                 c = lead; a = max(a, 220); pxc[p] = (c, int(a)); continue
+            sp = fx.get('spots')                           # dots on the fin (bw eartheater / pf ram): (colour, dx, dy, from_dist)
+            if sp is not None and dist[p] >= sp[3] and p[0] % sp[1] == 0 and (p[1] + (p[0] // sp[1]) % 2) % sp[2] == 0:
+                c = sp[0]
+            bd = fx.get('bands')                           # dark bands across the fin (amur sleeper tail): (colour, step)
+            if bd is not None and dist[p] >= 1 and dist[p] % bd[1] == bd[1] - 1 and (p[0] + p[1]) % 2 == 0:
+                c = bd[0]
             if p in f.get('fil', ()):                       # 1 px trailing filament
                 pxc[p] = (fx.get('fil_col', c), int(fx.get('fil_a', 230))); continue
             if edge and dist[p] >= 1:

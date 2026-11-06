@@ -50,3 +50,18 @@ def crosshatch(cr, x0, x1, row_fracs, dl=24):
 
 def pale_spots(cr, centres, col, keep_shade=True):
     cr.mark([c for c in centres if c in cr.body], col, keep_shade=keep_shade, halo=False)
+
+
+def barbel_lines(im, specs, flick=0, col=(60, 56, 40, 255)):
+    """catfish-style barbels as drawn lines: specs = [(root_x, root_y, dx, dy, bend), ...]; each barbel runs from the root by
+    (dx, dy) (negative dx = trailing back along the head), bending its tip by `bend` px; `flick` (0..2) sways the tips.
+    Drawn only on empty pixels so they never cover the head."""
+    px = im.load(); W, H = im.size
+    for i, (rx, ry, dx, dy, bend) in enumerate(specs):
+        n = int(max(abs(dx), abs(dy))) + 1
+        sway = (flick - 1) * (1 if i % 2 else -1) * 0.6
+        for k in range(1, n):
+            t = k / (n - 1)
+            x = int(round(rx + dx * t))
+            y = int(round(ry + dy * t + (bend + sway) * t * t))
+            if 0 <= x < W and 0 <= y < H and px[x, y][3] == 0: px[x, y] = col

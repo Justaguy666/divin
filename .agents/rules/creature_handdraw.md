@@ -78,13 +78,14 @@ Not averages - each point names the fish it was read on; pick per species.
 | File | What it does |
 |---|---|
 | `shapes.py` | v2 bodies: `body(cr, W, H, L, depth, m, ped, snout, top_k, a_tail, a_head, bot_tail, bot_head, head_drop, yc)` builds a clean staircase profile from real proportions; `at(cr, u)`, `ypos(cr, x, v)`, `span()` place everything by fractions of the body |
-| `pal.py` | v2 paint: `ramp(L, C, h, hue_drift)` (6 tones like eartheater), `Paint` index map (`region`, `mark` = pattern offset or another ramp, `top_rim`, `belly(seq, frac, tail_bias, below=stripe)`), `apply`, `outlines` (warm dark top / head, darkest tone below), `fins_v2` (per-fin `fx`: `col`, `tip`, `rays` lines/sparse/none, `every`, `ray_dl`, `rim` dark/light/colour, `lead`, filament `fil_col`, `alpha`) |
+| `pal.py` | v2 paint: `ramp(L, C, h, hue_drift)` (6 tones like eartheater), `Paint` index map (`region`, `mark` = pattern offset or another ramp, `top_rim`, `belly(seq, frac, tail_bias, below=stripe)`), `apply`, `outlines` (warm dark top / head, darkest tone below), `fins_v2` (per-fin `fx`: `col`, `tip`, `rays` lines/sparse/none, `every`, `ray_dl`, `rim` dark/light/colour, `lead`, filament `fil_col`, `spots` (colour, dx, dy, from) / `bands` (colour, step) on fins, `alpha`) |
 | `finpoly.py` | v2 fin silhouettes as polygons: `edge` (dorsal / anal / pelvic: rounded, falcate, triangle, sail, low, square; `lean`, `flut`), `spiny` (spine points), `blade` (narrow pelvic / pectoral), `tail` (forked, emarginate, truncate, rounded, lyre, pointed; `fork`, `bend`), `filament` |
-| `remake_b1.py` | remake v2 batch 1 (7 species, one design card each); later batches `remake_b2.py`... |
+| `remake_b1.py`, `remake_b2.py` | remake v2 batches (one design card per species): b1 crucian, golden shiner, tench, perch, pumpkinseed, creek chub, pacu; b2 amur sleeper, asian swamp eel, banded killifish, black bullhead, blackbanded / bluespotted sunfish. `remake_b2.blotches()` = irregular mottling |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
 | `refgrid.py` | a frame as a symbol grid + every colour's L / a / b: the tool for studying the refs pixel by pixel |
 | `shapecheck.py` | body length / depth, deepest point, canvas fill, fin share, height profile - compare with the refs |
 | `pfdraw.py` | `Creature` (profile, body / marks dicts, outline, eye, render with `ol_cols`, `fins_v2` hook), v1 shading (`shade`, `shade_smooth`), v1 fins (`span_fin`, `tail_fin`), `texture`, `darken_lab`, `sheet` |
+| `marks.barbel_lines` | catfish barbels as lines that trail back / hang down from given roots (keep the head 3+ px off the canvas edge) |
 | `finkit.py`, `refin.py`, `rf_cs.py`, `rf_fs.py`, `marks.py` | v1 fins (`caudal`, `edge_fin`, `adipose`, `pectoral_over`, `ray_fin`), the v1 re-fin pass, mark helpers (`barbels`, `ringed_spots`, `vermiculate`, `crosshatch`, `pale_spots`) |
 | `sp_a.py`..`sp_e.py`, `cs_fix.py`, `fs_a.py`..`fs_d.py`, `fx_extra.py`, `ms_a.py`..`ms_c.py` | v1 species modules behind the installed cs / fs / ms sheets (rebuild them exactly with the default build settings) |
 | `build.py <biome> <modules..>` | builds into `_out/` + an old-vs-new board. `PFD_SNOUT` / `PFD_MONO` (default 0) only for experiments |
@@ -106,6 +107,8 @@ Never hand-edit an installed PNG: fix the species code and rebuild.
 - Fins: an old checker of rays, no defined edge, too large, too blunt, or the same as the water's lightness all read wrong; slim
   blades, spine points, coloured leading edges and rims, chosen per species from many refs, read right.
 - Do not shade the upper back heavily next to the dorsal fin; one light rim row is what bw does.
+- Check the real anatomy before drawing a fin (FishBase / photos): the swamp eel has no paired fins and one confluent, rayless,
+  smooth skin fold round a pointed tail - separate rippling folds made it read as a stick. Barbels must have room in the canvas.
 - Thin crab legs and a shell floating on a snail foot were rejected; all crab / snail rows must be present and moving.
 - Too-black strokes read harsh; outlines follow the body colour (top warm dark, bottom darkest ramp tone).
 
