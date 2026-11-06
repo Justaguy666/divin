@@ -36,7 +36,6 @@ def clown_featherback(f):
             + [(x + dx, y + h) for dx in range(w)]
         P.mark(ring, 0, name='ring'); P.mark(core, 0, name='oc')
     P.mark(gill_arc(cr, 0.88, 0.2, 0.8), 2)
-    xm = at(cr, 0.95); P.mark([(xm + k, ypos(cr, xm + k, 0.62)) for k in range(0, 3)], 3)        # long mouth line
     P.top_rim(1); P.belly((2, 1), frac=0.14)
     P.apply(); cr.ol_cols = outlines(R)
     eye_at(cr, 0.95, 2, hx('c8c0a0'))

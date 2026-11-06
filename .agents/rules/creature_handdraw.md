@@ -85,6 +85,9 @@ Not averages - each point names the fish it was read on; pick per species.
 | `crit.py` | non-fish parts: `seg()` / `chain()` / `poly()` pixel sets (w <= 1 = clean 1 px line), `paint()` / `over()` shade a set into `cr.extra` (lit top, mid, dark underside; no outline), `to_body()` adds parts >= 3 px thick (claw palm, head) to the body so the outline rings them, `dots()` |
 | `remake_b7.py` .. `remake_b9.py` | b7 axolotl (`ribbon_fin()` = one fin fold over the back, round the tail tip and under it; gill crown = 3 rami stem + fringed feather), newts; b8 clown featherback (replaces the frog); b9 crabs (move / idle / wave), noble crayfish, pila conica, pond and softshell turtles |
 | `frames_board.py` | all 4 frames of row 0 per sheet on its biome water, for animation checks |
+| `handpix.py` | hand-placed pixel sprites: each part is a character grid (1 char = 1 px) + a palette, pasted back to front; frames swap only the moving parts. Use it when procedural geometry does not read at small size |
+| `turtle_px.py` | chinese softshell turtle drawn with handpix (shell / head / tail grids, 3 front + 3 hind limb poses of ONE limb shape) |
+| `remake_cs1.py` | clear spring b1: banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook, curimbata; `soft_ol()` = one outline colour for the whole body |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
 | `refgrid.py` | a frame as a symbol grid + every colour's L / a / b: the tool for studying the refs pixel by pixel |
 | `shapecheck.py` | body length / depth, deepest point, canvas fill, fin share, height profile - compare with the refs |
@@ -125,6 +128,14 @@ Never hand-edit an installed PNG: fix the species code and rebuild.
 - Axolotl gills read from the side as a crown of three feathered rami over the head / flank, not as antennae above it; its fin is one
   continuous fold.  Non-fish need their own body module (benthic.py): fish torsos and 1 px sticks made frogs / newts look wrong.
 - The frog (Hoplobatrachus rugulosus) did not fit an aquarium of fish: replaced by the clown featherback.
+- Softshell turtle: tuning procedural shapes (lens shell, polygon paddles, disc-chain neck) went round in circles - limbs read
+  as sticks or boots.  Drawing it by hand as pixel grids (`handpix.py`) fixed it in two passes.  Rules: limbs keep ONE shape and
+  pixel count and only tilt between frames; no outline on small limbs (lit top / dark underside instead); no pale claw dots;
+  the neck must sit on a visible plastron.  When geometry fails twice, switch to hand grids.
+- Mouth / jaw lines on the snout (featherback, snook) hid the eye or looked like a scar: leave them out at this size.  A dark
+  lateral stripe must stop before the eye, and the eye gets a pale ring.
+- cs: top and bottom outline colours differing opened the mouth tip; near-black bottom outlines looked harsh on bright water.
+  One soft outline colour all round (`remake_cs1.soft_ol`).
 
 ## v1 (the earlier pass, still behind most installed cs / fs / ms sheets)
 Photos first; capability check before drawing; `shape()` points, `shade()` / `shade_smooth()` zones, `texture()`, marks, finkit

@@ -10,6 +10,7 @@ import finpoly as fp
 import crit
 from benthic import flat_body, crab_leg, antenna, shell_disc, shade_ball, snail_foot
 from remake_b2 import blotches
+from turtle_px import softshell_px
 
 GAIT = (-1, 0, 1, 0)
 
@@ -234,34 +235,9 @@ def pond_turtle(f, md='move'):
 # a long neck with a tubular snorkel snout, webbed paddle feet (3 claws), pale cream underside.  Swim: fore paddles stroke.
 # refs: bw freshwater stingray (flat oval body with a thick outline), bw sterbai cory (dots).  colour: olive-grey L50 C14 h110.
 def softshell_turtle(f, md='swim'):
-    W, H = 50, 22
-    cr = Creature(W, H)
-    R = {'body': ramp(46, 16, 112, hue_drift=-6, Ls=[50, 44, 38, 31, 23, 10]), 'rim': ramp(64, 12, 105), 'belly': ramp(80, 10, 90)}
-    b = R['body']; cx, cy, rx, ry = 22.5, 11.5, 16.0, 6.4
-    shell = {p for p in shell_disc(cx, cy, rx, ry) if p[1] <= cy + 3}
-    cols = shade_ball(shell, b, cx - 3, cy - 2, rx, ry, outline=False)
-    for (x, y) in shell:
-        if y >= cy + 2: cols[(x, y)] = R['belly'][2]                           # pale underside (plastron edge)
-        elif abs(x - cx) > rx - 3.5: cols[(x, y)] = R['rim'][1]                # soft, paler leathery rim
-    rnd = random.Random(906)
-    for _ in range(22):
-        p = (int(cx + rnd.uniform(-rx + 4, rx - 4)), int(cy + rnd.uniform(-ry + 1.5, 1.5)))
-        if p in cols and abs(p[0] - cx) <= rx - 3.5: cols[p] = b[4]
-    body_set(cr, cols); cr.ol_cols = ol(R)
-    skin = ramp(64, 10, 100, Ls=[72, 66, 60, 52, 40, 18])
-    nx = int(cx + rx) - 1; ny = int(cy)
-    sway = (0, 1, 0, -1)[f]
-    neck = crit.chain([(nx - 1, ny + 1), (nx + 3, ny + sway * 0.4), (nx + 6, ny)], [3, 3])
-    crit.over(cr, neck, skin, top=1, mid=2, under=4)
-    crit.dots(cr, [(nx + 8, ny), (nx + 9, ny)], skin[3])                           # snorkel snout
-    crit.dots(cr, [(nx + 6, ny - 1)], (20, 18, 12))
-    s = (0.0, 0.5, 1.0, 0.5)[f]
-    for (x, y, back) in ((int(cx + rx * 0.5), int(cy + 3), False), (int(cx - rx * 0.6), int(cy + 3), True)):
-        tip = (x + (-3 - 4 * s if not back else -5), y + 4 - (2 * s if not back else 0))
-        paddle = crit.chain([(x, y), tip], [3]) | crit.poly(cr, [tip, (tip[0] - 2, tip[1] - 1), (tip[0] - 2, tip[1] + 2)])
-        crit.over(cr, paddle, skin, top=1, mid=2, under=4)
-    crit.dots(cr, [(int(cx - rx) - 1, int(cy) + 1), (int(cx - rx) - 2, int(cy) + 1)], skin[3])                    # short tail
-    return cr.render([])
+    R = {'body': ramp(52, 16, 108, hue_drift=-6, Ls=[58, 51, 45, 38, 29, 14]), 'rim': ramp(66, 14, 100), 'belly': ramp(84, 10, 90)}
+    skin = ramp(62, 12, 102, Ls=[70, 64, 57, 49, 38, 16])
+    return softshell_px(f, R, skin)                              # turtle_px.py: hand-placed pixel grids
 
 
 SPECIES = {

@@ -211,3 +211,6 @@ turtle, the pond snail and the crayfish walk on the floor.
 `scenes/creatures/freshwater/marsh_swamp/ms_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
 `frame_size`, `animation_fps`, `speed`, the swim `area` band (surface 0, floor about 264), `crowd_radius` and, for slow species,
 `rest_time` / `move_time` / `idle_time`. The showcase is `scenes/aquarium/ms_aquarium.tscn`.
+
+Softshell turtle redrawn by hand pixel grids (`turtle_px.py` + `handpix.py`): flat carapace, 2-row plastron the neck sits on,
+slender rising neck, wedge head with tubular snout, one limb shape tilted per frame. Clown featherback: mouth line removed.
