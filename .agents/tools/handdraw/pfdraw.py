@@ -71,6 +71,10 @@ def interp(points):
     return out
 
 
+import os as _os
+SMOOTH_ALL = _os.environ.get('PFD_SMOOTH') == '1'
+
+
 class Creature:
     def __init__(self, w, h):
         self.w, self.h = w, h
@@ -92,6 +96,7 @@ class Creature:
         return p is not None and p[0] <= y <= p[1]
 
     def shade(self, zones, light=None, ends=0.9, belly_rim=0.84):
+        if SMOOTH_ALL: return self.shade_smooth(zones)
         """zones: list of (v_start, rgb) top->bottom; light: list of (v_start, k)."""
         light = light or [(0, 0.9), (0.1, 1.04), (0.22, 1.1), (0.5, 1.0), (0.64, 0.9), (0.78, 0.8), (0.9, 0.7)]
         span = self.x1 - self.x0
@@ -113,6 +118,35 @@ class Creature:
                 if y == b - 1 and b - t > 3: k *= belly_rim / 1.0
                 if u < 0.07 or u > 0.94: k *= ends
                 c = mul(c, k); g = sum(c) / 3
+                self.body[(x, y)] = tuple(max(0, min(255, int(round(g + (v - g) * 1.12)))) for v in c)
+
+
+    def shade_smooth(self, zones, light=None, ends=0.92, belly_rim=0.9, steps=0):
+        """Continuous version of shade(): zones are colour keyframes (v, rgb) blended smoothly in Lab between them (no flat colour bands),
+        light is a keyframe list (v, k) blended linearly. steps > 0 quantises v into that many rows of tone so big bodies keep a pixel-art ramp."""
+        light = light or [(0, 0.88), (0.1, 1.0), (0.3, 1.1), (0.55, 1.0), (0.78, 0.88), (0.93, 0.78)]
+        zones = list(zones)
+        if len(zones) > 1 and zones[0][0] == 0: zones.insert(1, (0.18, mix(zones[0][1], zones[1][1], 0.25)))      # the back keeps its colour for a while
+        labs = [(vs, to_lab(c)) for vs, c in zones]
+        span = self.x1 - self.x0
+
+        def at(keys, v, lerp):
+            if v <= keys[0][0]: return keys[0][1]
+            for (v0, c0), (v1, c1) in zip(keys, keys[1:]):
+                if v <= v1:
+                    k = (v - v0) / max(1e-6, v1 - v0); k = k * k * (3 - 2 * k)
+                    return lerp(c0, c1, k)
+            return keys[-1][1]
+        for x, (t, b) in self.prof.items():
+            u = (x - self.x0) / max(1, span)
+            for y in range(t, b + 1):
+                v = (y - t) / max(1, b - t)
+                if steps: v = round(v * steps) / steps
+                L, a2, b2 = at(labs, v, lambda p, q, k: tuple(p[i] + (q[i] - p[i]) * k for i in range(3)))
+                k = at([(vs, kk) for vs, kk in light], v, lambda p, q, k: p + (q - p) * k)
+                if y == b - 1 and b - t > 3: k *= belly_rim
+                if u < 0.07 or u > 0.94: k *= ends
+                c = from_lab(L, a2, b2); c = mul(c, k); g = sum(c) / 3
                 self.body[(x, y)] = tuple(max(0, min(255, int(round(g + (v - g) * 1.12)))) for v in c)
 
     # ---------- marks ----------

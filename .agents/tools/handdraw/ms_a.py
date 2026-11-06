@@ -26,7 +26,7 @@ def amur_sleeper(f):
     cr = Creature(W, H)
     cr.shape([(7, 11, 15), (10, 10, 16), (15, 9, 17), (22, 8, 18), (28, 8, 18), (32, 8, 17), (35, 9, 16), (36, 10, 15)])
     back, flank, belly = hx('3a3a22'), hx('6c6438'), hx('a29a62')
-    cr.shade([(0, back), (0.34, flank), (0.76, belly)])
+    cr.shade_smooth([(0, back), (0.34, flank), (0.76, belly)])
     texture(cr, dens=6, seed=101)
     for (x, y) in [(13, 12), (16, 14), (19, 11), (22, 13), (25, 15), (27, 11), (30, 13), (17, 16)]:          # dark mottling
         cr.mark_rel([(x, y), (x + 1, y)], 22, 1.0)
@@ -48,7 +48,7 @@ def asian_swamp_eel(f):
     cr = Creature(W, H)
     cr.shape([(2, 8, 8), (6, 7, 9), (12, 6, 10), (30, 5, 11), (44, 5, 11), (50, 5, 11), (54, 6, 10), (55, 6, 10)])
     back, flank, belly = hx('5a3a1e'), hx('a47040'), hx('e2bc78')
-    cr.shade([(0, back), (0.36, flank), (0.78, belly)])
+    cr.shade_smooth([(0, back), (0.36, flank), (0.78, belly)])
     texture(cr, dens=7, seed=102)
     for x in range(8, 48, 5):                                                                                # dark mottling
         t, b = cr.prof[x]
@@ -66,7 +66,7 @@ def banded_killifish(f):
     cr = Creature(W, H)
     cr.shape([(8, 10, 14), (11, 9, 15), (16, 8, 15), (22, 8, 16), (27, 9, 15), (30, 10, 14), (31, 11, 13)])
     back, flank, belly = hx('5a6038'), hx('b4b684'), hx('eae8cc')
-    cr.shade([(0, back), (0.3, flank), (0.72, belly)])
+    cr.shade_smooth([(0, back), (0.3, flank), (0.72, belly)])
     texture(cr, region=(0.2, 0.8), dens=7, dark=0.94, light=1.05, seed=103)
     bars(cr, list(range(11, 30, 2)), 28, top=0.1, bot=0.82)                                                  # narrow dark bars
     cr.mark([(x, 10) for x in range(29, 32)], hx('c8c8a0'), keep_shade=True)
@@ -85,7 +85,7 @@ def black_bullhead(f):
     cr = Creature(W, H)
     cr.shape([(9, 10, 15), (12, 9, 16), (17, 8, 17), (26, 7, 18), (36, 7, 18), (41, 8, 17), (44, 9, 16), (45, 10, 15)])
     back, flank, belly = hx('2e3220'), hx('5a5a30'), hx('c8c27a')
-    cr.shade([(0, back), (0.4, flank), (0.78, belly)])
+    cr.shade_smooth([(0, back), (0.4, flank), (0.78, belly)])
     texture(cr, dens=7, seed=104)
     cr.mark_rel([(x, 14) for x in range(16, 40, 3)], 14, 0.8)
     cr.eye = (41, 10, hx('d8d090'))
@@ -107,7 +107,7 @@ def blackbanded_sunfish(f):
     cr = Creature(W, H)
     cr.shape([(8, 12, 18), (11, 9, 21), (15, 7, 24), (21, 6, 25), (26, 6, 25), (29, 8, 23), (31, 10, 21), (32, 12, 19)])
     back, flank, belly = hx('3a3a22'), hx('8a8a48'), hx('c8c88a')
-    cr.shade([(0, back), (0.3, flank), (0.7, belly)])
+    cr.shade_smooth([(0, back), (0.3, flank), (0.7, belly)])
     texture(cr, dens=5, seed=105)
     for x0, w in [(13, 1), (17, 1), (21, 1), (25, 1)]:                                                     # black bars
         t, b = cr.prof[x0]
@@ -131,7 +131,7 @@ def bluespotted_sunfish(f):
     cr = Creature(W, H)
     cr.shape([(8, 12, 18), (11, 9, 21), (15, 7, 24), (21, 6, 25), (26, 6, 25), (29, 8, 23), (31, 10, 21), (32, 12, 19)])
     back, flank, belly = hx('1e2430'), hx('34425a'), hx('4a5c64')
-    cr.shade([(0, back), (0.34, flank), (0.78, belly)])
+    cr.shade_smooth([(0, back), (0.34, flank), (0.78, belly)])
     texture(cr, dens=5, seed=106)
     import random; rg = random.Random(7)
     pts = [(x + rg.choice((0, 0, 1)), int(round(cr.prof[x][0] + (cr.prof[x][1] - cr.prof[x][0]) * (fr + rg.choice((-0.04, 0, 0.04)))))) for fr, xs in [(0.28, range(13, 30, 3)), (0.5, range(14, 30, 4)), (0.7, range(13, 29, 3))] for x in xs if rg.random() > 0.2]
@@ -152,14 +152,14 @@ def bluespotted_sunfish(f):
 def crucian_carp(f):
     W, H = 46, 30
     cr = Creature(W, H)
-    cr.shape([(9, 12, 18), (12, 10, 21), (17, 7, 24), (25, 5, 26), (33, 5, 26), (38, 7, 24), (41, 9, 22), (42, 11, 20)])
-    back, flank, belly = hx('4a4a24'), hx('b09040'), hx('dcc880')
-    cr.shade([(0, back), (0.3, flank), (0.7, belly)])
+    cr.shape([(9, 12, 18), (12, 10, 21), (17, 7, 24), (25, 5, 26), (33, 5, 26), (38, 7, 25), (41, 9, 24), (43, 11, 22), (44, 12, 20), (45, 13, 19)])
+    back, flank, belly = hx('3c3a1e'), hx('a88640'), hx('d4ba78')
+    cr.shade_smooth([(0, back), (0.3, flank), (0.7, belly)])
     texture(cr, region=(0.15, 0.85), dens=6, dark=0.92, light=1.07, seed=107)
     for x in range(14, 40, 3):                                                                               # big scales: dark crescents
         for k, frac in enumerate((0.2, 0.4, 0.6)):
             t, b = cr.prof[x]; y = int(round(t + (b - t) * frac)); xx = x + (k % 2) * 1
-            cr.mark_rel([(xx, y), (xx + 1, y + 1)], 12, 0.9)
+            cr.mark_rel([(xx, y), (xx + 1, y + 1)], 18, 1.0)
     cr.mark_rel([(15, 15), (15, 16), (16, 16)], 36, 1.0)                                                     # dark spot at the tail base
     cr.eye = (38, 11, hx('c8a050'))
     fl = FL[f]; fc = hx('8a7a3c'); pale = hx('c8a860')
@@ -176,7 +176,7 @@ def european_bitterling(f):
     cr = Creature(W, H)
     cr.shape([(8, 10, 14), (11, 8, 16), (16, 6, 18), (22, 6, 18), (27, 8, 17), (30, 9, 16), (31, 10, 15)])
     back, flank, belly = hx('4a5a50'), hx('b4bcb4'), hx('ecece4')
-    cr.shade([(0, back), (0.3, flank), (0.72, belly)])
+    cr.shade_smooth([(0, back), (0.3, flank), (0.72, belly)])
     texture(cr, region=(0.15, 0.85), dens=5, dark=0.94, light=1.06, seed=108)
     cr.mark_rel([(x, 11 + (x - 22) // 8 if x > 22 else 11) for x in range(9, 24)], 22, 0.9)                  # iridescent green-blue stripe
     cr.mark([(x, 11) for x in range(10, 22)], hx('7ec8b8'), keep_shade=True)
@@ -195,7 +195,7 @@ def european_eel(f):
     cr = Creature(W, H)
     cr.shape([(2, 9, 9), (6, 8, 10), (12, 7, 11), (34, 6, 12), (50, 6, 12), (57, 6, 12), (61, 7, 11), (62, 8, 10)])
     back, flank, belly = hx('2a2c1e'), hx('6a6a3c'), hx('d8d49a')
-    cr.shade([(0, back), (0.4, flank), (0.74, belly)])
+    cr.shade_smooth([(0, back), (0.4, flank), (0.74, belly)])
     texture(cr, dens=8, seed=109)
     cr.mark([(x, 10) for x in range(56, 60)], hx('e0dca8'), keep_shade=True)
     cr.mark_rel([(x, 9) for x in range(50, 53)], 30, 0.8)                                                   # gill slit
@@ -215,7 +215,7 @@ def european_perch(f):
     cr = Creature(W, H)
     cr.shape([(9, 12, 17), (12, 10, 19), (17, 8, 22), (25, 6, 24), (33, 6, 24), (39, 7, 23), (43, 9, 21), (45, 11, 19), (46, 12, 18)])
     back, flank, belly = hx('3a4a2a'), hx('7a8a3c'), hx('e2dca0')
-    cr.shade([(0, back), (0.3, flank), (0.7, belly)])
+    cr.shade_smooth([(0, back), (0.3, flank), (0.7, belly)])
     texture(cr, dens=5, seed=110)
     bars(cr, [17, 21, 25, 29, 33, 37], 24, top=0.05, bot=0.72)                                              # 6 dark bars
     cr.eye = (42, 11, hx('e8a830'))
