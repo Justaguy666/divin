@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxm41873e0kcb"
-path="res://.godot/imported/ms_hoplobatrachus_rugulosus_swim_38x22_4f.png-cb2a21c05acd57733874bb3e1b2d3084.ctex"
+uid="uid://cum6wpucdtggq"
+path="res://.godot/imported/ms_clown_featherback_swim_60x26_4f.png-f926a52491569b7353381a1c0adbf2f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/creatures/freshwater/marsh_swamp/ms_hoplobatrachus_rugulosus_swim_38x22_4f.png"
-dest_files=["res://.godot/imported/ms_hoplobatrachus_rugulosus_swim_38x22_4f.png-cb2a21c05acd57733874bb3e1b2d3084.ctex"]
+source_file="res://assets/creatures/freshwater/marsh_swamp/ms_clown_featherback_swim_60x26_4f.png"
+dest_files=["res://.godot/imported/ms_clown_featherback_swim_60x26_4f.png-f926a52491569b7353381a1c0adbf2f6.ctex"]
 
 [params]
 

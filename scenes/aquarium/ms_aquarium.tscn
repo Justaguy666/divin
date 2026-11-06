@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_bluespotted_sunfish.tscn" id="12_bluesp"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_banded_killifish.tscn" id="13_banded"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_northern_redbelly_dace.tscn" id="14_northe"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_hoplobatrachus_rugulosus.tscn" id="15_frog_t"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_clown_featherback.tscn" id="15_featherback_t"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_crucian_carp.tscn" id="16_great_"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_paradise_fish.tscn" id="17_paradi"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/marsh_swamp/ms_rudd.tscn" id="18_rudd"]
@@ -160,16 +160,16 @@ position = Vector2(578.0, 137.6)
 [node name="MsNorthernRedbellyDace3" parent="Creatures" unique_id=1497450111 instance=ExtResource("14_northe")]
 position = Vector2(241.6, 62.8)
 
-[node name="MsHoplobatrachusRugulosus" parent="Creatures" unique_id=1784194105 instance=ExtResource("15_frog_t")]
+[node name="MsClownFeatherback" parent="Creatures" unique_id=1784194105 instance=ExtResource("15_featherback_t")]
 position = Vector2(311.9, 81.2)
 
-[node name="MsHoplobatrachusRugulosus2" parent="Creatures" unique_id=1435709118 instance=ExtResource("15_frog_t")]
+[node name="MsClownFeatherback2" parent="Creatures" unique_id=1435709118 instance=ExtResource("15_featherback_t")]
 position = Vector2(318.4, 73.2)
 
-[node name="MsHoplobatrachusRugulosus3" parent="Creatures" unique_id=690015955 instance=ExtResource("15_frog_t")]
+[node name="MsClownFeatherback3" parent="Creatures" unique_id=690015955 instance=ExtResource("15_featherback_t")]
 position = Vector2(548.1, 114.5)
 
-[node name="MsHoplobatrachusRugulosus4" parent="Creatures" unique_id=951566439 instance=ExtResource("15_frog_t")]
+[node name="MsClownFeatherback4" parent="Creatures" unique_id=951566439 instance=ExtResource("15_featherback_t")]
 position = Vector2(296.3, 112.4)
 
 [node name="MsCrucianCarp" parent="Creatures" unique_id=1116326317 instance=ExtResource("16_great_")]
