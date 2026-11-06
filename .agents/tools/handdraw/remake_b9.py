@@ -11,6 +11,7 @@ import crit
 from benthic import flat_body, crab_leg, antenna, shell_disc, shade_ball, snail_foot
 from remake_b2 import blotches
 from turtle_px import softshell_px
+from crab_front import front_crab
 
 GAIT = (-1, 0, 1, 0)
 
@@ -32,85 +33,33 @@ def mottle(cols, pts, ramp_, rnd, n, k=1):
         if p in cols: cols[p] = ramp_[min(5, max(0, ramp_.index(cols[p]) + k if cols[p] in ramp_ else 2))]
 
 
-# ---------------------------------------------------------------- chinese mitten crab 42x16 (front-on)
-# photos (Eriocheir sinensis): squarish olive-brown carapace a little wider than long, 4 small spines on each front-side edge,
-# two dark eye stalks; the CLAWS carry dense brown "mittens" of hair on the palms, white fingertips; long hairy walking legs, 4 a
-# side, dark brown.  ref: bw amazon crab (front-on, dome carapace, horizontal claws with pale tips, 1 px dark legs to the floor).
-# colour: olive-brown L44 C18 h80 carapace; mittens dark umber L26; fingertips L84; legs very dark L18.
+# Crabs: built like the installed cs pantanal crab (crab_front.py, recipe read off sp_d.pantanal_crab), front-on.
+# chinese mitten crab 42x16 - photos (Eriocheir sinensis): squarish olive-brown carapace a little wider than long, two short eye
+# stalks, the CLAWS carry dense brown hairy "mittens" on the palms with white fingertips, long olive-brown walking legs.
 def mitten_crab(f, md='move'):
-    W, H = 42, 16
-    cr = Creature(W, H)
-    R = {'body': ramp(58, 20, 80, hue_drift=-6, Ls=[60, 52, 44, 35, 25, 12]), 'mit': ramp(30, 14, 60, Ls=[30, 25, 20, 15, 11, 7])}
-    b = R['body']; cx, cy, rx, ry = 20.5, 9.0, 8.2, 6.6; fl = H - 1; bob = 1 if (f == 3 and md == 'move') else 0
-    cara = {p for p in shell_disc(cx, cy + bob, rx, ry) if p[1] <= cy + bob + 2}
-    cols = shade_ball(cara, b, cx, cy + bob - 1, rx, ry, outline=False)
-    for (x, y) in cara:                                                        # darker front face below the rim, near-black underside
-        if y >= cy + bob + 1: cols[(x, y)] = b[3]
-        if y >= cy + bob + 2: cols[(x, y)] = b[5]
-    rnd = random.Random(901); mottle(cols, cara, b, rnd, 18, 1)
-    for s in (-1, 1):                                                          # small front-side spine notches on the rim
-        for k in range(3):
-            p = (int(round(cx + s * (rx - 0.5))), int(cy + bob - 1 + k))
-            if p in cols: cols[p] = b[4]
-    body_set(cr, cols); cr.ol_cols = ol(R)
-    leg = lch(20, 10, 70)
-    for s in (-1, 1):
-        for k in range(4):                                                     # 4 walking legs a side, gait alternating
-            ph = GAIT[(f + k + (0 if s < 0 else 2)) % 4] if md == 'move' else 0        # idle / wave: feet planted
-            root = (cx + s * (rx - 1.5), cy + bob - 1.5 + k * 0.8)
-            crit.dots(cr, crab_leg(root, s, 2 + 2.4 * k, 1 if k < 2 else 0, ph * 0.8, fl), leg)
-    for s in (-1, 1):                                                          # claws with hairy mittens and pale tips
-        y0 = cy + bob + 2.5
-        lift = (3 + (0, 2, 4, 2)[(f + (0 if s > 0 else 2)) % 4]) if md == 'wave' else 0     # wave: claws raised, alternating
-        y = y0 - lift
-        arm = crit.seg((cx + s * 5, y0), (cx + s * 9, y + 0.5), 2)
-        crit.paint(cr, arm, b, top=1, mid=2, under=3, keep_inside=True)
-        palm = {(int(round(cx + s * (9 + dx))), int(y + dy)) for dx in range(0, 4) for dy in (-1, 0, 1)}
-        crit.paint(cr, palm, b, top=0, mid=1, under=3, keep_inside=True)
-        hair = {(int(round(cx + s * (9 + dx))), int(y - 1 + dy)) for dx in range(0, 3) for dy in (-1, 0)}
-        crit.paint(cr, hair, R['mit'], top=1, mid=2, under=3, keep_inside=True)          # the brown hairy mitten on the palm
-        op = 1 if (md == 'idle' and f in (1, 2)) else 0                          # idle: the fingers open a little
-        tip = {(int(round(cx + s * 13)), int(y) - op), (int(round(cx + s * 13)), int(y + 1) + op)}
-        crit.dots(cr, tip, lch(86, 10, 80))
-    up = 1 if (md == 'idle' and f in (1, 2)) else 0                              # idle: eye stalks lift
-    for s in (-1, 1): crit.dots(cr, [(int(cx + s * 2.5), int(cy + bob - ry) - k) for k in range(2 + up)], lch(14, 6, 70))
-    return cr.render([])
+    S = dict(W=42, H=16,
+             shape=[(10, 6, 11), (11, 4, 12), (13, 3, 12), (20, 2, 12), (21, 2, 12), (28, 3, 12), (30, 4, 12), (31, 6, 11)],
+             car=(lch(38, 24, 70), lch(56, 28, 74), lch(30, 20, 66)), tex=(7, 41), grooves=[(18, 6), (19, 7), (22, 7), (23, 6)],
+             eyes=(18, 2), stalk=lch(30, 16, 66),
+             legs=dict(start=(11, 7), knees=[(8, 5), (6, 7), (5, 9), (4, 11)], feet=[8, 6, 3, 1]),
+             leg=((lch(42, 20, 66), lch(24, 14, 60)), (lch(36, 18, 64), lch(20, 12, 58))),
+             claw=dict(x0=11, y=11, cols=(lch(46, 22, 60), lch(36, 20, 55), lch(26, 16, 50)), tip=lch(90, 6, 90),
+                       ring=lch(18, 10, 50), hair=lch(24, 16, 50)))
+    return front_crab(f, md, S)
 
 
-# ---------------------------------------------------------------- chinese rice-field crab 36x14 (front-on)
-# photos / anatomy (Somanniathelphusa sinensis, potamid-like paddy crab): smooth, rounded, swollen carapace, dark purplish-brown,
-# slightly unequal claws with darker fingers, short dark legs.  Plainer and rounder than the mitten crab (no hair, no spines).
-# ref: bw amazon crab.  colour: purple-brown L40 C16 h40, a lighter gloss on the top of the dome.
+# chinese rice-field crab 36x14 - photos (Somanniathelphusa sinensis): smooth rounded freshwater crab, maroon-brown carapace, short
+# stout legs, claws a little lighter with dark fingertips.
 def paddy_crab(f, md='move'):
-    W, H = 36, 14
-    cr = Creature(W, H)
-    R = {'body': ramp(52, 18, 40, hue_drift=6, Ls=[56, 48, 40, 32, 23, 11])}
-    b = R['body']; cx, cy, rx, ry = 17.5, 8.0, 7.0, 5.8; fl = H - 1; bob = 1 if (f == 1 and md == 'move') else 0
-    cara = {p for p in shell_disc(cx, cy + bob, rx, ry) if p[1] <= cy + bob + 2}
-    cols = shade_ball(cara, b, cx - 1, cy + bob - 1.5, rx, ry, outline=False)
-    for (x, y) in cara:
-        if y >= cy + bob + 1: cols[(x, y)] = b[3]
-        if y >= cy + bob + 2: cols[(x, y)] = b[5]
-    cols[(int(cx - 2), int(cy + bob - ry + 1))] = lch(66, 14, 40)            # gloss
-    cols[(int(cx - 1), int(cy + bob - ry + 1))] = lch(60, 14, 40)
-    body_set(cr, cols); cr.ol_cols = ol(R)
-    leg = lch(22, 10, 40)
-    for s in (-1, 1):
-        for k in range(4):
-            ph = GAIT[(f + k + (0 if s < 0 else 2)) % 4] if md == 'move' else 0
-            crit.dots(cr, crab_leg((cx + s * (rx - 1.5), cy + bob - 1.5 + k * 0.8), s, 2 + 2 * k, 1 if k < 2 else 0, ph * 0.8, fl), leg)
-    for s, big in ((-1, 0), (1, 1)):                                           # right claw a little larger
-        y0 = cy + bob + 2.5
-        lift = (3 + (0, 2, 4, 2)[(f + (0 if s > 0 else 2)) % 4]) if md == 'wave' else 0
-        y = y0 - lift
-        crit.paint(cr, crit.seg((cx + s * 3, y0), (cx + s * (7 + big), y + 0.5), 2), b, top=1, mid=2, under=4, keep_inside=True)
-        crit.paint(cr, {(int(cx + s * (8 + big + dx)), int(y + dy)) for dx in range(0, 2 + big) for dy in (-1, 0, 1)}, b, top=1, mid=2,
-                   under=4, keep_inside=True)
-        op = 1 if (md == 'idle' and f in (1, 2)) else 0
-        crit.dots(cr, [(int(cx + s * (10 + 2 * big)), int(y) - op), (int(cx + s * (10 + 2 * big)), int(y + 1) + op)], lch(22, 8, 40))
-    up = 1 if (md == 'idle' and f in (1, 2)) else 0
-    for s in (-1, 1): crit.dots(cr, [(int(cx + s * 2), int(cy + bob - ry) - k) for k in range(2 + up)], lch(14, 6, 40))
-    return cr.render([])
+    S = dict(W=36, H=14,
+             shape=[(8, 6, 10), (9, 4, 11), (11, 3, 11), (17, 2, 11), (18, 2, 11), (24, 3, 11), (26, 4, 11), (27, 6, 10)],
+             car=(lch(40, 34, 36), lch(58, 36, 42), lch(30, 26, 34)), tex=(7, 43), grooves=[(15, 5), (16, 6), (19, 6), (20, 5)],
+             eyes=(15, 3), stalk=lch(28, 20, 36),
+             legs=dict(start=(9, 6), knees=[(7, 4), (5, 6), (4, 8), (3, 10)], feet=[7, 5, 3, 1]),
+             leg=((lch(40, 28, 36), lch(22, 18, 32)), (lch(34, 26, 34), lch(18, 14, 30))),
+             claw=dict(x0=10, y=9, cols=(lch(70, 34, 50), lch(58, 38, 44), lch(44, 32, 40)), tip=lch(18, 8, 40),
+                       ring=lch(20, 16, 34)))
+    return front_crab(f, md, S)
 
 
 # ---------------------------------------------------------------- noble crayfish 52x18 (side-on)
@@ -240,11 +189,10 @@ def softshell_turtle(f, md='swim'):
     return softshell_px(f, R, skin)                              # turtle_px.py: hand-placed pixel grids
 
 
+# noble crayfish and european pond turtle: Khoi kept the earlier sheets (reverted to 8e41b1ff^); functions kept for reference only.
 SPECIES = {
     'ms_eriocheir_sinensis_move_42x16_4f.png': (mitten_crab, 42, 16, 3),
     'ms_somanniathelphusa_sinensis_move_36x14_4f.png': (paddy_crab, 36, 14, 3),
-    'ms_noble_crayfish_move_52x18_4f.png': (noble_crayfish, 52, 18, 2),
     'ms_pila_conica_move_26x16_4f.png': (pila_conica, 26, 16, 2),
-    'ms_european_pond_turtle_move_36x14_4f.png': (pond_turtle, 36, 14, 2),
     'ms_chinese_softshell_turtle_swim_50x22_4f.png': (softshell_turtle, 50, 22, 1),
 }

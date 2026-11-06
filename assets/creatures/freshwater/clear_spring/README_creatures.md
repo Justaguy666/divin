@@ -9,7 +9,8 @@ body proportions, fins decided per species; `.agents/rules/creature_handdraw.md`
 curimbata (`remake_cs1.py`; cs outline = one soft colour all round, mean of the warm top dark and ramp tone 5, so mouths stay
 closed and bellies are not near-black); ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina,
 seminole killifish, tidewater silverside (`remake_cs2.py`); swamp darter, florida flagfish, sailfin molly, pearl cichlid,
-pike cichlid, lake chubsucker (`remake_cs3.py`).
+pike cichlid, lake chubsucker (`remake_cs3.py`); redbreast sunfish, spotted sunfish, suwannee bass, three spot piau,
+striped mullet, piraputanga (`remake_cs4.py`). Mouths capped at 3 px (`shapes.narrow_mouth`), chanchito and curimbata re-cut.
 
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in

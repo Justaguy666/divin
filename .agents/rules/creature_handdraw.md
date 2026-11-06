@@ -90,6 +90,9 @@ Not averages - each point names the fish it was read on; pick per species.
 | `remake_cs1.py` | clear spring b1: banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook, curimbata; `soft_ol()` = one outline colour for the whole body |
 | `remake_cs2.py` | clear spring b2: ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina, seminole killifish, tidewater silverside; `peduncle_wedge()`, `tail_streak()` (dark streak into the tail), `long_upper_lobe()` |
 | `remake_cs3.py` | clear spring b3: swamp darter, florida flagfish, sailfin molly, pearl cichlid, pike cichlid, lake chubsucker; `dashed()` rows, `blob()` squares. Deep fish need a_tail / a_head >= 1.6 (lower values give pointed, shallow-looking bodies) |
+| `remake_cs4.py` | clear spring b4: redbreast sunfish, spotted sunfish, suwannee bass, three spot piau, striped mullet, piraputanga; `ear_flap()` (sunfish opercular tab, optional pale rim) |
+| `crab_front.py` | true crabs front-on, generalised from `sp_d.pantanal_crab`: shaded oval carapace + texture + grooves, eye stalks, 4 mirrored legs (2 px upper segment up-out to a knee, then down to the floor, alternating light / dark pairs), 5x3 claw palms ringed dark (optional mitten hair), rows move / idle / wave |
+| `shapes.narrow_mouth()` | caps the snout columns: tip <= 3 px, +2 px per column back |
 | `remake_board.py` | preview tiles old \| new \| ref on the biome water |
 | `refgrid.py` | a frame as a symbol grid + every colour's L / a / b: the tool for studying the refs pixel by pixel |
 | `shapecheck.py` | body length / depth, deepest point, canvas fill, fin share, height profile - compare with the refs |
@@ -138,6 +141,11 @@ Never hand-edit an installed PNG: fix the species code and rebuild.
   lateral stripe must stop before the eye, and the eye gets a pale ring.
 - cs: top and bottom outline colours differing opened the mouth tip; near-black bottom outlines looked harsh on bright water.
   One soft outline colour all round (`remake_cs1.soft_ol`).
+- Mouths: a normal fish's mouth / snout tip is at most 3 px tall (deep-sea oddities aside); square wide snouts looked wrong
+  (chanchito, curimbata, sunfish, bass, mullet).  Call `narrow_mouth(cr, 3)` right after `body()`.
+- Crabs: Khoi likes the cs pantanal crab (sp_d) - reuse its recipe (`crab_front.py`) rather than inventing a new one.  On dark water
+  (ms L33) legs must be lighter than the water with a dark under-row or they vanish.
+- Noble crayfish and european pond turtle: the remakes were worse than the earlier sheets, reverted.
 
 ## v1 (the earlier pass, still behind most installed cs / fs / ms sheets)
 Photos first; capability check before drawing; `shape()` points, `shade()` / `shade_smooth()` zones, `texture()`, marks, finkit

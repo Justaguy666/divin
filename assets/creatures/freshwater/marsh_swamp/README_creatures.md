@@ -214,3 +214,5 @@ turtle, the pond snail and the crayfish walk on the floor.
 
 Softshell turtle redrawn by hand pixel grids (`turtle_px.py` + `handpix.py`): flat carapace, 2-row plastron the neck sits on,
 slender rising neck, wedge head with tubular snout, one limb shape tilted per frame. Clown featherback: mouth line removed.
+Crabs (mitten, rice-field) redrawn front-on with `crab_front.py`, the recipe of the cs pantanal crab. Noble crayfish and european
+pond turtle reverted to the sheets from before the benthic remake (Khoi preferred them).

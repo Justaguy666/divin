@@ -5,7 +5,7 @@ from pfdraw import *
 from sp_a import BEND, FL
 from finkit import adipose
 from pal import ramp, lch, Paint, outlines
-from shapes import body, at, ypos, span
+from shapes import body, at, ypos, span, narrow_mouth
 import finpoly as fp
 from remake_b1 import scale_pts, line_fit, gill_arc, fin_px
 from remake_b2 import blotches
@@ -93,6 +93,7 @@ def chanchito(f):
     W, H = 42, 32
     cr = Creature(W, H)
     body(cr, W, H, L=31, depth=14, m=0.52, ped=0.36, snout=0.36, top_k=0.55, a_tail=1.5, a_head=1.7, bot_tail=1.4, bot_head=1.7, yc=15)
+    narrow_mouth(cr, 3)                                                       # mouth <= 3 px tall
     R = {'body': ramp(72, 40, 92, hue_drift=-8), 'bar': ramp(48, 28, 90, Ls=[48, 42, 36, 29, 20, 9]), 'blot': ramp(22, 8, 80, Ls=[22, 18, 14, 11, 8, 5])}
     P = Paint(cr, R)
     for k, u in enumerate((0.12, 0.27, 0.42, 0.57, 0.72)):                      # vertical bars, wider on the back, fading at the belly
@@ -185,6 +186,7 @@ def curimbata(f):
     W, H = 58, 34
     cr = Creature(W, H)
     body(cr, W, H, L=46, depth=16, m=0.56, ped=0.3, snout=0.3, top_k=0.56, a_tail=1.4, a_head=1.6, bot_tail=1.4, bot_head=1.7, yc=16)
+    narrow_mouth(cr, 3)                                                       # mouth <= 3 px tall
     R = {'body': ramp(78, 6, 95), 'back': ramp(64, 10, 100, Ls=[64, 56, 48, 39, 28, 10]), 'hi': ramp(88, 4, 95)}
     P = Paint(cr, R)
     P.region('back', lambda x, y, v: v < 0.22 and x > at(cr, 0.06))

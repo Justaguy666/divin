@@ -67,3 +67,14 @@ def ypos(cr, x, v):
 
 def span(cr, u0, u1):
     return at(cr, u0), at(cr, u1)
+
+
+def narrow_mouth(cr, h=3, step=2, drop=0.0):
+    """Khoi: a normal fish's mouth / snout tip is at most 3 px tall (deep-sea oddities aside).  Cap the front columns: the tip column
+    <= h, the next <= h + step, ... until the body is already narrower; each capped column keeps its centre (+drop px lower)."""
+    k = 0
+    for x in range(cr.x1, cr.x0, -1):
+        t, b = cr.prof[x]; cap = h + step * k
+        if b - t + 1 <= cap: break
+        c = (t + b) / 2.0 + drop
+        nt = int(math.floor(c - (cap - 1) / 2.0 + 0.5)); cr.prof[x] = (nt, nt + cap - 1); k += 1
