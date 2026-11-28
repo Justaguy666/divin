@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/creatures/special/cold_seep/sp_giant_sea_spider_move_38x22_4f.png" id="2_sheet"]
 
 [node name="SpGiantSeaSpider" instance=ExtResource("1_base")]

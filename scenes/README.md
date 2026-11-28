@@ -1,6 +1,6 @@
 # Scene Architecture & Structure (`scenes/`)
 
-Every `.tscn` file is an instantiable scene or prefab. Matching GDScript files reside under `game/` with parallel directory naming (e.g. `scenes/creatures/_shared/swimmer_base.tscn` <-> `game/creatures/swimmer.gd`).
+Every `.tscn` file is an instantiable scene or prefab. Matching GDScript files reside under `game/` with parallel directory naming (e.g. `scenes/creatures/_shared/swimmer.tscn` <-> `game/creatures/swimmer.gd`).
 
 Viewport resolution: **640x360** (rendered 1:1, pixel snap enabled; default window 1280x720, stretch mode `viewport` with aspect `expand`).
 
@@ -24,10 +24,12 @@ scenes/
 │     └─ props/                     Biome-specific prop scenes (rocks, plants, wood, shells)
 ├─ creatures/
 │  ├─ _shared/
-│  │  ├─ swimmer_base.tscn          Base swimmer scene (Swimmer script, 6 swimming directions, crowd avoidance)
-│  │  └─ crawler_base.tscn          Base crawler scene (Crawler script, 4 walk/idle directions, floor tracking)
+│  │  ├─ swimmer.tscn               Base swimmer scene (Swimmer script, 6 swimming directions, crowd avoidance)
+│  │  ├─ crawler.tscn               Base crawler scene (Crawler script, 4 walk/idle directions, floor tracking)
+│  │  ├─ crab_scurrier.tscn         Base crab scurrier scene (CrabScurrier script, sideways benthic scurry)
+│  │  └─ sessile_base.tscn          WIP base template for sessile bottom-attached species
 │  └─ <category>/<biome>/
-│     └─ <pre>_<species>.tscn       Per-species inherited scene from swimmer_base or crawler_base
+│     └─ <pre>_<species>.tscn       Per-species inherited scene from swimmer, crawler, or crab_scurrier
 ├─ ui/
 │  ├─ hud/                          hud.tscn (bottom drawer buttons for AquariumSelector & Settings)
 │  ├─ aquarium/                     aquarium_selector.tscn, aquarium_card.tscn (biome switching grid)

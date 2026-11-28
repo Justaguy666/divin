@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/creatures/special/cold_seep/sp_black_hagfish_swim_56x12_4f.png" id="2_sheet"]
 
 [node name="SpBlackHagfish" instance=ExtResource("1_base")]

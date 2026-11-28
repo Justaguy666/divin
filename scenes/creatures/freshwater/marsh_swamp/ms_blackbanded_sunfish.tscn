@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/creatures/freshwater/marsh_swamp/ms_blackbanded_sunfish_swim_34x28_4f.png" id="2_sheet"]
 
 [node name="MsBlackbandedSunfish" instance=ExtResource("1_base")]
