@@ -5,6 +5,7 @@ fins (they carry each fin's geometry per frame, flutter included). Each old fin 
 columns / heights, and the SPEC table below gives the per-species character: tail shape, spiny front dorsal, adipose,
 spots / bars, signature tip colour. Post-render fin marks of the old code are dropped (the SPEC re-creates the patterns).
 """
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import functools
 from pfdraw import Creature, mix, darken_lab, hx

@@ -13,6 +13,7 @@ out (FL +1) or in (FL -1), the fin pixel behind it taking the membrane colour; t
     S = Solid(T)                         # S.cr: Creature (prof = full silhouette at rest), S.D / S.An: fin zones
     V = Vol(S.cr, ...); V.fill(mat) ; S.rays(V) ; V.apply(); finish(S.cr)
     im = S.cr.render(paired(S.cr, [S.tail(f, k), pelvic...], f)) ; S.soften(im) ; S.flutter(im, f)"""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 from pfdraw import Creature, mix
 import math
 from sp_a import BEND, FL

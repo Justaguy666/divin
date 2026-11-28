@@ -8,6 +8,7 @@ into the deeper flank: 0 px drawn) and pelvics of 1-2 px.  Rules:
   already show one (pectoral_over, a blade of >= 4 px) keep theirs.
 - fins that draw 0 px are dropped; crawlers (floor=True) never get fin pixels below their lowest body row.
 usage, in a species function:  return cr.render(paired(cr, fins, f, ...))"""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import math, os
 from shapes import at, ypos
 import finpoly as fp

@@ -11,6 +11,7 @@ Recipe (read off sp_d.pantanal_crab, the crab Khoi likes):
     fingers pointing to the middle with a dark (or pale) tip, each palm ringed by a dark outline; 'wave' lifts both palms 0-1-3-1 px,
     idle frame 2 opens the fingers.
 Everything is placed in absolute pixels and mirrored about the canvas centre (x -> W-1-x), as in the original."""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import math
 from pfdraw import *
 from sp_c import line

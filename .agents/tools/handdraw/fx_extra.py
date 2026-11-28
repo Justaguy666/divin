@@ -1,5 +1,6 @@
 """Hand-built ray fins for the three fish the generic re-fin could not take: american brook lamprey, mottled sculpin
 (fs) - the southern flounder goes through refin.py. Bodies are untouched (the species code runs up to render)."""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import functools
 from pfdraw import Creature, mix, darken_lab, hx

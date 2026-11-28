@@ -11,6 +11,7 @@ nothing is re-rasterised between frames, so only the parts meant to move change.
     s.photophores(12, 46, v=0.85, every=2, col=C(56, 18, 230))
     s.barbel((50, 10), [(49, 12), (45, 13)], sway=..., bulb=[...])
     im = s.render()"""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import math
 from PIL import Image
 from volume import C

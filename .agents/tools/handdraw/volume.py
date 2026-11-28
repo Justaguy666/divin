@@ -5,6 +5,7 @@ belly darkens one step per row over ~0.45 of the column height, its first step m
 darker; colour regions differ in VALUE as well as hue; shadows keep their chroma and lean a little redder on warm hues,
 toward teal on cool ones.  Outline = darker shade of the body next to it (strong on top, soft under the dark belly).
 Species modules: remake_v3_*.py.  Head = high x."""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'batches'))
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pfdraw import Creature, to_lab, from_lab, mix
