@@ -1,17 +1,15 @@
 # Clear Spring - creature style (prefix `cs_`)
 
-**Current style (Nov 2026): hand-drawn.** All 40 sheets were redrawn by hand in the pf / bw / ac style from photos of each species
-(commits `d04962ae`, `5b7fb0e7`, `fffef65a`, `677d70d7`); the water fish band was darkened to L ~52 (`03bf90c3`) and the props and
-ground re-toned to it (`f2d55788`). Process and code: `.agents/rules/creature_handdraw.md`, `.agents/tools/handdraw/` (`sp_a.py` .. `sp_e.py`).
-The species table below still lists each species' set and band; the generator notes (v1-v4) are history.
-**Remake v2 (Nov 2026):** the hand-drawn sheets are being redone species by species in the v2 way (bw-style palette, real
-body proportions, fins decided per species; `.agents/rules/creature_handdraw.md`). Done: pacu (`remake_b1.py`, `4a3ab03f`); banded knifefish, buenos aires tetra, chanchito, coastal shiner, common snook,
-curimbata (`remake_cs1.py`; cs outline = one soft colour all round, mean of the warm top dark and ramp tone 5, so mouths stay
-closed and bellies are not near-black); ironcolor shiner, moenkhausia bonita, yellowtail lambari, spotted pyrrhulina,
-seminole killifish, tidewater silverside (`remake_cs2.py`); swamp darter, florida flagfish, sailfin molly, pearl cichlid,
-pike cichlid, lake chubsucker (`remake_cs3.py`); redbreast sunfish, spotted sunfish, suwannee bass, three spot piau,
-striped mullet, piraputanga (`remake_cs4.py`). Mouths capped at 3 px (`shapes.narrow_mouth`), chanchito and curimbata re-cut; piracanjuba, golden dorado, florida gar,
-pintado, gulf sturgeon (`remake_cs5.py`).
+**Current style: remake v3 (25 Nov 2026, all 40 species).** Every sheet was redrawn to the creature style standard
+(`.agents/rules/creature_style_standard.md`) in seven batches, each approved by Khoi: body shape, pattern, fins, barbels and legs
+from photos of each species; volume rendering (`volume.py`: the base tone is the lightest broad region, the belly darkens one step
+per row, colour regions differ in value, no highlight streak); colours fitted to the spring water; moderate sizes (18 frames
+shrank - see the roster). Code: `.agents/tools/handdraw/remake_v3_cs1.py` .. `remake_v3_cs8.py`; the design card above each
+species function is the authority for that species. Silhouettes `body()` cannot make are traced from photos with
+`shapes.outline()` (pacu, cascarudo, cascudo, fat sleeper, flounder, crayfish, crab, turtle shells); the turtles' heads, necks
+and limbs are hand-placed pixel clusters. Checked with `checks.py` and `stylecheck.py` (0 HARD), every `.aseprite` rebuilt with
+0 pixel mismatches. Everything below the roster's "Remake v3" notes is the history of earlier passes (hand-drawn v1 / v2,
+generator styles v1-v5, the redesign pass).
 
 Biome look: crystal-clear aquamarine spring water, strong sun from above, white sand and limestone. The roster mixes the
 Florida spring runs (shiners, killifish, sunfish, gar, sturgeon, snook, mullet) and the clear springs of Bonito / Pantanal in
@@ -146,12 +144,10 @@ Swimmers: texture, bottom outline, fin junctions and eyes as changed by v4 (next
   tail's vertical direction; pectorals scull or flap per gait. Frames A and C stay identical.
 
 ## Sheets
-- Swimmers: 6 rows E, SE, SW, W, NW, NE x 4 frames (A-B-A-C); tilt 25 deg (small), 15-16 deg (deep), 8-12 deg (long).
-  Body and markings stay fixed; only fins, tail, barbels and ribbon fins move, in the species' gait (next section); bottom fish
-  flick the tail fore-and-aft so they stay on the floor. Detached 1-6 px specks are removed from every frame.
-- Crawlers: 4 rows walk_R, walk_L, idle_R, idle_L (the snail uses crawl_R, crawl_L, idle_R, idle_L); the rest pose touches y = H-1.
-- Frame sizes come from each animal's anatomy plus its tilt (1 px safety); see the file names `cs_<name>_<swim|crawl>_<W>x<H>_4f.png`.
-- Every sheet has a matching `cs_<name>.aseprite` (one layer, one tag per row, 0.12 s frames).
+- Remake v3 (current): swimmers 1 row (`move`), crawlers 2 rows (`move`, `idle`), the crab 3 rows (`move`, `idle`, `wave`); 4 frames
+  each, A-B-A-C for swimmers; the body stays still, only fins, tail, barbels, legs and antennae move; crawlers touch the last row.
+  Files `cs_<name>_<swim|move>_<W>x<H>_4f.png` with `cs_<name>.aseprite` (one frame per cell, 0.12 s, one tag per row).
+- History (generator styles): swimmers had 6 direction rows and crawlers 4 rows; those sheets are gone.
 
 ## Swimming gait
 Real fish do not all swim the same way, and neither do the ac / bw / pf references: a neon only flicks its tail tip, a cichlid
@@ -184,54 +180,54 @@ the beat.
 ## Roster (40 species: 30 swimmers, 10 crawlers)
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | buenos aires tetra 40x28, coastal shiner 38x26, ironcolor shiner 36x26, moenkhausia bonita 38x28, yellowtail lambari 42x30, spotted pyrrhulina 38x26, seminole killifish 40x26, swamp darter 32x20, tidewater silverside 38x24, florida flagfish 36x28, sailfin molly 40x32 |
-| Medium swimmers | pearl cichlid 40x28, chanchito 42x32, pike cichlid 48x22, lake chubsucker 44x30, redbreast sunfish 44x32, spotted sunfish 40x30, suwannee bass 48x28, three spot piau 50x24, striped mullet 50x24, banded knifefish 50x20 |
-| Large swimmers | curimbata 58x34, piraputanga 56x28, piracanjuba 62x30, golden dorado 64x30, common snook 64x30, florida gar 62x26, pacu 58x42, pintado 86x28, gulf sturgeon 78x26 |
+| Small swimmers | buenos aires tetra 36x26, coastal shiner 36x22, ironcolor shiner 34x22, moenkhausia bonita 36x26, yellowtail lambari 38x28, spotted pyrrhulina 38x26, seminole killifish 40x26, swamp darter 32x20, tidewater silverside 36x20, florida flagfish 36x28, sailfin molly 40x32 |
+| Medium swimmers | pearl cichlid 40x28, chanchito 42x32, pike cichlid 48x22, lake chubsucker 44x30, redbreast sunfish 40x30, spotted sunfish 40x30, suwannee bass 48x28, three spot piau 46x22, striped mullet 46x22, banded knifefish 50x20 |
+| Large swimmers | curimbata 52x30, piraputanga 50x26, piracanjuba 54x28, golden dorado 58x26, common snook 56x26, florida gar 58x22, pacu 48x38, pintado 64x22, gulf sturgeon 64x22 |
 | Bottom dwellers and crawlers | cambeva 42x12, cascarudo 46x16, cascudo 48x22, fat sleeper 42x22, southern flounder 42x22, florida cave crayfish 52x18, pantanal crab 38x20, loggerhead musk turtle 36x16, toad headed turtle 42x14, rasp elimia 30x16 |
 
 ## Species notes and scene tuning
-| Species | Sheet | Band / speed | Defining set (v3: shape / fins / barbels / pattern / colour) |
+| Species | Sheet | Band / speed | Defining set (remake v3, 25 Nov 2026: shape / fins / barbels / pattern / colour) |
 |---|---|---|---|
-| buenos aires tetra | swim 40x28 | y 40-200, speed 26 | compact aqua-silver tetra / slate back / black CROSS on the peduncle (wedge + upright bar) that runs on as a black streak through the red tail / red anal, pelvic and adipose / one faint silver-blue lateral line / small humeral spot |
-| coastal shiner | swim 38x26 | y 20-170, speed 30 | slim pointed minnow / sand-bronze back over a pearl belly / ONE dusky lateral band from the gill that ends in a round black CAUDAL SPOT / clear sandy fins with a forked tail |
-| ironcolor shiner | swim 36x26 | y 40-200, speed 28 | small minnow / slate back, aqua-silver flank / bold BLACK BAND from the lips through the eye to the tail base, a pale sand stripe riding on top / tangerine blush on the lower flank and the fins (breeding colours) |
-| moenkhausia bonita | swim 38x28 | y 30-200, speed 26 | small high-backed tetra / sea-green silver with a pale shine line / RED EYE / black WEDGE on the peduncle that runs into the tail base / white-tipped dorsal and anal fins / dark humeral comma |
-| yellowtail lambari | swim 42x30 | y 20-180, speed 30 | lively silver characin / slate back, aqua-silver flank / TWO BLACK SPOTS - a long oval humeral blotch and a diamond on the tail base / bright AMBER tail, amber adipose and anal / faint dusky midline joining the two spots |
-| spotted pyrrhulina | swim 38x26 | y 8-120, speed 20 | slim cylindrical surface fish / sand back, pearl flank / dark EYE STRIPE from snout to gill / two loose rows of rust-red dots / BLACK SPOT on the dorsal / long UPPER tail lobe / tangerine anal and pelvic fins |
-| seminole killifish | swim 40x26 | y 4-110, speed 24 | big flat-headed killifish with an UPTURNED snout / azure-steel back, pearly flank / a few black dots on the rear half only / dorsal and anal set far back, opposite each other, square tail with a dusky edge |
-| swamp darter | swim 32x20 | y 196-256, speed 12 | tiny bottom darter perched on big FAN PECTORALS / sand body / four square brown SADDLE-BLOTCHES along the side / dark TEARDROP under the eye / a dark bar on the tail base / spiny + soft dorsals |
-| tidewater silverside | swim 38x24 | y 0-80, speed 32 | slender glassy pencil / sea-green back, aqua-silver body / bright SILVER RACING STRIPE with a dark upper edge / big eye / two tiny dorsals, long anal, DEEPLY FORKED tail |
-| florida flagfish | swim 36x28 | y 120-240, speed 16 | deep square killifish / sea-green body / two continuous red FLAG LINES across the lower flank / one black BLOTCH mid-side under a long rounded dorsal that carries a black spot / tangerine anal / rounded tail |
-| sailfin molly | swim 40x32 | y 0-120, speed 18 | male molly / azure-steel with a pearly flank and a few soft dark dots / the HUGE SAIL dorsal from the nape - amber rim and three dark spots / rounded tail with an amber edge / small upturned head |
-| pearl cichlid | swim 40x28 | y 90-230, speed 15 | Geophagus brasiliensis: deep compressed oval body with steep forehead profile, golden olive-brown base covered in shimmering pearl-blue / iridescent turquoise spangles, bold dark mid-lateral blotch, crimson-washed dorsal and caudal fins with blue spangle rows |
-| chanchito | swim 42x32 | y 110-240, speed 16 | chunky sand-bronze chameleon cichlid / five dark bars and one big black BLOTCH mid-side / turquoise cheek spots / red eye / long soft dorsal and anal with dark-spotted rear lobes |
-| pike cichlid | swim 48x22 | y 150-250, speed 22 | long pike-shaped predator with a PROJECTING lower jaw / pearl-grey / dark STRIPE from snout through the eye along the body / amber-ringed black OCELLUS behind the pectoral / black spot on the tail base / long low dorsal along the whole back |
-| lake chubsucker | swim 44x30 | y 150-250, speed 16 | stout oval sucker / sea-green back over a pearl flank / one broad dusky LATERAL BAND (the young fish's mark) / tiny mouth under the snout / HIGH rounded dorsal / tangerine-tinted lower fins |
-| redbreast sunfish | swim 44x32 | y 60-220, speed 18 | deep round sunfish / slate-teal back over a coral-orange BREAST / the long narrow BLACK EAR FLAP running back off the gill cover / two turquoise cheek streaks / a few big coral flank spots / spiny + soft dorsal, coral pelvics |
-| spotted sunfish | swim 40x30 | y 80-230, speed 16 | the DARK sunfish - deep slate-charcoal body peppered with black specks / short black ear flap with a PALE RIM / faint rust breast / red eye / dusky rounded fins |
-| suwannee bass | swim 48x28 | y 100-240, speed 20 | chunky bronze bass with a big jaw / row of dark lateral BLOTCHES / red eye / bright TURQUOISE chin, cheek and breast / spiny + soft dorsal, emarginate tail |
-| three spot piau | swim 50x24 | y 120-250, speed 22 | cylindrical headstander / slate back, aqua-silver flank / THREE round BLACK SPOTS along the midline / three faint saddles over the back / small mouth / tangerine-amber fins and tail |
-| striped mullet | swim 50x24 | y 10-150, speed 26 | torpedo with a broad BLUNT head / slate back, silver flank with two thin dark scale stripes / TWO widely spaced dorsals / a dark spot at the pectoral base set high on the side / forked tail |
-| banded knifefish | swim 50x20 | y 190-256, speed 12 | eel-like knifefish with NO tail or dorsal fin / sand-bronze body with OBLIQUE dark bands slanting back / one long rippling RIBBON fin under the body / small eye |
-| curimbata | swim 58x34 | y 130-250, speed 18 | high-backed silver migratory fish / slate back over a bright aqua-silver flank / two faint scale lines / pale fleshy sucker LIPS on the snout / tall dorsal with a dark edge / forked tail crossed by bold dark ZIGZAG bands / sandy lower fins |
-| piraputanga | swim 56x28 | y 10-160, speed 30 | sleek silver Brycon / slate-blue back / BRIGHT RED TAIL with a black streak through its middle that runs onto the peduncle / red adipose / small dark humeral spot / amber-edged anal fin |
-| piracanjuba | swim 62x30 | y 40-200, speed 28 | deeper, darker Brycon / sea-green back sprinkled with a few dark dots, silver flank / a big dark HUMERAL BLOTCH / RED tail and RED anal fin / black streak through the middle of the tail |
-| golden dorado | swim 64x30 | y 30-200, speed 32 | big muscular GOLD torpedo (the one all-gold fish of the spring) / amber back, gold flank / three rows of short dark dashes (the scale lines), staggered / BLACK STREAK from the peduncle through the middle of a red-orange tail / orange adipose |
-| common snook | swim 64x30 | y 80-230, speed 24 | long predator with a CONCAVE forehead and a jutting lower jaw / bronze back over a silver flank / one bold BLACK LATERAL LINE from the gill into the tail / spiny + soft dorsal / amber pelvic and tail fins |
-| florida gar | swim 62x26 | y 10-140, speed 14 | long round tube with a short broad snout / sea-green back, sandy lower flank / big round dark SPOTS scattered over head, body AND every fin / dorsal and anal set far back opposite each other / rounded spotted tail |
-| pacu | swim 58x42 | y 60-220, speed 18 | the big DARK DISC / slate back and sides / warm ORANGE throat and belly / dark fins with an orange pelvic / small blunt-toothed mouth, small adipose |
-| pintado | swim 86x28 | y 190-256, speed 16 | long SHOVEL-NOSED catfish / slate back, silver flank, pearl belly / short dark vertical BARS over the back and a few round spots below them / very LONG barbels / forked tail with dark spots / adipose |
-| gulf sturgeon | swim 78x26 | y 200-256, speed 14 | huge shark-like sturgeon / charcoal back, sand flank, pearl belly / three rows of pale bony SCUTES (back, side, belly) / shovel snout with four barbels / long upper tail lobe |
-| cambeva | crawl 42x12 | floor, speed 10 | long PENCIL catfish with a flat head / sand-bronze with a few irregular dark BLOTCHES / three pairs of whisker BARBELS / tiny eyes on top / dorsal set far back, rounded tail |
-| cascarudo | crawl 46x16 | floor, speed 8 | ARMOURED catfish / dark charcoal / two rows of big slanted bony PLATES meeting at a pale sea-green midline seam / two pairs of LONG barbels / short spined dorsal and adipose spine, rounded tail |
-| cascudo | crawl 48x22 | floor, speed 6 | PLECO - flat belly under a high arched back / sand body with sparse round dark spots / a tall SAIL dorsal with dark spots / forked tail with a longer LOWER lobe / sucker mouth, eye high on the head, adipose |
-| fat sleeper | crawl 42x22 | floor, speed 8 | chunky DARK sleeper resting on the floor / charcoal-brown with a few pale spots / a bright BLUE SHOULDER SPOT above the pectoral / spiny + soft dorsals / big rounded tail |
-| southern flounder | crawl 42x22 | floor, speed 6 | flat oval FLATFISH lying on the sand, eyed side up / sand-bronze with a few big soft dark blotches / two pale-ringed dark OCELLI / both eyes close together on the head / fringe dorsal and anal fins rippling along the edges |
-| florida cave crayfish | crawl 52x18 | floor, speed 10 | cave crayfish: ghost-white, slightly pink and translucent, eyes reduced to pale nubs, long antennae, slender claws held forward, low body = carapace + segmented abdomen ending in a tail fan, four short walking legs per side drawn one by one |
-| pantanal crab | crawl 38x20 | floor, speed 10 | Dilocarcinus pagei: freshwater crab from the Pantanal seen from the front, walking sideways: broad red-brown carapace, eyes on short stalks, orange-red claws with dark fingertips, four jointed walking legs on each side |
-| loggerhead musk turtle | crawl 36x16 | floor, speed 6 | Sternotherus minor minor: small turtle with a high keeled carapace, brown-orange shell with dark streaks and dark-edged scutes, oversized crushing head (loggerhead) pinkish-grey with dark spots, dual chin barbels, small yellowish plastron, short tail (Style v5: 36 colors) |
-| toad headed turtle | crawl 42x14 | floor, speed 6 | Mesoclemmys toad-headed turtle (side-necked): low, flat oval carapace dark olive-brown, broad flat toad-like head with dorsal eyes, grey-olive skin, pale yellow jaw and throat with two small chin barbels, yellow plastron (Style v5: 27 colors) |
-| rasp elimia | crawl 30x16 | floor, speed 2 | Elimia floridensis: tall turreted shell with sculptured axial ribs ("rasp") and subtle spiral cord, olive-brown, dark aperture, tear-drop operculum on rear foot, slender tentacles with basal eyes |
+| buenos aires tetra | swim 36x26 | y 40-200, speed 26 | classic tetra / silver flank, olive-grey back, faint blue-silver line / black WEDGE on the peduncle running on as a streak through the tail / RED tail lobes, anal, pelvics, adipose; dorsal red at the base, pale tip / red-topped eye |
+| coastal shiner | swim 36x22 | y 20-170, speed 30 | slim minnow / olive back with dark-edged scales / broad dusky steel-blue LATERAL BAND from the snout to the tail base / silver below / clear fins, forked tail |
+| ironcolor shiner | swim 34x22 | y 40-200, speed 28 | slim golden-amber minnow / BLACK BAND from the lips through the eye to the tail base with a pale gold stripe on top / tangerine blush on the lower fins |
+| moenkhausia bonita | swim 36x26 | y 30-200, speed 26 | small olive-gold tetra with a fine scale net / RED-topped eye / black WEDGE on the peduncle / yellow tail with BLACK TIPS / yellow dorsal and anal with orange tips |
+| yellowtail lambari | swim 38x28 | y 20-180, speed 30 | deep silver characin with big mirror-scale rows / dark HUMERAL oval / black caudal spot running as a streak through the tail / bright YELLOW tail, anal, pelvics, adipose |
+| spotted pyrrhulina | swim 38x26 | y 8-120, speed 20 | slim salmon-tan surface fish / dark STRIPE snout - eye - gill / two loose rows of rust dots / dorsal with a BLACK SPOT and a pale tip / upper tail lobe longer / tangerine anal and pelvics |
+| seminole killifish | swim 40x26 | y 4-110, speed 24 | big flat-headed killifish with an upturned mouth / olive-gold back with dark-edged scales / rows of fine dark DOTS, dense on the rear half / blue-green gill sheen / dorsal and anal set far back / square tail with a dusky edge |
+| swamp darter | swim 32x20 | y 196-256, speed 12 | tiny slender darter / straw-olive, speckled back / row of 8 small dark BLOTCHES / snout bar and TEARDROP under the eye / three dots at the tail base / banded tail / spiny + soft dorsals / fan pectoral over the flank |
+| tidewater silverside | swim 36x20 | y 0-80, speed 32 | slender glassy pencil / straw-green with a scale net on the back / SILVER STRIPE with a dark upper edge / two small dorsals, long sickle anal, deeply forked tail |
+| florida flagfish | swim 36x28 | y 120-240, speed 16 | deep square killifish (male) / olive with darker mottling / alternating rows of RED dots and pearly turquoise spangles (the flag) / dark BLOTCH mid-side / red-dotted fins |
+| sailfin molly | swim 40x32 | y 0-120, speed 18 | wild male / pale gold-silver with rows of scale dots / orange throat / HUGE grey-blue SAIL dorsal with dark spots and an amber rim / round cobalt-blue tail with dark dots |
+| pearl cichlid | swim 40x28 | y 90-230, speed 15 | Geophagus brasiliensis: deep oval, long sloping forehead, eye high / golden olive with a pearly blue SPANGLE on every scale / black BLOTCH mid-side / bar through the eye / spiny dorsal with red-orange tips / golden-orange soft fins with spangles |
+| chanchito | swim 42x32 | y 110-240, speed 16 | compact olive-yellow cichlid / six dark VERTICAL BARS with blue-green scale dots between / black BLOTCH on the 4th bar / RED eye / rounded YELLOW tail / dark pelvics |
+| pike cichlid | swim 48x22 | y 150-250, speed 22 | long pike-shaped predator with a projecting lower jaw / pearl dots on grey / stripe from the snout through the eye to a gold-ringed OCELLUS / midline dashes / yellow chest / dusky spotted fins |
+| lake chubsucker | swim 44x30 | y 150-250, speed 16 | stout oval sucker (adult) / golden bronze with a dark-edged SCALE NET / high rounded dorsal / moderately forked tail / amber fins, orange lower fins / gold-orange eye |
+| redbreast sunfish | swim 40x30 | y 60-220, speed 18 | deep round sunfish / olive flank with rust spots / coral-orange BREAST darker than the flank / long black EAR FLAP / turquoise cheek streaks / spiny + soft dorsal |
+| spotted sunfish | swim 40x30 | y 80-230, speed 16 | deep round sunfish / olive-bronze with a black SPECK on every scale / rust-orange breast of spring males / RED eye / short black ear flap with a pale rim / dusky fins |
+| suwannee bass | swim 48x28 | y 100-240, speed 20 | chunky small bass / golden olive-brown with mottled saddles / midline DIAMOND BLOTCHES joined into a jagged band / cheek lines / RED eye / turquoise chin (males) |
+| three spot piau | swim 46x22 | y 120-250, speed 22 | fusiform headstander / tan-silver with faint scale rows / THREE round BLACK SPOTS on the midline / yellow anal, pelvics and pectorals / small adipose |
+| striped mullet | swim 46x22 | y 10-150, speed 26 | torpedo with a broad BLUNT head / blue-grey back, silver flank with thin dark lengthwise STRIPES / blue spot at the pectoral base / two small dorsals far apart / forked tail with a dark edge |
+| banded knifefish | swim 50x20 | y 190-256, speed 12 | eel-like knifefish, no dorsal / no tail fin / tan with OBLIQUE dark bands / one long rippling ANAL ribbon / pointed tail |
+| curimbata | swim 52x30 | y 130-250, speed 18 | high-backed detritivore / bright silver with lines along the scale rows / tall dorsal with dark spots / forked tail and anal with dark BANDS / pinkish pelvics / adipose |
+| piraputanga | swim 50x26 | y 10-160, speed 30 | sleek Brycon / slate back, silver-blue upper flank, GOLDEN lower flank / dark midline stripe running on as a BLACK STREAK through a RED-ORANGE tail / red-orange anal edge, orange-tipped dorsal, red adipose |
+| piracanjuba | swim 54x28 | y 40-200, speed 28 | deep, humped Brycon / bronze-silver with dotted scale LINES / RED tail with a dark central streak / red anal and pelvics / grey dorsal |
+| golden dorado | swim 58x26 | y 30-200, speed 32 | powerful GOLD predator with a projecting lower jaw / rows of dark dots / gold-orange fins / tail crossed by a BLACK BAND |
+| common snook | swim 56x26 | y 80-230, speed 24 | long predator with a concave forehead and a jutting lower jaw / silver, olive-grey back / jet-black LATERAL LINE to the tail fork / two dorsals / yellow anal and pelvics |
+| florida gar | swim 58x22 | y 10-140, speed 14 | long round tube with a SHORT BROAD BEAK / olive-brown back, pale belly / round dark SPOTS all over body and fins / dorsal and anal set far back / rounded tail |
+| pacu | swim 48x38 | y 60-220, speed 18 | deep round DISC traced from photos (blunt head, small mouth) / matte silver-grey with fine speckles, slate back / orange wash on the chest / dark grey tall pointed dorsal and long anal led by a dark ray / forked tail |
+| pintado | swim 64x22 | y 190-256, speed 16 | long SHOVEL-NOSED catfish / olive-grey back with round black spots above a wavy border / cream belly / one long maxillary and two chin barbels / falcate dorsal, adipose, spotted forked tail |
+| gulf sturgeon | swim 64x22 | y 200-256, speed 14 | shark-like sturgeon / long pointed snout / pale SCUTE rows along the back and mid-flank / olive-brown back, cream belly / two barbels under the snout / heterocercal tail |
+| cambeva | crawl 42x12 | floor, speed 10 | long PENCIL catfish / tan with rows of dark blotches / three pairs of short whisker barbels / tiny eyes on top / dorsal and anal set far back |
+| cascarudo | crawl 46x16 | floor, speed 8 | ARMOURED catfish traced from photos / olive grey-brown with slanted PLATE joins on a midline seam / two pairs of barbels / spined dorsal and adipose / big rounded dark tail |
+| cascudo | crawl 48x22 | floor, speed 6 | PLECO traced from photos: head rising to the dorsal origin, flat belly / grey-tan with round dark SPOTS / tall spotted SAIL dorsal / lower tail lobe longer / pectorals and pelvics on the floor |
+| fat sleeper | crawl 42x22 | floor, speed 8 | robust rounded sleeper resting on the floor / dark olive-brown with mottled bars and pale flecks / BLUE SHOULDER SPOT / gold eye / red-dotted dorsals, anal and tail |
+| southern flounder | crawl 42x22 | floor, speed 6 | flat oval FLATFISH (traced) lying on the sand / olive-brown with diffuse blotches (no ocelli) / both eyes close together on the head / rippling fringe dorsal |
+| florida cave crayfish | crawl 52x18 | floor, speed 10 | ghost-white, faint pink cave crayfish / smooth carapace with a cervical groove, segmented abdomen, tail fan / pale eye nubs / two long antennae / slender chelae / four thin legs |
+| pantanal crab | crawl 38x20 | floor, speed 10 | Dilocarcinus pagei, front-on: RED carapace lit on top, darker to the rim, H groove / eyes on stalks / orange-red claws with dark tips / jointed darker legs |
+| loggerhead musk turtle | crawl 36x16 | floor, speed 6 | high asymmetric DOME, brown-orange with dark streaks / big broad head on a short neck, two flesh barbels / jointed legs: front elbow back + foot forward, hind knee forward + foot back |
+| toad headed turtle | crawl 42x14 | floor, speed 6 | low flat olive-brown shell with curved seams / broad flat head with a stepped top, eyes on top / yellow lower jaw as one wedge / jointed legs with splayed toes |
+| rasp elimia | crawl 30x16 | floor, speed 2 | tall turreted olive-brown shell with axial ribs, lit top-left / dark aperture / tear-drop operculum / pale grey foot with a darker sole / slender tentacles |
 
 ## Scenes
 `scenes/creatures/freshwater/clear_spring/cs_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
