@@ -2,6 +2,47 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/special/cold_seep/cold_seep.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_barreleye.tscn" id="3_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_bigfin_eelpout.tscn" id="4_bigfin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_black_hagfish.tscn" id="5_black_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_black_swallower.tscn" id="6_black_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_blacktail_snailfish.tscn" id="7_blackt"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_blind_lobster.tscn" id="8_blind_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_blob_sculpin.tscn" id="9_blob_s"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_blue_chimaera.tscn" id="10_blue_c"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_deep_sea_octopus.tscn" id="11_deep_s"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_deep_sea_spider_crab.tscn" id="12_deep_s"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_dover_sole.tscn" id="13_dover_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_fangtooth.tscn" id="14_fangto"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_fragile_pink_urchin.tscn" id="15_fragil"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_ghost_catshark.tscn" id="16_ghost_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_giant_amphipod.tscn" id="17_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_giant_cusk_eel.tscn" id="18_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_giant_grenadier.tscn" id="19_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_giant_sea_spider.tscn" id="20_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_humpback_anglerfish.tscn" id="21_humpba"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_methane_ice_worm.tscn" id="22_methan"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_northern_cutthroat_eel.tscn" id="23_northe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_orange_roughy.tscn" id="24_orange"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_pacific_blackdragon.tscn" id="25_pacifi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_patagonian_toothfish.tscn" id="26_patago"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_pelican_eel.tscn" id="27_pelica"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_pink_sea_toad.tscn" id="28_pink_s"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_red_deepsea_crab.tscn" id="29_red_de"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_sablefish.tscn" id="30_sablef"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_scarlet_shrimp.tscn" id="31_scarle"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_sea_pig.tscn" id="32_sea_pi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_seep_eelpout.tscn" id="33_seep_e"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_shortspine_thornyhead.tscn" id="34_shorts"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_spiny_king_crab.tscn" id="35_spiny_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_stoplight_loosejaw.tscn" id="36_stopli"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_tanner_crab.tscn" id="37_tanner"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_thorny_skate.tscn" id="38_thorny"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_tripodfish.tscn" id="39_tripod"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_viperfish.tscn" id="40_viperf"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_white_squat_lobster.tscn" id="41_white_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_white_whelk.tscn" id="42_white_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/special/cold_seep/sp_yeti_crab.tscn" id="43_yeti_c"]
 
 [node name="SpAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +53,159 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="SpBarreleye" parent="Creatures" unique_id=1599240995 instance=ExtResource("3_barrel")]
+position = Vector2(132.2, 155.0)
+
+[node name="SpBarreleye2" parent="Creatures" unique_id=1209527811 instance=ExtResource("3_barrel")]
+position = Vector2(269.2, 78.7)
+
+[node name="SpBigfinEelpout" parent="Creatures" unique_id=161954587 instance=ExtResource("4_bigfin")]
+position = Vector2(175.0, 267.1)
+
+[node name="SpBlackHagfish" parent="Creatures" unique_id=1342880628 instance=ExtResource("5_black_")]
+position = Vector2(495.4, 235.4)
+
+[node name="SpBlackSwallower" parent="Creatures" unique_id=755239674 instance=ExtResource("6_black_")]
+position = Vector2(73.2, 149.7)
+
+[node name="SpBlackSwallower2" parent="Creatures" unique_id=2022053462 instance=ExtResource("6_black_")]
+position = Vector2(407.6, 90.5)
+
+[node name="SpBlacktailSnailfish" parent="Creatures" unique_id=746428333 instance=ExtResource("7_blackt")]
+position = Vector2(182.9, 223.8)
+
+[node name="SpBlacktailSnailfish2" parent="Creatures" unique_id=974593128 instance=ExtResource("7_blackt")]
+position = Vector2(455.1, 241.4)
+
+[node name="SpBlindLobster" parent="Creatures" unique_id=615826737 instance=ExtResource("8_blind_")]
+position = Vector2(372.9, 267.1)
+
+[node name="SpBlobSculpin" parent="Creatures" unique_id=1713033312 instance=ExtResource("9_blob_s")]
+position = Vector2(179.4, 267.1)
+
+[node name="SpBlueChimaera" parent="Creatures" unique_id=1649967211 instance=ExtResource("10_blue_c")]
+position = Vector2(456.7, 227.0)
+
+[node name="SpDeepSeaOctopus" parent="Creatures" unique_id=1103985313 instance=ExtResource("11_deep_s")]
+position = Vector2(371.2, 267.1)
+
+[node name="SpDeepSeaSpiderCrab" parent="Creatures" unique_id=1064088872 instance=ExtResource("12_deep_s")]
+position = Vector2(100.3, 267.1)
+
+[node name="SpDoverSole" parent="Creatures" unique_id=1196335774 instance=ExtResource("13_dover_")]
+position = Vector2(152.3, 267.1)
+
+[node name="SpFangtooth" parent="Creatures" unique_id=733532079 instance=ExtResource("14_fangto")]
+position = Vector2(154.7, 86.5)
+
+[node name="SpFangtooth2" parent="Creatures" unique_id=1233424745 instance=ExtResource("14_fangto")]
+position = Vector2(76.0, 165.5)
+
+[node name="SpFragilePinkUrchin" parent="Creatures" unique_id=273071357 instance=ExtResource("15_fragil")]
+position = Vector2(469.6, 267.1)
+
+[node name="SpFragilePinkUrchin2" parent="Creatures" unique_id=1682550164 instance=ExtResource("15_fragil")]
+position = Vector2(56.2, 267.1)
+
+[node name="SpGhostCatshark" parent="Creatures" unique_id=342525867 instance=ExtResource("16_ghost_")]
+position = Vector2(481.3, 212.7)
+
+[node name="SpGiantAmphipod" parent="Creatures" unique_id=1002850508 instance=ExtResource("17_giant_")]
+position = Vector2(84.2, 267.1)
+
+[node name="SpGiantAmphipod2" parent="Creatures" unique_id=1811083514 instance=ExtResource("17_giant_")]
+position = Vector2(333.1, 267.1)
+
+[node name="SpGiantCuskEel" parent="Creatures" unique_id=1368571372 instance=ExtResource("18_giant_")]
+position = Vector2(349.6, 198.7)
+
+[node name="SpGiantGrenadier" parent="Creatures" unique_id=145779225 instance=ExtResource("19_giant_")]
+position = Vector2(454.1, 225.7)
+
+[node name="SpGiantSeaSpider" parent="Creatures" unique_id=1716055211 instance=ExtResource("20_giant_")]
+position = Vector2(368.2, 267.1)
+
+[node name="SpHumpbackAnglerfish" parent="Creatures" unique_id=645609478 instance=ExtResource("21_humpba")]
+position = Vector2(460.1, 73.0)
+
+[node name="SpMethaneIceWorm" parent="Creatures" unique_id=813545987 instance=ExtResource("22_methan")]
+position = Vector2(518.1, 267.1)
+
+[node name="SpMethaneIceWorm2" parent="Creatures" unique_id=435636718 instance=ExtResource("22_methan")]
+position = Vector2(565.0, 267.1)
+
+[node name="SpNorthernCutthroatEel" parent="Creatures" unique_id=1797364218 instance=ExtResource("23_northe")]
+position = Vector2(189.6, 180.4)
+
+[node name="SpOrangeRoughy" parent="Creatures" unique_id=1654635034 instance=ExtResource("24_orange")]
+position = Vector2(159.1, 240.5)
+
+[node name="SpPacificBlackdragon" parent="Creatures" unique_id=2098831979 instance=ExtResource("25_pacifi")]
+position = Vector2(185.5, 90.3)
+
+[node name="SpPatagonianToothfish" parent="Creatures" unique_id=2058548753 instance=ExtResource("26_patago")]
+position = Vector2(366.4, 181.5)
+
+[node name="SpPelicanEel" parent="Creatures" unique_id=520936384 instance=ExtResource("27_pelica")]
+position = Vector2(585.5, 80.3)
+
+[node name="SpPinkSeaToad" parent="Creatures" unique_id=724832844 instance=ExtResource("28_pink_s")]
+position = Vector2(45.0, 267.1)
+
+[node name="SpRedDeepseaCrab" parent="Creatures" unique_id=644350831 instance=ExtResource("29_red_de")]
+position = Vector2(344.0, 267.1)
+
+[node name="SpSablefish" parent="Creatures" unique_id=737206985 instance=ExtResource("30_sablef")]
+position = Vector2(371.2, 210.0)
+
+[node name="SpScarletShrimp" parent="Creatures" unique_id=1621220059 instance=ExtResource("31_scarle")]
+position = Vector2(505.9, 267.1)
+
+[node name="SpScarletShrimp2" parent="Creatures" unique_id=1927884441 instance=ExtResource("31_scarle")]
+position = Vector2(158.7, 267.1)
+
+[node name="SpSeaPig" parent="Creatures" unique_id=1726210400 instance=ExtResource("32_sea_pi")]
+position = Vector2(54.7, 267.1)
+
+[node name="SpSeaPig2" parent="Creatures" unique_id=1810840777 instance=ExtResource("32_sea_pi")]
+position = Vector2(356.5, 267.1)
+
+[node name="SpSeepEelpout" parent="Creatures" unique_id=945037551 instance=ExtResource("33_seep_e")]
+position = Vector2(546.6, 267.1)
+
+[node name="SpShortspineThornyhead" parent="Creatures" unique_id=848745847 instance=ExtResource("34_shorts")]
+position = Vector2(71.6, 234.9)
+
+[node name="SpSpinyKingCrab" parent="Creatures" unique_id=507496553 instance=ExtResource("35_spiny_")]
+position = Vector2(514.2, 267.1)
+
+[node name="SpStoplightLoosejaw" parent="Creatures" unique_id=1795744848 instance=ExtResource("36_stopli")]
+position = Vector2(496.7, 91.8)
+
+[node name="SpStoplightLoosejaw2" parent="Creatures" unique_id=689263833 instance=ExtResource("36_stopli")]
+position = Vector2(535.5, 83.9)
+
+[node name="SpTannerCrab" parent="Creatures" unique_id=1964419698 instance=ExtResource("37_tanner")]
+position = Vector2(112.2, 267.1)
+
+[node name="SpThornySkate" parent="Creatures" unique_id=2035902867 instance=ExtResource("38_thorny")]
+position = Vector2(140.1, 267.1)
+
+[node name="SpTripodfish" parent="Creatures" unique_id=2117899041 instance=ExtResource("39_tripod")]
+position = Vector2(264.6, 267.1)
+
+[node name="SpViperfish" parent="Creatures" unique_id=631756926 instance=ExtResource("40_viperf")]
+position = Vector2(447.2, 64.9)
+
+[node name="SpWhiteSquatLobster" parent="Creatures" unique_id=538457453 instance=ExtResource("41_white_")]
+position = Vector2(375.7, 267.1)
+
+[node name="SpWhiteWhelk" parent="Creatures" unique_id=934887816 instance=ExtResource("42_white_")]
+position = Vector2(39.6, 267.1)
+
+[node name="SpYetiCrab" parent="Creatures" unique_id=707668140 instance=ExtResource("43_yeti_c")]
+position = Vector2(354.0, 267.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
