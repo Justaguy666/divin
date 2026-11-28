@@ -60,7 +60,7 @@ def tail(cr, length, spread, kind='forked', bend=0.0, fork=None, inset=1):
         if kind == 'truncate':
             pts = [(x0, yc - hp), (xe + 1, yc - spread + bend), (xe, yc + bend * 0.5), (xe + 1, yc + spread + bend), (x0, yc + hp)]
     px = _raster(cr.w, cr.h, pts)
-    return dict(px={p: 1.0 for p in px if p not in cr.body}, col=(0, 0, 0), ray_axis='row')
+    return dict(px={p: 1.0 for p in px if p not in cr.body}, col=(0, 0, 0), ray_axis='row', shear=(x0, length, bend))
 
 
 def spiny(cr, u0, u1, h, every=2, valley=0.62, lean=0.35, kind='rounded'):

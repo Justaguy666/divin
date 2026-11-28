@@ -162,6 +162,11 @@ def _rast(p0, p1):
     return [(int(round(x0 + (x1 - x0) * i / max(1, n - 1))), int(round(y0 + (y1 - y0) * i / max(1, n - 1)))) for i in range(n)]
 
 
+_FIN_REST = {}                                       # Khoi 27 Nov: per fin (keyed by its base on the still body), the ray root and
+                                                    # length of its FIRST frame (frame 0, the rest pose) - every later frame reuses
+                                                    # them, so the rays move with the fin instead of jumping
+
+
 def fins_v2(cr, fins):
     import math as _m
     body = cr.body; out = []
@@ -170,6 +175,11 @@ def fins_v2(cr, fins):
         pts = [p for p in f['px'] if p not in body]
         if fx is None or not pts: out.append(f); continue
         ps = set(pts)
+        sh = f.get('shear')                         # a bending tail: work in its rest shape, then shear back
+        def s_of(x, sh=sh):
+            if not sh or not sh[2]: return 0
+            x0_, L_, bd = sh
+            return int(bd * min(1.0, max(0.0, (x0_ - x) / max(1e-6, L_))))     # truncated: a 1 px swing moves only the tip
         # distance from the body and the base pixels
         dist = {}; fr = []
         for (x, y) in pts:
@@ -184,14 +194,18 @@ def fins_v2(cr, fins):
             fr = nx
         for p in pts: dist.setdefault(p, max(dist.values()))
         D = max(dist.values()) or 1
+        rkey = (cr.w, cr.h, cr.x0, cr.x1, hash(tuple(sorted(cr.prof.items()))), frozenset(base))
+        rest = _FIN_REST.get(rkey)
         mem = fx['col']; tip = fx.get('tip', mem)
         # rays: lines from a root behind the base through every k-th base pixel to the far edge
         rays = set()
         mode = fx.get('rays', 'none')
         if mode != 'none':
             bx = sum(p[0] for p in base) / len(base); by = sum(p[1] for p in base) / len(base)
-            mx = sum(p[0] for p in pts) / len(pts) - bx; my = sum(p[1] for p in pts) / len(pts) - by
-            nrm = max(1e-6, _m.hypot(mx, my)); ux, uy = mx / nrm, my / nrm
+            if rest is None or rest[0] is None:
+                mx = sum(p[0] for p in pts) / len(pts) - bx; my = sum(p[1] - s_of(p[0]) for p in pts) / len(pts) - by
+                nrm = max(1e-6, _m.hypot(mx, my)); rest = (mx / nrm, my / nrm, D); _FIN_REST[rkey] = rest
+            ux, uy = rest[0], rest[1]
             spread = abs(ux) > abs(uy)                    # tail-like fin (grows sideways): rays fan from one root
             order = sorted(base, key=(lambda p: p[1]) if spread else (lambda p: p[0]))
             depth = fx.get('depth', 3 if spread else max(6, len(order) * 1.6))
@@ -202,6 +216,7 @@ def fins_v2(cr, fins):
                 ddx, ddy = s[0] - rx, s[1] - ryy; dn = max(1e-6, _m.hypot(ddx, ddy))
                 line = _rast(s, (s[0] + ddx / dn * (D + 3), s[1] + ddy / dn * (D + 3)))
                 for j, q in enumerate(line):
+                    q = (q[0], q[1] + s_of(q[0]))           # the ray bends with the tail
                     if q not in ps: continue
                     if mode == 'sparse' and (j + i) % 3 == 1: continue
                     rays.add(q)
@@ -209,8 +224,11 @@ def fins_v2(cr, fins):
         front_x = min(p[0] for p in pts); rear_x = max(p[0] for p in pts)
         head_right = True                                  # head = high x in this project: the fin's rear is its LOW x side
         pxc = {}
+        if rest is None: rest = (None, None, D); _FIN_REST[rkey] = rest
+        D0 = rest[2] or D
         for p in pts:
-            t = dist[p] / D
+            t = min(1.0, dist[p] / D0)                  # the rest-pose length: the tip colour does not slide with the flutter
+            pr = (p[0], p[1] - s_of(p[0]))              # the pixel in the fin's rest shape (spots / bands stay on the fin)
             c = mem if t < fx.get('tip_from', 0.75) else tip
             if p in rays and dist[p] >= 1:
                 c = tuple(int(max(0, min(255, v))) for v in from_lab(*_dl(c, fx.get('ray_dl', 12))))
@@ -223,10 +241,10 @@ def fins_v2(cr, fins):
             if lead is not None and (p[0] + 1, p[1]) not in ps and (p[0] + 1, p[1]) not in body:
                 c = lead; a = max(a, 220); pxc[p] = (c, int(a)); continue
             sp = fx.get('spots')                           # dots on the fin (bw eartheater / pf ram): (colour, dx, dy, from_dist)
-            if sp is not None and dist[p] >= sp[3] and p[0] % sp[1] == 0 and (p[1] + (p[0] // sp[1]) % 2) % sp[2] == 0:
+            if sp is not None and dist[p] >= sp[3] and pr[0] % sp[1] == 0 and (pr[1] + (pr[0] // sp[1]) % 2) % sp[2] == 0:
                 c = sp[0]
             bd = fx.get('bands')                           # dark bands across the fin (amur sleeper tail): (colour, step)
-            if bd is not None and dist[p] >= 1 and dist[p] % bd[1] == bd[1] - 1 and (p[0] + p[1]) % 2 == 0:
+            if bd is not None and dist[p] >= 1 and dist[p] % bd[1] == bd[1] - 1 and (pr[0] + pr[1]) % 2 == 0:
                 c = bd[0]
             if p in f.get('fil', ()):                       # 1 px trailing filament
                 pxc[p] = (fx.get('fil_col', c), int(fx.get('fil_a', 230))); continue

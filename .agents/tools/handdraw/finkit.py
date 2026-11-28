@@ -146,6 +146,7 @@ def pectoral_over(cr, x, y, length, spread, col, rim=None, a=190, flap=0):
         if rim and v > 0.8: c = rim
         k = a / 255 * (0.8 + 0.2 * (1 - v))
         cr.extra.append((xx, yy, mix(bc, c, k)))
+    cr.has_pect = True                                   # paired.py: this fish already shows a pectoral
 
 
 def profile(kind, n, hmax):
