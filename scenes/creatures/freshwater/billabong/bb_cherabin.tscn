@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/billabong/bb_cherabin_move_64x20_4f.png" id="2_sheet"]
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://ca5n4mqx6c2fj" path="res://assets/creatures/freshwater/billabong/bb_cherabin_move_56x18_4f.png" id="2_sheet"]
+
 
 [node name="BbCherabin" instance=ExtResource("1_base")]
 bob_amount = 0.5
@@ -9,6 +10,6 @@ move_time = Vector2(1, 4)
 idle_time = Vector2(2, 5)
 crowd_radius = Vector2(70, 8)
 sheet = ExtResource("2_sheet")
-frame_size = Vector2i(64, 20)
+frame_size = Vector2i(56, 18)
 animation_fps = 8.0
 speed = 8.0

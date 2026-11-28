@@ -41,7 +41,7 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_northern_snake_necked_turtle.tscn" id="39_northe"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_pig_nosed_turtle.tscn" id="40_pig_no"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_northern_snapping_turtle.tscn" id="41_northe"]
-[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_arafura_file_snake.tscn" id="42_arafur"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_sleepy_cod.tscn" id="42_arafur"]
 
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/billabong/bb_tadpole_shrimp.tscn" id="42_triops"]
 [node name="BbAquarium" type="Node2D" unique_id=770412284]
