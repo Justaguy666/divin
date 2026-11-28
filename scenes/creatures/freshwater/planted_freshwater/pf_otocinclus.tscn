@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://eg0hya2l1aem"]
 
-[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://ebq287im6vau" path="res://assets/creatures/freshwater/planted_freshwater/pf_otocinclus_move_32x16_4f.png" id="2_sheet"]
+
 
 [node name="PfOtocinclus" unique_id=1905958987 instance=ExtResource("1_base")]
 bob_amount = 0.5

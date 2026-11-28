@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bgemc4kqtisof"]
 
-[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_dkmr6"]
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_dkmr6"]
 [ext_resource type="Texture2D" uid="uid://dm8jwkryq88cg" path="res://assets/creatures/freshwater/planted_freshwater/pf_mystery_snail_move_32x22_4f.png" id="2_sheet"]
+
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3jp5c"]
 

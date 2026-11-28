@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjyrlf3yaolq"]
 
-[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://b5c2605h41ukp" path="res://assets/creatures/freshwater/planted_freshwater/pf_betta_swim_44x40_4f.png" id="2_sheet"]
 
 [node name="PfBetta" unique_id=1782019148 instance=ExtResource("1_base")]
