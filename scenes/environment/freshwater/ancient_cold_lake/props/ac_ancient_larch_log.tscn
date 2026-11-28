@@ -21,3 +21,13 @@ script = ExtResource("2_emitter")
 emit_interval = Vector2(6, 12)
 burst_count = Vector2i(1, 2)
 
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="Anchor0" type="Marker2D" parent="Anchors" groups=["sessile_anchor"]]
+position = Vector2(-35, -24)
+
+[node name="Anchor1" type="Marker2D" parent="Anchors" groups=["sessile_anchor"]]
+position = Vector2(-5, -24)
+
+[node name="Anchor2" type="Marker2D" parent="Anchors" groups=["sessile_anchor"]]
+position = Vector2(25, -24)

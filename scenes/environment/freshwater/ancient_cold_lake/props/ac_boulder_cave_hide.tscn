@@ -13,3 +13,11 @@ collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Footprint"]
 polygon = PackedVector2Array(-39, -6, -39, -5, -38, -5, -38, -4, -37, -4, -37, -2, -36, -2, -36, -1, 34, -1, 34, -2, 35, -2, 35, -3, 36, -3, 36, -4, 37, -4, 37, -5, 38, -5, 38, -6)
+
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="Anchor0" type="Marker2D" parent="Anchors" groups=["sessile_anchor"]]
+position = Vector2(-7, -42)
+
+[node name="Anchor1" type="Marker2D" parent="Anchors" groups=["sessile_anchor"]]
+position = Vector2(8, -41)
