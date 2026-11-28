@@ -1,0 +1,29 @@
+/* Divin deep-ocean UI palette accents for MkDocs Material */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b1824;
+  --md-default-fg-color: #dfece6;
+  --md-default-fg-color--light: #9ec0bc;
+  --md-code-bg-color: #102436;
+  --md-primary-fg-color: #1b4450;
+  --md-primary-fg-color--light: #2f6f78;
+  --md-primary-fg-color--dark: #0c2030;
+  --md-accent-fg-color: #f2c35a;
+  --md-typeset-a-color: #6fd0c4;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.78rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.status-draft { background: #3b4f5e; color: #cfeee6; }
+.status-locked { background: #8a5e1e; color: #ffe39a; }
+.status-implemented { background: #1e6b54; color: #c6f6dc; }

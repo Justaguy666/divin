@@ -1,0 +1,1 @@
+# Prevent Godot 4 from scanning or generating .import files inside docs/

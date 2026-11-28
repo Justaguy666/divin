@@ -30,3 +30,9 @@ scratch/
 .agents/tools/handdraw/_out/
 .agents/tools/handdraw/_preview/
 .agents/tools/handdraw/__pycache__/
+
+# static docs site build output (mkdocs build)
+.docs_site/
+
+# scratch folders to delete later
+_to_delete/
