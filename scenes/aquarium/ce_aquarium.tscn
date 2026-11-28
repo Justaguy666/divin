@@ -2,6 +2,46 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/marine/coral_reef/coral_reef.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_bird_wrasse.tscn" id="3_bird_w"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_blacktip_reef_shark.tscn" id="4_blackt"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_blue_green_chromis.tscn" id="5_blue_g"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_blue_tang.tscn" id="6_blue_t"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_boxer_crab.tscn" id="7_boxer_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_bumphead_parrotfish.tscn" id="8_bumphe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_chromodoris_annae.tscn" id="9_chromo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_cleaner_wrasse.tscn" id="10_cleane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_clown_frogfish.tscn" id="11_clown_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_clown_triggerfish.tscn" id="12_clown_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_copperband_butterflyfish.tscn" id="13_copper"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_emperor_angelfish.tscn" id="14_empero"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_flamboyant_cuttlefish.tscn" id="15_flambo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_flame_angelfish.tscn" id="16_flame_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_foxface_rabbitfish.tscn" id="17_foxfac"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_harlequin_shrimp.tscn" id="18_harleq"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_harlequin_sweetlips.tscn" id="19_harleq"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_hawksbill_turtle.tscn" id="20_hawksb"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_leaf_scorpionfish.tscn" id="21_leaf_s"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_longfin_batfish.tscn" id="22_longfi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_longnose_butterflyfish.tscn" id="23_longno"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_lyretail_anthias.tscn" id="24_lyreta"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_mandarin_dragonet.tscn" id="25_mandar"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_moorish_idol.tscn" id="26_mooris"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_napoleon_wrasse.tscn" id="27_napole"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_ocellaris_clownfish.tscn" id="28_ocella"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_orangespine_unicornfish.tscn" id="29_orange"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_peacock_mantis_shrimp.tscn" id="30_peacoc"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_picasso_triggerfish.tscn" id="31_picass"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_porcupinefish.tscn" id="32_porcup"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_ribbon_eel.tscn" id="33_ribbon"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_ribbontail_ray.tscn" id="34_ribbon"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_royal_gramma.tscn" id="35_royal_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_skunk_cleaner_shrimp.tscn" id="36_skunk_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_spotted_eagle_ray.tscn" id="37_spotte"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_tasselled_wobbegong.tscn" id="38_tassel"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_trumpetfish.tscn" id="39_trumpe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_yellow_boxfish.tscn" id="40_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_yellow_seahorse.tscn" id="41_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/marine/coral_reef/ce_yellow_tang.tscn" id="42_yellow"]
 
 [node name="CeAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +52,150 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="CeBirdWrasse" parent="Creatures" unique_id=1944070878 instance=ExtResource("3_bird_w")]
+position = Vector2(77.0, 128.6)
+
+[node name="CeBlacktipReefShark" parent="Creatures" unique_id=1431589953 instance=ExtResource("4_blackt")]
+position = Vector2(338.9, 129.0)
+
+[node name="CeBlueGreenChromis" parent="Creatures" unique_id=1938780089 instance=ExtResource("5_blue_g")]
+position = Vector2(387.1, 156.4)
+
+[node name="CeBlueGreenChromis2" parent="Creatures" unique_id=422258570 instance=ExtResource("5_blue_g")]
+position = Vector2(260.3, 48.1)
+
+[node name="CeBlueTang" parent="Creatures" unique_id=1182551125 instance=ExtResource("6_blue_t")]
+position = Vector2(401.5, 88.2)
+
+[node name="CeBoxerCrab" parent="Creatures" unique_id=359329300 instance=ExtResource("7_boxer_")]
+position = Vector2(454.6, 267.1)
+
+[node name="CeBumpheadParrotfish" parent="Creatures" unique_id=1058916460 instance=ExtResource("8_bumphe")]
+position = Vector2(487.0, 74.2)
+
+[node name="CeChromodorisAnnae" parent="Creatures" unique_id=441576435 instance=ExtResource("9_chromo")]
+position = Vector2(521.2, 267.1)
+
+[node name="CeCleanerWrasse" parent="Creatures" unique_id=817226962 instance=ExtResource("10_cleane")]
+position = Vector2(393.2, 182.7)
+
+[node name="CeCleanerWrasse2" parent="Creatures" unique_id=1214934656 instance=ExtResource("10_cleane")]
+position = Vector2(376.4, 227.0)
+
+[node name="CeClownFrogfish" parent="Creatures" unique_id=1565448581 instance=ExtResource("11_clown_")]
+position = Vector2(415.5, 267.1)
+
+[node name="CeClownTriggerfish" parent="Creatures" unique_id=1821344721 instance=ExtResource("12_clown_")]
+position = Vector2(480.8, 212.7)
+
+[node name="CeCopperbandButterflyfish" parent="Creatures" unique_id=1778731559 instance=ExtResource("13_copper")]
+position = Vector2(208.4, 206.7)
+
+[node name="CeEmperorAngelfish" parent="Creatures" unique_id=1039048769 instance=ExtResource("14_empero")]
+position = Vector2(484.8, 57.8)
+
+[node name="CeFlamboyantCuttlefish" parent="Creatures" unique_id=279705356 instance=ExtResource("15_flambo")]
+position = Vector2(366.3, 267.1)
+
+[node name="CeFlameAngelfish" parent="Creatures" unique_id=1010722275 instance=ExtResource("16_flame_")]
+position = Vector2(220.3, 197.4)
+
+[node name="CeFoxfaceRabbitfish" parent="Creatures" unique_id=754128382 instance=ExtResource("17_foxfac")]
+position = Vector2(567.2, 215.4)
+
+[node name="CeHarlequinShrimp" parent="Creatures" unique_id=1358193823 instance=ExtResource("18_harleq")]
+position = Vector2(161.3, 267.1)
+
+[node name="CeHarlequinShrimp2" parent="Creatures" unique_id=1414526158 instance=ExtResource("18_harleq")]
+position = Vector2(113.9, 267.1)
+
+[node name="CeHarlequinSweetlips" parent="Creatures" unique_id=1424078488 instance=ExtResource("19_harleq")]
+position = Vector2(424.5, 202.4)
+
+[node name="CeHawksbillTurtle" parent="Creatures" unique_id=347510329 instance=ExtResource("20_hawksb")]
+position = Vector2(148.6, 62.2)
+
+[node name="CeLeafScorpionfish" parent="Creatures" unique_id=1157205580 instance=ExtResource("21_leaf_s")]
+position = Vector2(351.4, 267.1)
+
+[node name="CeLongfinBatfish" parent="Creatures" unique_id=1828654468 instance=ExtResource("22_longfi")]
+position = Vector2(499.0, 113.0)
+
+[node name="CeLongnoseButterflyfish" parent="Creatures" unique_id=838510307 instance=ExtResource("23_longno")]
+position = Vector2(255.7, 197.5)
+
+[node name="CeLyretailAnthias" parent="Creatures" unique_id=787964452 instance=ExtResource("24_lyreta")]
+position = Vector2(560.8, 134.5)
+
+[node name="CeLyretailAnthias2" parent="Creatures" unique_id=202144883 instance=ExtResource("24_lyreta")]
+position = Vector2(448.3, 64.7)
+
+[node name="CeMandarinDragonet" parent="Creatures" unique_id=1267345272 instance=ExtResource("25_mandar")]
+position = Vector2(350.7, 220.8)
+
+[node name="CeMoorishIdol" parent="Creatures" unique_id=2127442628 instance=ExtResource("26_mooris")]
+position = Vector2(279.3, 168.5)
+
+[node name="CeNapoleonWrasse" parent="Creatures" unique_id=687077766 instance=ExtResource("27_napole")]
+position = Vector2(157.2, 82.7)
+
+[node name="CeOcellarisClownfish" parent="Creatures" unique_id=729175510 instance=ExtResource("28_ocella")]
+position = Vector2(475.0, 191.3)
+
+[node name="CeOcellarisClownfish2" parent="Creatures" unique_id=1031324307 instance=ExtResource("28_ocella")]
+position = Vector2(421.7, 227.4)
+
+[node name="CeOrangespineUnicornfish" parent="Creatures" unique_id=244149023 instance=ExtResource("29_orange")]
+position = Vector2(256.1, 104.6)
+
+[node name="CePeacockMantisShrimp" parent="Creatures" unique_id=1936485956 instance=ExtResource("30_peacoc")]
+position = Vector2(385.0, 267.1)
+
+[node name="CePicassoTriggerfish" parent="Creatures" unique_id=1729585406 instance=ExtResource("31_picass")]
+position = Vector2(40.1, 196.1)
+
+[node name="CePorcupinefish" parent="Creatures" unique_id=480686357 instance=ExtResource("32_porcup")]
+position = Vector2(586.1, 235.4)
+
+[node name="CeRibbonEel" parent="Creatures" unique_id=237556077 instance=ExtResource("33_ribbon")]
+position = Vector2(378.6, 224.3)
+
+[node name="CeRibbontailRay" parent="Creatures" unique_id=1592057541 instance=ExtResource("34_ribbon")]
+position = Vector2(511.8, 267.1)
+
+[node name="CeRoyalGramma" parent="Creatures" unique_id=969049111 instance=ExtResource("35_royal_")]
+position = Vector2(259.4, 240.5)
+
+[node name="CeRoyalGramma2" parent="Creatures" unique_id=1825759334 instance=ExtResource("35_royal_")]
+position = Vector2(98.2, 230.8)
+
+[node name="CeSkunkCleanerShrimp" parent="Creatures" unique_id=745564027 instance=ExtResource("36_skunk_")]
+position = Vector2(507.7, 267.1)
+
+[node name="CeSkunkCleanerShrimp2" parent="Creatures" unique_id=851867740 instance=ExtResource("36_skunk_")]
+position = Vector2(480.0, 267.1)
+
+[node name="CeSpottedEagleRay" parent="Creatures" unique_id=1024431549 instance=ExtResource("37_spotte")]
+position = Vector2(225.7, 108.7)
+
+[node name="CeTasselledWobbegong" parent="Creatures" unique_id=713562259 instance=ExtResource("38_tassel")]
+position = Vector2(80.4, 267.1)
+
+[node name="CeTrumpetfish" parent="Creatures" unique_id=454183369 instance=ExtResource("39_trumpe")]
+position = Vector2(590.0, 234.1)
+
+[node name="CeYellowBoxfish" parent="Creatures" unique_id=443344535 instance=ExtResource("40_yellow")]
+position = Vector2(288.5, 232.1)
+
+[node name="CeYellowSeahorse" parent="Creatures" unique_id=1228916597 instance=ExtResource("41_yellow")]
+position = Vector2(344.6, 209.1)
+
+[node name="CeYellowTang" parent="Creatures" unique_id=1416908337 instance=ExtResource("42_yellow")]
+position = Vector2(480.1, 167.0)
+
+[node name="CeYellowTang2" parent="Creatures" unique_id=1918494375 instance=ExtResource("42_yellow")]
+position = Vector2(53.2, 126.4)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 

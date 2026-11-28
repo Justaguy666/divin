@@ -14,7 +14,6 @@ display_name = "Coral Reef"
 category = 1
 scene_path = "res://scenes/aquarium/ce_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "A busy reef bursting with coral and colour."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_ocean"), ExtResource("amb_swell")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"
