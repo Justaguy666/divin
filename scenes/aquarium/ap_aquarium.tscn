@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/asian_peat_swamp/asian_peat_swamp.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_blue_axelrodi_rasbora.tscn" id="3_blue_a"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_brittans_rasbora.tscn" id="4_britta"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_clown_rasbora.tscn" id="5_clown_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_eyespot_rasbora.tscn" id="6_eyespo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_paedocypris.tscn" id="7_paedoc"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_redline_rasbora.tscn" id="8_redlin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_spotted_rasbora.tscn" id="9_spotte"]
 
 [node name="ApAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +19,57 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="ApBlueAxelrodiRasbora" parent="Creatures" unique_id=1080289425 instance=ExtResource("3_blue_a")]
+position = Vector2(300.4, 169.8)
+
+[node name="ApBlueAxelrodiRasbora2" parent="Creatures" unique_id=1413037650 instance=ExtResource("3_blue_a")]
+position = Vector2(72.6, 111.3)
+
+[node name="ApBlueAxelrodiRasbora3" parent="Creatures" unique_id=1033702026 instance=ExtResource("3_blue_a")]
+position = Vector2(282.0, 179.7)
+
+[node name="ApBrittansRasbora" parent="Creatures" unique_id=1411787852 instance=ExtResource("4_britta")]
+position = Vector2(108.7, 140.6)
+
+[node name="ApBrittansRasbora2" parent="Creatures" unique_id=595180173 instance=ExtResource("4_britta")]
+position = Vector2(301.3, 203.5)
+
+[node name="ApClownRasbora" parent="Creatures" unique_id=2022093944 instance=ExtResource("5_clown_")]
+position = Vector2(543.9, 93.2)
+
+[node name="ApClownRasbora2" parent="Creatures" unique_id=509125291 instance=ExtResource("5_clown_")]
+position = Vector2(326.9, 136.1)
+
+[node name="ApEyespotRasbora" parent="Creatures" unique_id=364545221 instance=ExtResource("6_eyespo")]
+position = Vector2(122.2, 164.8)
+
+[node name="ApEyespotRasbora2" parent="Creatures" unique_id=819767317 instance=ExtResource("6_eyespo")]
+position = Vector2(261.5, 197.7)
+
+[node name="ApPaedocypris" parent="Creatures" unique_id=1318826229 instance=ExtResource("7_paedoc")]
+position = Vector2(251.5, 106.9)
+
+[node name="ApPaedocypris2" parent="Creatures" unique_id=374141924 instance=ExtResource("7_paedoc")]
+position = Vector2(156.9, 208.6)
+
+[node name="ApPaedocypris3" parent="Creatures" unique_id=146883613 instance=ExtResource("7_paedoc")]
+position = Vector2(229.0, 166.3)
+
+[node name="ApRedlineRasbora" parent="Creatures" unique_id=717701729 instance=ExtResource("8_redlin")]
+position = Vector2(534.2, 113.5)
+
+[node name="ApRedlineRasbora2" parent="Creatures" unique_id=679187293 instance=ExtResource("8_redlin")]
+position = Vector2(372.4, 89.8)
+
+[node name="ApSpottedRasbora" parent="Creatures" unique_id=147606356 instance=ExtResource("9_spotte")]
+position = Vector2(216.9, 206.8)
+
+[node name="ApSpottedRasbora2" parent="Creatures" unique_id=1531588600 instance=ExtResource("9_spotte")]
+position = Vector2(256.0, 135.6)
+
+[node name="ApSpottedRasbora3" parent="Creatures" unique_id=1441373462 instance=ExtResource("9_spotte")]
+position = Vector2(352.5, 205.2)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
