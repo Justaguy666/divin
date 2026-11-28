@@ -2,6 +2,46 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/hillstream/hillstream.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_acrossocheilus_fasciatus.tscn" id="3_across"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_akysis_vespa.tscn" id="4_akysis"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_annamia_normani.tscn" id="5_annami"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_atyopsis_moluccensis.tscn" id="6_atyops"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_badis_ruber.tscn" id="7_badis_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_beaufortia_kweichowensis.tscn" id="8_beaufo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_botia_almorhae.tscn" id="9_botia_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_brotia_pagodula.tscn" id="10_brotia"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_channa_bleheri.tscn" id="11_channa"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_clithon_corona.tscn" id="12_clitho"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_danio_choprae.tscn" id="13_danio_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_danio_kyathit.tscn" id="14_danio_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_danio_tinwini.tscn" id="15_danio_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_dawkinsia_denisonii.tscn" id="16_dawkin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_devario_aequipinnatus.tscn" id="17_devari"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_garra_flavatra.tscn" id="18_garra_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_gastromyzon_punctulatus.tscn" id="19_gastro"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_glyptothorax_trilineatus.tscn" id="20_glypto"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_hampala_macrolepidota.tscn" id="21_hampal"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_homaloptera_orthogoniata.tscn" id="22_homalo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_liobagrus_styani.tscn" id="23_liobag"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_macrobrachium_nipponense.tscn" id="24_macrob"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_mastacembelus_armatus.tscn" id="25_mastac"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_opsariichthys_bidens.tscn" id="26_opsari"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_paramesotriton_deloustali.tscn" id="27_parame"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_pethia_nigrofasciata.tscn" id="28_pethia"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_platysternon_megacephalum.tscn" id="29_platys"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_pseudogastromyzon_cheni.tscn" id="30_pseudo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_rhinogobius_zhoui.tscn" id="31_rhinog"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_schistura_balteata.tscn" id="32_schist"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_schistura_mahnerti.tscn" id="33_schist"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_sewellia_lineolata.tscn" id="34_sewell"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_sicyopterus_lagocephalus.tscn" id="35_sicyop"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_sinopotamon_yangtsekiense.tscn" id="36_sinopo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_stiphodon_ornatus.tscn" id="37_stipho"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_sulcospira_hainanensis.tscn" id="38_sulcos"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_tanichthys_micagemmae.tscn" id="39_tanich"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_tor_putitora.tscn" id="40_tor_pu"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_vanmanenia_pingchowensis.tscn" id="41_vanman"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/hillstream/hs_zacco_platypus.tscn" id="42_zacco_"]
 
 [node name="HsAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +52,162 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="HsAcrossocheilusFasciatus" parent="Creatures" unique_id=420405160 instance=ExtResource("3_across")]
+position = Vector2(404.1, 145.2)
+
+[node name="HsAkysisVespa" parent="Creatures" unique_id=869051437 instance=ExtResource("4_akysis")]
+position = Vector2(566.6, 267.1)
+
+[node name="HsAnnamiaNormani" parent="Creatures" unique_id=1004724714 instance=ExtResource("5_annami")]
+position = Vector2(415.3, 267.1)
+
+[node name="HsAtyopsisMoluccensis" parent="Creatures" unique_id=2119096554 instance=ExtResource("6_atyops")]
+position = Vector2(189.0, 267.1)
+
+[node name="HsBadisRuber" parent="Creatures" unique_id=1306688369 instance=ExtResource("7_badis_")]
+position = Vector2(347.4, 228.1)
+
+[node name="HsBeaufortiaKweichowensis" parent="Creatures" unique_id=309428537 instance=ExtResource("8_beaufo")]
+position = Vector2(233.8, 267.1)
+
+[node name="HsBotiaAlmorhae" parent="Creatures" unique_id=991791266 instance=ExtResource("9_botia_")]
+position = Vector2(489.3, 211.0)
+
+[node name="HsBrotiaPagodula" parent="Creatures" unique_id=983809945 instance=ExtResource("10_brotia")]
+position = Vector2(602.1, 267.1)
+
+[node name="HsChannaBleheri" parent="Creatures" unique_id=342933204 instance=ExtResource("11_channa")]
+position = Vector2(289.5, 195.1)
+
+[node name="HsClithonCorona" parent="Creatures" unique_id=736754549 instance=ExtResource("12_clitho")]
+position = Vector2(577.2, 267.1)
+
+[node name="HsDanioChoprae" parent="Creatures" unique_id=2061801601 instance=ExtResource("13_danio_")]
+position = Vector2(170.7, 104.7)
+
+[node name="HsDanioChoprae2" parent="Creatures" unique_id=270147503 instance=ExtResource("13_danio_")]
+position = Vector2(552.4, 143.1)
+
+[node name="HsDanioChoprae3" parent="Creatures" unique_id=2098251522 instance=ExtResource("13_danio_")]
+position = Vector2(462.6, 186.2)
+
+[node name="HsDanioKyathit" parent="Creatures" unique_id=1876459594 instance=ExtResource("14_danio_")]
+position = Vector2(494.0, 141.5)
+
+[node name="HsDanioKyathit2" parent="Creatures" unique_id=697559003 instance=ExtResource("14_danio_")]
+position = Vector2(442.8, 83.4)
+
+[node name="HsDanioKyathit3" parent="Creatures" unique_id=367924822 instance=ExtResource("14_danio_")]
+position = Vector2(359.6, 164.8)
+
+[node name="HsDanioTinwini" parent="Creatures" unique_id=1884038813 instance=ExtResource("15_danio_")]
+position = Vector2(308.1, 117.5)
+
+[node name="HsDanioTinwini2" parent="Creatures" unique_id=960514637 instance=ExtResource("15_danio_")]
+position = Vector2(532.2, 102.7)
+
+[node name="HsDanioTinwini3" parent="Creatures" unique_id=2138925678 instance=ExtResource("15_danio_")]
+position = Vector2(211.1, 81.0)
+
+[node name="HsDawkinsiaDenisonii" parent="Creatures" unique_id=531392287 instance=ExtResource("16_dawkin")]
+position = Vector2(58.8, 148.4)
+
+[node name="HsDawkinsiaDenisonii2" parent="Creatures" unique_id=298145939 instance=ExtResource("16_dawkin")]
+position = Vector2(371.0, 189.7)
+
+[node name="HsDevarioAequipinnatus" parent="Creatures" unique_id=1673912060 instance=ExtResource("17_devari")]
+position = Vector2(405.0, 179.1)
+
+[node name="HsDevarioAequipinnatus2" parent="Creatures" unique_id=693799690 instance=ExtResource("17_devari")]
+position = Vector2(282.2, 123.4)
+
+[node name="HsGarraFlavatra" parent="Creatures" unique_id=461915523 instance=ExtResource("18_garra_")]
+position = Vector2(280.5, 198.3)
+
+[node name="HsGastromyzonPunctulatus" parent="Creatures" unique_id=500672965 instance=ExtResource("19_gastro")]
+position = Vector2(310.7, 267.1)
+
+[node name="HsGlyptothoraxTrilineatus" parent="Creatures" unique_id=1065142332 instance=ExtResource("20_glypto")]
+position = Vector2(287.1, 267.1)
+
+[node name="HsHampalaMacrolepidota" parent="Creatures" unique_id=1259952379 instance=ExtResource("21_hampal")]
+position = Vector2(479.1, 138.0)
+
+[node name="HsHomalopteraOrthogoniata" parent="Creatures" unique_id=110033032 instance=ExtResource("22_homalo")]
+position = Vector2(490.7, 267.1)
+
+[node name="HsLiobagrusStyani" parent="Creatures" unique_id=1343247384 instance=ExtResource("23_liobag")]
+position = Vector2(238.3, 267.1)
+
+[node name="HsMacrobrachiumNipponense" parent="Creatures" unique_id=784096551 instance=ExtResource("24_macrob")]
+position = Vector2(257.9, 267.1)
+
+[node name="HsMastacembelusArmatus" parent="Creatures" unique_id=1968979335 instance=ExtResource("25_mastac")]
+position = Vector2(316.6, 239.6)
+
+[node name="HsOpsariichthysBidens" parent="Creatures" unique_id=477486397 instance=ExtResource("26_opsari")]
+position = Vector2(217.9, 52.5)
+
+[node name="HsParamesotritonDeloustali" parent="Creatures" unique_id=1647981200 instance=ExtResource("27_parame")]
+position = Vector2(371.8, 267.1)
+
+[node name="HsPethiaNigrofasciata" parent="Creatures" unique_id=1568375163 instance=ExtResource("28_pethia")]
+position = Vector2(129.6, 138.5)
+
+[node name="HsPethiaNigrofasciata2" parent="Creatures" unique_id=924235366 instance=ExtResource("28_pethia")]
+position = Vector2(260.2, 183.8)
+
+[node name="HsPlatysternonMegacephalum" parent="Creatures" unique_id=833555983 instance=ExtResource("29_platys")]
+position = Vector2(604.4, 267.1)
+
+[node name="HsPseudogastromyzonCheni" parent="Creatures" unique_id=2036565172 instance=ExtResource("30_pseudo")]
+position = Vector2(48.3, 267.1)
+
+[node name="HsRhinogobiusZhoui" parent="Creatures" unique_id=677363849 instance=ExtResource("31_rhinog")]
+position = Vector2(369.4, 267.1)
+
+[node name="HsSchisturaBalteata" parent="Creatures" unique_id=743315872 instance=ExtResource("32_schist")]
+position = Vector2(42.5, 267.1)
+
+[node name="HsSchisturaMahnerti" parent="Creatures" unique_id=1497213116 instance=ExtResource("33_schist")]
+position = Vector2(447.9, 267.1)
+
+[node name="HsSewelliaLineolata" parent="Creatures" unique_id=1885921221 instance=ExtResource("34_sewell")]
+position = Vector2(609.0, 267.1)
+
+[node name="HsSicyopterusLagocephalus" parent="Creatures" unique_id=1720094882 instance=ExtResource("35_sicyop")]
+position = Vector2(543.0, 267.1)
+
+[node name="HsSinopotamonYangtsekiense" parent="Creatures" unique_id=473712958 instance=ExtResource("36_sinopo")]
+position = Vector2(109.7, 267.1)
+
+[node name="HsStiphodonOrnatus" parent="Creatures" unique_id=724897946 instance=ExtResource("37_stipho")]
+position = Vector2(334.4, 267.1)
+
+[node name="HsSulcospiraHainanensis" parent="Creatures" unique_id=533793421 instance=ExtResource("38_sulcos")]
+position = Vector2(602.7, 267.1)
+
+[node name="HsTanichthysMicagemmae" parent="Creatures" unique_id=1255142475 instance=ExtResource("39_tanich")]
+position = Vector2(58.7, 80.0)
+
+[node name="HsTanichthysMicagemmae2" parent="Creatures" unique_id=312999008 instance=ExtResource("39_tanich")]
+position = Vector2(121.1, 130.5)
+
+[node name="HsTanichthysMicagemmae3" parent="Creatures" unique_id=831557384 instance=ExtResource("39_tanich")]
+position = Vector2(494.1, 159.3)
+
+[node name="HsTorPutitora" parent="Creatures" unique_id=1623672551 instance=ExtResource("40_tor_pu")]
+position = Vector2(134.2, 102.8)
+
+[node name="HsVanmaneniaPingchowensis" parent="Creatures" unique_id=800497630 instance=ExtResource("41_vanman")]
+position = Vector2(123.0, 267.1)
+
+[node name="HsZaccoPlatypus" parent="Creatures" unique_id=2080284049 instance=ExtResource("42_zacco_")]
+position = Vector2(592.2, 125.1)
+
+[node name="HsZaccoPlatypus2" parent="Creatures" unique_id=1245775999 instance=ExtResource("42_zacco_")]
+position = Vector2(320.5, 203.0)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 

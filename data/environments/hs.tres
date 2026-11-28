@@ -12,7 +12,6 @@ id = "hs"
 display_name = "Hillstream"
 scene_path = "res://scenes/aquarium/hs_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "Fast, oxygen-rich rapids over smooth pebbles."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_stream")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"
