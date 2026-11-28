@@ -1,5 +1,14 @@
 # Marsh Swamp - creature style (prefix `ms_`)
 
+**Status (26 Nov 2026): remake v3, installed.** All 42 creatures were redrawn and checked against
+`.agents/rules/creature_style_standard.md` in 7 batches approved by Khoi (`.agents/tools/handdraw/remake_v3_ms1.py` .. `ms5.py`,
+`amphib_ms.py`, `remake_v3_ms7.py`).  Fish: v3 volume renderer, every fin shown (`paired.py`); long predators keep their depth to
+the head (no pencil taper); the two eels keep a static resting body and swim with a rippling dorsal / anal fold (`ripple()`).
+Axolotl and newts: hand-placed layer grids in the style of the fs salamanders (layered `.aseprite`, no mouth line, near-upright
+legs).  Turtles: a low shell, short slim legs, a small head on a deep neck (`crawl_turtle`).  Related species differ in build
+(crabs, turtles, crayfish).  38 frames changed size, most trimmed to the moderate budget (pike 78x26 -> 62x22, wels 94x28 ->
+64x24 as the biome showpiece, eels under 48 px); the sizes in the tables below are current.  Earlier notes are history.
+
 **Current style (Nov 2026): hand-drawn.** The 29 swimming fish were redrawn by hand in the pf / bw / ac style (`ms_a.py` ..
 `ms_c.py`, `0d27fe44`, `f470b50c`, `985bb2dd`) and are now being redone species by species in remake v2 (bw-style palette,
 real body proportions, fins decided per species): done - crucian carp, golden shiner, tench, european perch, pumpkinseed
@@ -158,54 +167,54 @@ turtle, the pond snail and the crayfish walk on the floor.
 
 | Group | Species (frame) |
 |---|---|
-| Small swimmers | european bitterling 36x24, rosy bitterling 36x24, sunbleak 36x24, medaka 32x22, topmouth gudgeon 36x26, three spined stickleback 32x22, ninespine stickleback 32x22, okefenokee pygmy sunfish 28x20, blackbanded sunfish 32x26, bluespotted sunfish 32x26, banded killifish 36x24, northern redbelly dace 34x24, golden shiner 44x28, paradise fish 42x28 |
-| Medium and large swimmers | crucian carp 48x30, rudd 46x28, tench 54x30, european perch 48x28, ruffe 38x24, pumpkinseed 42x30, amur sleeper 40x26, mandarin fish 56x34, black bullhead 52x26, grass pickerel 52x22, asian swamp eel 58x18, european eel 64x20, northern snakehead 64x26, northern pike 80x28, wels catfish 96x30 |
-| Bottom fish, amphibians, turtles, snail, crabs, crayfish | stone loach 40x14, european weatherfish 52x12, european bullhead 38x16, axolotl 38x16, great crested newt (Triturus cristatus) 36x14, chinese fire-bellied newt (Cynops orientalis) 32x12, freshwater field crab (Somanniathelphusa sinensis) 36x14, Chinese mitten crab (Eriocheir sinensis) 42x16, chinese softshell turtle 50x22, european pond turtle 36x14, black apple snail (Pila conica) 26x16, noble crayfish 52x18 |
+| Small swimmers | european bitterling 34x24, rosy bitterling 34x24, sunbleak 34x20, medaka 32x20, topmouth gudgeon 34x22, three spined stickleback 32x20, ninespine stickleback 32x18, okefenokee pygmy sunfish 28x20, blackbanded sunfish 34x28, bluespotted sunfish 34x28, banded killifish 36x22, northern redbelly dace 34x20, golden shiner 44x26, paradise fish 44x28 |
+| Medium and large swimmers | crucian carp 44x30, rudd 44x26, tench 48x26, european perch 46x26, ruffe 36x22, pumpkinseed 40x30, amur sleeper 40x24, mandarin fish 46x30, black bullhead 46x22, grass pickerel 50x20, asian swamp eel 46x12, european eel 46x14, northern snakehead 56x22, northern pike 62x22, wels catfish 64x24 |
+| Bottom fish, amphibians, turtles, snail, crabs, crayfish | stone loach 38x14, european weatherfish 46x12, european bullhead 38x16, axolotl 40x16, great crested newt (Triturus cristatus) 40x16, chinese fire-bellied newt (Cynops orientalis) 34x12, freshwater field crab (Somanniathelphusa sinensis) 36x14, Chinese mitten crab (Eriocheir sinensis) 42x16, chinese softshell turtle 46x20, european pond turtle 36x16, black apple snail (Pila conica) 26x16, noble crayfish 46x18 |
 
 ## Species notes and scene tuning
 | Species | Sheet | Band / speed | Defining set (v3: shape / fins / barbels / pattern / colour) |
 |---|---|---|---|
-| european bitterling | swim 36x24 | y 60-220, speed 20 | small DEEP pearl-silver bitterling / a short indigo-blue SHEEN STRIPE on the rear half only / a ROSE THROAT and belly (breeding) / red upper iris / clear fins |
-| rosy bitterling | swim 36x24 | y 60-220, speed 20 | deep bitterling whose breeding male glows ROSE-VIOLET all over / a pale indigo sheen stripe toward the tail / CRIMSON dorsal and anal fins with a dark edge / crimson eye |
-| sunbleak | swim 36x24 | y 0-110, speed 30 | slender little SILVERFISH of the surface / slate back / one BRIGHT SILVER BAND along the whole side with a dark upper edge / upturned mouth / clear fins |
-| medaka | swim 32x22 | y 0-90, speed 22 | TINY rice fish with a flat back, upturned mouth and a BIG EYE / translucent brass with one pale line along the side / a LONG ANAL FIN under a small dorsal set far back / square tail |
-| topmouth gudgeon | swim 36x26 | y 80-230, speed 24 | small minnow with a tiny UPTURNED mouth / brass back, pearl flank with one bold dark STRIPE from the snout to the tail / a loose row of dark scale CRESCENTS above it / clear grey fins |
-| three spined stickleback | swim 32x22 | y 60-230, speed 20 | breeding male stickleback / reed-green back over a slate-silver flank / a blazing CRIMSON THROAT and belly / pale BLUE eye / THREE free spines in front of the dorsal and a strong pelvic spine / slender keeled tail stalk |
-| ninespine stickleback | swim 32x22 | y 100-240, speed 18 | slender stickleback with a row of NINE small spines along the back / brass-olive with five soft dark bars / the breeding male's BLACK THROAT / narrow tail stalk |
+| european bitterling | swim 34x24 | y 60-220, speed 20 | small DEEP pearl-silver bitterling / a short indigo-blue SHEEN STRIPE on the rear half only / a ROSE THROAT and belly (breeding) / red upper iris / clear fins |
+| rosy bitterling | swim 34x24 | y 60-220, speed 20 | deep bitterling whose breeding male glows ROSE-VIOLET all over / a pale indigo sheen stripe toward the tail / CRIMSON dorsal and anal fins with a dark edge / crimson eye |
+| sunbleak | swim 34x20 | y 0-110, speed 30 | slender little SILVERFISH of the surface / slate back / one BRIGHT SILVER BAND along the whole side with a dark upper edge / upturned mouth / clear fins |
+| medaka | swim 32x20 | y 0-90, speed 22 | TINY rice fish with a flat back, upturned mouth and a BIG EYE / translucent brass with one pale line along the side / a LONG ANAL FIN under a small dorsal set far back / square tail |
+| topmouth gudgeon | swim 34x22 | y 80-230, speed 24 | small minnow with a tiny UPTURNED mouth / brass back, pearl flank with one bold dark STRIPE from the snout to the tail / a loose row of dark scale CRESCENTS above it / clear grey fins |
+| three spined stickleback | swim 32x20 | y 60-230, speed 20 | breeding male stickleback / reed-green back over a slate-silver flank / a blazing CRIMSON THROAT and belly / pale BLUE eye / THREE free spines in front of the dorsal and a strong pelvic spine / slender keeled tail stalk |
+| ninespine stickleback | swim 32x18 | y 100-240, speed 18 | slender stickleback with a row of NINE small spines along the back / brass-olive with five soft dark bars / the breeding male's BLACK THROAT / narrow tail stalk |
 | okefenokee pygmy sunfish | swim 28x20 | y 150-250, speed 10 | TINY near-black sunfish / charcoal body sprinkled with bright INDIGO-BLUE flecks / two faint bars / every fin edged in blue / rounded tail |
-| blackbanded sunfish | swim 32x26 | y 100-230, speed 14 | deep pearl DISC with five bold BLACK BANDS (the first through the eye) / black front of the dorsal / a CRIMSON front edge on the pelvic fins / rounded tail |
-| bluespotted sunfish | swim 32x26 | y 110-240, speed 14 | deep DARK reed-green sunfish sprinkled with shining BLUE SPOTS / a black EAR SPOT / red eye / dusky rounded fins with a few blue spots |
-| banded killifish | swim 36x24 | y 4-120, speed 22 | slender flat-headed killifish of the surface / brass-olive with EIGHT thin dark vertical BARS on the rear two thirds / pearl belly / dorsal set far back over the anal / square tail |
-| northern redbelly dace | swim 34x24 | y 40-200, speed 26 | small dace / brass back / TWO DARK STRIPES - the upper one breaking into dashes toward the head - over a CRIMSON belly / pale gold fins |
-| golden shiner | swim 44x28 | y 30-190, speed 26 | deep compressed shiner / a GOLD flank under a brass-olive back / one thin lateral line that DIPS low under the belly curve / small upturned mouth / crimson-tinted pelvic and anal fins |
-| paradise fish | swim 42x28 | y 0-150, speed 16 | the BANDED labyrinth fish - alternating INDIGO and CRIMSON vertical bands over a charcoal body / a blue-black GILL SPOT ringed crimson / long flowing indigo dorsal and anal / deeply forked crimson tail with trailing filaments / thread pelvics |
-| clown featherback | swim 60x26 | y 60-250, speed 12 | Chitala ornata: knife-shaped, concave forehead rising to a hump with a tiny feather dorsal, ONE long anal fin running into a small tail, silver-grey, a row of black OCELLI ringed cream on the lower rear flank |
-| crucian carp | swim 48x30 | y 120-250, speed 14 | deep carp with a HIGH-ARCHED back and no barbels / plain brass-bronze body / a long convex dorsal / a dark SPOT on the tail base / rounded brass fins, slightly notched tail |
-| rudd | swim 46x28 | y 20-180, speed 22 | deep compressed cyprinid with an upturned mouth / reed-green back over a brass flank / blazing CRIMSON pelvic, anal and tail fins / red-orange eye / dorsal set behind the pelvics |
-| tench | swim 54x30 | y 170-256, speed 12 | THICK smooth-skinned fish with a thick tail stalk / dark reed-green with a brass sheen on the flank, no pattern / a tiny RED EYE / big rounded dark fins / one short barbel at the mouth corner |
-| european perch | swim 48x28 | y 60-220, speed 20 | HUMP-backed perch / reed-green with six dark vertical BARS / a black SPOT at the rear of the spiny dorsal / CRIMSON pelvic, anal and lower tail lobe |
-| ruffe | swim 38x24 | y 190-256, speed 14 | small big-headed perch / peat-brown sprinkled with dark spots / one long joined dorsal crossed by ROWS of black spots / violet eye |
-| pumpkinseed | swim 42x30 | y 70-220, speed 16 | deep sunfish / reed-green with crimson-coral SPOTS / wavy INDIGO lines on the cheek / black EAR FLAP tipped with a crimson spot / GOLD breast and belly |
-| amur sleeper | swim 40x26 | y 170-256, speed 12 | chunky SLEEPER with a big head and a wide mouth / dark peat-brown with darker soft BLOTCHES / two rounded dorsals / rounded fins with rows of dark dots and a PALE EDGE |
-| mandarin fish | swim 56x34 | y 140-250, speed 14 | deep AMBUSH predator with a HUGE mouth / brass-gold LEOPARD body with big irregular dark blotches / a black STRIPE from the snout through the eye to the dorsal base / long spiny dorsal |
-| black bullhead | swim 52x26 | y 196-258, speed 14 | stout CATFISH / charcoal-black back over a pale gold belly / dark whisker barbels / square tail with a PALE BAR across its base / adipose fin |
-| grass pickerel | swim 52x22 | y 20-180, speed 14 | small DUCKBILL pike / brass-olive with NINE wavy dark vertical BARS / a dark TEARDROP bar under the eye / dorsal and anal set far back / forked tail |
-| asian swamp eel | swim 58x18 | y 210-258, speed 10 | slick EEL with NO paired fins and only a low fold round the pointed tail / peat-olive with a few dark speckles / pale gold belly / small eye, blunt snout |
-| european eel | swim 64x20 | y 190-258, speed 12 | long snake-like YELLOW EEL / dark reed-green back over a gold-cream belly / small PECTORAL fins / one continuous fin from mid-back round the tail to the belly |
-| northern snakehead | swim 64x26 | y 40-220, speed 14 | long cylinder with a SNAKE-LIKE head / mahogany-tan with big dark PYTHON BLOTCHES in two rows / long low dorsal and anal fins along most of the body / a dark streak behind the eye / rounded tail |
-| northern pike | swim 80x28 | y 20-200, speed 16 | long reed-green PIKE / rows of pale BEAN-SHAPED SPOTS / duckbill snout / dorsal and anal set far back / fins blotched dark / forked tail |
-| wels catfish | swim 96x30 | y 200-256, speed 12 | HUGE scaleless catfish with a broad flat head / slate-grey back marbled darker over a pale belly / TWO VERY LONG WHISKERS and four short chin barbels / tiny dorsal, long anal fin reaching the tail |
-| stone loach | crawl 40x14 | floor, speed 8 | slender round-bodied LOACH / brass-olive with big soft brown BLOTCHES along the side / SIX short barbels round the mouth / small eyes high on the head / a dark bar at the tail base |
-| european weatherfish | crawl 52x12 | floor, speed 8 | long EEL-LIKE loach / peat-brown with a pale GOLD STRIPE along the upper side over a broad dark midline stripe / TEN barbels round the small mouth / rounded tail |
+| blackbanded sunfish | swim 34x28 | y 100-230, speed 14 | deep pearl DISC with five bold BLACK BANDS (the first through the eye) / black front of the dorsal / a CRIMSON front edge on the pelvic fins / rounded tail |
+| bluespotted sunfish | swim 34x28 | y 110-240, speed 14 | deep DARK reed-green sunfish sprinkled with shining BLUE SPOTS / a black EAR SPOT / red eye / dusky rounded fins with a few blue spots |
+| banded killifish | swim 36x22 | y 4-120, speed 22 | slender flat-headed killifish of the surface / brass-olive with EIGHT thin dark vertical BARS on the rear two thirds / pearl belly / dorsal set far back over the anal / square tail |
+| northern redbelly dace | swim 34x20 | y 40-200, speed 26 | small dace / brass back / TWO DARK STRIPES - the upper one breaking into dashes toward the head - over a CRIMSON belly / pale gold fins |
+| golden shiner | swim 44x26 | y 30-190, speed 26 | deep compressed shiner / a GOLD flank under a brass-olive back / one thin lateral line that DIPS low under the belly curve / small upturned mouth / crimson-tinted pelvic and anal fins |
+| paradise fish | swim 44x28 | y 0-150, speed 16 | the BANDED labyrinth fish - alternating INDIGO and CRIMSON vertical bands over a charcoal body / a blue-black GILL SPOT ringed crimson / long flowing indigo dorsal and anal / deeply forked crimson tail with trailing filaments / thread pelvics |
+| clown featherback | swim 54x24 | y 60-250, speed 12 | Chitala ornata: knife-shaped, concave forehead rising to a hump with a tiny feather dorsal, ONE long anal fin running into a small tail, silver-grey, a row of black OCELLI ringed cream on the lower rear flank |
+| crucian carp | swim 44x30 | y 120-250, speed 14 | deep carp with a HIGH-ARCHED back and no barbels / plain brass-bronze body / a long convex dorsal / a dark SPOT on the tail base / rounded brass fins, slightly notched tail |
+| rudd | swim 44x26 | y 20-180, speed 22 | deep compressed cyprinid with an upturned mouth / reed-green back over a brass flank / blazing CRIMSON pelvic, anal and tail fins / red-orange eye / dorsal set behind the pelvics |
+| tench | swim 48x26 | y 170-256, speed 12 | THICK smooth-skinned fish with a thick tail stalk / dark reed-green with a brass sheen on the flank, no pattern / a tiny RED EYE / big rounded dark fins / one short barbel at the mouth corner |
+| european perch | swim 46x26 | y 60-220, speed 20 | HUMP-backed perch / reed-green with six dark vertical BARS / a black SPOT at the rear of the spiny dorsal / CRIMSON pelvic, anal and lower tail lobe |
+| ruffe | swim 36x22 | y 190-256, speed 14 | small big-headed perch / peat-brown sprinkled with dark spots / one long joined dorsal crossed by ROWS of black spots / violet eye |
+| pumpkinseed | swim 40x30 | y 70-220, speed 16 | deep sunfish / reed-green with crimson-coral SPOTS / wavy INDIGO lines on the cheek / black EAR FLAP tipped with a crimson spot / GOLD breast and belly |
+| amur sleeper | swim 40x24 | y 170-256, speed 12 | chunky SLEEPER with a big head and a wide mouth / dark peat-brown with darker soft BLOTCHES / two rounded dorsals / rounded fins with rows of dark dots and a PALE EDGE |
+| mandarin fish | swim 46x30 | y 140-250, speed 14 | deep AMBUSH predator with a HUGE mouth / brass-gold LEOPARD body with big irregular dark blotches / a black STRIPE from the snout through the eye to the dorsal base / long spiny dorsal |
+| black bullhead | swim 46x22 | y 196-258, speed 14 | stout CATFISH / charcoal-black back over a pale gold belly / dark whisker barbels / square tail with a PALE BAR across its base / adipose fin |
+| grass pickerel | swim 50x20 | y 20-180, speed 14 | small DUCKBILL pike / brass-olive with NINE wavy dark vertical BARS / a dark TEARDROP bar under the eye / dorsal and anal set far back / forked tail |
+| asian swamp eel | swim 46x12 | y 210-258, speed 10 | slick EEL with NO paired fins and only a low fold round the pointed tail / peat-olive with a few dark speckles / pale gold belly / small eye, blunt snout |
+| european eel | swim 46x14 | y 190-258, speed 12 | long snake-like YELLOW EEL / dark reed-green back over a gold-cream belly / small PECTORAL fins / one continuous fin from mid-back round the tail to the belly |
+| northern snakehead | swim 56x22 | y 40-220, speed 14 | long cylinder with a SNAKE-LIKE head / mahogany-tan with big dark PYTHON BLOTCHES in two rows / long low dorsal and anal fins along most of the body / a dark streak behind the eye / rounded tail |
+| northern pike | swim 62x22 | y 20-200, speed 16 | long reed-green PIKE / rows of pale BEAN-SHAPED SPOTS / duckbill snout / dorsal and anal set far back / fins blotched dark / forked tail |
+| wels catfish | swim 64x24 | y 200-256, speed 12 | HUGE scaleless catfish with a broad flat head / slate-grey back marbled darker over a pale belly / TWO VERY LONG WHISKERS and four short chin barbels / tiny dorsal, long anal fin reaching the tail |
+| stone loach | crawl 38x14 | floor, speed 8 | slender round-bodied LOACH / brass-olive with big soft brown BLOTCHES along the side / SIX short barbels round the mouth / small eyes high on the head / a dark bar at the tail base |
+| european weatherfish | crawl 46x12 | floor, speed 8 | long EEL-LIKE loach / peat-brown with a pale GOLD STRIPE along the upper side over a broad dark midline stripe / TEN barbels round the small mouth / rounded tail |
 | european bullhead | crawl 38x16 | floor, speed 6 | FLAT broad head with eyes on top, body tapering to the tail / mahogany-brown with three dark BANDS and soft mottling / huge FAN pectorals crossed by dark bars / two dorsal fins |
-| great crested newt | crawl 36x14 | floor, speed 6 | Triturus cristatus (Sa giong mao chau Au): velvety black-brown body speckled with stardust pearl specks, wavy serrated breeding dorsal crest, silver-blue tail flash, flaming orange-yellow belly with black blotches |
-| axolotl | crawl 38x16 | floor, speed 5 | Ambystoma mexicanum (leucistic): soft translucent porcelain-pink body, 3 pairs of vibrant hot-pink feathery external gills, smiling mouth, paddle tail with delicate fin fold (Style v5: 31 colors) |
+| great crested newt | crawl 40x16 | floor, speed 6 | Triturus cristatus (Sa giong mao chau Au): velvety black-brown body speckled with stardust pearl specks, wavy serrated breeding dorsal crest, silver-blue tail flash, flaming orange-yellow belly with black blotches |
+| axolotl | crawl 40x16 | floor, speed 5 | Ambystoma mexicanum (leucistic): soft translucent porcelain-pink body, 3 pairs of vibrant hot-pink feathery external gills, smiling mouth, paddle tail with delicate fin fold (Style v5: 31 colors) |
 | freshwater field crab | crawl 36x14 | floor, speed 8 | Somanniathelphusa sinensis (Cua dong): rounded subquadrate peat-brown carapace with H-groove, strong chelipeds with pale tips, 3 pairs of nimble walking legs, 100% static body |
 | Chinese mitten crab | crawl 42x16 | floor, speed 9 | Eriocheir sinensis (Cua long): olive-green carapace with lateral teeth, distinctive thick velvety fur-covered mittens on chelipeds, long slender walking legs, 100% static body |
-| chinese softshell turtle | swim 50x22 | y 150-256, speed 12 | Pelodiscus sinensis (six direction rows): flat leathery disc shell without scutes, khaki-olive with pale margin, long tubular snorkel snout, broad 3-clawed paddle flippers (Style v5: 24 colors) |
-| european pond turtle | crawl 36x14 | floor, speed 6 | Emys orbicularis: obsidian-brown shell and dark skin sprinkled with radiant gold dots and streaks, slender long tail, yellowish plastron edge (Style v5: 26 colors) |
+| chinese softshell turtle | swim 46x20 | y 150-256, speed 12 | Pelodiscus sinensis (six direction rows): flat leathery disc shell without scutes, khaki-olive with pale margin, long tubular snorkel snout, broad 3-clawed paddle flippers (Style v5: 24 colors) |
+| european pond turtle | crawl 36x16 | floor, speed 6 | Emys orbicularis: obsidian-brown shell and dark skin sprinkled with radiant gold dots and streaks, slender long tail, yellowish plastron edge (Style v5: 26 colors) |
 | black apple snail | crawl 26x16 | floor, speed 3 | Pila conica (Oc nhoi / Oc buou den): globose glossy dark brown shell with fine growth lines, acute spire, calcified operculum, muscular creeping foot with slender sensory tentacles |
-| noble crayfish | crawl 52x18 | floor, speed 10 | BIG dark peat-brown crayfish / rough heavy claws whose undersides and joints are CRIMSON / toothed rostrum with carina / lateral spinelets |
+| noble crayfish | crawl 46x18 | floor, speed 10 | BIG dark peat-brown crayfish / rough heavy claws whose undersides and joints are CRIMSON / toothed rostrum with carina / lateral spinelets |
 
 ## Scenes
 `scenes/creatures/freshwater/marsh_swamp/ms_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
