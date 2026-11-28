@@ -5,7 +5,7 @@ varying vec4 modulate_color;
 
 // Độ sắc nét của pixel bên trong:
 // 0.0 = mượt mà toàn diện (dễ gây mờ chi tiết 1px)
-// 0.65 = cân bằng hoàn hảo (ruột sắc nét nguyên khối, chỉ làm dịu viền ngoài)
+// 0.95 = cân bằng hoàn hảo (ruột sắc nét nguyên khối, chỉ làm dịu viền ngoài)
 // 1.0 = sắc nét tuyệt đối như Nearest
 uniform float sharpness : hint_range(0.0, 1.0) = 0.95;
 

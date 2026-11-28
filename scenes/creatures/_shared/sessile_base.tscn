@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ew7t0akgf0t4"]
+
+[ext_resource type="Script" uid="uid://diukerjqx6fdd" path="res://game/creatures/sessile_base.gd" id="1_ai5nb"]
+
+[node name="SessileBase" type="Node2D" unique_id=513853920]
+script = ExtResource("1_ai5nb")
+random_flip_h = null
+enable_sway = null
+sway_ampitude_deg = null
+sway_frequency = null
+can_retract = null
+retract_duration = null
+creature_obstacle_mask = null
+frame_size = null
+body_fill = null
+animation_names = null
+frames_per_animation = null
+animation_fps = null
+speed = null
+area = null
+fit_screen_width = null
+path_step = null
+speed_scale = null
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1175330316]

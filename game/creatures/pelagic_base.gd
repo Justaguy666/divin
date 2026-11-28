@@ -51,8 +51,6 @@ const REF_SIZE: Vector2 = Vector2(30, 14)
 @export var pitch_lerp_speed: float = 4.0
 ## Thời gian nghỉ giữa các lần di chuyển (giây: min, max)
 @export var rest_time: Vector2 = Vector2(0.4, 1.6)
-## Bật bộ lọc khử răng cưa Pixel Art AA (giữ sắc nét thân, làm mượt viền xoay)
-@export var enable_pixel_aa: bool = true
 
 @export_group("AI Navigation & Crowding")
 ## Số điểm đích tiềm năng được đánh giá mỗi lần chọn đường
@@ -93,8 +91,7 @@ func _ready() -> void:
 		animation_names = ["move"]
 	super()
 	
-	if enable_pixel_aa:
-		_apply_pixel_aa_shader()
+	_apply_pixel_aa_shader()
 	
 	build_shape_query(swim_obstacle_mask)
 	position = _rand_position()
