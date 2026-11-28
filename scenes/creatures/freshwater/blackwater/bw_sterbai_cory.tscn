@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://hvcjso44lxa3"]
 
-[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/blackwater/bw_sterbai_cory_move_32x18_4f.png" id="2_sheet"]
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://rx87nelvh4w3" path="res://assets/creatures/freshwater/blackwater/bw_sterbai_cory_move_32x18_4f.png" id="2_sheet"]
+
 
 [node name="BwSterbaiCory" unique_id=1905958987 instance=ExtResource("1_base")]
 floor_height = 14.0

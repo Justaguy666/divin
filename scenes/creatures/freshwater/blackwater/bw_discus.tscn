@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gv2i24vxn54s"]
 
-[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/blackwater/bw_discus_swim_44x44_4f.png" id="2_sheet"]
+[ext_resource type="PackedScene" uid="uid://ua86u84h3ug2" path="res://scenes/creatures/_shared/swimmer.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://baqkieyyloyw0" path="res://assets/creatures/freshwater/blackwater/bw_discus_swim_44x44_4f.png" id="2_sheet"]
 
 [node name="BwDiscus" unique_id=1782019148 instance=ExtResource("1_base")]
 tilt_threshold = 0.25
