@@ -4,6 +4,9 @@ Divin is a 2D pixel-art aquarium game in Godot 4 (GL Compatibility; tank / viewp
 talk to him in Vietnamese, write repo docs and code comments in English.
 
 ## Where to look first
+- `docs/index.md` (`mkdocs.yml`) - static web documentation site (`mkdocs serve` to preview; currently initialized, add pages as approved).
+- `.agents/rules/creature_style_standard.md` - THE creature style standard (v3): rules, reference ranges, how a creature is
+  checked (`.agents/tools/handdraw/stylecheck.py`) before install. Read it before drawing, fixing or reviewing any creature.
 - `.agents/rules/pixel_art_guidelines.md` - creature sheet layout, base rendering style, per-biome art direction.
 - `.agents/rules/creature_workflow.md` - the single creature process: new biome, new or replacement species, species selection criteria (aquarium, commercial, or aesthetic wonder + endemic & non-overlapping), fixing wrong sheets,
   restyling a biome; stage 1 design (v3 colours, sets, gaits) and stage 2 reference match (v4 shading, fins and fin motion vs

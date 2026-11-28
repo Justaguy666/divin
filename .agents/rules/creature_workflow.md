@@ -1,6 +1,6 @@
 ---
 description: The single process for generator-made creatures - creating a new biome's creatures, adding or replacing a species, fixing wrong sheets, restyling a whole biome - through stage 1 design (v3: colour fitted to the water, one memorable set per species, gaits) and stage 2 reference match (v4: shading, texture, fins and fin motion measured against ac / bw / pf and auto-tuned per species), with Khoi's review rules, commands, acceptance numbers and pitfalls.
-trigger: "When creating creatures for a biome that has none, adding or replacing a species, fixing a creature sheet that looks wrong (shape, colour, shading, fins, motion, size, scene), or regenerating / restyling / re-shading a generator-made biome (cs, fs, ms, bb, by, cw, uc); when Khoi says sprites look flat / glossy / too smooth / unlike ac-bw-pf; or when continuing that work."
+trigger: "When creating creatures for a biome that has none, adding or replacing a species, fixing a creature sheet that looks wrong (shape, colour, shading, fins, motion, size, scene), or regenerating / restyling / re-shading a generator-made biome (cs, fs, ms, bb, by, cw, uc, sp); when Khoi says sprites look flat / glossy / too smooth / unlike ac-bw-pf; or when continuing that work."
 ---
 
 # Creature workflow (generator-made biomes)
@@ -23,11 +23,11 @@ settings in `v4/params/<pre>.json`). v1 / v2 are the earlier styles still found 
 | (fs history) | `fs` | `fs1-3` | 0.68 (green) | redesigned Nov 2026 | all 40 redesigned & installed Nov 2026: unique custom silhouettes (`P`) per species (no shared templates MIN/DART/CHUB/SUCK/DEEP/PERC/CAT), clean cel-shading (`PILOT_DITH=0.0`), natural body lightness ($L \approx 0.50-0.85$), sel-out ($0.28-0.38$), warm leaf-sun catchlights and crawl2 biological crawlers (`v4/params/fs.json`) |
 | marsh swamp | `ms` | (fish: hand-drawn) | 0.42 | - | **fish hand-drawn since Nov 2026** (see `creature_handdraw.md`); bottom fish / tadpole / non-fish still from the generator: |
 | (ms generator) | `ms` | `ms1-3` | 0.42 (dark olive) | done (`6d8e370`, incl. the v2 fins / gaits) | all 40 installed 31 Oct 2026 (`v4/params/ms.json`): 30 swimmers + 3 bottom fish by the reference fit straight from stage 1 (+ `PILOT_OLFLOOR`), 7 part-built / kept-drawing animals with `PILOT_PARTFLOOR`; non-fish animals redrawn in `crawl2.py` from photos (31 Oct 2026) |
-| billabong | `bb` | `bb1-3` | 0.39 | v1 - next candidate | - |
-| bayou | `by` | `by1-3` | 0.36 | v1 | - |
-| cold water | `cw` | `cw1-4` | 0.36 | v1 | - |
-| underwater cave | `uc` | `uc1-3` | 0.21 | v1 | - |
-| cold seep | `sp` | `seep1-3` | 0.19 (dark teal) | in progress (25 species in `_gen/out_sp/`, 15 candidate species surveyed) | - |
+| billabong | `bb` | (generator retired) | 0.39 | - | **hand-drawn since Nov 2026** (remake v3, `remake_v3_bb*.py`; see `creature_handdraw.md`) |
+| bayou | `by` | (generator retired) | 0.36 | - | **hand-drawn since Nov 2026** (remake v3, `remake_v3_by*.py`; see `creature_handdraw.md`) |
+| cold water | `cw` | (generator retired) | 0.36 | - | **hand-drawn since Nov 2026** (remake v3, `remake_v3_cw*.py`; see `creature_handdraw.md`) |
+| underwater cave | `uc` | (generator retired) | 0.21 | - | **hand-drawn since Nov 2026** (remake v3, `remake_v3_uc*.py`; see `creature_handdraw.md`) |
+| cold seep | `sp` | (generator retired) | 0.19 (dark teal) | - | **hand-drawn since Nov 2026** (remake v3, `remake_v3_sp*.py`, 41 species; see `creature_handdraw.md`) |
 
 `pf`, `bw`, `ac` are the accepted references, drawn by hand - never restyle them (their hand process is in
 `blackwater/README_creatures.md`). Every other biome has no creatures yet and is made with path A.
@@ -150,6 +150,7 @@ Used by A (from step 1), B, D and colour / set fixes in C. "Why" records what th
 ### Colour, value, and rendering (reference method & Nov 2026 redesign)
 Measured on all 90 ac / bw / pf swimmers (study in `v4/lib/refprofile.py`; verified during the Nov 2026 CS redesign). This completely replaces the earlier "v3 colour theory" (bodies bracketing the water, a banned 45-110 deg hue band, bodies at half the water's chroma): those rules were invented, not taken from the references, and made cs / fs fish dark, muddy and monotone.
 - **Body lightness belongs to the fish, not to the water.** Reference bodies sit at a median L of about 0.54-0.58 in every biome (natural range L 0.50-0.75, highlights reaching 0.85-0.90). Fish separate from the water by a soft, body-coloured outline, by chroma and by hue - not by being darker than bright water. Banning warm hues (yellows, ambers, golds, corals) turns fish into drab grey-teal blobs.
+- **One mass, fins only (Khoi, coral reef 27 Nov 2026).** Fins that carry the body's colour or pattern join the body with no seam outline, and the animation moves only fins / limbs / antennae, never the body pixels. See `creature_handdraw.md` ("Khoi's rules from the coral reef").
 - **Clean Cel-Shading over Micro-Dithering (`PILOT_DITH = 0.0`)**: In generator-rendered biomes, micro-dithering (2px alternating checkerboards, `PILOT_DITH > 0.4`) degrades sprites at 1:1 scale into muddy, noisy salt-and-pepper grain that ruins cel-shading volumes. Use `PILOT_DITH = 0.0` to produce clean, solid, banded cel-shading clusters (4-15px chunks) with smooth tonal transitions matching BW and PF reference quality.
 - **Selective Outlining (Sel-out)**: Outline luminance should sit in a readable range (OKLab L 0.28-0.38) tinted toward the body and ambient water hue (e.g. `#103436` for spring water). Avoid pitch-black outlines (`OLFLOOR = 0.16`), which turn creatures into cut-out stickers over light sand/water backgrounds. Top edges along the dorsal contour receive a lit highlight to catch overhead tank lighting.
 - **Anti-Homogenization & Biological Profiles**: Every species must define its own anatomical profile (`P = [...]`), never reusing generic archetypes like `MINNOW`, `TETRA`, or `DEEP`. Shared templates make a biome look repetitive and clone-like ("na ná nhau"). Every profile must be grounded in biological references (head slope, mouth posture, dorsal/pelvic fin insertions, peduncle depth, tail fork geometry).

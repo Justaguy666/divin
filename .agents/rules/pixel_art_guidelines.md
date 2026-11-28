@@ -9,6 +9,8 @@ These rules describe the game's default rendering and spritesheet conventions. P
 Tank/viewport is 640x360; creature sprites are drawn at 1:1 pixel scale (no scaling in-engine).
 
 ## 0. Style Contract (read first; references are not a score)
+The current standard is `.agents/rules/creature_style_standard.md` (v3, 25 Nov 2026): it wins where this file differs.
+
 The user identifies `pf_`, `bw_` and `ac_` as the satisfying reference families. Treat them as examples of clear silhouettes, readable value grouping, species-specific markings and controlled pixel clusters—not as one numeric recipe. In particular, AC's long-bodied roster is accepted even though its mean body-aspect estimate is 2.41.
 
 `.agents/tools/creature_audit.py` pins PF and BW to accepted snapshots (`5547197`, `72167f7`) and AC to the `f755afe3` baseline. These measurements cover 30 swimmer sprites per family; they describe those rosters and do not set pass/fail targets.
