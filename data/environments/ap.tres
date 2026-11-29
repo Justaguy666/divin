@@ -12,7 +12,6 @@ id = "ap"
 display_name = "Asian Peat Swamp"
 scene_path = "res://scenes/aquarium/ap_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "Wine-dark peat water in a tropical swamp forest."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_stream")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"

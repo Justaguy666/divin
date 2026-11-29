@@ -9,6 +9,39 @@
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_paedocypris.tscn" id="7_paedoc"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_redline_rasbora.tscn" id="8_redlin"]
 [ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_spotted_rasbora.tscn" id="9_spotte"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_chocolate_gourami.tscn" id="10_chocol"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_giant_gourami.tscn" id="11_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_java_combtail.tscn" id="12_java_c"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_licorice_gourami.tscn" id="13_licori"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_persephone_betta.tscn" id="14_persep"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_snakeskin_gourami.tscn" id="15_snakes"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_white_edged_betta.tscn" id="16_white_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_wine_red_betta.tscn" id="17_wine_r"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_asian_arowana.tscn" id="18_asian_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_bangka_snakehead.tscn" id="19_bangka"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_bornean_knifefish.tscn" id="20_bornea"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_forest_snakehead.tscn" id="21_forest"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_indonesian_tiger_perch.tscn" id="22_indone"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_pikehead.tscn" id="23_pikehe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_bornean_halfbeak.tscn" id="24_bornea"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_butter_catfish.tscn" id="25_butter"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_glass_catfish.tscn" id="26_glass_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_indonesian_leaf_fish.tscn" id="27_indone"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_nebulous_leaf_fish.tscn" id="28_nebulo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_climbing_perch.tscn" id="29_climbi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_johor_barb.tscn" id="30_johor_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_peacock_eel.tscn" id="31_peacoc"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_red_tail_puffer.tscn" id="32_red_ta"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_eel_catfish.tscn" id="33_eel_ca"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_shelfords_loach.tscn" id="34_shelfo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_walking_catfish.tscn" id="35_walkin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_asian_apple_snail.tscn" id="36_asian_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_assassin_snail.tscn" id="37_assass"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_red_nose_shrimp.tscn" id="38_red_no"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_swamp_crab.tscn" id="39_swamp_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_vampire_crab.tscn" id="40_vampir"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_amboina_box_turtle.tscn" id="41_amboin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/asian_peat_swamp/ap_false_gharial.tscn" id="42_false_"]
 
 [node name="ApAquarium" type="Node2D" unique_id=770412284]
 
@@ -70,6 +103,108 @@ position = Vector2(256.0, 135.6)
 
 [node name="ApSpottedRasbora3" parent="Creatures" unique_id=1441373462 instance=ExtResource("9_spotte")]
 position = Vector2(352.5, 205.2)
+
+[node name="ApChocolateGourami" parent="Creatures" unique_id=929789388 instance=ExtResource("10_chocol")]
+position = Vector2(264.3, 99.4)
+
+[node name="ApGiantGourami" parent="Creatures" unique_id=2121027821 instance=ExtResource("11_giant_")]
+position = Vector2(135.9, 157.1)
+
+[node name="ApJavaCombtail" parent="Creatures" unique_id=1892245828 instance=ExtResource("12_java_c")]
+position = Vector2(265.5, 169.4)
+
+[node name="ApLicoriceGourami" parent="Creatures" unique_id=1488438559 instance=ExtResource("13_licori")]
+position = Vector2(598.9, 70.6)
+
+[node name="ApPersephoneBetta" parent="Creatures" unique_id=585031425 instance=ExtResource("14_persep")]
+position = Vector2(294.2, 149.4)
+
+[node name="ApSnakeskinGourami" parent="Creatures" unique_id=1092636727 instance=ExtResource("15_snakes")]
+position = Vector2(229.3, 109.7)
+
+[node name="ApWhiteEdgedBetta" parent="Creatures" unique_id=1024540392 instance=ExtResource("16_white_")]
+position = Vector2(453.7, 187.6)
+
+[node name="ApWineRedBetta" parent="Creatures" unique_id=305826604 instance=ExtResource("17_wine_r")]
+position = Vector2(558.6, 80.4)
+
+[node name="ApAsianArowana" parent="Creatures" unique_id=506128622 instance=ExtResource("18_asian_")]
+position = Vector2(408.4, 89.8)
+
+[node name="ApBangkaSnakehead" parent="Creatures" unique_id=1971938231 instance=ExtResource("19_bangka")]
+position = Vector2(46.5, 196.6)
+
+[node name="ApBorneanKnifefish" parent="Creatures" unique_id=182555750 instance=ExtResource("20_bornea")]
+position = Vector2(568.3, 188.9)
+
+[node name="ApForestSnakehead" parent="Creatures" unique_id=1975614188 instance=ExtResource("21_forest")]
+position = Vector2(507.3, 207.6)
+
+[node name="ApIndonesianTigerPerch" parent="Creatures" unique_id=1489366742 instance=ExtResource("22_indone")]
+position = Vector2(192.3, 188.0)
+
+[node name="ApPikehead" parent="Creatures" unique_id=898921473 instance=ExtResource("23_pikehe")]
+position = Vector2(414.5, 139.1)
+
+[node name="ApBorneanHalfbeak" parent="Creatures" unique_id=2078519553 instance=ExtResource("24_bornea")]
+position = Vector2(369.6, 170.2)
+
+[node name="ApButterCatfish" parent="Creatures" unique_id=494300202 instance=ExtResource("25_butter")]
+position = Vector2(226.9, 206.8)
+
+[node name="ApGlassCatfish" parent="Creatures" unique_id=505688891 instance=ExtResource("26_glass_")]
+position = Vector2(581.5, 149.7)
+
+[node name="ApIndonesianLeafFish" parent="Creatures" unique_id=1309584439 instance=ExtResource("27_indone")]
+position = Vector2(78.3, 216.2)
+
+[node name="ApNebulousLeafFish" parent="Creatures" unique_id=1233615399 instance=ExtResource("28_nebulo")]
+position = Vector2(371.0, 188.7)
+
+[node name="ApClimbingPerch" parent="Creatures" unique_id=1889725987 instance=ExtResource("29_climbi")]
+position = Vector2(227.9, 124.2)
+
+[node name="ApJohorBarb" parent="Creatures" unique_id=1867588695 instance=ExtResource("30_johor_")]
+position = Vector2(193.2, 99.2)
+
+[node name="ApJohorBarb2" parent="Creatures" unique_id=2146506065 instance=ExtResource("30_johor_")]
+position = Vector2(219.3, 193.7)
+
+[node name="ApPeacockEel" parent="Creatures" unique_id=410518626 instance=ExtResource("31_peacoc")]
+position = Vector2(347.7, 192.3)
+
+[node name="ApRedTailPuffer" parent="Creatures" unique_id=660242389 instance=ExtResource("32_red_ta")]
+position = Vector2(208.1, 195.1)
+
+[node name="ApEelCatfish" parent="Creatures" unique_id=1168735133 instance=ExtResource("33_eel_ca")]
+position = Vector2(186.3, 267.1)
+
+[node name="ApShelfordsLoach" parent="Creatures" unique_id=123286146 instance=ExtResource("34_shelfo")]
+position = Vector2(86.9, 267.1)
+
+[node name="ApWalkingCatfish" parent="Creatures" unique_id=1479023912 instance=ExtResource("35_walkin")]
+position = Vector2(505.5, 267.1)
+
+[node name="ApAsianAppleSnail" parent="Creatures" unique_id=1987015874 instance=ExtResource("36_asian_")]
+position = Vector2(414.8, 267.1)
+
+[node name="ApAssassinSnail" parent="Creatures" unique_id=505234999 instance=ExtResource("37_assass")]
+position = Vector2(36.8, 267.1)
+
+[node name="ApRedNoseShrimp" parent="Creatures" unique_id=1057105070 instance=ExtResource("38_red_no")]
+position = Vector2(336.4, 267.1)
+
+[node name="ApSwampCrab" parent="Creatures" unique_id=986175486 instance=ExtResource("39_swamp_")]
+position = Vector2(378.2, 267.1)
+
+[node name="ApVampireCrab" parent="Creatures" unique_id=711594510 instance=ExtResource("40_vampir")]
+position = Vector2(56.7, 267.1)
+
+[node name="ApAmboinaBoxTurtle" parent="Creatures" unique_id=1864088110 instance=ExtResource("41_amboin")]
+position = Vector2(125.5, 267.1)
+
+[node name="ApFalseGharial" parent="Creatures" unique_id=978858122 instance=ExtResource("42_false_")]
+position = Vector2(235.2, 267.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
