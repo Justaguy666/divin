@@ -12,6 +12,7 @@ usage: python remake_v3_uc4.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import at, ypos, outline, narrow_mouth
@@ -127,11 +128,11 @@ def dusky_grouper(f):
 def atlantic_tarpon(f):
     W, H = 60, 24
     cr = Creature(W, H)
-    outline(cr, 10, 55, top=[(0, 11.2), (0.12, 10.2), (0.38, 8), (0.62, 7.4), (0.82, 7.8), (0.94, 9), (1, 10.4)],
-            bot=[(0, 13.4), (0.14, 14.8), (0.4, 17), (0.66, 17.2), (0.86, 16.4), (0.96, 14.4), (1, 12.4)])
+    outline(cr, 10, 55, top=[(0, 11.2), (0.12, 10.2), (0.35, 8.0), (0.5, 7.4), (0.7, 7.8), (0.86, 8.8), (0.96, 10), (1, 10.6)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 13.4), (0.14, 14.8), (0.38, 16.8), (0.52, 17.0), (0.72, 16.2), (0.88, 14.6), (0.97, 13), (1, 12.2)])   # deepest mid-body, the head tapering
     narrow_mouth(cr, 3, drop=-0.8)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
-    V.fill(lambda x, y, u, v: (48, 12, 240) if v < 0.28 else ((86, 3, 220) if v > 0.7 else (80, 5, 230)))
+    V.fill(lambda x, y, u, v: (48, 12, 240) if v < 0.28 + hd(u) else ((86, 3, 220) if v > 0.7 else (80, 5, 230)))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark([(x, y) for x in range(at(cr, 0.06), at(cr, 0.82)) for y in range(ypos(cr, x, 0.2), ypos(cr, x, 0.84))
             if (x + 3 * y) % 7 == 0], dk=-2)                                                           # big scale edges
     V.apply(); finish(cr)
@@ -184,8 +185,8 @@ def nurse_shark(f):
 def sand_tiger_shark(f):
     W, H = 64, 22
     cr = Creature(W, H)
-    outline(cr, 16, 62, top=[(0, 11.8), (0.12, 10.6), (0.4, 7.6), (0.6, 6.6), (0.78, 7.2), (0.92, 8.8), (1, 11)],
-            bot=[(0, 13.6), (0.14, 14.4), (0.42, 16), (0.7, 16.2), (0.88, 15.2), (0.97, 13.6), (1, 11.8)])
+    outline(cr, 16, 62, top=[(0, 11.8), (0.12, 10.6), (0.35, 8.2), (0.52, 7.0), (0.7, 7.6), (0.85, 8.8), (0.95, 10.2), (1, 11.4)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 13.6), (0.14, 14.4), (0.4, 15.8), (0.55, 16.0), (0.75, 15.2), (0.9, 13.8), (1, 12.2)])                    # deepest at the 1st dorsal, conical snout
     lower = shark_lobe(cr, 12, 0.62, lower=6, sway=BEND[f] * 1.6, hb=5)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44, tail_steps=0)
     V.fill(lambda x, y, u, v: (82, 6, 70) if mixed_edge(x, y, u, v, 0.7) else (62, 10, 70))

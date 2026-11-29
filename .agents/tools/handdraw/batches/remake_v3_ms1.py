@@ -7,6 +7,7 @@ usage: python remake_v3_ms1.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
@@ -56,7 +57,7 @@ def banded_killifish(f):
     narrow_mouth(cr, 3, drop=-0.5)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)
     back, flank, belly = (62, 20, 100), (80, 8, 150), (86, 4, 100)
-    V.fill(lambda x, y, u, v: back if v < 0.3 else (belly if v > 0.76 else flank))
+    V.fill(lambda x, y, u, v: back if v < 0.3 + hd(u) else (belly if v > 0.76 else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     for k, u in enumerate([0.06 + 0.052 * i for i in range(14)]):                                      # narrow bars
         V.mark(vbar(cr, u, 0.2, 0.78), dk=-4 if k % 2 == 0 else -3)
     V.apply(); finish(cr)

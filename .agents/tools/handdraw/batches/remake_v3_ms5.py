@@ -99,8 +99,8 @@ def wels_catfish(f):
          head_drop=0.6, x_head=W - 4, yc=10.5)
     narrow_mouth(cr, 5)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.42)
-    back, flank, belly = (40, 12, 120), (54, 16, 115), (80, 16, 95)
-    V.fill(lambda x, y, u, v: back if v < 0.32 else (belly if v > 0.74 else flank))
+    back, flank, belly = (40, 12, 120), (52, 16, 115), (64, 14, 100)                                  # 28 Nov recheck: no pale stripe
+    V.fill(lambda x, y, u, v: back if v < 0.32 else (belly if (v > 0.78 or (v > 0.7 and ((x // 2) + y) % 2 == 0)) else flank))
     rnd = random.Random(5)
     for u in [0.06 + 0.075 * k for k in range(12)]:                                                 # black marbling
         x0 = at(cr, u); v0 = rnd.choice((0.12, 0.2, 0.3)); w = rnd.choice((2, 3)); hh = rnd.choice((0.18, 0.26, 0.34))

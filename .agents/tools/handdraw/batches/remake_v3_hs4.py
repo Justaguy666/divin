@@ -7,6 +7,7 @@ usage: python remake_v3_hs4.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from PIL import Image
 from volume import *
 from volume import dots, barbel
@@ -65,7 +66,7 @@ def hook_snout_carp(f):
     body(cr, W, H, L=40, depth=8.6, m=0.5, ped=0.34, snout=0.36, top_k=0.5, a_tail=1.5, a_head=1.3, head_drop=-0.4, yc=10)
     narrow_mouth(cr, 3); smooth(cr)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)
-    V.fill(lambda x, y, u, v: (58, 18, 120) if v < 0.28 else ((86, 6, 200) if v > 0.76 else (76, 10, 180)))
+    V.fill(lambda x, y, u, v: (58, 18, 120) if v < 0.28 + hd(u) else ((86, 6, 200) if v > 0.76 else (76, 10, 180)))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(bars(cr, [0.08 + 0.065 * k for k in range(11)], 1, 0.7, 0.2), mat=(56, 24, 250))
     V.apply(); finish(cr)
     eye_at(cr, 0.88, 0.32, C(76, 10, 180))
@@ -122,7 +123,7 @@ def hampala(f):
     body(cr, W, H, L=43, depth=10.6, m=0.5, ped=0.32, snout=0.3, top_k=0.54, a_tail=1.5, a_head=1.4, yc=11)
     narrow_mouth(cr, 3); smooth(cr)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)
-    V.fill(lambda x, y, u, v: (56, 22, 110) if v < 0.28 else ((86, 6, 90) if v > 0.78 else (78, 14, 90)))
+    V.fill(lambda x, y, u, v: (56, 22, 110) if v < 0.28 + hd(u) else ((86, 6, 90) if v > 0.78 else (78, 14, 90)))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(scales(cr), dk=-2)
     V.mark(bars(cr, (0.5,), 2, 0.74), fixed=C(22, 8, 80))
     V.apply(); finish(cr)

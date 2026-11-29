@@ -9,6 +9,7 @@ import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from volume import *
+from rr_common import hd
 from pfdraw import Creature
 from shapes import at, ypos, outline
 import finpoly as fp
@@ -25,8 +26,8 @@ from remake_v3_fs4 import mixed_edge
 def cuckoo_wrasse(f):
     W, H = 42, 20
     cr = Creature(W, H)
-    outline(cr, 6, 37, top=[(0, 8.8), (0.18, 8), (0.45, 6.4), (0.68, 6), (0.86, 6.8), (1, 9.2)],
-            bot=[(0, 10.8), (0.2, 11.8), (0.45, 13.2), (0.72, 13), (0.9, 12), (1, 10.2)])
+    outline(cr, 6, 37, top=[(0, 8.8), (0.18, 8), (0.42, 6.4), (0.55, 6.1), (0.72, 6.5), (0.88, 7.6), (1, 9.2)],   # real proportions:
+            bot=[(0, 10.8), (0.2, 11.8), (0.42, 13.2), (0.56, 13.1), (0.76, 12.4), (0.92, 11.2), (1, 10.2)])   # long pointed head
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     org, blue, belly = (64, 62, 55), (52, 46, 245), (76, 44, 70)
     V.fill(lambda x, y, u, v: blue if u > 0.8 + 0.05 * v else (belly if mixed_edge(x, y, u, v, 0.74) else org))
@@ -49,8 +50,8 @@ def cuckoo_wrasse(f):
 def ballan_wrasse(f):
     W, H = 50, 24
     cr = Creature(W, H)
-    outline(cr, 7, 44, top=[(0, 10.4), (0.18, 9.2), (0.45, 6.6), (0.66, 6), (0.84, 6.8), (0.96, 8.8), (1, 10.6)],
-            bot=[(0, 12.8), (0.2, 14.4), (0.45, 16.6), (0.72, 16.6), (0.9, 15), (1, 12.4)])
+    outline(cr, 7, 44, top=[(0, 10.4), (0.18, 9.2), (0.42, 6.6), (0.55, 6.1), (0.72, 6.6), (0.86, 7.8), (0.96, 9.4), (1, 10.6)],   # real proportions:
+            bot=[(0, 12.8), (0.2, 14.4), (0.42, 16.4), (0.55, 16.6), (0.74, 15.8), (0.9, 14), (1, 12.4)])                    # wrasse snout
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (40, 22, 110), (48, 24, 95), (64, 22, 80)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.76) else (back if v < 0.34 else flank))
@@ -174,11 +175,11 @@ def john_dory(f):
 def atlantic_herring(f):
     W, H = 44, 20
     cr = Creature(W, H)
-    outline(cr, 7, 40, top=[(0, 9), (0.2, 8.2), (0.5, 6.8), (0.72, 6.8), (0.9, 7.6), (1, 9.4)],
-            bot=[(0, 10.6), (0.2, 11.8), (0.5, 13.4), (0.72, 13.2), (0.9, 12.2), (1, 10)])
+    outline(cr, 7, 40, top=[(0, 9), (0.2, 8.2), (0.45, 6.8), (0.6, 6.9), (0.78, 7.4), (0.92, 8.4), (1, 9.4)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 10.6), (0.2, 11.8), (0.45, 13.4), (0.6, 13.2), (0.78, 12.4), (0.92, 11.2), (1, 10.2)])   # the head tapering
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (38, 26, 205), (76, 8, 250), (90, 3, 240)
-    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.72) else (back if v < 0.4 + 0.06 * ((x + y) % 2) else flank))
+    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.72) else (back if v < 0.4 + hd(u) + 0.06 * ((x + y) % 2) else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark([(x, ypos(cr, x, 0.32)) for x in range(at(cr, 0.06), at(cr, 0.84))], fixed=C(66, 12, 280))   # violet sheen line
     V.apply(); finish(cr)
     eye_at(cr, 0.9, 0.38, C(80, 6, 240))

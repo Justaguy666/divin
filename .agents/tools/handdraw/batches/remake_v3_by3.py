@@ -9,6 +9,7 @@ usage: python remake_v3_by3.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import at, ypos, outline, narrow_mouth
@@ -78,7 +79,7 @@ def bluegill(f):
     narrow_mouth(cr, 2)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -2, -1), frac=0.45)
     back, flank, breast = (48, 22, 160), (58, 20, 150), (72, 46, 80)
-    V.fill(lambda x, y, u, v: breast if (u > 0.4 and mixed_edge(x, y, u, v, 0.72)) else (back if v < 0.22 else flank))
+    V.fill(lambda x, y, u, v: breast if mixed_edge(x, y, u, v, 0.72 + 0.32 * max(0.0, (0.62 - u) / 0.4)) else (back if v < 0.22 else flank))   # Khoi 28 Nov: the zone tapers out, no vertical cut
     for u in (0.16, 0.28, 0.4, 0.52, 0.64): V.mark(vbar(cr, u, 0.08, 0.7, w=2), dk=-3)                # dusky bars
     xc = at(cr, 0.92); V.mark([(xc, ypos(cr, xc, 0.7)), (xc - 1, ypos(cr, xc - 1, 0.74)), (xc + 1, ypos(cr, xc + 1, 0.66))],
                               fixed=C(54, 34, 250))                                                      # blue chin
@@ -198,7 +199,7 @@ def white_crappie(f):
     narrow_mouth(cr, 4, drop=-0.6)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.45)
     back, flank, belly = (66, 16, 120), (80, 6, 140), (88, 4, 110)
-    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.78) else (back if v < 0.24 else flank))
+    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.78) else (back if v < 0.24 + hd(u) else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     for u in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7): V.mark(vbar(cr, u, 0.06, 0.62), dk=-3)              # faint bars
     V.mark(dots(cr, 0.08, 0.7, 0.1, 0.5, 3, 3, seed=84), dk=-2)
     V.apply(); finish(cr)

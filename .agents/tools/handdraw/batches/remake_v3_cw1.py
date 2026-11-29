@@ -82,8 +82,8 @@ def poor_cod(f):
 def goldsinny_wrasse(f):
     W, H = 34, 18
     cr = Creature(W, H)
-    outline(cr, 5, 29, top=[(0, 8), (0.2, 7.4), (0.5, 6.4), (0.75, 6.2), (0.92, 6.8), (1, 8.4)],
-            bot=[(0, 9.8), (0.2, 10.6), (0.5, 11.6), (0.75, 11.6), (0.93, 10.8), (1, 9.4)])
+    outline(cr, 5, 29, top=[(0, 8.2), (0.2, 7.6), (0.45, 6.8), (0.6, 6.7), (0.8, 7.1), (0.93, 7.8), (1, 8.5)],   # real proportions: a slim
+            bot=[(0, 9.6), (0.2, 10.4), (0.45, 11.2), (0.6, 11.2), (0.8, 10.7), (0.93, 10), (1, 9.2)])   # little wrasse, pointed snout
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (56, 40, 60), (66, 36, 68), (80, 20, 80)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.72) else (back if v < 0.34 else flank))
@@ -112,8 +112,8 @@ def goldsinny_wrasse(f):
 def rock_cook_wrasse(f):
     W, H = 30, 20
     cr = Creature(W, H)
-    outline(cr, 6, 26, top=[(0, 8.6), (0.2, 7.6), (0.5, 5.8), (0.72, 5.6), (0.9, 6.4), (1, 8.6)],
-            bot=[(0, 10.6), (0.2, 11.8), (0.5, 13.4), (0.75, 13.2), (0.92, 12), (1, 10)])
+    outline(cr, 6, 26, top=[(0, 8.6), (0.2, 7.6), (0.45, 5.8), (0.58, 5.6), (0.76, 6.2), (0.9, 7.4), (1, 8.8)],   # real proportions:
+            bot=[(0, 10.6), (0.2, 11.8), (0.45, 13.4), (0.6, 13.3), (0.8, 12.4), (0.93, 11.2), (1, 10)])   # wrasse snout
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (46, 22, 140), (56, 18, 120), (76, 12, 90)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.72) else (back if v < 0.36 else flank))
@@ -142,8 +142,8 @@ def rock_cook_wrasse(f):
 def corkwing_wrasse(f):
     W, H = 34, 22
     cr = Creature(W, H)
-    outline(cr, 6, 30, top=[(0, 9.6), (0.18, 8.4), (0.45, 5.8), (0.68, 5.2), (0.86, 6), (1, 9)],
-            bot=[(0, 12), (0.18, 13.6), (0.45, 15.6), (0.7, 15.6), (0.9, 14), (1, 11.2)])
+    outline(cr, 6, 30, top=[(0, 9.6), (0.18, 8.4), (0.42, 5.8), (0.55, 5.3), (0.72, 5.9), (0.88, 7.4), (1, 9.4)],   # real proportions:
+            bot=[(0, 12), (0.18, 13.6), (0.42, 15.4), (0.56, 15.6), (0.76, 14.6), (0.92, 12.8), (1, 11.4)])   # wrasse snout
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (46, 26, 105), (54, 24, 95), (70, 20, 85)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.74) else (back if v < 0.34 else flank))

@@ -7,6 +7,7 @@ usage: python remake_v3_by2.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
@@ -81,7 +82,7 @@ def taillight_shiner(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.46)
     back, silver, belly = (64, 22, 95), (84, 6, 200), (88, 4, 100)
-    V.fill(lambda x, y, u, v: back if v < 0.34 else (belly if v > 0.76 else silver))
+    V.fill(lambda x, y, u, v: back if v < 0.34 + hd(u) else (belly if v > 0.76 else silver))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(dots(cr, 0.1, 0.8, 0.0, 0.3, 3, 2), dk=-1)
     V.mark(line_at(cr, 0.12, 0.84, 0.48), dk=-2)
     xs = at(cr, 0.02)

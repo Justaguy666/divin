@@ -1,0 +1,101 @@
+# expected fin set per species, from the species' real anatomy (29 Nov 2026).  Only what differs from the default fish
+# (one dorsal, no adipose) is written; an / pv / ca are checked only where given.
+# tokens: d2 = dorsal fins (adipose not counted), d? = do not check the dorsal count, ad1 = has an adipose fin,
+#         an=long|fan|short|none, pv0|pv1 = pelvic fins absent|present, ca=f (forked/emarginate) | ca=r (rounded/truncate/pointed),
+#         skip = not a ray-finned fish with a normal fin set (invertebrates, turtles, amphibians, sharks, rays, eels, flatfish...)
+@ac baicalia_snail skip; benedictia_snail skip; blue_baikal_amphipod skip; giant_spiny_amphipod skip; baikal_sturgeon d?;
+baikal_whitefish ad1 ca=f; big_golomyanka pv0 an=long d?; biwa_giant_catfish an=long d?; biwa_higai ca=f; biwa_rock_catfish an=long d?;
+biwa_trout ad1; biwa_yoshinobori d2 ca=r; black_grayling ad1 ca=f; burbot d2 an=long ca=r; coregonus_pidschian ad1 ca=f;
+deepwater_sculpin d2; fat_sculpin d2; frolikha_char ad1; gengoro_buna ca=f; honmoroko ca=f; isaza_goby d2 ca=r; khovsgol_grayling ad1 ca=f;
+koayu ad1 ca=f; lenok ad1; longfin_sculpin d2; nigorobuna ca=f; ohrid_belvica ca=f; ohrid_roach ca=f; ohrid_spined_loach skip;
+ohrid_spirlin ca=f; ohrid_trout ad1; omul ad1 ca=f; sevan_khramulya ca=f; sevan_trout ad1; siberian_dace ca=f; small_golomyanka pv0 an=long d?;
+stone_sculpin d2; taimen ad1; white_grayling ad1 ca=f; yellowfin_sculpin d2
+@ap amboina_box_turtle skip; asian_apple_snail skip; assassin_snail skip; red_nose_shrimp skip; swamp_crab skip; vampire_crab skip;
+false_gharial skip; eel_catfish skip; peacock_eel skip; shelfords_loach skip; paedocypris d?; asian_arowana an=long ca=r;
+bangka_snakehead an=long ca=r; blue_axelrodi_rasbora ca=f; bornean_halfbeak d?; bornean_knifefish an=long d?; brittans_rasbora ca=f;
+butter_catfish an=long d?; chocolate_gourami an=long; climbing_perch ca=r; clown_rasbora ca=f; eyespot_rasbora ca=f; forest_snakehead an=long ca=r;
+giant_gourami an=long; glass_catfish an=long d?; indonesian_leaf_fish ca=r; indonesian_tiger_perch d?; java_combtail an=long ca=r;
+johor_barb ca=f; licorice_gourami an=long ca=r; nebulous_leaf_fish ca=r; persephone_betta an=long ca=r; pikehead d?; red_tail_puffer pv0 ca=r;
+redline_rasbora ca=f; snakeskin_gourami an=long; spotted_rasbora ca=f; walking_catfish an=long d?; white_edged_betta an=long ca=r;
+wine_red_betta an=long ca=r
+@by alligator_snapping_turtle skip; american_alligator skip; blue_crab skip; macrobrachium_ohione skip; mississippi_grass_shrimp skip;
+mississippi_map_turtle skip; procambarus_zonangulus skip; razorback_musk_turtle skip; red_swamp_crawfish skip; lesser_siren skip; hogchoker skip;
+tadpole_madtom skip; paddlefish d?; alligator_gar ca=r; bigmouth_buffalo ca=f; blackstripe_topminnow ca=r; bowfin ca=r; brook_silverside d2 ca=f;
+channel_catfish ad1 ca=f; cypress_darter d2; flathead_catfish ad1; freshwater_drum ca=r; golden_topminnow ca=r; largemouth_bass d?;
+longnose_gar ca=r; pirate_perch ca=r; pugnose_minnow ca=f; sailfin_shiner ca=f; spotted_gar ca=r; taillight_shiner ca=f; threadfin_shad ca=f
+@bb cherabin skip; cherax_destructor skip; freshwater_whipray skip; glass_shrimp skip; mary_river_turtle skip; northern_snake_necked_turtle skip;
+northern_snapping_turtle skip; notopala_river_snail skip; pig_nosed_turtle skip; redclaw_crayfish skip; tadpole_shrimp skip; freshwater_sawfish skip;
+australian_lungfish skip; hyrtls_tandan skip; rendahls_catfish skip; freshwater_longtom d?; snub_nosed_garfish d?; barramundi d? ca=r;
+black_banded_rainbowfish d2 an=long; bony_bream ca=f; checkered_rainbowfish d2 an=long; delicate_blue_eye d2; empire_gudgeon d2 ca=r;
+exquisite_rainbowfish d2 an=long; fly_specked_hardyhead d2 ca=f; midgleys_carp_gudgeon d2 ca=r; mouth_almighty d2; northern_saratoga an=long ca=r;
+oxeye_tarpon ca=f; pacific_blue_eye d2; purple_spotted_gudgeon d2 ca=r; salmon_tailed_catfish ad1 ca=f; sleepy_cod d2 ca=r; spotted_blue_eye d2;
+western_rainbowfish d2 an=long
+@bw amazon_crab skip; apple_snail skip; freshwater_stingray skip; wood_shrimp skip; banjo_catfish d?; altum_angelfish an=long;
+banded_leporinus ad1 ca=f; black_ghost_knifefish d0 an=long pv0; black_neon_tetra ad1 ca=f; black_phantom_tetra ad1; bleeding_heart_tetra ad1;
+bumblebee_catfish ad1; cardinal_tetra ad1 ca=f; clown_pleco ad1; diamond_tetra ad1; glass_bloodfin ad1; green_neon_tetra ad1; hemiodus ad1 ca=f;
+leaf_fish ca=r; marbled_hatchetfish an=long; penguin_tetra ad1; pygmy_cory ad1; red_phantom_tetra ad1; ruby_tetra ad1; silver_arowana an=long ca=r;
+silver_dollar ad1 an=long; spotted_headstander ad1; spotted_raphael ad1; sterbai_cory ad1
+@cs cambeva skip; florida_cave_crayfish skip; loggerhead_musk_turtle skip; pantanal_crab skip; rasp_elimia skip; southern_flounder skip;
+toad_headed_turtle skip; gulf_sturgeon d?; banded_knifefish d0 an=long pv0; buenos_aires_tetra ad1 ca=f; cascarudo ad1; cascudo ad1;
+coastal_shiner ca=f; common_snook d2 ca=f; curimbata ad1 ca=f; fat_sleeper d2 ca=r; florida_gar ca=r; golden_dorado ad1 ca=f; ironcolor_shiner ca=f;
+lake_chubsucker ca=f; moenkhausia_bonita ad1 ca=f; pacu ad1 ca=f; pintado ad1 ca=f; piracanjuba ad1 ca=f; piraputanga ad1 ca=f; striped_mullet d2 ca=f;
+suwannee_bass d?; swamp_darter d2; three_spot_piau ad1 ca=f; tidewater_silverside d2 ca=f; yellowtail_lambari ad1 ca=f
+@fs appalachian_brook_crayfish skip; cambarus_robustus skip; eastern_musk_turtle skip; elliptio_complanata skip; hellbender skip; mudpuppy skip;
+rusty_crayfish skip; northern_madtom skip; stonecat skip; american_brook_lamprey skip; american_shad ca=f; blacknose_dace ca=f; bluehead_chub ca=f;
+central_mudminnow ca=r; central_stoneroller ca=f; creek_chub ca=f; fallfish ca=f; fantail_darter d2 ca=r; greenside_darter d2; logperch d2;
+longnose_dace ca=f; mottled_sculpin d2; muskellunge ca=f; northern_hog_sucker ca=f; rainbow_darter d2; redline_darter d2; river_redhorse ca=f;
+rosyface_shiner ca=f; rosyside_dace ca=f; saffron_shiner ca=f; salvelinus_fontinalis ad1; sauger d2; smallmouth_bass d?; southern_redbelly_dace ca=f;
+tangerine_darter d2; tessellated_darter d2; walleye d2; warpaint_shiner ca=f; white_sucker ca=f
+@hs annamia_normani skip; atyopsis_moluccensis skip; beaufortia_kweichowensis skip; brotia_pagodula skip; clithon_corona skip;
+gastromyzon_punctulatus skip; homaloptera_orthogoniata skip; liobagrus_styani skip; macrobrachium_nipponense skip; paramesotriton_deloustali skip;
+platysternon_megacephalum skip; pseudogastromyzon_cheni skip; schistura_balteata skip; schistura_mahnerti skip; sewellia_lineolata skip;
+sinopotamon_yangtsekiense skip; sulcospira_hainanensis skip; vanmanenia_pingchowensis skip; mastacembelus_armatus skip; tanichthys_micagemmae d?;
+acrossocheilus_fasciatus ca=f; akysis_vespa ad1; badis_ruber ca=r; botia_almorhae ca=f; channa_bleheri an=long ca=r pv0; danio_choprae ca=f;
+danio_kyathit ca=f; danio_tinwini ca=f; dawkinsia_denisonii ca=f; devario_aequipinnatus ca=f; garra_flavatra ca=f; glyptothorax_trilineatus ad1 ca=f;
+hampala_macrolepidota ca=f; opsariichthys_bidens ca=f; pethia_nigrofasciata ca=f; rhinogobius_zhoui d2 ca=r; sicyopterus_lagocephalus d2;
+stiphodon_ornatus d2; tor_putitora ca=f; zacco_platypus ca=f
+@kp japanese_crayfish skip; japanese_pond_turtle skip; lake_prawn skip; mystery_snail skip; sawagani skip; semisulcospira skip; butterfly_koi d?;
+asagi ca=f; kohaku ca=f; taisho_sanke ca=f; showa ca=f; yamabuki_ogon ca=f; wild_carp ca=f; comet_goldfish ca=f; shubunkin d?; black_moor d?;
+oranda d?; pearlscale d?; ryukin d?; ranchu d0; dark_chub ca=f; dojo_loach ca=r; japanese_bitterling ca=f; japanese_catfish an=long d?;
+japanese_dace ca=f; orange_medaka an=long; rhinogobius d2 ca=r; tamoroko ca=f; white_spotted_char ad1; yamame ad1
+@ms axolotl skip; chinese_fire_bellied_newt skip; chinese_softshell_turtle skip; eriocheir_sinensis skip; european_pond_turtle skip;
+great_crested_newt skip; noble_crayfish skip; pila_conica skip; somanniathelphusa_sinensis skip; european_weatherfish skip; stone_loach skip;
+asian_swamp_eel skip; european_eel skip; ninespine_stickleback skip; three_spined_stickleback skip; tench d?; amur_sleeper d2 ca=r;
+black_bullhead ad1; clown_featherback an=long d?; crucian_carp ca=f; european_bitterling ca=f; european_bullhead d2 ca=r; european_perch d2 ca=f;
+golden_shiner ca=f; grass_pickerel ca=f; medaka an=long; northern_pike ca=f; northern_redbelly_dace ca=f; northern_snakehead an=long ca=r;
+paradise_fish an=long; rosy_bitterling ca=f; rudd ca=f; sunbleak ca=f; topmouth_gudgeon ca=f; wels_catfish an=long d?
+@mr chinese_mystery_snail skip; chinese_pond_mussel skip; giant_river_prawn skip; matamata skip; snail_eating_turtle skip; marbled_lungfish skip;
+south_american_lungfish skip; nile_bichir skip; silver_arowana skip; chinese_mitten_crab skip; chinese_sturgeon d?; siamese_tigerfish d?;
+african_arowana an=long ca=r; arapaima an=long ca=r; asian_redtail_catfish ad1 ca=f; bighead_carp ca=f; chinese_sucker ca=f; electric_catfish d0 ad1 ca=r;
+elephantfish ca=f; giant_barb ca=f; giant_snakehead an=long ca=r; grass_carp ca=f; jullien_golden_carp ca=f; mekong_giant_catfish ad1 ca=f;
+red_bellied_piranha ad1; redtail_catfish ad1; silver_carp ca=f; soldier_river_barb ca=f; striped_catfish ad1 ca=f; tigerfish ad1 ca=f;
+wallago an=long d?; yellow_catfish ad1; payara ad1 an=fan ca=f
+@pf amano_shrimp skip; caridina_cantonensis skip; cherry_shrimp skip; ghost_shrimp skip; mystery_snail skip; nerite_snail skip; ramshorn_snail skip;
+kuhli_loach skip; angelfish an=long; betta an=long ca=r; boesemani_rainbow d2 an=long; bristlenose_pleco ad1; cherry_barb ca=f; chili_rasbora ca=f;
+congo_tetra ad1; crossocheilus_siamensis ca=f; dwarf_gourami an=long; ember_tetra ad1 ca=f; harlequin_rasbora ca=f; honey_gourami an=long;
+neon_rainbow d2 an=long; neon_tetra ad1; panda_cory ad1; pea_puffer pv0; pearl_gourami an=long; rummy_nose_tetra ad1 ca=f; serpae_tetra ad1;
+sparkling_gourami an=long; threadfin_rainbow d2 an=long; tiger_barb ca=f; white_cloud_minnow ca=f; yasuhikotakia_sidthimunki ca=f; zebra_danio ca=f
+@rl limnocaridina skip; neothauma skip; pelusios skip; platythelphusa skip; potamonautes skip; tiphobia skip; spiny_eel skip; nile_perch d?;
+lates_mariae d?; synodontis_multipunctatus ad1; synodontis_petricola ad1; tanganyika_sardine ca=f; usipa ca=f
+@rr river_crab skip; river_limpet skip; river_nerite skip; stone_crayfish skip; white_clawed_crayfish skip; balkan_terrapin skip; gammarus skip;
+mayfly_nymph skip; stonefly_nymph skip; pearl_mussel skip; golden_spined_loach skip; river_lamprey skip; sterlet d?; asp ca=f; atlantic_salmon ad1;
+barbel ca=f; bleak ca=f; brown_trout ad1; chub ca=f; dace ca=f; danube_roach ca=f; eurasian_minnow ca=f; european_grayling ad1 ca=f; gudgeon ca=f;
+huchen ad1; ide ca=f; marble_trout ad1; mediterranean_barbel ca=f; nase ca=f; softmouth_trout ad1; souffia ca=f; streber d2; zingel d2;
+freshwater_blenny ca=r; round_goby d2 ca=r; zander d2
+@cw common_cuttlefish skip; common_hermit_crab skip; common_whelk skip; edible_crab skip; european_lobster skip; montagus_sea_snail skip;
+northern_shrimp skip; orange_footed_sea_cucumber skip; squat_lobster skip; thornback_ray skip; atlantic_halibut skip; monkfish skip; lumpfish skip;
+snake_pipefish skip; spiny_dogfish skip; fifteen_spined_stickleback skip; john_dory skip; radiated_shanny skip; rock_gunnel skip; sea_raven d?;
+atlantic_cod d3; haddock d3; pollock d3; poor_cod d3; ling d2; atlantic_herring ca=f; atlantic_mackerel d2 ca=f; atlantic_wolffish pv0 an=long ca=r;
+black_goby d2 ca=r; two_spotted_goby d2; lesser_sandeel pv0 ca=f; red_gurnard d2; shorthorn_sculpin d2
+@ce boxer_crab skip; chromodoris_annae skip; flamboyant_cuttlefish skip; harlequin_shrimp skip; peacock_mantis_shrimp skip; skunk_cleaner_shrimp skip;
+ribbontail_ray skip; spotted_eagle_ray skip; hawksbill_turtle skip; tasselled_wobbegong skip; clown_frogfish skip; leaf_scorpionfish skip;
+yellow_seahorse skip; ribbon_eel skip; trumpetfish skip; blacktip_reef_shark skip; clown_triggerfish d?; picasso_triggerfish d?;
+porcupinefish pv0 ca=r; yellow_boxfish pv0 ca=r; mandarin_dragonet d2
+@sp skip_all_but barreleye blue_chimaera ghost_catshark giant_grenadier orange_roughy patagonian_toothfish sablefish shortspine_thornyhead fangtooth;
+blue_chimaera skip; ghost_catshark skip; giant_grenadier d? an=long; patagonian_toothfish d2; sablefish d2 ca=f; barreleye d?; fangtooth d?;
+orange_roughy d?; shortspine_thornyhead d?
+@uc banded_coral_shrimp skip; caribbean_spiny_lobster skip; common_octopus skip; giant_isopod skip; hawaiian_red_shrimp skip;
+mediterranean_spider_crab skip; slipper_lobster skip; trumpet_triton skip; european_conger skip; spotted_moray skip; cuban_cave_cusk_eel skip;
+black_cave_brotula skip; pearlfish skip; nurse_shark skip; sand_tiger_shark skip; madeira_rockfish skip; blackface_blenny skip; dwarf_lionfish skip;
+atlantic_tarpon ca=f; bentuvias_goby d2 ca=r; leopard_spotted_goby d2 ca=r; liechtensteins_goby d2 ca=r; steinitzs_cave_goby d2 ca=r; forkbeard d2;
+red_cardinalfish d2; sawcheek_cardinalfish d2; swallowtail_seaperch ca=f; yellowtail_snapper ca=f

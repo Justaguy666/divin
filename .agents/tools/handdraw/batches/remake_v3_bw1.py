@@ -80,7 +80,8 @@ def black_neon(f):
     V = Vol(cr, top=(-1,), belly=(-2, -1), frac=0.3)
     V.fill(lambda x, y, u, v: (62, 22, 85) if v < 0.42 else ((70, 8, 90) if (v > 0.84 and u > 0.66) else (20, 6, 80)))
     V.mark([(x, ypos(cr, x, 0.42)) for x in range(at(cr, 0.04), at(cr, 0.84))], mat=(86, 26, 150))   # the green-white line
-    V.mark([(x, y) for x in range(at(cr, 0.7), cr.x1 + 1) for y in range(ypos(cr, x, 0.45), cr.prof[x][1] + 1)], mat=(66, 10, 90))
+    V.mark([(x, y) for x in range(at(cr, 0.66), cr.x1 + 1) for y in range(ypos(cr, x, 0.45), cr.prof[x][1] + 1)
+            if (x - cr.x0) / (cr.x1 - cr.x0) > 0.84 - 0.3 * ((y - cr.prof[x][0]) / max(1, cr.prof[x][1] - cr.prof[x][0]) - 0.45)], mat=(66, 10, 90))   # Khoi 28 Nov: the zone tapers out, no vertical cut
     V.apply(); finish(cr)
     eye_at(cr, 0.86, 0.36, C(50, 50, 32))                                                              # the red-topped eye
     fins = minnow_fins(cr, f, tail=(6, 5.5), dors=(0.46, 0.58, 4.6), anal=(0.12, 0.38, 3.6))

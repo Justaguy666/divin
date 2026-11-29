@@ -1,0 +1,854 @@
+{
+ "ac_baikal_whitefish": {
+  "col": [
+   145,
+   167,
+   160
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 9,
+  "x": [
+   15,
+   16
+  ]
+ },
+ "ac_big_golomyanka": {
+  "fin": "anal (long, low)",
+  "script": "batches/finfix_groupA.py"
+ },
+ "ac_biwa_trout": {
+  "col": [
+   173,
+   194,
+   200
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   2
+  ],
+  "room": 16,
+  "x": [
+   17,
+   18,
+   19
+  ]
+ },
+ "ac_black_grayling": {
+  "col": [
+   118,
+   95,
+   136
+  ],
+  "fin": "adipose",
+  "heights": [
+   2
+  ],
+  "room": 1,
+  "x": [
+   12
+  ]
+ },
+ "ac_fat_sculpin": {
+  "fin": "dorsals separated (cut x[19])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "ac_frolikha_char": {
+  "col": [
+   130,
+   152,
+   135
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 11,
+  "x": [
+   16,
+   17
+  ]
+ },
+ "ac_khovsgol_grayling": {
+  "col": [
+   117,
+   82,
+   126
+  ],
+  "fin": "adipose",
+  "heights": [
+   2
+  ],
+  "room": 1,
+  "x": [
+   12
+  ]
+ },
+ "ac_lenok": {
+  "col": [
+   194,
+   182,
+   144
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 13,
+  "x": [
+   15,
+   16
+  ]
+ },
+ "ac_longfin_sculpin": {
+  "fin": "dorsals separated (cut x[22])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "ac_omul": {
+  "col": [
+   168,
+   190,
+   199
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 10,
+  "x": [
+   15,
+   16
+  ]
+ },
+ "ac_sevan_trout": {
+  "col": [
+   174,
+   182,
+   165
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   2
+  ],
+  "room": 16,
+  "x": [
+   17,
+   18,
+   19
+  ]
+ },
+ "ac_small_golomyanka": {
+  "fin": "anal (long, low)",
+  "script": "batches/finfix_groupA.py"
+ },
+ "ac_taimen": {
+  "col": [
+   144,
+   155,
+   149
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   3,
+   2
+  ],
+  "room": 22,
+  "x": [
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "ac_yellowfin_sculpin": {
+  "fin": "dorsals separated (cut x[24])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "ap_chocolate_gourami": {
+  "fin": "anal (long, deep at the rear)",
+  "script": "batches/finfix_groupA.py"
+ },
+ "ap_climbing_perch": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "ap_licorice_gourami": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "ap_nebulous_leaf_fish": {
+  "fin": "dorsal joined (notch kept)",
+  "script": "batches/finfix_groupEF.py"
+ },
+ "ap_walking_catfish": {
+  "fin": "anal (long, to the tail root); fish 2 px higher",
+  "script": "batches/finfix_groupA.py"
+ },
+ "bw_banded_leporinus": {
+  "col": [
+   143,
+   115,
+   75
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 8,
+  "x": [
+   13,
+   14
+  ]
+ },
+ "bw_black_neon_tetra": {
+  "col": [
+   217,
+   202,
+   182
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 6,
+  "x": [
+   12,
+   13
+  ]
+ },
+ "bw_black_phantom_tetra": {
+  "col": [
+   93,
+   72,
+   49
+  ],
+  "fin": "adipose",
+  "heights": [
+   2
+  ],
+  "room": 1,
+  "x": [
+   10
+  ]
+ },
+ "bw_bleeding_heart_tetra": {
+  "col": [
+   66,
+   41,
+   28
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 3,
+  "x": [
+   10,
+   11
+  ]
+ },
+ "bw_bumblebee_catfish": {
+  "col": [
+   174,
+   135,
+   51
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 8,
+  "x": [
+   10,
+   11
+  ]
+ },
+ "bw_cardinal_tetra": {
+  "col": [
+   243,
+   218,
+   179
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 5,
+  "x": [
+   10,
+   11
+  ]
+ },
+ "bw_clown_pleco": {
+  "col": [
+   195,
+   135,
+   51
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 5,
+  "x": [
+   10,
+   11
+  ]
+ },
+ "bw_diamond_tetra": {
+  "col": [
+   219,
+   196,
+   193
+  ],
+  "fin": "adipose",
+  "heights": [
+   2
+  ],
+  "room": 1,
+  "x": [
+   10
+  ]
+ },
+ "bw_glass_bloodfin": {
+  "fin": "dorsal+adipose",
+  "script": "batches/finfix_glass_bloodfin.py"
+ },
+ "bw_green_neon_tetra": {
+  "col": [
+   217,
+   202,
+   182
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 7,
+  "x": [
+   11,
+   12
+  ]
+ },
+ "bw_hemiodus": {
+  "col": [
+   240,
+   215,
+   187
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 7,
+  "x": [
+   13,
+   14
+  ]
+ },
+ "bw_leaf_fish": {
+  "fin": "spiny dorsal added",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "bw_penguin_tetra": {
+  "col": [
+   217,
+   202,
+   182
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 6,
+  "x": [
+   12,
+   13
+  ]
+ },
+ "bw_pygmy_cory": {
+  "col": [
+   66,
+   41,
+   28
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 4,
+  "x": [
+   13,
+   14
+  ]
+ },
+ "bw_ruby_tetra": {
+  "col": [
+   238,
+   101,
+   71
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 3,
+  "x": [
+   12,
+   13
+  ]
+ },
+ "bw_silver_dollar": {
+  "col": [
+   240,
+   215,
+   187
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 6,
+  "x": [
+   14,
+   15
+  ]
+ },
+ "bw_spotted_headstander": {
+  "col": [
+   206,
+   183,
+   142
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 3,
+  "x": [
+   10,
+   11
+  ]
+ },
+ "bw_spotted_raphael": {
+  "col": [
+   79,
+   53,
+   39
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 9,
+  "x": [
+   11,
+   12
+  ]
+ },
+ "bw_sterbai_cory": {
+  "col": [
+   76,
+   52,
+   29
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 6,
+  "x": [
+   9,
+   10
+  ]
+ },
+ "by_brook_silverside": {
+  "fin": "two dorsals",
+  "script": "batches/finfix_groupC.py"
+ },
+ "ce_cleaner_wrasse": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "ce_mandarin_dragonet": {
+  "fin": "dorsals separated (cut x[15])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "ce_ocellaris_clownfish": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "ce_porcupinefish": {
+  "fin": "pectoral moved from under the belly onto the flank",
+  "script": "batches/finfix_groupB.py"
+ },
+ "cs_buenos_aires_tetra": {
+  "col": [
+   196,
+   83,
+   77
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 6,
+  "x": [
+   13,
+   14
+  ]
+ },
+ "cs_cascarudo": {
+  "col": [
+   99,
+   88,
+   74
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 13,
+  "x": [
+   16,
+   17
+  ]
+ },
+ "cs_cascudo": {
+  "col": [
+   172,
+   152,
+   127
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 6,
+  "x": [
+   19,
+   20
+  ]
+ },
+ "cs_curimbata": {
+  "col": [
+   173,
+   172,
+   157
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   2
+  ],
+  "room": 14,
+  "x": [
+   18,
+   19,
+   20
+  ]
+ },
+ "cs_moenkhausia_bonita": {
+  "col": [
+   216,
+   183,
+   121
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 7,
+  "x": [
+   12,
+   13
+  ]
+ },
+ "cs_piracanjuba": {
+  "col": [
+   159,
+   155,
+   138
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   2
+  ],
+  "room": 16,
+  "x": [
+   18,
+   19,
+   20
+  ]
+ },
+ "cs_piraputanga": {
+  "col": [
+   138,
+   165,
+   170
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   3,
+   2
+  ],
+  "room": 15,
+  "x": [
+   17,
+   18,
+   19
+  ]
+ },
+ "cs_three_spot_piau": {
+  "col": [
+   181,
+   177,
+   159
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 12,
+  "x": [
+   17,
+   18
+  ]
+ },
+ "cs_tidewater_silverside": {
+  "fin": "two dorsals enlarged",
+  "script": "batches/finfix_groupD.py"
+ },
+ "cw_poor_cod": {
+  "fin": "dorsals separated (cut x[17])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "cw_two_spotted_goby": {
+  "fin": "dorsals separated (cut x[14])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "hs_badis_ruber": {
+  "fin": "dorsal joined (notch kept)",
+  "script": "batches/finfix_groupEF.py"
+ },
+ "hs_channa_bleheri": {
+  "fin": "pelvic fins removed",
+  "script": "batches/finfix_groupB.py"
+ },
+ "hs_stiphodon_ornatus": {
+  "fin": "dorsals separated (cut x[16])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "kp_dojo_loach": {
+  "fin": "dorsal",
+  "script": "batches/finfix_groupC.py"
+ },
+ "mr_african_arowana": {
+  "fin": "dorsal + anal lengthened forward",
+  "script": "batches/finfix_groupA.py"
+ },
+ "mr_red_bellied_piranha": {
+  "col": [
+   84,
+   96,
+   103
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 5,
+  "x": [
+   8,
+   9
+  ]
+ },
+ "ms_ruffe": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "pf_bristlenose_pleco": {
+  "col": [
+   138,
+   116,
+   94
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   2
+  ],
+  "room": 4,
+  "x": [
+   8,
+   9
+  ]
+ },
+ "pf_chili_rasbora": {
+  "fin": "forked caudal",
+  "script": "batches/finfix_groupEF.py"
+ },
+ "pf_congo_tetra": {
+  "col": [
+   213,
+   205,
+   229
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 2,
+  "x": [
+   12,
+   13
+  ]
+ },
+ "pf_ember_tetra": {
+  "col": [
+   253,
+   149,
+   61
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 3,
+  "x": [
+   13,
+   14
+  ]
+ },
+ "pf_neon_tetra": {
+  "col": [
+   207,
+   230,
+   233
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 7,
+  "x": [
+   9,
+   10
+  ]
+ },
+ "pf_panda_cory": {
+  "col": [
+   249,
+   245,
+   242
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 9,
+  "x": [
+   9,
+   10
+  ]
+ },
+ "pf_rummy_nose_tetra": {
+  "col": [
+   213,
+   229,
+   229
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 4,
+  "x": [
+   11,
+   12
+  ]
+ },
+ "pf_serpae_tetra": {
+  "col": [
+   109,
+   93,
+   93
+  ],
+  "fin": "adipose",
+  "heights": [
+   2,
+   1
+  ],
+  "room": 2,
+  "x": [
+   11,
+   12
+  ]
+ },
+ "pf_threadfin_rainbow": {
+  "fin": "dorsals separated (cut x[23])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "rl_usipa": {
+  "fin": "dorsal + deeper caudal fork",
+  "script": "batches/finfix_groupC.py"
+ },
+ "sp_fangtooth": {
+  "fin": "long dorsal completed",
+  "script": "batches/finfix_groupE2.py"
+ },
+ "uc_leopard_spotted_goby": {
+  "fin": "dorsals separated (cut x[17])",
+  "script": "batches/finfix_groupD.py"
+ },
+ "uc_swallowtail_seaperch": {
+  "fin": "dorsal joined (notch kept)",
+  "script": "batches/finfix_groupEF.py"
+ },
+ "uc_yellowtail_snapper": {
+  "fin": "dorsal joined (notch kept)",
+  "script": "batches/finfix_groupEF.py"
+ }
+}

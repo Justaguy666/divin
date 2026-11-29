@@ -9,6 +9,7 @@ usage: python remake_v3_cw3.py  -> sheets in hd_paths.OUT"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import at, ypos, outline
@@ -80,8 +81,8 @@ def snake_pipefish(f):
 def lesser_sandeel(f):
     W, H = 40, 14
     cr = Creature(W, H)
-    outline(cr, 5, 37, top=[(0, 6.8), (0.3, 6.2), (0.6, 5.6), (0.85, 5.6), (0.95, 6.2), (1, 7)],
-            bot=[(0, 7.8), (0.3, 8.4), (0.6, 9), (0.85, 8.8), (0.95, 8.2), (1, 7.8)])
+    outline(cr, 5, 37, top=[(0, 6.8), (0.3, 6.0), (0.55, 5.6), (0.75, 5.8), (0.9, 6.4), (1, 7.0)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 7.8), (0.3, 8.6), (0.55, 9), (0.75, 8.8), (0.9, 8.2), (1, 7.6)])                      # a pointed snout
     V = Vol(cr, top=(-1,), belly=(-2, -1), frac=0.44)
     V.fill(lambda x, y, u, v: (40, 24, 190) if v < 0.34 else ((90, 3, 240) if v > 0.7 else (82, 6, 220)))
     V.mark([(x, y) for (x, y) in V.mat if (x + 2 * y) % 5 == 0 and (x * 3 + y) % 4], dk=-1)      # 27 Nov audit: fine scale texture
@@ -103,11 +104,11 @@ def lesser_sandeel(f):
 def atlantic_mackerel(f):
     W, H = 52, 18
     cr = Creature(W, H)
-    outline(cr, 8, 47, top=[(0, 8.2), (0.15, 7.6), (0.45, 5.8), (0.7, 5.4), (0.88, 6), (1, 8)],
-            bot=[(0, 9.4), (0.15, 10.2), (0.45, 12), (0.7, 12), (0.88, 11.2), (1, 9.2)])
+    outline(cr, 8, 47, top=[(0, 8.2), (0.15, 7.6), (0.4, 6.0), (0.52, 5.6), (0.68, 5.9), (0.84, 6.6), (0.95, 7.6), (1, 8.2)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 9.4), (0.15, 10.2), (0.4, 11.8), (0.52, 12), (0.7, 11.6), (0.86, 10.8), (1, 9.4)])                  # a spindle, pointed head
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (58, 34, 180), (82, 8, 220), (92, 3, 200)
-    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.66) else (back if v < 0.46 else flank))
+    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.66) else (back if v < 0.46 + hd(u) else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     for x in range(at(cr, 0.1), at(cr, 0.84), 3):                                                    # wavy tiger bars
         t = cr.prof[x][0]
         V.mark([(x + (1 if k % 2 else 0), t + 1 + k) for k in range(max(1, ypos(cr, x, 0.44) - t))], fixed=C(16, 14, 240))

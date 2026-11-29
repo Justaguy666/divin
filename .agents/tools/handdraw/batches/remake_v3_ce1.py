@@ -48,8 +48,8 @@ def edge_of(pts):
 def ocellaris_clownfish(f):
     W, H = 30, 18
     cr = Creature(W, H)
-    outline(cr, 6, 25, top=[(0, 7.4), (0.2, 6.4), (0.5, 4.8), (0.75, 4.4), (0.92, 5.4), (1, 8)],
-            bot=[(0, 10.6), (0.2, 11.6), (0.5, 12.8), (0.75, 12.8), (0.93, 11.6), (1, 9.6)])
+    outline(cr, 6, 25, top=[(0, 7.4), (0.2, 6.2), (0.45, 4.7), (0.6, 4.5), (0.78, 5.0), (0.92, 6.4), (1, 8.2)],
+            bot=[(0, 10.6), (0.2, 11.7), (0.45, 12.8), (0.62, 12.8), (0.8, 12.2), (0.93, 11.2), (1, 9.6)])   # oval, deepest mid-body (28 Nov)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     V.fill(lambda x, y, u, v: (66, 70, 58))
     W_, K_ = C(94, 4, 250), C(16, 6, 40)
@@ -126,8 +126,8 @@ def royal_gramma(f):
 def cleaner_wrasse(f):
     W, H = 30, 10
     cr = Creature(W, H)
-    outline(cr, 4, 26, top=[(0, 4.6), (0.3, 3.4), (0.65, 2.8), (0.88, 3.2), (1, 4.6)],
-            bot=[(0, 5.6), (0.3, 6.6), (0.65, 7), (0.9, 6.4), (1, 5.2)])
+    outline(cr, 4, 26, top=[(0, 4.6), (0.3, 3.4), (0.55, 2.9), (0.75, 3.1), (0.9, 3.8), (1, 4.8)],   # real proportions:
+            bot=[(0, 5.6), (0.3, 6.6), (0.55, 7), (0.75, 6.8), (0.9, 6.0), (1, 5.2)])                 # a pointed snout
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.42)                                         # Khoi 27 Nov: house belly steps
     V.fill(lambda x, y, u, v: (64, 30, 270) if u < 0.3 and v < 0.5 else (86, 10, 240))
     stripe = [(x, y) for (x, y) in V.mat
@@ -197,8 +197,8 @@ def blue_green_chromis(f):
 def lyretail_anthias(f):
     W, H = 32, 18
     cr = Creature(W, H)
-    outline(cr, 7, 26, top=[(0, 8.6), (0.25, 7.4), (0.55, 5.8), (0.8, 5.6), (0.94, 6.4), (1, 8.4)],
-            bot=[(0, 10), (0.25, 11.2), (0.55, 12.4), (0.82, 12), (0.95, 10.8), (1, 9.6)])
+    outline(cr, 7, 26, top=[(0, 8.6), (0.25, 7.2), (0.48, 5.8), (0.62, 5.8), (0.8, 6.4), (0.93, 7.4), (1, 8.6)],   # real proportions:
+            bot=[(0, 10), (0.25, 11.2), (0.5, 12.4), (0.66, 12.2), (0.84, 11.2), (0.95, 10.2), (1, 9.6)])   # deepest mid, pointed snout
     V = Vol(cr, top=(-1,), belly=(-2, -1), frac=0.44)
     V.fill(lambda x, y, u, v: (68, 60, 58) if v < 0.7 else (72, 50, 50))
     xe = at(cr, 0.88); V.mark([(xe - k, ypos(cr, xe - k, 0.5 + 0.06 * k)) for k in range(1, 4)], fixed=C(58, 50, 320))   # violet stripe

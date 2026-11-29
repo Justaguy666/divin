@@ -7,6 +7,7 @@ usage: python remake_v3_cs2.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
@@ -210,7 +211,7 @@ def tidewater_silverside(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-2, -1), frac=0.35)
     straw, belly = (76, 14, 100), (80, 8, 95)
-    V.fill(lambda x, y, u, v: straw if v < 0.6 else belly)
+    V.fill(lambda x, y, u, v: straw if v < 0.6 + hd(u) else belly)   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(dots(cr, 0.2, 0.8, 0.0, 0.3, 3, 2), dk=-1)
     edge, stripe = [], []
     for x in range(at(cr, 0.04), at(cr, 0.8)):

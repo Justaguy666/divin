@@ -115,7 +115,7 @@ def salmon_tailed_catfish(f):
 def australian_lungfish(f):
     W, H = 62, 22
     cr = Creature(W, H)
-    body(cr, W, H, L=50, depth=10, m=0.56, ped=0.22, snout=0.46, top_k=0.5, a_tail=2.0, a_head=2.4, bot_tail=2.0, bot_head=2.2,
+    body(cr, W, H, L=50, depth=10, m=0.45, ped=0.22, snout=0.34, top_k=0.5, a_tail=2.0, a_head=1.5, bot_tail=2.0, bot_head=1.4,   # real: deepest mid-body
          x_head=W - 3, yc=9.5)
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)

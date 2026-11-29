@@ -57,9 +57,9 @@ def golden_shiner(f):
     body(cr, W, H, L=34, depth=11, m=0.5, ped=0.3, snout=0.3, top_k=0.48, a_tail=1.5, a_head=1.4, bot_tail=1.5, bot_head=1.8,
          head_drop=-1.0, yc=12)
     narrow_mouth(cr, 3, drop=-0.8)
-    V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)
-    back, gold, belly = (58, 24, 110), (76, 36, 86), (84, 22, 88)
-    V.fill(lambda x, y, u, v: back if v < 0.28 else (belly if v > 0.8 else gold))
+    V = Vol(cr, top=(-1,), belly=(-2, -2, -1), frac=0.44)   # 28 Nov recheck: a softer belly, no bright band above it
+    back, gold = (58, 24, 110), (72, 34, 88)                                                          # 28 Nov recheck: one gold flank, no bright band
+    V.fill(lambda x, y, u, v: back if v < 0.28 else gold)
     V.mark(scales(cr, 0.08, 0.82, 0.0, 0.7, seed=82), dk=-1)
     V.mark([(x, ypos(cr, x, 0.6 - 0.18 * abs((x - cr.x0) / (cr.x1 - cr.x0) - 0.55) / 0.55)) for x in range(at(cr, 0.06), at(cr, 0.84))], dk=-2)   # dipping lateral line
     V.apply(); finish(cr)

@@ -6,6 +6,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from volume import *
+from remake_v3_fs4 import mixed_edge
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
 import finpoly as fp
@@ -27,7 +28,7 @@ def redbreast_sunfish(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -2, -1, -1), frac=0.45)
     flank, back, orange = (62, 28, 92), (61, 26, 100), (65, 58, 52)
-    V.fill(lambda x, y, u, v: orange if (v > 0.6 - 0.12 * max(0.0, u - 0.4) and u > 0.3) else (back if v < 0.22 else flank))
+    V.fill(lambda x, y, u, v: orange if mixed_edge(x, y, u, v, 0.6 - 0.12 * max(0.0, u - 0.4) + 0.42 * max(0.0, (0.46 - u) / 0.32)) else (back if v < 0.22 else flank))   # Khoi 28 Nov: the zone tapers out, no vertical cut
     V.mark(dots(cr, 0.12, 0.74, 0.2, 0.6, 3, 3, jit=0, seed=3), mat=(58, 46, 56))                  # rust spots in rows
     xe = at(cr, 0.79); ye = ypos(cr, xe, 0.4)                                                       # long black ear flap
     flap = [(xe - k, ye) for k in range(6)] + [(xe - k, ye + 1) for k in range(4)]

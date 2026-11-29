@@ -107,8 +107,7 @@ def ohrid_trout(f):
     body(cr, W, H, L=37, depth=11, m=0.5, ped=0.36, snout=0.3, top_k=0.55, a_tail=1.4, a_head=1.7, yc=14)
     narrow_mouth(cr, 3); smooth(cr)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.36)
-    V.fill(lambda x, y, u, v: (48, 22, 95) if v < 0.3 else ((84, 10, 60) if v > 0.76 else (70, 16, 40)))
-    V.mark(line_at(cr, 0.1, 0.8, 0.52, thick=2), mat=(66, 26, 20))                                     # the pink band
+    V.fill(lambda x, y, u, v: (48, 22, 95) if v < 0.3 else (74, 10, 80))                                 # silvery flank, no pink band (28 Nov recheck: S. letnica has none)
     V.mark(dots(cr, 0.08, 0.84, 0.1, 0.62, 3, 3, jit=1, seed=83), fixed=C(22, 8, 60))                  # black spots
     V.mark(dots(cr, 0.2, 0.7, 0.42, 0.6, 6, 4, jit=1, seed=84), fixed=C(50, 50, 32))                    # a few red
     V.apply(); finish(cr)

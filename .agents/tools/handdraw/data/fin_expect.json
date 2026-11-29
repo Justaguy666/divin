@@ -1,0 +1,2565 @@
+{
+"ac_baicalia_snail": {
+"skip": 1
+},
+"ac_baikal_sturgeon": {
+"d": null
+},
+"ac_baikal_whitefish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_benedictia_snail": {
+"skip": 1
+},
+"ac_big_golomyanka": {
+"an": "long",
+"d": null,
+"pv": 0
+},
+"ac_biwa_giant_catfish": {
+"an": "long",
+"d": null
+},
+"ac_biwa_higai": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_biwa_rock_catfish": {
+"an": "long",
+"d": null
+},
+"ac_biwa_trout": {
+"ad": 1
+},
+"ac_biwa_yoshinobori": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"ac_black_grayling": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_blue_baikal_amphipod": {
+"skip": 1
+},
+"ac_burbot": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"ac_coregonus_pidschian": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_deepwater_sculpin": {
+"d": 2
+},
+"ac_fat_sculpin": {
+"d": 2
+},
+"ac_frolikha_char": {
+"ad": 1
+},
+"ac_gengoro_buna": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_giant_spiny_amphipod": {
+"skip": 1
+},
+"ac_honmoroko": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_isaza_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"ac_khovsgol_grayling": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_koayu": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_lenok": {
+"ad": 1
+},
+"ac_longfin_sculpin": {
+"d": 2
+},
+"ac_nigorobuna": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_ohrid_belvica": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_ohrid_roach": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_ohrid_spined_loach": {
+"skip": 1
+},
+"ac_ohrid_spirlin": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_ohrid_trout": {
+"ad": 1
+},
+"ac_omul": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_sevan_khramulya": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_sevan_trout": {
+"ad": 1
+},
+"ac_siberian_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_small_golomyanka": {
+"an": "long",
+"d": null,
+"pv": 0
+},
+"ac_stone_sculpin": {
+"d": 2
+},
+"ac_taimen": {
+"ad": 1
+},
+"ac_white_grayling": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ac_yellowfin_sculpin": {
+"d": 2
+},
+"ap_amboina_box_turtle": {
+"skip": 1
+},
+"ap_asian_apple_snail": {
+"skip": 1
+},
+"ap_asian_arowana": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_assassin_snail": {
+"skip": 1
+},
+"ap_bangka_snakehead": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_blue_axelrodi_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_bornean_halfbeak": {
+"d": null
+},
+"ap_bornean_knifefish": {
+"an": "long",
+"d": null
+},
+"ap_brittans_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_butter_catfish": {
+"an": "long",
+"d": null
+},
+"ap_chocolate_gourami": {
+"an": "long"
+},
+"ap_climbing_perch": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_clown_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_eel_catfish": {
+"skip": 1
+},
+"ap_eyespot_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_false_gharial": {
+"skip": 1
+},
+"ap_forest_snakehead": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_giant_gourami": {
+"an": "long"
+},
+"ap_glass_catfish": {
+"an": "long",
+"d": null
+},
+"ap_indonesian_leaf_fish": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_indonesian_tiger_perch": {
+"d": null
+},
+"ap_java_combtail": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_johor_barb": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_licorice_gourami": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_nebulous_leaf_fish": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_paedocypris": {
+"d": null
+},
+"ap_peacock_eel": {
+"skip": 1
+},
+"ap_persephone_betta": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_pikehead": {
+"d": null
+},
+"ap_red_nose_shrimp": {
+"skip": 1
+},
+"ap_red_tail_puffer": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"pv": 0
+},
+"ap_redline_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_shelfords_loach": {
+"skip": 1
+},
+"ap_snakeskin_gourami": {
+"an": "long"
+},
+"ap_spotted_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ap_swamp_crab": {
+"skip": 1
+},
+"ap_vampire_crab": {
+"skip": 1
+},
+"ap_walking_catfish": {
+"an": "long",
+"d": null
+},
+"ap_white_edged_betta": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ap_wine_red_betta": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"bb_australian_lungfish": {
+"skip": 1
+},
+"bb_barramundi": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": null
+},
+"bb_black_banded_rainbowfish": {
+"an": "long",
+"d": 2
+},
+"bb_bony_bream": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bb_checkered_rainbowfish": {
+"an": "long",
+"d": 2
+},
+"bb_cherabin": {
+"skip": 1
+},
+"bb_cherax_destructor": {
+"skip": 1
+},
+"bb_delicate_blue_eye": {
+"d": 2
+},
+"bb_empire_gudgeon": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"bb_exquisite_rainbowfish": {
+"an": "long",
+"d": 2
+},
+"bb_fly_specked_hardyhead": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"bb_freshwater_longtom": {
+"d": null
+},
+"bb_freshwater_sawfish": {
+"skip": 1
+},
+"bb_freshwater_whipray": {
+"skip": 1
+},
+"bb_glass_shrimp": {
+"skip": 1
+},
+"bb_hyrtls_tandan": {
+"skip": 1
+},
+"bb_mary_river_turtle": {
+"skip": 1
+},
+"bb_midgleys_carp_gudgeon": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"bb_mouth_almighty": {
+"d": 2
+},
+"bb_northern_saratoga": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"bb_northern_snake_necked_turtle": {
+"skip": 1
+},
+"bb_northern_snapping_turtle": {
+"skip": 1
+},
+"bb_notopala_river_snail": {
+"skip": 1
+},
+"bb_oxeye_tarpon": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bb_pacific_blue_eye": {
+"d": 2
+},
+"bb_pig_nosed_turtle": {
+"skip": 1
+},
+"bb_purple_spotted_gudgeon": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"bb_redclaw_crayfish": {
+"skip": 1
+},
+"bb_rendahls_catfish": {
+"skip": 1
+},
+"bb_salmon_tailed_catfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bb_sleepy_cod": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"bb_snub_nosed_garfish": {
+"d": null
+},
+"bb_spotted_blue_eye": {
+"d": 2
+},
+"bb_tadpole_shrimp": {
+"skip": 1
+},
+"bb_western_rainbowfish": {
+"an": "long",
+"d": 2
+},
+"bw_altum_angelfish": {
+"an": "long"
+},
+"bw_amazon_crab": {
+"skip": 1
+},
+"bw_apple_snail": {
+"skip": 1
+},
+"bw_banded_leporinus": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bw_banjo_catfish": {
+"d": null
+},
+"bw_black_ghost_knifefish": {
+"an": "long",
+"d": 0,
+"pv": 0
+},
+"bw_black_neon_tetra": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bw_black_phantom_tetra": {
+"ad": 1
+},
+"bw_bleeding_heart_tetra": {
+"ad": 1
+},
+"bw_bumblebee_catfish": {
+"ad": 1
+},
+"bw_cardinal_tetra": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bw_clown_pleco": {
+"ad": 1
+},
+"bw_diamond_tetra": {
+"ad": 1
+},
+"bw_freshwater_stingray": {
+"skip": 1
+},
+"bw_glass_bloodfin": {
+"ad": 1
+},
+"bw_green_neon_tetra": {
+"ad": 1
+},
+"bw_hemiodus": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"bw_leaf_fish": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"bw_marbled_hatchetfish": {
+"an": "long"
+},
+"bw_penguin_tetra": {
+"ad": 1
+},
+"bw_pygmy_cory": {
+"ad": 1
+},
+"bw_red_phantom_tetra": {
+"ad": 1
+},
+"bw_ruby_tetra": {
+"ad": 1
+},
+"bw_silver_arowana": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"bw_silver_dollar": {
+"ad": 1,
+"an": "long"
+},
+"bw_spotted_headstander": {
+"ad": 1
+},
+"bw_spotted_raphael": {
+"ad": 1
+},
+"bw_sterbai_cory": {
+"ad": 1
+},
+"bw_wood_shrimp": {
+"skip": 1
+},
+"by_alligator_gar": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_alligator_snapping_turtle": {
+"skip": 1
+},
+"by_american_alligator": {
+"skip": 1
+},
+"by_bigmouth_buffalo": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"by_blackstripe_topminnow": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_blue_crab": {
+"skip": 1
+},
+"by_bowfin": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_brook_silverside": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"by_channel_catfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"by_cypress_darter": {
+"d": 2
+},
+"by_flathead_catfish": {
+"ad": 1
+},
+"by_freshwater_drum": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_golden_topminnow": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_hogchoker": {
+"skip": 1
+},
+"by_largemouth_bass": {
+"d": null
+},
+"by_lesser_siren": {
+"skip": 1
+},
+"by_longnose_gar": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_macrobrachium_ohione": {
+"skip": 1
+},
+"by_mississippi_grass_shrimp": {
+"skip": 1
+},
+"by_mississippi_map_turtle": {
+"skip": 1
+},
+"by_paddlefish": {
+"d": null
+},
+"by_pirate_perch": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_procambarus_zonangulus": {
+"skip": 1
+},
+"by_pugnose_minnow": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"by_razorback_musk_turtle": {
+"skip": 1
+},
+"by_red_swamp_crawfish": {
+"skip": 1
+},
+"by_sailfin_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"by_spotted_gar": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"by_tadpole_madtom": {
+"skip": 1
+},
+"by_taillight_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"by_threadfin_shad": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ce_blacktip_reef_shark": {
+"skip": 1
+},
+"ce_boxer_crab": {
+"skip": 1
+},
+"ce_chromodoris_annae": {
+"skip": 1
+},
+"ce_clown_frogfish": {
+"skip": 1
+},
+"ce_clown_triggerfish": {
+"d": null
+},
+"ce_flamboyant_cuttlefish": {
+"skip": 1
+},
+"ce_harlequin_shrimp": {
+"skip": 1
+},
+"ce_hawksbill_turtle": {
+"skip": 1
+},
+"ce_leaf_scorpionfish": {
+"skip": 1
+},
+"ce_mandarin_dragonet": {
+"d": 2
+},
+"ce_peacock_mantis_shrimp": {
+"skip": 1
+},
+"ce_picasso_triggerfish": {
+"d": null
+},
+"ce_porcupinefish": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"pv": 0
+},
+"ce_ribbon_eel": {
+"skip": 1
+},
+"ce_ribbontail_ray": {
+"skip": 1
+},
+"ce_skunk_cleaner_shrimp": {
+"skip": 1
+},
+"ce_spotted_eagle_ray": {
+"skip": 1
+},
+"ce_tasselled_wobbegong": {
+"skip": 1
+},
+"ce_trumpetfish": {
+"skip": 1
+},
+"ce_yellow_boxfish": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"pv": 0
+},
+"ce_yellow_seahorse": {
+"skip": 1
+},
+"cs_banded_knifefish": {
+"an": "long",
+"d": 0,
+"pv": 0
+},
+"cs_buenos_aires_tetra": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_cambeva": {
+"skip": 1
+},
+"cs_cascarudo": {
+"ad": 1
+},
+"cs_cascudo": {
+"ad": 1
+},
+"cs_coastal_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_common_snook": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"cs_curimbata": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_fat_sleeper": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"cs_florida_cave_crayfish": {
+"skip": 1
+},
+"cs_florida_gar": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"cs_golden_dorado": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_gulf_sturgeon": {
+"d": null
+},
+"cs_ironcolor_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_lake_chubsucker": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_loggerhead_musk_turtle": {
+"skip": 1
+},
+"cs_moenkhausia_bonita": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_pacu": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_pantanal_crab": {
+"skip": 1
+},
+"cs_pintado": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_piracanjuba": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_piraputanga": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_rasp_elimia": {
+"skip": 1
+},
+"cs_southern_flounder": {
+"skip": 1
+},
+"cs_striped_mullet": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"cs_suwannee_bass": {
+"d": null
+},
+"cs_swamp_darter": {
+"d": 2
+},
+"cs_three_spot_piau": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cs_tidewater_silverside": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"cs_toad_headed_turtle": {
+"skip": 1
+},
+"cs_yellowtail_lambari": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cw_atlantic_cod": {
+"d": 3
+},
+"cw_atlantic_halibut": {
+"skip": 1
+},
+"cw_atlantic_herring": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"cw_atlantic_mackerel": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"cw_atlantic_wolffish": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"pv": 0
+},
+"cw_black_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"cw_common_cuttlefish": {
+"skip": 1
+},
+"cw_common_hermit_crab": {
+"skip": 1
+},
+"cw_common_whelk": {
+"skip": 1
+},
+"cw_edible_crab": {
+"skip": 1
+},
+"cw_european_lobster": {
+"skip": 1
+},
+"cw_fifteen_spined_stickleback": {
+"skip": 1
+},
+"cw_haddock": {
+"d": 3
+},
+"cw_john_dory": {
+"skip": 1
+},
+"cw_lesser_sandeel": {
+"ca": [
+"forked",
+"emarginate"
+],
+"pv": 0
+},
+"cw_ling": {
+"d": 2
+},
+"cw_lumpfish": {
+"skip": 1
+},
+"cw_monkfish": {
+"skip": 1
+},
+"cw_montagus_sea_snail": {
+"skip": 1
+},
+"cw_northern_shrimp": {
+"skip": 1
+},
+"cw_orange_footed_sea_cucumber": {
+"skip": 1
+},
+"cw_pollock": {
+"d": 3
+},
+"cw_poor_cod": {
+"d": 3
+},
+"cw_radiated_shanny": {
+"skip": 1
+},
+"cw_red_gurnard": {
+"d": 2
+},
+"cw_rock_gunnel": {
+"skip": 1
+},
+"cw_sea_raven": {
+"d": null
+},
+"cw_shorthorn_sculpin": {
+"d": 2
+},
+"cw_snake_pipefish": {
+"skip": 1
+},
+"cw_spiny_dogfish": {
+"skip": 1
+},
+"cw_squat_lobster": {
+"skip": 1
+},
+"cw_thornback_ray": {
+"skip": 1
+},
+"cw_two_spotted_goby": {
+"d": 2
+},
+"fs_american_brook_lamprey": {
+"skip": 1
+},
+"fs_american_shad": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_appalachian_brook_crayfish": {
+"skip": 1
+},
+"fs_blacknose_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_bluehead_chub": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_cambarus_robustus": {
+"skip": 1
+},
+"fs_central_mudminnow": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"fs_central_stoneroller": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_creek_chub": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_eastern_musk_turtle": {
+"skip": 1
+},
+"fs_elliptio_complanata": {
+"skip": 1
+},
+"fs_fallfish": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_fantail_darter": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"fs_greenside_darter": {
+"d": 2
+},
+"fs_hellbender": {
+"skip": 1
+},
+"fs_logperch": {
+"d": 2
+},
+"fs_longnose_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_mottled_sculpin": {
+"d": 2
+},
+"fs_mudpuppy": {
+"skip": 1
+},
+"fs_muskellunge": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_northern_hog_sucker": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_northern_madtom": {
+"skip": 1
+},
+"fs_rainbow_darter": {
+"d": 2
+},
+"fs_redline_darter": {
+"d": 2
+},
+"fs_river_redhorse": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_rosyface_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_rosyside_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_rusty_crayfish": {
+"skip": 1
+},
+"fs_saffron_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_salvelinus_fontinalis": {
+"ad": 1
+},
+"fs_sauger": {
+"d": 2
+},
+"fs_smallmouth_bass": {
+"d": null
+},
+"fs_southern_redbelly_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_stonecat": {
+"skip": 1
+},
+"fs_tangerine_darter": {
+"d": 2
+},
+"fs_tessellated_darter": {
+"d": 2
+},
+"fs_walleye": {
+"d": 2
+},
+"fs_warpaint_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"fs_white_sucker": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_acrossocheilus_fasciatus": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_akysis_vespa": {
+"ad": 1
+},
+"hs_annamia_normani": {
+"skip": 1
+},
+"hs_atyopsis_moluccensis": {
+"skip": 1
+},
+"hs_badis_ruber": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"hs_beaufortia_kweichowensis": {
+"skip": 1
+},
+"hs_botia_almorhae": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_brotia_pagodula": {
+"skip": 1
+},
+"hs_channa_bleheri": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"pv": 0
+},
+"hs_clithon_corona": {
+"skip": 1
+},
+"hs_danio_choprae": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_danio_kyathit": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_danio_tinwini": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_dawkinsia_denisonii": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_devario_aequipinnatus": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_garra_flavatra": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_gastromyzon_punctulatus": {
+"skip": 1
+},
+"hs_glyptothorax_trilineatus": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_hampala_macrolepidota": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_homaloptera_orthogoniata": {
+"skip": 1
+},
+"hs_liobagrus_styani": {
+"skip": 1
+},
+"hs_macrobrachium_nipponense": {
+"skip": 1
+},
+"hs_mastacembelus_armatus": {
+"skip": 1
+},
+"hs_opsariichthys_bidens": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_paramesotriton_deloustali": {
+"skip": 1
+},
+"hs_pethia_nigrofasciata": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_platysternon_megacephalum": {
+"skip": 1
+},
+"hs_pseudogastromyzon_cheni": {
+"skip": 1
+},
+"hs_rhinogobius_zhoui": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"hs_schistura_balteata": {
+"skip": 1
+},
+"hs_schistura_mahnerti": {
+"skip": 1
+},
+"hs_sewellia_lineolata": {
+"skip": 1
+},
+"hs_sicyopterus_lagocephalus": {
+"d": 2
+},
+"hs_sinopotamon_yangtsekiense": {
+"skip": 1
+},
+"hs_stiphodon_ornatus": {
+"d": 2
+},
+"hs_sulcospira_hainanensis": {
+"skip": 1
+},
+"hs_tanichthys_micagemmae": {
+"d": null
+},
+"hs_tor_putitora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"hs_vanmanenia_pingchowensis": {
+"skip": 1
+},
+"hs_zacco_platypus": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_asagi": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_black_moor": {
+"d": null
+},
+"kp_butterfly_koi": {
+"d": null
+},
+"kp_comet_goldfish": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_dark_chub": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_dojo_loach": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"kp_japanese_bitterling": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_japanese_catfish": {
+"an": "long",
+"d": null
+},
+"kp_japanese_crayfish": {
+"skip": 1
+},
+"kp_japanese_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_japanese_pond_turtle": {
+"skip": 1
+},
+"kp_kohaku": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_lake_prawn": {
+"skip": 1
+},
+"kp_mystery_snail": {
+"skip": 1
+},
+"kp_oranda": {
+"d": null
+},
+"kp_orange_medaka": {
+"an": "long"
+},
+"kp_pearlscale": {
+"d": null
+},
+"kp_ranchu": {
+"d": 0
+},
+"kp_rhinogobius": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"kp_ryukin": {
+"d": null
+},
+"kp_sawagani": {
+"skip": 1
+},
+"kp_semisulcospira": {
+"skip": 1
+},
+"kp_showa": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_shubunkin": {
+"d": null
+},
+"kp_taisho_sanke": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_tamoroko": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_white_spotted_char": {
+"ad": 1
+},
+"kp_wild_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_yamabuki_ogon": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"kp_yamame": {
+"ad": 1
+},
+"mr_african_arowana": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"mr_arapaima": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"mr_asian_redtail_catfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_bighead_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_chinese_mitten_crab": {
+"skip": 1
+},
+"mr_chinese_mystery_snail": {
+"skip": 1
+},
+"mr_chinese_pond_mussel": {
+"skip": 1
+},
+"mr_chinese_sturgeon": {
+"d": null
+},
+"mr_chinese_sucker": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_electric_catfish": {
+"ad": 1,
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 0
+},
+"mr_elephantfish": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_giant_barb": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_giant_river_prawn": {
+"skip": 1
+},
+"mr_giant_snakehead": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"mr_grass_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_jullien_golden_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_marbled_lungfish": {
+"skip": 1
+},
+"mr_matamata": {
+"skip": 1
+},
+"mr_mekong_giant_catfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_nile_bichir": {
+"skip": 1
+},
+"mr_payara": {
+"ad": 1,
+"an": "fan",
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_red_bellied_piranha": {
+"ad": 1
+},
+"mr_redtail_catfish": {
+"ad": 1
+},
+"mr_siamese_tigerfish": {
+"d": null
+},
+"mr_silver_arowana": {
+"skip": 1
+},
+"mr_silver_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_snail_eating_turtle": {
+"skip": 1
+},
+"mr_soldier_river_barb": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_south_american_lungfish": {
+"skip": 1
+},
+"mr_striped_catfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_tigerfish": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"mr_wallago": {
+"an": "long",
+"d": null
+},
+"mr_yellow_catfish": {
+"ad": 1
+},
+"ms_amur_sleeper": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"ms_asian_swamp_eel": {
+"skip": 1
+},
+"ms_axolotl": {
+"skip": 1
+},
+"ms_black_bullhead": {
+"ad": 1
+},
+"ms_chinese_fire_bellied_newt": {
+"skip": 1
+},
+"ms_chinese_softshell_turtle": {
+"skip": 1
+},
+"ms_clown_featherback": {
+"an": "long",
+"d": null
+},
+"ms_crucian_carp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_eriocheir_sinensis": {
+"skip": 1
+},
+"ms_european_bitterling": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_european_bullhead": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"ms_european_eel": {
+"skip": 1
+},
+"ms_european_perch": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"ms_european_pond_turtle": {
+"skip": 1
+},
+"ms_european_weatherfish": {
+"skip": 1
+},
+"ms_golden_shiner": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_grass_pickerel": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_great_crested_newt": {
+"skip": 1
+},
+"ms_medaka": {
+"an": "long"
+},
+"ms_ninespine_stickleback": {
+"skip": 1
+},
+"ms_noble_crayfish": {
+"skip": 1
+},
+"ms_northern_pike": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_northern_redbelly_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_northern_snakehead": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"ms_paradise_fish": {
+"an": "long"
+},
+"ms_pila_conica": {
+"skip": 1
+},
+"ms_rosy_bitterling": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_rudd": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_somanniathelphusa_sinensis": {
+"skip": 1
+},
+"ms_stone_loach": {
+"skip": 1
+},
+"ms_sunbleak": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_tench": {
+"d": null
+},
+"ms_three_spined_stickleback": {
+"skip": 1
+},
+"ms_topmouth_gudgeon": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"ms_wels_catfish": {
+"an": "long",
+"d": null
+},
+"pf_amano_shrimp": {
+"skip": 1
+},
+"pf_angelfish": {
+"an": "long"
+},
+"pf_betta": {
+"an": "long",
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"pf_boesemani_rainbow": {
+"an": "long",
+"d": 2
+},
+"pf_bristlenose_pleco": {
+"ad": 1
+},
+"pf_caridina_cantonensis": {
+"skip": 1
+},
+"pf_cherry_barb": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_cherry_shrimp": {
+"skip": 1
+},
+"pf_chili_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_congo_tetra": {
+"ad": 1
+},
+"pf_crossocheilus_siamensis": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_dwarf_gourami": {
+"an": "long"
+},
+"pf_ember_tetra": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_ghost_shrimp": {
+"skip": 1
+},
+"pf_harlequin_rasbora": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_honey_gourami": {
+"an": "long"
+},
+"pf_kuhli_loach": {
+"skip": 1
+},
+"pf_mystery_snail": {
+"skip": 1
+},
+"pf_neon_rainbow": {
+"an": "long",
+"d": 2
+},
+"pf_neon_tetra": {
+"ad": 1
+},
+"pf_nerite_snail": {
+"skip": 1
+},
+"pf_panda_cory": {
+"ad": 1
+},
+"pf_pea_puffer": {
+"pv": 0
+},
+"pf_pearl_gourami": {
+"an": "long"
+},
+"pf_ramshorn_snail": {
+"skip": 1
+},
+"pf_rummy_nose_tetra": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_serpae_tetra": {
+"ad": 1
+},
+"pf_sparkling_gourami": {
+"an": "long"
+},
+"pf_threadfin_rainbow": {
+"an": "long",
+"d": 2
+},
+"pf_tiger_barb": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_white_cloud_minnow": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_yasuhikotakia_sidthimunki": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"pf_zebra_danio": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rl_lates_mariae": {
+"d": null
+},
+"rl_limnocaridina": {
+"skip": 1
+},
+"rl_neothauma": {
+"skip": 1
+},
+"rl_nile_perch": {
+"d": null
+},
+"rl_pelusios": {
+"skip": 1
+},
+"rl_platythelphusa": {
+"skip": 1
+},
+"rl_potamonautes": {
+"skip": 1
+},
+"rl_spiny_eel": {
+"skip": 1
+},
+"rl_synodontis_multipunctatus": {
+"ad": 1
+},
+"rl_synodontis_petricola": {
+"ad": 1
+},
+"rl_tanganyika_sardine": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rl_tiphobia": {
+"skip": 1
+},
+"rl_usipa": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_asp": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_atlantic_salmon": {
+"ad": 1
+},
+"rr_balkan_terrapin": {
+"skip": 1
+},
+"rr_barbel": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_bleak": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_brown_trout": {
+"ad": 1
+},
+"rr_chub": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_dace": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_danube_roach": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_eurasian_minnow": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_european_grayling": {
+"ad": 1,
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_freshwater_blenny": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+]
+},
+"rr_gammarus": {
+"skip": 1
+},
+"rr_golden_spined_loach": {
+"skip": 1
+},
+"rr_gudgeon": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_huchen": {
+"ad": 1
+},
+"rr_ide": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_marble_trout": {
+"ad": 1
+},
+"rr_mayfly_nymph": {
+"skip": 1
+},
+"rr_mediterranean_barbel": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_nase": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_pearl_mussel": {
+"skip": 1
+},
+"rr_river_crab": {
+"skip": 1
+},
+"rr_river_lamprey": {
+"skip": 1
+},
+"rr_river_limpet": {
+"skip": 1
+},
+"rr_river_nerite": {
+"skip": 1
+},
+"rr_round_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"rr_softmouth_trout": {
+"ad": 1
+},
+"rr_souffia": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"rr_sterlet": {
+"d": null
+},
+"rr_stone_crayfish": {
+"skip": 1
+},
+"rr_stonefly_nymph": {
+"skip": 1
+},
+"rr_streber": {
+"d": 2
+},
+"rr_white_clawed_crayfish": {
+"skip": 1
+},
+"rr_zander": {
+"d": 2
+},
+"rr_zingel": {
+"d": 2
+},
+"sp_barreleye": {
+"d": null
+},
+"sp_bigfin_eelpout": {
+"skip": 1
+},
+"sp_black_hagfish": {
+"skip": 1
+},
+"sp_black_swallower": {
+"skip": 1
+},
+"sp_blacktail_snailfish": {
+"skip": 1
+},
+"sp_blind_lobster": {
+"skip": 1
+},
+"sp_blob_sculpin": {
+"skip": 1
+},
+"sp_blue_chimaera": {
+"skip": 1
+},
+"sp_deep_sea_octopus": {
+"skip": 1
+},
+"sp_deep_sea_spider_crab": {
+"skip": 1
+},
+"sp_dover_sole": {
+"skip": 1
+},
+"sp_fangtooth": {
+"d": null
+},
+"sp_fragile_pink_urchin": {
+"skip": 1
+},
+"sp_ghost_catshark": {
+"skip": 1
+},
+"sp_giant_amphipod": {
+"skip": 1
+},
+"sp_giant_cusk_eel": {
+"skip": 1
+},
+"sp_giant_grenadier": {
+"an": "long",
+"d": null
+},
+"sp_giant_sea_spider": {
+"skip": 1
+},
+"sp_humpback_anglerfish": {
+"skip": 1
+},
+"sp_methane_ice_worm": {
+"skip": 1
+},
+"sp_northern_cutthroat_eel": {
+"skip": 1
+},
+"sp_orange_roughy": {
+"d": null
+},
+"sp_pacific_blackdragon": {
+"skip": 1
+},
+"sp_patagonian_toothfish": {
+"d": 2
+},
+"sp_pelican_eel": {
+"skip": 1
+},
+"sp_pink_sea_toad": {
+"skip": 1
+},
+"sp_red_deepsea_crab": {
+"skip": 1
+},
+"sp_sablefish": {
+"ca": [
+"forked",
+"emarginate"
+],
+"d": 2
+},
+"sp_scarlet_shrimp": {
+"skip": 1
+},
+"sp_sea_pig": {
+"skip": 1
+},
+"sp_seep_eelpout": {
+"skip": 1
+},
+"sp_shortspine_thornyhead": {
+"d": null
+},
+"sp_spiny_king_crab": {
+"skip": 1
+},
+"sp_stoplight_loosejaw": {
+"skip": 1
+},
+"sp_tanner_crab": {
+"skip": 1
+},
+"sp_thorny_skate": {
+"skip": 1
+},
+"sp_tripodfish": {
+"skip": 1
+},
+"sp_viperfish": {
+"skip": 1
+},
+"sp_white_squat_lobster": {
+"skip": 1
+},
+"sp_white_whelk": {
+"skip": 1
+},
+"sp_yeti_crab": {
+"skip": 1
+},
+"uc_atlantic_tarpon": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"uc_banded_coral_shrimp": {
+"skip": 1
+},
+"uc_bentuvias_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"uc_black_cave_brotula": {
+"skip": 1
+},
+"uc_blackface_blenny": {
+"skip": 1
+},
+"uc_caribbean_spiny_lobster": {
+"skip": 1
+},
+"uc_common_octopus": {
+"skip": 1
+},
+"uc_cuban_cave_cusk_eel": {
+"skip": 1
+},
+"uc_dwarf_lionfish": {
+"skip": 1
+},
+"uc_european_conger": {
+"skip": 1
+},
+"uc_forkbeard": {
+"d": 2
+},
+"uc_giant_isopod": {
+"skip": 1
+},
+"uc_hawaiian_red_shrimp": {
+"skip": 1
+},
+"uc_leopard_spotted_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"uc_liechtensteins_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"uc_madeira_rockfish": {
+"skip": 1
+},
+"uc_mediterranean_spider_crab": {
+"skip": 1
+},
+"uc_nurse_shark": {
+"skip": 1
+},
+"uc_pearlfish": {
+"skip": 1
+},
+"uc_red_cardinalfish": {
+"d": 2
+},
+"uc_sand_tiger_shark": {
+"skip": 1
+},
+"uc_sawcheek_cardinalfish": {
+"d": 2
+},
+"uc_slipper_lobster": {
+"skip": 1
+},
+"uc_spotted_moray": {
+"skip": 1
+},
+"uc_steinitzs_cave_goby": {
+"ca": [
+"rounded",
+"truncate",
+"pointed"
+],
+"d": 2
+},
+"uc_swallowtail_seaperch": {
+"ca": [
+"forked",
+"emarginate"
+]
+},
+"uc_trumpet_triton": {
+"skip": 1
+},
+"uc_yellowtail_snapper": {
+"ca": [
+"forked",
+"emarginate"
+]
+}
+}

@@ -7,6 +7,7 @@ usage: python remake_v3_fs5.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
@@ -92,7 +93,7 @@ def walleye(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.42)
     back, flank, belly = (54, 28, 96), (70, 36, 88), (86, 8, 92)
-    V.fill(lambda x, y, u, v: back if v < 0.3 else (belly if v > 0.78 else flank))
+    V.fill(lambda x, y, u, v: back if v < 0.3 + hd(u) else (belly if v > 0.78 else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(dots(cr, 0.1, 0.82, 0.3, 0.7, 3, 2, jit=1, seed=4), fixed=C(78, 40, 88))                  # brassy flecks
     for u in (0.16, 0.3, 0.44, 0.58, 0.7): V.mark(vbar(cr, u, 0.0, 0.42, w=2), dk=-2)                # faint saddles
     V.apply(); finish(cr)

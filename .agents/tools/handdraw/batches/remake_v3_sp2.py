@@ -184,8 +184,8 @@ def giant_cusk_eel(f):
 def ghost_catshark(f):
     W, H = 58, 18
     cr = Creature(W, H)
-    outline(cr, 12, 56, top=[(0, 8.6), (0.2, 8), (0.5, 6.8), (0.75, 6.4), (0.9, 7), (0.97, 8), (1, 8.6)],
-            bot=[(0, 10.2), (0.2, 11.2), (0.5, 12.6), (0.75, 12.6), (0.9, 11.6), (1, 9.6)])
+    outline(cr, 12, 56, top=[(0, 8.6), (0.2, 8), (0.45, 6.8), (0.65, 7.0), (0.82, 7.6), (0.94, 8.2), (1, 8.8)],   # real proportions (Khoi 28 Nov):
+            bot=[(0, 10.2), (0.2, 11.2), (0.45, 12.6), (0.62, 12.4), (0.8, 11.4), (0.94, 10.2), (1, 9.6)])   # deepest mid-body, a long flat snout
     lower = shark_lobe(cr, 9, 0.12, lower=4, sway=BEND[f] * 1.2, hb=5)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44, tail_steps=0)
     V.fill(lambda x, y, u, v: (70, 6, 60) if mixed_edge(x, y, u, v, 0.7) else (54, 8, 60))

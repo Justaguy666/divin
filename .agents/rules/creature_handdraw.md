@@ -272,3 +272,117 @@ Exceptions redrawn instead: bw_freshwater_stingray (remake_v3_bw2.py, side view 
 Crustaceans of pf / bw / ac redrawn 28 Nov 2026 (`remake_v3_crus1.py`, own builds on prawn() / a front-on crab / a new side-view
 `amphipod()`): amano, crystal red, ghost shrimp, wood shrimp (Atya: brown filter fans joined under the head, a huge spiny 3rd leg),
 amazon crab, blue Baikal amphipod, giant spiny amphipod (solid thorn spines).  Photos in `Claude outputs/pipeline_study/refs_crus/`.
+
+## Real proportions first (Khoi, 28 Nov 2026, on the ap giant gourami)
+Every species must read as the real animal.  Before building, read off its photos (side view): WHERE the body is deepest (body()
+`m`: 0 tail .. 1 head - most fish are deepest at or behind the middle, not at the head), the head size and how it tapers to the
+snout (`a_head`, `snout`, snout tip <= 3 px), the back / belly curves.  Do not keep a template's big blunt head.  And no light
+horizontal band along the body (a lighter flank band or belly band reads as a gloss streak): one even body material, the house
+volume and the species' own marks only.
+
+### Measure, don't guess; keep the body level (Khoi, 28 Nov 2026, on the ap tiger perch, the group A/B proportion fixes)
+- Trace the outline from ONE good side-view photo laid on a grid (mirror it to face right): read the top and bottom of the body
+  at u = 0, 0.1 .. 1 and the snout / eye heights, then convert to px.  An eyeballed lens shape is not the species (the first tiger
+  perch was an oval with a mid snout; the real one has a low snout, a straight steep forehead, a high back and an abrupt rear).
+- Keep the fish LEVEL in the frame: the snout sits near the axis of the caudal peduncle and the belly is deepest at or behind
+  the middle.  A low snout plus a belly deepest at the front reads as a fish diving nose-down, even when each line matches the
+  photo - lift the head until it swims flat.
+- After building, run proportion_audit.py on the new sheets (deepest point m, head fullness hf, gloss) and compare with the
+  photo before showing the board.
+
+
+### Why the rift lake fixes happened (Khoi, 28 Nov 2026: frontosa, emperor cichlid, Pundamilia, zebra obliquidens)
+- **A word is not a shape.** "Nuchal hump" was drawn as a bump ABOVE the back line; in the photo the frontosa's forehead bulges
+  forward over the mouth and never rises above the back.  When a feature is named in a description (hump, hood, beak, crest),
+  find WHERE it sits on the photo before drawing it.
+- **Batch speed is no excuse to skip the grid.** rl2-rl8 were drawn from memory with one reused cichlid profile (deepest at 0.5,
+  same u-stops); the emperor cichlid came out a blunt tube while the photo shows a wedge (flat belly, long low head, deepest
+  toward the tail).  Every species gets its own grid trace from its own photo, also when many batches are built at once; the
+  docstring names the photo it was traced from.
+- **Colour comes from the photo on the board, not from memory.** Pundamilia got a red back and egg-spots and the zebra obliquidens
+  a red gill mark that the reference photos do not show.  Use the colours of the photo beside the sprite; if another morph
+  (a breeding male) is wanted, use a photo of that morph and say so.  Add no mark the photo does not have.
+- **Read the board critically before sending:** sprite and photo side by side - silhouette, where the body is deepest, head
+  shape, colours - and fix what differs before Khoi has to point it out.
+
+## Rocky river fixes (Khoi 28 Nov 2026)
+- The back colour runs over the head to the snout. A fill split by v alone (`v < 0.3`) leaves the top of the head in the flank
+  colour, so every silver fish got the same pale "silver forehead". Widen the back band toward the snout (`rr_common.hd(u)`).
+- A photo of a bent fish (held, tail hanging) gives a curved trace even after removing the tilt. Measure the depth along the body
+  from it, but draw the axis straight; never copy the bend into the sprite.
+
+## Muddy river fixes (Khoi 28 Nov 2026)
+- A colour zone (red belly, pale throat) must not end in a VERTICAL CUT where a `u >` test stops it. Taper it: the zone's v limit
+  rises toward its end so it runs out along the body edge (piranha red belly).
+- A body pattern (spots, bars, lace, mottling) must not cover only the upper half and leave the lower body bare when the photo
+  shows it running down to the belly (Khoi 28 Nov correction). Check: `Claude outputs/pipeline_study/pattern_check/zonecheck.py`
+  (CUT / BELLY = vertical zone cuts, HALF = pattern on the upper flank only). Old wording: marks cover the whole flank; do not stop them
+  at a fixed v line on the upper body.
+- A catfish snout is blunt; anything that looks like a point in front of the head is the barbels - draw them sweeping back (and
+  over the head when the photo shows it), not as part of the outline. Fin tips take the photo's tint (Hemibagrus red tips).
+- Measuring on a 20 px grid over a tilted photo and converting by hand gave wrong shapes (16 muddy river species redone, Khoi 28
+  Nov). Use `Claude outputs/pipeline_study/straight.py`: it rotates the photo so tail-to-snout is level, scales it to the sprite
+  frame and draws a grid of 1 sprite px with the sprite's outline over it. Read the outline off that, then rebuild and check the
+  magenta outline sits on the fish. Look at 4-6 photos per species first and write down its features (eye position, where the
+  dorsal sits, where the body is deepest, pattern) before drawing.
+
+## Koi pond fixes (Khoi, 28 Nov 2026): pick the module that can make the trait, or build one
+- Long flowing fins (butterfly koi, fancy goldfish, veiltails) use `flowfin.py`, never finpoly triangles:
+  `veil_tail` (twin lobes, `tip='round'` for Bristol/rounded lobes, `tip='point'` for trailing streamers), `sail` (dorsal / anal with a
+  trailing pennant), `paddle` (long pelvics / pectorals hanging back and down). Colour them with `kp_common.fin_fx` (pale rim, rays
+  from the root, alpha fading to the tip).
+- Deep goldfish draw their own low pectoral (`ff.paddle` at u~0.8, below the chest) with `paired(..., pect=False)`; the default fan
+  lies on the flank and reads as a pale blotch on red / black bodies.
+- Big scales (carp, ryukin, black moor) with `kp_common.carp_scales` marked with `dk` (rear-rim arc dark, centre lit) so the body
+  shading stays; never a fixed-colour scale grid (it reads as a checker).
+- Pearlscale beads with `pearls` (bead dk +3, shadow dk -1), not white polka dots.
+- Hoods (oranda / ranchu) are part of the body: `raise_top` makes one smooth dome (unimodal, 1 px steps, flat crown >= 3 px, no spikes);
+  the lumps go inside with `hood_texture`, and the hood colour fades into the body over a 2-3 px band.
+- Calico / koi patches: `ragged(blob(...))` so the patch rim is broken and never a straight vertical edge.
+- Round-bodied species (fancy goldfish, carp, koi) are built with `roundbody.round_body`, not `outline()` knots: a quad superellipse
+  (exponents >= 2, so no straight facets) fitted to photo traces (rembg mask + hand-marked fin bases, tools in
+  `Claude outputs/pipeline_study/round/`), the rear tapering through a concave throat into the peduncle, the mouth <= 3 px.
+  Few knots + pchip give diamonds / octagons. Fit data: `.agents/tools/handdraw/data/body_shapes.json` (Khoi, 28 Nov 2026).
+- Fancy goldfish are drawn BY HAND like a pixel artist (batches/kp_art.py, Khoi 29 Nov 2026): over the photo pixelised to the sprite
+  size (pipeline_study/round/underlay.py), the silhouette written column by column with clean arcs (runs lengthen toward the flat
+  of a curve; S-curves = long runs at both ends, short in the steep middle; no long 1-1-1 diagonals, which read as facets), colour
+  zones and marks by hand, fins as hand-placed polygons whose tips move per frame. House rendering (Vol, outline, fins_v2) keeps the
+  style. The belly rounds off and LIFTS before the tail: leave a narrow 4-6 px peduncle; the anal fins hang under the rear belly,
+  clear of the tail's lower lobe; tails are broad fans (lobes 5-7 px wide), ventral fins rounded fans, never sticks.
+- Goldfish breeds (Khoi's brief, 29 Nov 2026; batches/kp_breeds.py): identity from silhouette, proportions, head and fins, not colour.
+  Ryukin: short deep ball, a prominent hump with the nape dropping onto a small low slightly pointed head, narrow peduncle, broad
+  double fan (distinct lobes, V notch). Ranchu: NO dorsal, one continuous back arch, deep compact body, blunt head with the wen in the
+  silhouette, short double tail held down, rounded pelvic / anal fins on the underside. Black moor: deep egg, a 5 px telescope eye
+  dome standing above the head line (readable at 1x), flowing double fan. Oranda: wen dome over the upper head, rounded deep body,
+  dorsal, long drooping double tail. Same 48x32 frame and density for all; no body silhouette reused; caudal and pectoral fins
+  animate in opposite phase (A-B-A-C kept); restrained house shading, no texture noise.
+- Fin anatomy (Khoi, goldfish round 2, 29 Nov 2026; batches/kp_breeds2.py): every fin drawn for its own anatomy, never one generic
+  polygon. Caudal: ONE connected fin whose base wraps the peduncle end, two lobes with convex outer contours and a V notch in the
+  trailing edge. Dorsal: a broad base, a rounded leading edge and crest, a short pennant - no rigid triangle. Pectoral: a small swept
+  fan rooted right behind the gill on the low flank (painted over the body, the rear part below the belly line), animated opposite to
+  the tail. Pelvic: small, under the chest, swept back. Anal: on the posterior underside, swept back, clear of pelvic and caudal.
+  Nothing hangs straight down (it reads as a leg). Validate on a sheet with body / full silhouettes, frames, 1x / 2x and fin close-ups;
+  passing the automated checks is not acceptance.
+
+## Goldfish benchmark (Khoi, 29 Nov 2026)
+- The approved Oranda R3 (`Claude outputs/pipeline_study/round/oranda_r3/`) is the ART-STYLE benchmark for every goldfish breed: hand-painted pixel by pixel, house palette, house outline rule, fins drawn row by row with hand-placed rays and tones by distance from the fin root. Do not use Vol or pal.fins_v2 for these breeds.
+- It is a style benchmark, NOT a body template: each breed gets its own hand-designed body and fins.
+- Do one breed at a time. For each: body-only silhouette, full silhouette, native 1x, enlarged preview, 4 frames. Keep outputs out of production until Khoi approves.
+- Never go back to the geometric look: no straight-slope (diamond) outlines, no red/white bands with a dark stripe along the edge, no red block at a fin root.
+- Bend the tail by sampling backwards (destination -> source) so the bent tail has no holes; the peduncle never moves.
+- Each breed keeps its game colours (sample them from the round-2 sprite of that breed): e.g. ranchu = gold body, pale belly, red wen - never the white oranda body.
+- Do not leave a snout stubby: the head runs on into a short tapered snout (2-3 px past the eye) with the mouth at its tip (Khoi, black moor R3).
+- Butterfly koi fins are FRINGED (vay tua): the membranes end early and their free edges break into separate fine streamers that trail and wave, fading to almost clear (Khoi, 29 Nov).
+- Longfin fins (butterfly koi) are continuous membranes - edge + membrane + a few restrained rays - long, curved and tapering; never detached threads, combs or spikes. Membranes bend (displacement grows from the root), never translate whole.
+- Longfin / butterfly koi proportions (Kloubec judging guide): the pectorals stand off the body on a visible SHOULDER and are the signature fin; the tail is about as long as the pectorals (not much longer); the dorsal is long and low and starts just behind the shoulder; pelvic and anal stay compact. Design the fin system as one structure, never fin by fin.
+- NO back highlight of any kind (Khoi, 29 Nov, reminded): no lit row or sheen lens along the back, no lit row on a colour patch (red/orange), no lighter top row - the back is the flank colour, only the belly darkens in steps. Check every new sprite for it before showing it.
+
+## Fin set must match the real species (Khoi, 29 Nov 2026 - payara anal drawn as a thin strip instead of its fan)
+- Every fish gets the fins its species really has, with the real shape: adipose on characins (tetras, piranhas, pacus,
+  leporinus, hemiodus...), salmonids, graylings, whitefish, smelts and most catfish (corydoras, plecos, bagrids, pimelodids);
+  a fan or long anal where the species has one (payara, gouramis, arowanas, golomyanka, walking catfish); two separate dorsals
+  where they are separate (gobies, sleepers, silversides, rainbowfish, percids, sculpins with a notch); three dorsals on cods;
+  no pelvic fins on species that lack them (Channa bleheri, puffers, porcupinefish, knifefish, eels).
+- Before showing any new or redrawn fish: add it to .agents/tools/handdraw/data/fin_expect_src.txt, run
+  data/build_fin_expect.py, then `python fincheck.py "<sheet>" --expect`, and look at every flag yourself (the checker cannot read
+  glass bodies or opaque fins).  Fins added to finished sheets are logged in data/fin_patches.json (finpatch.py).

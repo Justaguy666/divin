@@ -98,11 +98,11 @@ def patagonian_toothfish(f):
 def sablefish(f):
     W, H = 56, 20
     cr = Creature(W, H)
-    outline(cr, 7, 51, top=[(0, 9.4), (0.18, 8.6), (0.45, 6.8), (0.7, 6.2), (0.88, 6.8), (1, 8.8)],
-            bot=[(0, 10.8), (0.18, 11.8), (0.45, 13.4), (0.7, 13.6), (0.9, 12.8), (1, 10.6)])
+    outline(cr, 7, 51, top=[(0, 9.4), (0.18, 8.6), (0.42, 6.9), (0.58, 6.4), (0.74, 6.7), (0.88, 7.6), (1, 9.2)],
+            bot=[(0, 10.8), (0.18, 11.8), (0.42, 13.3), (0.58, 13.6), (0.76, 13.2), (0.9, 12.2), (1, 10.4)])   # deepest mid-body, conical head (28 Nov)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
-    V.fill(lambda x, y, u, v: (66, 4, 240) if mixed_edge(x, y, u, v, 0.72) else ((30, 8, 170) if v < 0.42 else (46, 6, 220)))
-    V.mark([(x, ypos(cr, x, 0.42)) for x in range(at(cr, 0.06), at(cr, 0.84))], dk=1)                # lateral line
+    V.fill(lambda x, y, u, v: (54, 4, 235) if mixed_edge(x, y, u, v, 0.76) else ((30, 8, 170) if v < 0.42 else (42, 6, 215)))   # softer belly, no pale band (28 Nov)
+    V.mark([(x, ypos(cr, x, 0.42)) for x in range(at(cr, 0.06), at(cr, 0.84))], fixed=C(30, 6, 200))   # dark line, not a pale streak                # lateral line
     V.apply(); finish(cr)
     b = BEND[f]
     fins = [fp.tail(cr, 6, 5, 'forked', bend=b, fork=0.5),

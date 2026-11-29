@@ -101,7 +101,7 @@ def northern_pike(f):
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.42)
     back, flank, belly = (40, 26, 125), (52, 28, 120), (82, 14, 95)
     V.fill(lambda x, y, u, v: back if v < 0.3 else (belly if v > 0.78 else flank))
-    beans = dots(cr, 0.06, 0.82, 0.22, 0.7, 4, 3, shape=((0, 0), (1, 0)), jit=1, seed=91)
+    beans = dots(cr, 0.06, 0.82, 0.18, 0.82, 4, 3, shape=((0, 0), (1, 0)), jit=1, seed=91)          # down to the belly (Khoi 28 Nov)
     V.mark(beans, fixed=C(74, 34, 96))
     pass  # mouth removed (Khoi 26 Nov: no mouths drawn on any creature) - was: V.mark([(x, ypos(cr, x, 0.54)) for x in range(cr.x1 - 6, cr.x1 + 1)], dk=-4)                     # long jaw line
     V.apply(); finish(cr)
@@ -165,6 +165,9 @@ def northern_snakehead(f):
         x0 = at(cr, u)
         V.mark([(x, y) for x in range(x0, x0 + 3) for y in range(ypos(cr, x, 0.1 + 0.04 * (k % 2)), ypos(cr, x, 0.62 + 0.06 * (k % 2)))
                 if (x - x0, y) != (2, ypos(cr, x, 0.1))], fixed=C(30, 14, 75))
+    for k, u in enumerate((0.16, 0.28, 0.4, 0.52, 0.64)):                                             # a lower row of blotches between
+        x0 = at(cr, u)                                                                                 # the saddles (Khoi 28 Nov: the
+        V.mark([(x, y) for x in range(x0, x0 + 3) for y in range(ypos(cr, x, 0.64), ypos(cr, x, 0.94 - 0.06 * (k % 2)) + 1)], fixed=C(34, 14, 75))   # pattern covers the lower flank)
     xe = at(cr, 0.86)
     for v in (0.42, 0.62): V.mark([(xe - j, ypos(cr, xe - j, v + 0.02 * j)) for j in range(1, 6)], fixed=C(30, 14, 75))
     V.apply(); finish(cr)

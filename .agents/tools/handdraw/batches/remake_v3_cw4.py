@@ -72,8 +72,8 @@ def atlantic_cod(f):
 def haddock(f):
     W, H = 60, 26
     cr = Creature(W, H)
-    outline(cr, 8, 53, top=[(0, 11.6), (0.14, 10.8), (0.4, 8.6), (0.62, 7.6), (0.8, 7.8), (0.93, 9.2), (1, 11.6)],
-            bot=[(0, 13.4), (0.14, 14.6), (0.4, 17), (0.65, 17.6), (0.85, 16.6), (1, 13.4)])
+    outline(cr, 8, 53, top=[(0, 11.6), (0.14, 10.8), (0.38, 8.4), (0.55, 7.6), (0.72, 8.0), (0.86, 9.2), (0.95, 10.6), (1, 11.8)],
+            bot=[(0, 13.4), (0.14, 14.6), (0.38, 16.8), (0.55, 17.4), (0.74, 16.8), (0.88, 15.4), (1, 13.2)])   # deepest under d1, tapered head (28 Nov)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (40, 12, 300), (70, 5, 280), (90, 3, 260)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.68) else (back if v < 0.36 else flank))
@@ -96,8 +96,8 @@ def haddock(f):
 def pollock(f):
     W, H = 60, 24
     cr = Creature(W, H)
-    outline(cr, 8, 54, top=[(0, 10.8), (0.14, 10.2), (0.42, 8.2), (0.66, 7.4), (0.86, 8), (0.97, 9.6), (1, 10.6)],
-            bot=[(0, 12.4), (0.14, 13.4), (0.42, 15.4), (0.66, 15.8), (0.86, 15), (0.97, 13.2), (1, 12.4)])
+    outline(cr, 8, 54, top=[(0, 10.8), (0.14, 10.2), (0.4, 8.4), (0.55, 7.6), (0.72, 8.0), (0.86, 9.0), (0.95, 10.2), (1, 11.0)],
+            bot=[(0, 12.4), (0.14, 13.4), (0.4, 15.2), (0.55, 15.6), (0.74, 15.0), (0.88, 14.0), (1, 12.2)])   # deepest mid-body, pointed head (28 Nov)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (52, 30, 95), (74, 16, 85), (88, 6, 85)
     V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.7) else (back if v < 0.38 else flank))
@@ -122,10 +122,10 @@ def ling(f):
     outline(cr, 5, 58, top=[(0, 8.4), (0.2, 7.6), (0.5, 6), (0.78, 5.4), (0.92, 5.8), (1, 7.4)],
             bot=[(0, 9.6), (0.2, 10.6), (0.5, 12), (0.8, 12.2), (0.94, 11.4), (1, 9.4)])
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
-    back, flank, belly = (42, 22, 85), (50, 22, 80), (72, 12, 80)
-    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.7) else (back if v < 0.4 else flank))
+    back, flank, belly = (42, 22, 85), (48, 20, 82), (58, 14, 80)                                     # 28 Nov recheck: no pale band
+    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.76) else (back if v < 0.4 else flank))
     V.mark(dots(cr, 0.04, 0.9, 0.08, 0.66, 4, 2, shape=((0, 0), (1, 0)), jit=1, seed=244), dk=-2)    # marbling
-    V.mark(dots(cr, 0.1, 0.86, 0.15, 0.6, 5, 3, jit=1, seed=245), dk=1)
+    V.mark(dots(cr, 0.1, 0.86, 0.15, 0.6, 5, 3, jit=1, seed=245), dk=-1)
     V.apply(); finish(cr)
     eye_at(cr, 0.93, 0.3, C(56, 20, 85))
     xb = at(cr, 0.96); barbel(cr, (xb, cr.prof[xb][1]), [(0, 1), (-1, 2)], C(62, 14, 80), sway=FL[f] * 0.5)

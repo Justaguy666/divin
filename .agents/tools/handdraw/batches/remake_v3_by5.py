@@ -11,6 +11,7 @@ usage: python remake_v3_by5.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import at, ypos, outline, narrow_mouth
@@ -43,7 +44,7 @@ def channel_catfish(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, flank, belly = (50, 14, 150), (66, 10, 140), (88, 3, 100)
-    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.74) else (back if v < 0.3 else flank))
+    V.fill(lambda x, y, u, v: belly if mixed_edge(x, y, u, v, 0.74) else (back if v < 0.3 + hd(u) else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     random.seed(101); sp = []
     for _ in range(16):                                                                               # scattered black spots
         x = at(cr, random.uniform(0.06, 0.8)); y = ypos(cr, x, random.uniform(0.18, 0.62)); sp += [(x, y), (x + 1, y)]

@@ -9,6 +9,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from volume import *
+from rr_common import hd
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
 import finpoly as fp
@@ -127,7 +128,7 @@ def fly_specked_hardyhead(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.44)
     back, silver, belly = (66, 16, 110), (88, 4, 200), (84, 6, 100)
-    V.fill(lambda x, y, u, v: back if v < 0.36 else (belly if v > 0.74 else silver))
+    V.fill(lambda x, y, u, v: back if v < 0.36 + hd(u) else (belly if v > 0.74 else silver))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark(line_at(cr, 0.02, 0.84, 0.38), dk=-3)                                                       # dark upper edge of the band
     V.mark(dots(cr, 0.08, 0.84, 0.0, 0.32, 2, 2, seed=11), fixed=C(30, 8, 100))                         # fly specks
     V.apply(); finish(cr)

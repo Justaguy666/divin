@@ -133,10 +133,12 @@ def yoyo_loach(f):
     for k, u in enumerate((0.12, 0.3, 0.48, 0.66, 0.82)):
         x0 = at(cr, u)
         if k % 2 == 0:                                                                               # a 'Y' / bar
-            lace += [(x0, y) for y in range(cr.prof[x0][0] + 1, ypos(cr, x0, 0.62))] + [(x0 - 1, ypos(cr, x0, 0.62)), (x0 + 1, ypos(cr, x0, 0.62))]
+            lace += [(x0, y) for y in range(cr.prof[x0][0] + 1, ypos(cr, x0, 0.86))] + [(x0 - 1, ypos(cr, x0, 0.62)), (x0 + 1, ypos(cr, x0, 0.62))]   # down to the belly (Khoi 28 Nov)
+            lace += [(x0 + 1, y) for y in range(ypos(cr, x0, 0.62), ypos(cr, x0, 0.86))]
         else:                                                                                        # an 'O' loop
             ym = ypos(cr, x0, 0.4)
             lace += [(x0 - 2, ym), (x0 + 2, ym), (x0 - 1, ym - 1), (x0, ym - 1), (x0 + 1, ym - 1), (x0 - 1, ym + 1), (x0, ym + 1), (x0 + 1, ym + 1)]
+            lace += [(x, y) for x in (x0, x0 + 1) for y in range(ypos(cr, x0, 0.6), ypos(cr, x0, 0.86))]   # the loop's stem to the belly
     lace += [(x, cr.prof[x][0] + 1) for x in range(at(cr, 0.06), at(cr, 0.9)) if x % 2 == 0]       # the dark saddle line on the back
     V.mark(lace, fixed=C(22, 6, 240))
     V.apply(); finish(cr)

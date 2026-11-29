@@ -7,6 +7,7 @@ usage: python remake_v3_cs6.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth, outline
@@ -102,7 +103,7 @@ def common_snook(f):
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.38)
     back, flank, belly = (60, 14, 100), (78, 6, 100), (84, 4, 100)
-    V.fill(lambda x, y, u, v: back if v < 0.3 else (belly if v > 0.76 else flank))
+    V.fill(lambda x, y, u, v: back if v < 0.3 + hd(u) else (belly if v > 0.76 else flank))   # hd(): back colour over the head (Khoi 28 Nov)
     V.mark([(x, ypos(cr, x, 0.42)) for x in range(cr.x0, at(cr, 0.86))], fixed=C(16, 4, 90))         # black lateral line
     V.apply(); finish(cr)
     jaw(cr, C(58, 10, 100))

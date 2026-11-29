@@ -53,13 +53,13 @@ def bluehead_chub(f):
     body(cr, W, H, L=34, depth=10, m=0.5, ped=0.36, snout=0.38, top_k=0.55, a_tail=1.5, a_head=1.8, bot_tail=1.5, bot_head=1.7, yc=12)
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-4, -3, -2, -1), frac=0.44)
-    back, brass, belly, head = (56, 26, 105), (72, 28, 95), (80, 22, 50), (60, 14, 230)
+    back, brass, belly, head = (56, 26, 105), (66, 28, 95), (70, 22, 50), (60, 14, 230)               # 28 Nov recheck: no pale line along the flank
 
     def mat(x, y, u, v):
         if u > 0.76 + 0.03 * ((x // 2 + y) % 2) and v < 0.66: return head                          # blue-grey head
-        return back if v < 0.3 else (belly if v > 0.72 else brass)
+        return back if v < 0.38 else (belly if v > 0.72 else brass)                                 # 28 Nov: the first brass row read as a pale line
     V.fill(mat)
-    V.mark(scales(cr, 0.08, 0.74, 0.0, 0.7, seed=2), dk=-2)
+    V.mark(scales(cr, 0.08, 0.74, 0.0, 0.7, seed=2), dk=-1)
     V.mark(line_at(cr, 0.04, 0.74, 0.46), dk=-2)
     x = cr.x0 + 1; V.mark([(x, ypos(cr, x, 0.5)), (x + 1, ypos(cr, x + 1, 0.5))], fixed=C(28, 8, 90))
     V.apply(); finish(cr)

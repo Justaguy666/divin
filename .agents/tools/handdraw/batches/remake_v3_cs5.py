@@ -6,6 +6,7 @@ usage: python remake_v3_cs5.py  -> sheets in hd_paths.OUT"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rr_common import hd
 from volume import *
 from pfdraw import Creature
 from shapes import body, at, ypos, narrow_mouth
@@ -65,9 +66,9 @@ def striped_mullet(f):
     body(cr, W, H, L=37, depth=9, m=0.56, ped=0.32, snout=0.5, top_k=0.5, a_tail=1.5, a_head=1.9, bot_tail=1.5, bot_head=1.8, yc=11)
     narrow_mouth(cr, 3)
     V = Vol(cr, top=(-1,), belly=(-3, -2, -1), frac=0.36, tail_steps=0)
-    back, flank, belly = (58, 10, 235), (78, 5, 220), (84, 3, 210)
-    V.fill(lambda x, y, u, v: back if v < 0.3 else (belly if v > 0.74 else flank))
-    V.mark(rows(cr, 0.06, 0.82, (0.25, 0.47, 0.69), step=1, gap=7, seed=2), dk=-3)                  # lengthwise stripes
+    back, flank, belly = (58, 10, 235), (72, 5, 220), (76, 3, 210)                                    # 28 Nov recheck: dark stripes on silver,
+    V.fill(lambda x, y, u, v: back if v < 0.3 + hd(u) else (belly if v > 0.76 else flank))                     # not pale lines between them
+    V.mark(rows(cr, 0.06, 0.82, (0.25, 0.47, 0.69), step=1, gap=7, seed=2), dk=-5)                  # lengthwise stripes
     xp = at(cr, 0.76); yp = ypos(cr, xp, 0.36); V.mark([(xp, yp), (xp + 1, yp)], fixed=C(30, 12, 245))   # pectoral-base spot
     V.apply(); finish(cr)
     set_eye(cr, 0.92, 3, C(80, 6, 90))
