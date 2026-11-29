@@ -113,3 +113,6 @@ Crawler summary: 14 crawlers measured; RGB median 27.5; RGBA median 32.0; 100% f
 `frame_size`, `animation_fps`, `speed`, the swim `area` band (surface 0, floor about 264), `crowd_radius` and, for slow species,
 `rest_time` / `move_time` / `idle_time`. The two kept species keep their earlier scenes. The showcase is
 `scenes/aquarium/uc_aquarium.tscn`.
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): leopard_spotted_goby, swallowtail_seaperch, yellowtail_snapper.

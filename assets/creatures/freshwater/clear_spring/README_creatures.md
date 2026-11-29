@@ -233,3 +233,6 @@ the beat.
 `scenes/creatures/freshwater/clear_spring/cs_<name>.tscn` inherit `swimmer_base.tscn` or `crawler_base.tscn` and set the sheet,
 `frame_size`, `animation_fps`, `speed`, the swim `area` band (surface 0, floor about 264), `crowd_radius` and, for slow species,
 `rest_time` / `move_time` / `idle_time`. The showcase is `scenes/aquarium/cs_aquarium.tscn`.
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): buenos_aires_tetra, cascarudo, cascudo, curimbata, moenkhausia_bonita, piracanjuba, piraputanga, three_spot_piau, tidewater_silverside.

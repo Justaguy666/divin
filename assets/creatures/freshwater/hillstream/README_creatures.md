@@ -97,3 +97,6 @@ dwarf chain loach, white cloud minnow, bee / amano shrimp and the nerite snail a
 | hs_tor_putitora_swim_72x28_4f.png | 72x28 | swim |
 | hs_vanmanenia_pingchowensis_move_40x12_4f.png | 40x12 | move, idle |
 | hs_zacco_platypus_swim_46x20_4f.png | 46x20 | swim |
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): badis_ruber, channa_bleheri, stiphodon_ornatus.

@@ -112,3 +112,6 @@ Installed sizes:
 | ce38 | *Lybia tessellata* | Boxer crab / Cua võ sĩ | crawl | crustaceans (wave: pom-poms) |
 | ce39 | *Chromodoris annae* | Anna's chromodoris / Sên biển Chromodoris | crawl | molluscs |
 | ce40 | *Metasepia pfefferi* | Flamboyant cuttlefish / Mực nang flamboyant | crawl | molluscs |
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): cleaner_wrasse, mandarin_dragonet, ocellaris_clownfish, porcupinefish.

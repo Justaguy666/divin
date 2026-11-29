@@ -38,3 +38,6 @@ Biome look: very old, deep, crystal-clear cold lakes (Baikal, Biwa, Ohrid, Khöv
 
 ## Aquarium (`scenes/aquarium/ac_aquarium.tscn`)
 71 creatures: small schoolers 2–4 each, salmonids 1–3, showpieces 1 each, crawlers 1–3 each.
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): baikal_whitefish, big_golomyanka, biwa_trout, black_grayling, fat_sculpin, frolikha_char, khovsgol_grayling, lenok, longfin_sculpin, omul, sevan_trout, small_golomyanka, taimen, yellowfin_sculpin.

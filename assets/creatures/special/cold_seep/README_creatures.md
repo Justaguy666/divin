@@ -247,3 +247,6 @@ In `.agents/tools/creature_gen/seep3.py`, all 15 species were rewritten using **
   - Crawlers Board: [`Claude outputs/sp_crosscheck_board_crawlers.png`](../../../Claude%20outputs/sp_crosscheck_board_crawlers.png)
   - Pelagics Board: [`Claude outputs/sp_crosscheck_board_pelagics.png`](../../../Claude%20outputs/sp_crosscheck_board_pelagics.png)
   - Monsters Board: [`Claude outputs/sp_crosscheck_board_monsters.png`](../../../Claude%20outputs/sp_crosscheck_board_monsters.png)
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): fangtooth.

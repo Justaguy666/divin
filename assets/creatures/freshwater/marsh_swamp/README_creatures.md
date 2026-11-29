@@ -225,3 +225,6 @@ Softshell turtle redrawn by hand pixel grids (`turtle_px.py` + `handpix.py`): fl
 slender rising neck, wedge head with tubular snout, one limb shape tilted per frame. Clown featherback: mouth line removed.
 Crabs (mitten, rice-field) redrawn front-on with `crab_front.py`, the recipe of the cs pantanal crab. Noble crayfish and european
 pond turtle reverted to the sheets from before the benthic remake (Khoi preferred them).
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): ruffe.

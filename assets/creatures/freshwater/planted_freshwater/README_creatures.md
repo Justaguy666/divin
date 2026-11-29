@@ -26,3 +26,6 @@ Biome look: lush, well-planted high-tech freshwater aquascapes (nature aquarium 
 
 ## Aquarium (`scenes/aquarium/pf_aquarium.tscn`)
 Populated with balanced schools of nano tetras/rasboras, showpiece cichlids/gouramis, and an active cleanup crew of dwarf shrimp, algae eaters, loaches, and cories patrolling the substrate.
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): bristlenose_pleco, chili_rasbora, congo_tetra, ember_tetra, neon_tetra, panda_cory, rummy_nose_tetra, serpae_tetra, threadfin_rainbow.

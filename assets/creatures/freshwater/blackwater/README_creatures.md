@@ -114,3 +114,6 @@ Theme: Amazon / Rio Negro flooded forest. No species overlap with planted_freshw
 - Mid water: tetras, festivum, silver dollar, hemiodus, uaru, severum.
 - Lower: pygmy cory, leporinus, leaf fish, headstander, checkerboard, eartheater, pike cichlid, knifefish (y 220–320).
 - Large fish use a bigger `crowd_radius` (uaru/severum 80, knifefish 90, arowana 110).
+
+## Patch 29 Nov 2026
+- Fin audit / patch sheets replaced (fincheck.py, data/fin_patches.json, install_patch_2911.py): banded_leporinus, black_neon_tetra, black_phantom_tetra, bleeding_heart_tetra, bumblebee_catfish, cardinal_tetra, clown_pleco, diamond_tetra, glass_bloodfin, green_neon_tetra, hemiodus, leaf_fish, penguin_tetra, pygmy_cory, ruby_tetra, silver_dollar, spotted_headstander, spotted_raphael, sterbai_cory.
