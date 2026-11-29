@@ -12,7 +12,6 @@ id = "mr"
 display_name = "Muddy River"
 scene_path = "res://scenes/aquarium/mr_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "A murky lowland river with soft silt banks."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_stream")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"

@@ -2,6 +2,37 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/muddy_river/muddy_river.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_african_arowana.tscn" id="3_africa"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_chinese_mystery_snail.tscn" id="4_chines"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_chinese_sturgeon.tscn" id="6_chines"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_chinese_sucker.tscn" id="7_chines"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_electric_catfish.tscn" id="8_electr"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_giant_river_prawn.tscn" id="9_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_marbled_lungfish.tscn" id="10_marble"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_nile_tilapia.tscn" id="11_nile_t"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_payara.tscn" id="12_silver"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_snail_eating_turtle.tscn" id="13_snail_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_south_american_lungfish.tscn" id="14_south_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_tigerfish.tscn" id="15_tigerf"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_yellow_catfish.tscn" id="16_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_arapaima.tscn" id="17_arapai"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_asian_redtail_catfish.tscn" id="18_asian_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_bighead_carp.tscn" id="19_bighea"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_elephantfish.tscn" id="20_elepha"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_giant_barb.tscn" id="21_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_giant_snakehead.tscn" id="22_giant_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_grass_carp.tscn" id="23_grass_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_jullien_golden_carp.tscn" id="24_jullie"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_matamata.tscn" id="25_matama"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_mekong_giant_catfish.tscn" id="26_mekong"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_nile_bichir.tscn" id="27_nile_b"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_red_bellied_piranha.tscn" id="28_red_be"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_redtail_catfish.tscn" id="29_redtai"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_siamese_tigerfish.tscn" id="30_siames"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_silver_carp.tscn" id="31_silver"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_soldier_river_barb.tscn" id="32_soldie"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_striped_catfish.tscn" id="33_stripe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/muddy_river/mr_wallago.tscn" id="34_wallag"]
 
 [node name="MrAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +43,112 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="MrAfricanArowana" parent="Creatures" unique_id=103550441 instance=ExtResource("3_africa")]
+position = Vector2(222.6, 78.3)
+
+[node name="MrChineseMysterySnail" parent="Creatures" unique_id=1711276560 instance=ExtResource("4_chines")]
+position = Vector2(259.5, 267.1)
+
+
+[node name="MrChineseSturgeon" parent="Creatures" unique_id=944142539 instance=ExtResource("6_chines")]
+position = Vector2(592.0, 219.2)
+
+[node name="MrChineseSucker" parent="Creatures" unique_id=1707111772 instance=ExtResource("7_chines")]
+position = Vector2(442.5, 135.4)
+
+[node name="MrElectricCatfish" parent="Creatures" unique_id=1407599308 instance=ExtResource("8_electr")]
+position = Vector2(444.9, 227.1)
+
+[node name="MrGiantRiverPrawn" parent="Creatures" unique_id=1271882095 instance=ExtResource("9_giant_")]
+position = Vector2(235.2, 267.1)
+
+[node name="MrMarbledLungfish" parent="Creatures" unique_id=669451918 instance=ExtResource("10_marble")]
+position = Vector2(117.5, 184.6)
+
+[node name="MrNileTilapia" parent="Creatures" unique_id=1174917105 instance=ExtResource("11_nile_t")]
+position = Vector2(202.8, 146.6)
+
+[node name="MrPayara" parent="Creatures" unique_id=1283552120 instance=ExtResource("12_silver")]
+position = Vector2(212.3, 181.1)
+
+[node name="MrSnailEatingTurtle" parent="Creatures" unique_id=1502896789 instance=ExtResource("13_snail_")]
+position = Vector2(270.0, 267.1)
+
+[node name="MrSouthAmericanLungfish" parent="Creatures" unique_id=949499449 instance=ExtResource("14_south_")]
+position = Vector2(151.1, 191.7)
+
+[node name="MrTigerfish" parent="Creatures" unique_id=154543803 instance=ExtResource("15_tigerf")]
+position = Vector2(109.0, 167.2)
+
+[node name="MrYellowCatfish" parent="Creatures" unique_id=501288043 instance=ExtResource("16_yellow")]
+position = Vector2(56.1, 187.1)
+
+[node name="MrArapaima" parent="Creatures" unique_id=2094672308 instance=ExtResource("17_arapai")]
+position = Vector2(323.2, 57.3)
+
+[node name="MrAsianRedtailCatfish" parent="Creatures" unique_id=147908389 instance=ExtResource("18_asian_")]
+position = Vector2(499.7, 238.9)
+
+[node name="MrBigheadCarp" parent="Creatures" unique_id=1114453301 instance=ExtResource("19_bighea")]
+position = Vector2(315.8, 113.4)
+
+[node name="MrElephantfish" parent="Creatures" unique_id=1724442379 instance=ExtResource("20_elepha")]
+position = Vector2(242.0, 189.1)
+
+[node name="MrGiantBarb" parent="Creatures" unique_id=481492055 instance=ExtResource("21_giant_")]
+position = Vector2(250.4, 65.8)
+
+[node name="MrGiantSnakehead" parent="Creatures" unique_id=1149638045 instance=ExtResource("22_giant_")]
+position = Vector2(54.3, 183.5)
+
+[node name="MrGrassCarp" parent="Creatures" unique_id=1326717550 instance=ExtResource("23_grass_")]
+position = Vector2(244.3, 92.4)
+
+[node name="MrJullienGoldenCarp" parent="Creatures" unique_id=1141894794 instance=ExtResource("24_jullie")]
+position = Vector2(304.1, 115.4)
+
+[node name="MrMatamata" parent="Creatures" unique_id=2035576012 instance=ExtResource("25_matama")]
+position = Vector2(430.4, 267.1)
+
+[node name="MrMekongGiantCatfish" parent="Creatures" unique_id=2021567139 instance=ExtResource("26_mekong")]
+position = Vector2(144.8, 222.1)
+
+[node name="MrNileBichir" parent="Creatures" unique_id=105690784 instance=ExtResource("27_nile_b")]
+position = Vector2(284.6, 214.7)
+
+[node name="MrRedBelliedPiranha" parent="Creatures" unique_id=2065971841 instance=ExtResource("28_red_be")]
+position = Vector2(590.6, 126.0)
+
+[node name="MrRedBelliedPiranha2" parent="Creatures" unique_id=1604376147 instance=ExtResource("28_red_be")]
+position = Vector2(528.6, 178.9)
+
+[node name="MrRedBelliedPiranha3" parent="Creatures" unique_id=1406307973 instance=ExtResource("28_red_be")]
+position = Vector2(83.3, 179.9)
+
+[node name="MrRedtailCatfish" parent="Creatures" unique_id=1535081915 instance=ExtResource("29_redtai")]
+position = Vector2(53.3, 229.5)
+
+[node name="MrSiameseTigerfish" parent="Creatures" unique_id=1819959123 instance=ExtResource("30_siames")]
+position = Vector2(102.0, 110.2)
+
+[node name="MrSilverCarp" parent="Creatures" unique_id=1520281806 instance=ExtResource("31_silver")]
+position = Vector2(494.7, 70.8)
+
+[node name="MrSilverCarp2" parent="Creatures" unique_id=1928673273 instance=ExtResource("31_silver")]
+position = Vector2(331.3, 207.5)
+
+[node name="MrSoldierRiverBarb" parent="Creatures" unique_id=929198088 instance=ExtResource("32_soldie")]
+position = Vector2(469.1, 91.8)
+
+[node name="MrStripedCatfish" parent="Creatures" unique_id=1002630256 instance=ExtResource("33_stripe")]
+position = Vector2(104.4, 182.2)
+
+[node name="MrStripedCatfish2" parent="Creatures" unique_id=305428753 instance=ExtResource("33_stripe")]
+position = Vector2(156.8, 205.1)
+
+[node name="MrWallago" parent="Creatures" unique_id=540607135 instance=ExtResource("34_wallag")]
+position = Vector2(498.5, 188.0)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
