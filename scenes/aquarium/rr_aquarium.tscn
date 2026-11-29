@@ -2,6 +2,39 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/rocky_river/rocky_river.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_asp.tscn" id="3_asp"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_atlantic_salmon.tscn" id="4_atlant"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_barbel.tscn" id="5_barbel"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_bleak.tscn" id="6_bleak"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_brown_trout.tscn" id="7_brown_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_chub.tscn" id="8_chub"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_dace.tscn" id="9_dace"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_danube_roach.tscn" id="10_danube"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_eurasian_minnow.tscn" id="11_eurasi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_european_grayling.tscn" id="12_europe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_freshwater_blenny.tscn" id="13_gammar"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_golden_spined_loach.tscn" id="14_golden"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_gudgeon.tscn" id="15_gudgeo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_huchen.tscn" id="16_huchen"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_ide.tscn" id="17_ide"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_marble_trout.tscn" id="18_marble"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_round_goby.tscn" id="19_mayfly"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_mediterranean_barbel.tscn" id="20_medite"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_nase.tscn" id="21_nase"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_balkan_terrapin.tscn" id="22_pearl_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_river_crab.tscn" id="23_river_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_river_lamprey.tscn" id="24_river_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_river_limpet.tscn" id="25_river_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_river_nerite.tscn" id="26_river_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_schraetzer.tscn" id="27_schrae"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_softmouth_trout.tscn" id="28_softmo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_souffia.tscn" id="29_souffi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_sterlet.tscn" id="30_sterle"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_stone_crayfish.tscn" id="31_stone_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_zander.tscn" id="32_stonef"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_streber.tscn" id="33_strebe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_white_clawed_crayfish.tscn" id="34_white_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rocky_river/rr_zingel.tscn" id="35_zingel"]
 
 [node name="RrAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +45,120 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="RrAsp" parent="Creatures" unique_id=1300704153 instance=ExtResource("3_asp")]
+position = Vector2(441.2, 170.6)
+
+[node name="RrAtlanticSalmon" parent="Creatures" unique_id=817990185 instance=ExtResource("4_atlant")]
+position = Vector2(221.6, 64.8)
+
+[node name="RrBarbel" parent="Creatures" unique_id=999642009 instance=ExtResource("5_barbel")]
+position = Vector2(277.8, 203.4)
+
+[node name="RrBleak" parent="Creatures" unique_id=558489684 instance=ExtResource("6_bleak")]
+position = Vector2(429.5, 174.9)
+
+[node name="RrBleak2" parent="Creatures" unique_id=621100661 instance=ExtResource("6_bleak")]
+position = Vector2(500.9, 153.0)
+
+[node name="RrBleak3" parent="Creatures" unique_id=681645928 instance=ExtResource("6_bleak")]
+position = Vector2(164.8, 202.9)
+
+[node name="RrBrownTrout" parent="Creatures" unique_id=469705163 instance=ExtResource("7_brown_")]
+position = Vector2(373.0, 157.1)
+
+[node name="RrChub" parent="Creatures" unique_id=1914094463 instance=ExtResource("8_chub")]
+position = Vector2(111.3, 182.4)
+
+[node name="RrDace" parent="Creatures" unique_id=1215760660 instance=ExtResource("9_dace")]
+position = Vector2(312.2, 115.1)
+
+[node name="RrDace2" parent="Creatures" unique_id=1361819904 instance=ExtResource("9_dace")]
+position = Vector2(430.5, 184.9)
+
+[node name="RrDanubeRoach" parent="Creatures" unique_id=142378020 instance=ExtResource("10_danube")]
+position = Vector2(100.0, 197.7)
+
+[node name="RrEurasianMinnow" parent="Creatures" unique_id=1001510989 instance=ExtResource("11_eurasi")]
+position = Vector2(316.3, 197.3)
+
+[node name="RrEurasianMinnow2" parent="Creatures" unique_id=1008094836 instance=ExtResource("11_eurasi")]
+position = Vector2(588.5, 86.8)
+
+[node name="RrEurasianMinnow3" parent="Creatures" unique_id=1674969091 instance=ExtResource("11_eurasi")]
+position = Vector2(515.3, 160.4)
+
+[node name="RrEuropeanGrayling" parent="Creatures" unique_id=1083405467 instance=ExtResource("12_europe")]
+position = Vector2(257.9, 134.3)
+
+[node name="RrFreshwaterBlenny" parent="Creatures" unique_id=433673588 instance=ExtResource("13_gammar")]
+position = Vector2(546.3, 267.1)
+
+[node name="RrGoldenSpinedLoach" parent="Creatures" unique_id=1840276379 instance=ExtResource("14_golden")]
+position = Vector2(183.5, 218.1)
+
+[node name="RrGudgeon" parent="Creatures" unique_id=182306205 instance=ExtResource("15_gudgeo")]
+position = Vector2(443.6, 212.0)
+
+[node name="RrHuchen" parent="Creatures" unique_id=116068682 instance=ExtResource("16_huchen")]
+position = Vector2(517.9, 52.5)
+
+[node name="RrIde" parent="Creatures" unique_id=1778197448 instance=ExtResource("17_ide")]
+position = Vector2(234.7, 109.1)
+
+[node name="RrMarbleTrout" parent="Creatures" unique_id=1696875616 instance=ExtResource("18_marble")]
+position = Vector2(174.9, 112.5)
+
+[node name="RrRoundGoby" parent="Creatures" unique_id=1150733290 instance=ExtResource("19_mayfly")]
+position = Vector2(175.7, 267.1)
+
+[node name="RrMediterraneanBarbel" parent="Creatures" unique_id=2145936365 instance=ExtResource("20_medite")]
+position = Vector2(114.9, 201.0)
+
+[node name="RrNase" parent="Creatures" unique_id=105378041 instance=ExtResource("21_nase")]
+position = Vector2(290.5, 83.7)
+
+[node name="RrBalkanTerrapin" parent="Creatures" unique_id=745885008 instance=ExtResource("22_pearl_")]
+position = Vector2(358.7, 267.1)
+
+[node name="RrRiverCrab" parent="Creatures" unique_id=788454529 instance=ExtResource("23_river_")]
+position = Vector2(572.7, 267.1)
+
+[node name="RrRiverLamprey" parent="Creatures" unique_id=1861415306 instance=ExtResource("24_river_")]
+position = Vector2(144.3, 89.6)
+
+[node name="RrRiverLimpet" parent="Creatures" unique_id=346680641 instance=ExtResource("25_river_")]
+position = Vector2(327.4, 267.1)
+
+[node name="RrRiverNerite" parent="Creatures" unique_id=413512301 instance=ExtResource("26_river_")]
+position = Vector2(50.1, 267.1)
+
+[node name="RrSchraetzer" parent="Creatures" unique_id=1635285019 instance=ExtResource("27_schrae")]
+position = Vector2(279.9, 235.1)
+
+[node name="RrSoftmouthTrout" parent="Creatures" unique_id=769850094 instance=ExtResource("28_softmo")]
+position = Vector2(103.4, 147.6)
+
+[node name="RrSouffia" parent="Creatures" unique_id=2011489070 instance=ExtResource("29_souffi")]
+position = Vector2(133.0, 155.2)
+
+[node name="RrSterlet" parent="Creatures" unique_id=1923834796 instance=ExtResource("30_sterle")]
+position = Vector2(302.9, 199.7)
+
+[node name="RrStoneCrayfish" parent="Creatures" unique_id=1360324686 instance=ExtResource("31_stone_")]
+position = Vector2(330.3, 267.1)
+
+[node name="RrZander" parent="Creatures" unique_id=257934039 instance=ExtResource("32_stonef")]
+position = Vector2(101.6, 104.0)
+
+[node name="RrStreber" parent="Creatures" unique_id=908492797 instance=ExtResource("33_strebe")]
+position = Vector2(356.4, 217.4)
+
+[node name="RrWhiteClawedCrayfish" parent="Creatures" unique_id=181117984 instance=ExtResource("34_white_")]
+position = Vector2(466.0, 267.1)
+
+[node name="RrZingel" parent="Creatures" unique_id=532297973 instance=ExtResource("35_zingel")]
+position = Vector2(136.9, 243.8)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 

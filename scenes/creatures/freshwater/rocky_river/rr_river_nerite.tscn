@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dlpfppvngbl4j" path="res://scenes/creatures/_shared/crawler.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/rocky_river/rr_river_nerite_move_16x12_4f.png" id="2_sheet"]
+
+[node name="RrRiverNerite" instance=ExtResource("1_base")]
+bob_amount = 0.0
+move_time = Vector2(6, 10)
+idle_time = Vector2(2, 6)
+crowd_radius = Vector2(18, 8)
+sheet = ExtResource("2_sheet")
+frame_size = Vector2i(16, 12)
+animation_fps = 5.0
+speed = 2.0

@@ -12,7 +12,6 @@ id = "rr"
 display_name = "Rocky River"
 scene_path = "res://scenes/aquarium/rr_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "Cool, fast water over smooth river stones."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_stream")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"
