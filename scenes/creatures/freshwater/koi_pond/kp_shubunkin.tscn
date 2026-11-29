@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/creatures/_shared/swimmer.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/creatures/freshwater/koi_pond/kp_shubunkin_swim_50x24_4f.png" id="2_sheet"]
+
+[node name="KpShubunkin" instance=ExtResource("1_base")]
+rest_time = Vector2(1.0, 3.0)
+crowd_radius = 60.0
+sheet = ExtResource("2_sheet")
+frame_size = Vector2i(50, 24)
+animation_fps = 8.0
+speed = 13.0
+area = Rect2(0, 40, 640, 170)

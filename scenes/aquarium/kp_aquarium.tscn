@@ -2,6 +2,36 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/koi_pond/koi_pond.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_asagi.tscn" id="3_asagi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_black_moor.tscn" id="4_black_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_butterfly_koi.tscn" id="5_butter"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_comet_goldfish.tscn" id="6_comet_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_dark_chub.tscn" id="7_dark_c"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_dojo_loach.tscn" id="8_dojo_l"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_japanese_bitterling.tscn" id="9_japane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_japanese_catfish.tscn" id="10_japane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_japanese_crayfish.tscn" id="11_japane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_japanese_dace.tscn" id="12_japane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_japanese_pond_turtle.tscn" id="13_japane"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_kohaku.tscn" id="14_kohaku"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_lake_prawn.tscn" id="15_lake_p"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_mystery_snail.tscn" id="16_myster"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_oranda.tscn" id="17_oranda"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_orange_medaka.tscn" id="18_orange"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_pearlscale.tscn" id="19_pearls"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_ranchu.tscn" id="20_ranchu"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_rhinogobius.tscn" id="21_rhinog"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_ryukin.tscn" id="22_ryukin"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_sawagani.tscn" id="23_sawaga"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_semisulcospira.tscn" id="24_semisu"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_showa.tscn" id="25_showa"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_shubunkin.tscn" id="26_shubun"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_taisho_sanke.tscn" id="27_taisho"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_tamoroko.tscn" id="28_tamoro"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_white_spotted_char.tscn" id="29_white_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_wild_carp.tscn" id="30_wild_c"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_yamabuki_ogon.tscn" id="31_yamabu"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/koi_pond/kp_yamame.tscn" id="32_yamame"]
 
 [node name="KpAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +42,111 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="KpAsagi" parent="Creatures" unique_id=1646920321 instance=ExtResource("3_asagi")]
+position = Vector2(107.7, 199.1)
+
+[node name="KpBlackMoor" parent="Creatures" unique_id=1258082264 instance=ExtResource("4_black_")]
+position = Vector2(295.4, 224.1)
+
+[node name="KpButterflyKoi" parent="Creatures" unique_id=1045547125 instance=ExtResource("5_butter")]
+position = Vector2(46.2, 212.7)
+
+[node name="KpCometGoldfish" parent="Creatures" unique_id=1106149698 instance=ExtResource("6_comet_")]
+position = Vector2(530.5, 248.6)
+
+[node name="KpDarkChub" parent="Creatures" unique_id=1227050587 instance=ExtResource("7_dark_c")]
+position = Vector2(490.1, 375.3)
+
+[node name="KpDojoLoach" parent="Creatures" unique_id=550433738 instance=ExtResource("8_dojo_l")]
+position = Vector2(144.2, 121.9)
+
+[node name="KpJapaneseBitterling" parent="Creatures" unique_id=801668725 instance=ExtResource("9_japane")]
+position = Vector2(209.9, 554.4)
+
+[node name="KpJapaneseBitterling2" parent="Creatures" unique_id=513731202 instance=ExtResource("9_japane")]
+position = Vector2(464.8, 176.5)
+
+[node name="KpJapaneseCatfish" parent="Creatures" unique_id=996681051 instance=ExtResource("10_japane")]
+position = Vector2(200.1, 248.7)
+
+[node name="KpJapaneseCrayfish" parent="Creatures" unique_id=1640587541 instance=ExtResource("11_japane")]
+position = Vector2(479.2, 266.0)
+
+[node name="KpJapaneseDace" parent="Creatures" unique_id=1872992384 instance=ExtResource("12_japane")]
+position = Vector2(52.2, 58.3)
+
+[node name="KpJapaneseDace2" parent="Creatures" unique_id=1131853550 instance=ExtResource("12_japane")]
+position = Vector2(212.0, 55.6)
+
+[node name="KpJapanesePondTurtle" parent="Creatures" unique_id=379146593 instance=ExtResource("13_japane")]
+position = Vector2(148.7, 266.0)
+
+[node name="KpKohaku" parent="Creatures" unique_id=797084106 instance=ExtResource("14_kohaku")]
+position = Vector2(460.9, 494.6)
+
+[node name="KpLakePrawn" parent="Creatures" unique_id=789233862 instance=ExtResource("15_lake_p")]
+position = Vector2(533.4, 266.0)
+
+[node name="KpMysterySnail" parent="Creatures" unique_id=396796832 instance=ExtResource("16_myster")]
+position = Vector2(57.4, 266.0)
+
+[node name="KpOranda" parent="Creatures" unique_id=622691239 instance=ExtResource("17_oranda")]
+position = Vector2(137.7, 481.2)
+
+[node name="KpOrangeMedaka" parent="Creatures" unique_id=889294738 instance=ExtResource("18_orange")]
+position = Vector2(91.9, 227.0)
+
+[node name="KpOrangeMedaka2" parent="Creatures" unique_id=218040609 instance=ExtResource("18_orange")]
+position = Vector2(395.9, 416.4)
+
+[node name="KpOrangeMedaka3" parent="Creatures" unique_id=919688858 instance=ExtResource("18_orange")]
+position = Vector2(93.9, 327.5)
+
+[node name="KpPearlscale" parent="Creatures" unique_id=1390005025 instance=ExtResource("19_pearls")]
+position = Vector2(317.6, 465.7)
+
+[node name="KpRanchu" parent="Creatures" unique_id=1291912202 instance=ExtResource("20_ranchu")]
+position = Vector2(476.7, 254.2)
+
+[node name="KpRhinogobius" parent="Creatures" unique_id=1794537557 instance=ExtResource("21_rhinog")]
+position = Vector2(317.3, 120.8)
+
+[node name="KpRyukin" parent="Creatures" unique_id=1125232567 instance=ExtResource("22_ryukin")]
+position = Vector2(391.8, 285.6)
+
+[node name="KpSawagani" parent="Creatures" unique_id=1311016243 instance=ExtResource("23_sawaga")]
+position = Vector2(315.2, 266.0)
+
+[node name="KpSemisulcospira" parent="Creatures" unique_id=1705158846 instance=ExtResource("24_semisu")]
+position = Vector2(257.6, 266.0)
+
+[node name="KpShowa" parent="Creatures" unique_id=762277085 instance=ExtResource("25_showa")]
+position = Vector2(340.6, 289.3)
+
+[node name="KpShubunkin" parent="Creatures" unique_id=1689210068 instance=ExtResource("26_shubun")]
+position = Vector2(356.4, 532.7)
+
+[node name="KpTaishoSanke" parent="Creatures" unique_id=1473274739 instance=ExtResource("27_taisho")]
+position = Vector2(470.3, 487.8)
+
+[node name="KpTamoroko" parent="Creatures" unique_id=1926385841 instance=ExtResource("28_tamoro")]
+position = Vector2(175.2, 490.5)
+
+[node name="KpTamoroko2" parent="Creatures" unique_id=248963140 instance=ExtResource("28_tamoro")]
+position = Vector2(330.2, 618.6)
+
+[node name="KpWhiteSpottedChar" parent="Creatures" unique_id=556756010 instance=ExtResource("29_white_")]
+position = Vector2(283.5, 217.1)
+
+[node name="KpWildCarp" parent="Creatures" unique_id=479827735 instance=ExtResource("30_wild_c")]
+position = Vector2(547.5, 180.3)
+
+[node name="KpYamabukiOgon" parent="Creatures" unique_id=347572662 instance=ExtResource("31_yamabu")]
+position = Vector2(209.7, 218.5)
+
+[node name="KpYamame" parent="Creatures" unique_id=771944324 instance=ExtResource("32_yamame")]
+position = Vector2(137.7, 289.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
