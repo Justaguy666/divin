@@ -12,7 +12,6 @@ id = "rl"
 display_name = "Rift Lake"
 scene_path = "res://scenes/aquarium/rl_aquarium.tscn"
 thumbnail = ExtResource("2_thumb")
-available = false
 description = "A deep blue African lake with rocky reefs."
 ambience = Array[AudioStream]([ExtResource("amb_bed"), ExtResource("amb_bubbles"), ExtResource("amb_stream")])
 metadata/_custom_type_script = "uid://bqvvotesiihnm"

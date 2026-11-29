@@ -2,6 +2,48 @@
 
 [ext_resource type="PackedScene" path="res://scenes/environment/freshwater/rift_lake/rift_lake.tscn" id="1_env"]
 [ext_resource type="Script" uid="uid://gb78bb7wo25b" path="res://game/aquarium/aquarium_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_auratus.tscn" id="3_auratu"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_cynotilapia_afra.tscn" id="4_cynoti"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_demasoni.tscn" id="5_demaso"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_labeotropheus.tscn" id="6_labeot"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_red_zebra.tscn" id="7_red_ze"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_yellow_lab.tscn" id="8_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_borleyi.tscn" id="9_borley"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_brichardi.tscn" id="10_bricha"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_calvus.tscn" id="11_calvus"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_cyprichromis.tscn" id="12_cypric"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_enantiopus.tscn" id="13_enanti"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_eye_biter.tscn" id="14_eye_bi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_fossorochromis.tscn" id="15_fossor"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_julidochromis.tscn" id="16_julido"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_lemon_cichlid.tscn" id="17_lemon_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_multifasciatus.tscn" id="18_multif"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_ocellatus.tscn" id="19_ocella"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_paracyprichromis.tscn" id="20_paracy"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_peacock.tscn" id="21_peacoc"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_red_empress.tscn" id="22_red_em"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_tropheus_duboisi.tscn" id="23_trophe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_tropheus_moorii.tscn" id="24_trophe"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_venustus.tscn" id="25_venust"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_xenotilapia.tscn" id="26_xenoti"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_emperor_cichlid.tscn" id="27_empero"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_frontosa.tscn" id="28_fronto"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_lates_mariae.tscn" id="29_lates_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_limnocaridina.tscn" id="30_limnoc"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_neothauma.tscn" id="31_neotha"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_nile_perch.tscn" id="32_nile_p"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_pelusios.tscn" id="33_pelusi"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_platythelphusa.tscn" id="34_platyt"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_potamonautes.tscn" id="35_potamo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_pundamilia.tscn" id="36_pundam"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_spiny_eel.tscn" id="37_spiny_"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_synodontis_multipunctatus.tscn" id="38_synodo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_synodontis_petricola.tscn" id="39_synodo"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_tanganyika_killifish.tscn" id="40_tangan"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_tanganyika_sardine.tscn" id="41_tangan"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_tiphobia.tscn" id="42_tiphob"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_usipa.tscn" id="43_usipa"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/freshwater/rift_lake/rl_zebra_obliquidens.tscn" id="44_zebra_"]
 
 [node name="RlAquarium" type="Node2D" unique_id=770412284]
 
@@ -12,6 +54,162 @@ position = Vector2(320, 180)
 script = ExtResource("2_cam")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1029281314]
+
+[node name="RlAuratus" parent="Creatures" unique_id=1695100210 instance=ExtResource("3_auratu")]
+position = Vector2(279.3, 123.6)
+
+[node name="RlCynotilapiaAfra" parent="Creatures" unique_id=494692478 instance=ExtResource("4_cynoti")]
+position = Vector2(237.3, 117.6)
+
+[node name="RlDemasoni" parent="Creatures" unique_id=409480295 instance=ExtResource("5_demaso")]
+position = Vector2(80.1, 131.6)
+
+[node name="RlDemasoni2" parent="Creatures" unique_id=1068970627 instance=ExtResource("5_demaso")]
+position = Vector2(377.4, 90.5)
+
+[node name="RlLabeotropheus" parent="Creatures" unique_id=1618802789 instance=ExtResource("6_labeot")]
+position = Vector2(512.0, 156.3)
+
+[node name="RlRedZebra" parent="Creatures" unique_id=905067456 instance=ExtResource("7_red_ze")]
+position = Vector2(199.7, 92.0)
+
+[node name="RlYellowLab" parent="Creatures" unique_id=428624411 instance=ExtResource("8_yellow")]
+position = Vector2(85.3, 105.7)
+
+[node name="RlYellowLab2" parent="Creatures" unique_id=1992941911 instance=ExtResource("8_yellow")]
+position = Vector2(405.3, 167.1)
+
+[node name="RlBorleyi" parent="Creatures" unique_id=1935311167 instance=ExtResource("9_borley")]
+position = Vector2(256.6, 117.2)
+
+[node name="RlBrichardi" parent="Creatures" unique_id=580363790 instance=ExtResource("10_bricha")]
+position = Vector2(251.5, 80.8)
+
+[node name="RlCalvus" parent="Creatures" unique_id=371981303 instance=ExtResource("11_calvus")]
+position = Vector2(313.0, 230.2)
+
+[node name="RlCyprichromis" parent="Creatures" unique_id=2142471884 instance=ExtResource("12_cypric")]
+position = Vector2(517.4, 188.1)
+
+[node name="RlCyprichromis2" parent="Creatures" unique_id=418227838 instance=ExtResource("12_cypric")]
+position = Vector2(196.5, 125.0)
+
+[node name="RlCyprichromis3" parent="Creatures" unique_id=480693665 instance=ExtResource("12_cypric")]
+position = Vector2(231.2, 97.6)
+
+[node name="RlEnantiopus" parent="Creatures" unique_id=1958267711 instance=ExtResource("13_enanti")]
+position = Vector2(397.6, 242.7)
+
+[node name="RlEyeBiter" parent="Creatures" unique_id=463202919 instance=ExtResource("14_eye_bi")]
+position = Vector2(133.8, 187.1)
+
+[node name="RlFossorochromis" parent="Creatures" unique_id=1007251453 instance=ExtResource("15_fossor")]
+position = Vector2(295.5, 124.0)
+
+[node name="RlJulidochromis" parent="Creatures" unique_id=421914181 instance=ExtResource("16_julido")]
+position = Vector2(454.8, 79.9)
+
+[node name="RlLemonCichlid" parent="Creatures" unique_id=1816301165 instance=ExtResource("17_lemon_")]
+position = Vector2(267.8, 79.5)
+
+[node name="RlMultifasciatus" parent="Creatures" unique_id=1775533160 instance=ExtResource("18_multif")]
+position = Vector2(44.3, 211.6)
+
+[node name="RlOcellatus" parent="Creatures" unique_id=1139873486 instance=ExtResource("19_ocella")]
+position = Vector2(132.8, 222.3)
+
+[node name="RlParacyprichromis" parent="Creatures" unique_id=668694811 instance=ExtResource("20_paracy")]
+position = Vector2(103.1, 72.1)
+
+[node name="RlParacyprichromis2" parent="Creatures" unique_id=701942084 instance=ExtResource("20_paracy")]
+position = Vector2(410.8, 143.9)
+
+[node name="RlPeacock" parent="Creatures" unique_id=1633017716 instance=ExtResource("21_peacoc")]
+position = Vector2(323.0, 195.9)
+
+[node name="RlRedEmpress" parent="Creatures" unique_id=407849106 instance=ExtResource("22_red_em")]
+position = Vector2(378.5, 197.1)
+
+[node name="RlTropheusDuboisi" parent="Creatures" unique_id=173992505 instance=ExtResource("23_trophe")]
+position = Vector2(216.2, 122.3)
+
+[node name="RlTropheusMoorii" parent="Creatures" unique_id=484680705 instance=ExtResource("24_trophe")]
+position = Vector2(175.0, 130.9)
+
+[node name="RlVenustus" parent="Creatures" unique_id=1092068243 instance=ExtResource("25_venust")]
+position = Vector2(522.4, 134.2)
+
+[node name="RlXenotilapia" parent="Creatures" unique_id=2051168825 instance=ExtResource("26_xenoti")]
+position = Vector2(50.6, 227.8)
+
+[node name="RlEmperorCichlid" parent="Creatures" unique_id=265657881 instance=ExtResource("27_empero")]
+position = Vector2(204.2, 132.9)
+
+[node name="RlFrontosa" parent="Creatures" unique_id=1866043737 instance=ExtResource("28_fronto")]
+position = Vector2(341.3, 240.5)
+
+[node name="RlLatesMariae" parent="Creatures" unique_id=1983598493 instance=ExtResource("29_lates_")]
+position = Vector2(358.4, 98.3)
+
+[node name="RlLimnocaridina" parent="Creatures" unique_id=1485143927 instance=ExtResource("30_limnoc")]
+position = Vector2(295.6, 267.1)
+
+[node name="RlNeothauma" parent="Creatures" unique_id=541759568 instance=ExtResource("31_neotha")]
+position = Vector2(71.4, 267.1)
+
+[node name="RlNilePerch" parent="Creatures" unique_id=588251568 instance=ExtResource("32_nile_p")]
+position = Vector2(546.6, 135.0)
+
+[node name="RlPelusios" parent="Creatures" unique_id=922532807 instance=ExtResource("33_pelusi")]
+position = Vector2(543.5, 267.1)
+
+[node name="RlPlatythelphusa" parent="Creatures" unique_id=2116611799 instance=ExtResource("34_platyt")]
+position = Vector2(339.0, 267.1)
+
+[node name="RlPotamonautes" parent="Creatures" unique_id=2008923001 instance=ExtResource("35_potamo")]
+position = Vector2(437.4, 267.1)
+
+[node name="RlPundamilia" parent="Creatures" unique_id=1700065655 instance=ExtResource("36_pundam")]
+position = Vector2(360.4, 161.2)
+
+[node name="RlSpinyEel" parent="Creatures" unique_id=712428606 instance=ExtResource("37_spiny_")]
+position = Vector2(383.3, 243.2)
+
+[node name="RlSynodontisMultipunctatus" parent="Creatures" unique_id=2049502535 instance=ExtResource("38_synodo")]
+position = Vector2(303.4, 221.1)
+
+[node name="RlSynodontisPetricola" parent="Creatures" unique_id=1874469984 instance=ExtResource("39_synodo")]
+position = Vector2(386.7, 186.2)
+
+[node name="RlTanganyikaKillifish" parent="Creatures" unique_id=1740213051 instance=ExtResource("40_tangan")]
+position = Vector2(456.4, 172.0)
+
+[node name="RlTanganyikaKillifish2" parent="Creatures" unique_id=1519393992 instance=ExtResource("40_tangan")]
+position = Vector2(414.4, 161.3)
+
+[node name="RlTanganyikaSardine" parent="Creatures" unique_id=1231408058 instance=ExtResource("41_tangan")]
+position = Vector2(258.8, 90.6)
+
+[node name="RlTanganyikaSardine2" parent="Creatures" unique_id=1495177770 instance=ExtResource("41_tangan")]
+position = Vector2(131.0, 120.6)
+
+[node name="RlTanganyikaSardine3" parent="Creatures" unique_id=854367616 instance=ExtResource("41_tangan")]
+position = Vector2(423.8, 137.5)
+
+[node name="RlTiphobia" parent="Creatures" unique_id=1791795176 instance=ExtResource("42_tiphob")]
+position = Vector2(173.9, 267.1)
+
+[node name="RlUsipa" parent="Creatures" unique_id=1027701664 instance=ExtResource("43_usipa")]
+position = Vector2(445.6, 121.5)
+
+[node name="RlUsipa2" parent="Creatures" unique_id=1350583083 instance=ExtResource("43_usipa")]
+position = Vector2(213.7, 105.2)
+
+[node name="RlUsipa3" parent="Creatures" unique_id=537500778 instance=ExtResource("43_usipa")]
+position = Vector2(547.1, 140.3)
+
+[node name="RlZebraObliquidens" parent="Creatures" unique_id=1585029630 instance=ExtResource("44_zebra_")]
+position = Vector2(47.9, 89.1)
 
 [node name="Food" type="Node2D" parent="." unique_id=191782434]
 
